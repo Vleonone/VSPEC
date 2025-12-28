@@ -188,14 +188,20 @@ export default function InteractiveDemoPanel() {
     }),
   };
 
-  // Load dotlottie-wc script
+  // Load dotlottie-wc script (already loaded in index.html, this is a fallback)
   useEffect(() => {
+    // Check if script is already loaded
+    const existingScript = document.querySelector('script[src*="dotlottie-wc"]');
+    if (existingScript) return;
+
     const script = document.createElement('script');
-    script.src = 'https://unpkg.com/@lottiefiles/dotlottie-wc@0.8.11/dist/dotlottie-wc.js';
+    script.src = 'https://cdn.jsdelivr.net/npm/@lottiefiles/dotlottie-wc@0.8.11/dist/dotlottie-wc.js';
     script.type = 'module';
     document.head.appendChild(script);
     return () => {
-      document.head.removeChild(script);
+      if (script.parentNode) {
+        document.head.removeChild(script);
+      }
     };
   }, []);
 
