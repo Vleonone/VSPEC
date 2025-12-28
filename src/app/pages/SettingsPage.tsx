@@ -456,8 +456,32 @@ export default function SettingsPage() {
               )}
             </div>
 
-            {/* User ID Field (Read-only) */}
-            {profile.userId && (
+            {/* VID for VDID users, User ID for others */}
+            {profile.vid ? (
+              <div>
+                <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', color: '#374151', marginBottom: '8px' }}>
+                  VID (VDID Identity)
+                </label>
+                <div
+                  style={{
+                    width: '100%',
+                    padding: '12px 16px',
+                    borderRadius: '8px',
+                    border: '1px solid rgba(124, 133, 237, 0.3)',
+                    fontSize: '14px',
+                    background: 'rgba(124, 133, 237, 0.05)',
+                    color: '#7C85ED',
+                    fontFamily: 'monospace',
+                    fontWeight: '600'
+                  }}
+                >
+                  {profile.vid}
+                </div>
+                <p style={{ marginTop: '6px', fontSize: '12px', color: '#9CA3AF' }}>
+                  Your verified decentralized identity number
+                </p>
+              </div>
+            ) : profile.userId && (
               <div>
                 <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', color: '#374151', marginBottom: '8px' }}>
                   User ID
@@ -477,7 +501,7 @@ export default function SettingsPage() {
                   {profile.userId}
                 </div>
                 <p style={{ marginTop: '6px', fontSize: '12px', color: '#9CA3AF' }}>
-                  This is your unique identifier used for support and account management
+                  Your unique identifier for support and account management
                 </p>
               </div>
             )}
