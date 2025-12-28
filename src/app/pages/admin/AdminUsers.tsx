@@ -16,17 +16,8 @@ import {
   ChevronRight
 } from 'lucide-react';
 
-// Mock user data
-const mockUsers = [
-  { id: 1, name: 'John Smith', email: 'john@example.com', plan: 'Pro', status: 'active', documents: 24, joined: '2024-10-15' },
-  { id: 2, name: 'Sarah Johnson', email: 'sarah@startup.io', plan: 'Team', status: 'active', documents: 156, joined: '2024-09-22' },
-  { id: 3, name: 'Mike Chen', email: 'mike@company.com', plan: 'Free', status: 'suspended', documents: 8, joined: '2024-11-01' },
-  { id: 4, name: 'Emily Davis', email: 'emily@agency.co', plan: 'Pro', status: 'active', documents: 67, joined: '2024-08-30' },
-  { id: 5, name: 'Alex Wilson', email: 'alex@design.io', plan: 'Team', status: 'active', documents: 203, joined: '2024-07-14' },
-  { id: 6, name: 'Lisa Brown', email: 'lisa@tech.com', plan: 'Free', status: 'pending', documents: 3, joined: '2024-12-01' },
-  { id: 7, name: 'David Lee', email: 'david@corp.net', plan: 'Pro', status: 'active', documents: 45, joined: '2024-10-28' },
-  { id: 8, name: 'Anna Martinez', email: 'anna@studio.co', plan: 'Team', status: 'active', documents: 89, joined: '2024-06-05' },
-];
+// User data - populated from real data (TODO: integrate with backend)
+const mockUsers: { id: number; name: string; email: string; plan: string; status: string; documents: number; joined: string }[] = [];
 
 export function AdminUsers() {
   const [searchQuery, setSearchQuery] = useState('');

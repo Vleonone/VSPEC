@@ -14,36 +14,33 @@ import {
   ArrowDownRight
 } from 'lucide-react';
 
-// Mock analytics data
+// Analytics data - populated from real data (TODO: integrate with backend)
 const overviewStats = {
-  pageViews: 234567,
-  uniqueVisitors: 45678,
-  avgSessionDuration: '4m 32s',
-  bounceRate: 42.3,
+  pageViews: 0,
+  uniqueVisitors: 0,
+  avgSessionDuration: '-',
+  bounceRate: 0,
 };
 
-const topPages = [
-  { path: '/dashboard', views: 12453, change: 12.5 },
-  { path: '/docs', views: 8934, change: -3.2 },
-  { path: '/editor', views: 7234, change: 8.7 },
-  { path: '/templates', views: 5678, change: 15.3 },
-  { path: '/pricing', views: 4321, change: 5.1 },
-];
+// Top pages - populated from real data (TODO: integrate with backend)
+const topPages: { path: string; views: number; change: number }[] = [];
 
+// User activity - populated from real data (TODO: integrate with backend)
 const userActivity = [
-  { hour: '00:00', users: 234 },
-  { hour: '04:00', users: 156 },
-  { hour: '08:00', users: 567 },
-  { hour: '12:00', users: 1234 },
-  { hour: '16:00', users: 987 },
-  { hour: '20:00', users: 756 },
+  { hour: '00:00', users: 0 },
+  { hour: '04:00', users: 0 },
+  { hour: '08:00', users: 0 },
+  { hour: '12:00', users: 0 },
+  { hour: '16:00', users: 0 },
+  { hour: '20:00', users: 0 },
 ];
 
+// Conversion funnel - populated from real data (TODO: integrate with backend)
 const conversionFunnel = [
-  { stage: 'Visitors', count: 45678, percentage: 100 },
-  { stage: 'Sign Ups', count: 3456, percentage: 7.6 },
-  { stage: 'Active Users', count: 2847, percentage: 6.2 },
-  { stage: 'Paid Users', count: 523, percentage: 1.1 },
+  { stage: 'Visitors', count: 0, percentage: 0 },
+  { stage: 'Sign Ups', count: 0, percentage: 0 },
+  { stage: 'Active Users', count: 0, percentage: 0 },
+  { stage: 'Paid Users', count: 0, percentage: 0 },
 ];
 
 export function AdminAnalytics() {

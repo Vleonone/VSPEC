@@ -32,13 +32,17 @@ import VspecLogo from '../components/VspecLogo';
 import { DefaultAvatar, getDisplayName, type UserForAvatar } from '../components/DefaultAvatar';
 import { useSubscription } from '../hooks/useSubscription';
 import { supabase } from '../../lib/supabase';
+import { getOrCreateUserId } from '../../lib/user-id';
+import { getStoredVDIDUser } from '../../lib/vdid';
 
 interface UserProfile {
   username: string;
   email: string;
   avatar: string | null;
   createdAt: string;
-  vid?: string;  // VDID number
+  vid?: string;  // VDID identity (VID-XXXX-XXXX-XXXX format)
+  did?: string;  // Decentralized Identity (did:vdid:base:xxxxx format)
+  userId?: string;  // User ID for admin tracking (non-VDID users)
 }
 
 type SettingsTab = 'profile' | 'security' | 'notifications' | 'billing';
@@ -239,30 +243,36 @@ export default function SettingsPage() {
 
   useEffect(() => {
     // Load user profile from localStorage
-    const vdidUser = localStorage.getItem('vdid_user');
     const authMethod = localStorage.getItem('auth_method');
 
+    // Check for VDID user first
+    const vdidUser = getStoredVDIDUser();
+
     if (vdidUser) {
-      try {
-        const userData = JSON.parse(vdidUser);
-        setProfile({
-          username: userData.username || userData.name || 'User',
-          email: userData.email || '',
-          avatar: userData.avatar || null,
-          createdAt: userData.createdAt || new Date().toISOString(),
-          vid: userData.vid  // VDID number
-        });
-      } catch {
-        // Use default profile
-      }
+      // VDID user - show VID, no random user ID
+      setProfile({
+        username: vdidUser.display_name || 'VDID User',
+        email: vdidUser.email || '',
+        avatar: vdidUser.avatar || null,
+        createdAt: vdidUser.created_at || new Date().toISOString(),
+        vid: vdidUser.vid,  // VID-XXXX-XXXX-XXXX format
+        did: vdidUser.did || undefined  // did:vdid:base:xxxxx format
+        // No userId for VDID users
+      });
     } else if (authMethod === 'email') {
-      // Demo registered user
+      // Non-VDID user - use random user ID
+      const userId = getOrCreateUserId();
       setProfile({
         username: 'Demo User',
         email: 'demo@example.com',
         avatar: null,
-        createdAt: new Date().toISOString()
+        createdAt: new Date().toISOString(),
+        userId: userId
       });
+    } else {
+      // No auth - use random user ID
+      const userId = getOrCreateUserId();
+      setProfile(prev => ({ ...prev, userId }));
     }
 
     // Load notification settings
@@ -444,6 +454,86 @@ export default function SettingsPage() {
                 </p>
               )}
             </div>
+
+            {/* VID for VDID users, User ID for others */}
+            {profile.vid ? (
+              <>
+                {/* VID Display */}
+                <div>
+                  <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', color: '#374151', marginBottom: '8px' }}>
+                    VID (VDID Identity)
+                  </label>
+                  <div
+                    style={{
+                      width: '100%',
+                      padding: '12px 16px',
+                      borderRadius: '8px',
+                      border: '1px solid rgba(124, 133, 237, 0.3)',
+                      fontSize: '14px',
+                      background: 'rgba(124, 133, 237, 0.05)',
+                      color: '#7C85ED',
+                      fontFamily: 'monospace',
+                      fontWeight: '600'
+                    }}
+                  >
+                    {profile.vid}
+                  </div>
+                  <p style={{ marginTop: '6px', fontSize: '12px', color: '#9CA3AF' }}>
+                    Your verified decentralized identity number
+                  </p>
+                </div>
+
+                {/* DID Display (if available) */}
+                {profile.did && (
+                  <div>
+                    <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', color: '#374151', marginBottom: '8px' }}>
+                      DID (Decentralized Identifier)
+                    </label>
+                    <div
+                      style={{
+                        width: '100%',
+                        padding: '12px 16px',
+                        borderRadius: '8px',
+                        border: '1px solid #E5E7EB',
+                        fontSize: '13px',
+                        background: '#F9FAFB',
+                        color: '#6B7280',
+                        fontFamily: 'monospace',
+                        wordBreak: 'break-all'
+                      }}
+                    >
+                      {profile.did}
+                    </div>
+                    <p style={{ marginTop: '6px', fontSize: '12px', color: '#9CA3AF' }}>
+                      Your W3C-standard decentralized identifier
+                    </p>
+                  </div>
+                )}
+              </>
+            ) : profile.userId && (
+              <div>
+                <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', color: '#374151', marginBottom: '8px' }}>
+                  User ID
+                </label>
+                <div
+                  style={{
+                    width: '100%',
+                    padding: '12px 16px',
+                    borderRadius: '8px',
+                    border: '1px solid #E5E7EB',
+                    fontSize: '14px',
+                    background: '#F9FAFB',
+                    color: '#6B7280',
+                    fontFamily: 'monospace'
+                  }}
+                >
+                  {profile.userId}
+                </div>
+                <p style={{ marginTop: '6px', fontSize: '12px', color: '#9CA3AF' }}>
+                  Your unique identifier for support and account management
+                </p>
+              </div>
+            )}
           </div>
         );
 

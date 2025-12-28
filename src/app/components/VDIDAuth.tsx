@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { Check, AlertCircle, Loader2 } from 'lucide-react';
 import VDIDLogoIcon from './VDIDLogoIcon';
+import { initiateVDIDLogin, isVDIDConfigured } from '../../lib/vdid';
 
 interface VDIDAuthResult {
   success: boolean;
+  vid?: string;
   did?: string;
   address?: string;
   promoEligible?: boolean;
@@ -17,8 +19,8 @@ interface VDIDAuthButtonProps {
   isSignup?: boolean;
 }
 
-function VDIDAuthButton({ 
-  onAuthSuccess, 
+function VDIDAuthButton({
+  onAuthSuccess,
   onAuthError,
   variant = 'glass',
   isSignup = false
@@ -31,12 +33,36 @@ function VDIDAuthButton({
     setError(null);
 
     try {
+      // Check if VDID is configured
+      if (!isVDIDConfigured()) {
+        // Fallback to direct wallet connection if VDID is not configured
+        await handleDirectWalletAuth();
+        return;
+      }
+
+      // Redirect to VDID OAuth
+      initiateVDIDLogin(isSignup);
+
+    } catch (err: any) {
+      const errorMessage = err.message || 'Failed to authenticate with VDID';
+      setError(errorMessage);
+      setIsConnecting(false);
+
+      if (onAuthError) {
+        onAuthError(errorMessage);
+      }
+    }
+  };
+
+  // Fallback: Direct wallet connection (when VDID is not configured)
+  const handleDirectWalletAuth = async () => {
+    try {
       if (typeof window.ethereum === 'undefined') {
         throw new Error('No Web3 wallet detected. Please install MetaMask or similar.');
       }
 
-      const accounts = await window.ethereum.request({ 
-        method: 'eth_requestAccounts' 
+      const accounts = await window.ethereum.request({
+        method: 'eth_requestAccounts'
       });
 
       if (!accounts || accounts.length === 0) {
@@ -62,12 +88,7 @@ function VDIDAuthButton({
       return result;
 
     } catch (err: any) {
-      const errorMessage = err.message || 'Failed to authenticate with VDID';
-      setError(errorMessage);
-      
-      if (onAuthError) {
-        onAuthError(errorMessage);
-      }
+      throw err;
     } finally {
       setIsConnecting(false);
     }
@@ -300,7 +321,7 @@ function VDIDBenefitsCard() {
             margin: 0
           }}
         >
-          💡 <strong>Need a wallet?</strong> Install MetaMask or any Web3 wallet to get started with VDID authentication.
+          VDID is powered by Velon Protocol - your identity, your control.
         </p>
       </div>
     </div>
@@ -308,14 +329,18 @@ function VDIDBenefitsCard() {
 }
 
 interface VDIDStatusBadgeProps {
-  did: string;
-  address: string;
+  vid?: string;
+  did?: string;
+  address?: string;
 }
 
-function VDIDStatusBadge({ did, address }: VDIDStatusBadgeProps) {
+function VDIDStatusBadge({ vid, did, address }: VDIDStatusBadgeProps) {
   const truncateAddress = (addr: string) => {
     return `${addr.slice(0, 6)}...${addr.slice(-4)}`;
   };
+
+  // Display VID if available, otherwise show truncated address
+  const displayText = vid || (address ? truncateAddress(address) : 'Connected');
 
   return (
     <div
@@ -345,7 +370,7 @@ function VDIDStatusBadge({ did, address }: VDIDStatusBadgeProps) {
           color: '#7C85ED'
         }}
       >
-        {truncateAddress(address)}
+        {displayText}
       </span>
       <VDIDLogoIcon size={14} color="#7C85ED" />
     </div>

@@ -10,6 +10,7 @@ import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
 import Shield3D from '../components/Shield3D';
 import { supabase } from '../../lib/supabase';
+import { getOrCreateUserId } from '../../lib/user-id';
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -132,6 +133,7 @@ export default function LoginPage() {
 
       if (data.session) {
         localStorage.setItem('auth_method', 'email');
+        getOrCreateUserId(); // Generate user ID for admin tracking
         navigate('/dashboard');
       }
     } catch (err) {

@@ -36,20 +36,15 @@ interface Subscription {
   startDate: string;
 }
 
-// Mock subscription data
-const initialSubscriptions: Subscription[] = [
-  { id: 1, user: 'Sarah Johnson', email: 'sarah@startup.io', plan: 'Team', amount: 49, status: 'active', nextBilling: '2025-01-15', paymentMethod: 'Visa ****4242', startDate: '2024-06-15' },
-  { id: 2, user: 'Alex Wilson', email: 'alex@design.io', plan: 'Team', amount: 49, status: 'active', nextBilling: '2025-01-10', paymentMethod: 'Mastercard ****5555', startDate: '2024-05-10' },
-  { id: 3, user: 'Emily Davis', email: 'emily@agency.co', plan: 'Pro', amount: 19, status: 'active', nextBilling: '2025-01-22', paymentMethod: 'Visa ****1234', startDate: '2024-07-22' },
-  { id: 4, user: 'David Lee', email: 'david@corp.net', plan: 'Pro', amount: 19, status: 'cancelled', nextBilling: '-', paymentMethod: '-', startDate: '2024-03-01' },
-  { id: 5, user: 'Anna Martinez', email: 'anna@studio.co', plan: 'Team', amount: 49, status: 'past_due', nextBilling: '2024-12-28', paymentMethod: 'Visa ****9876', startDate: '2024-04-28' },
-];
+// Subscription data - populated from real data (TODO: integrate with backend)
+const initialSubscriptions: Subscription[] = [];
 
+// Stats - populated from real data (TODO: integrate with backend)
 const stats = {
-  totalMRR: 15420,
-  activeSubscriptions: 523,
-  churnRate: 2.3,
-  avgRevenue: 29.5,
+  totalMRR: 0,
+  activeSubscriptions: 0,
+  churnRate: 0,
+  avgRevenue: 0,
 };
 
 const planPrices = {

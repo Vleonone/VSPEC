@@ -2,6 +2,13 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Loader2, CheckCircle, AlertCircle } from 'lucide-react';
 import { logger } from '../../lib/logger';
+import {
+  validateOAuthState,
+  exchangeCodeForToken,
+  getUserInfo,
+  storeVDIDUser,
+  VDIDUser
+} from '../../lib/vdid';
 
 /**
  * VDID OAuth 2.0 Callback Processing Page
@@ -41,70 +48,49 @@ export default function VDIDCallbackPage() {
         }
 
         // Validate state to prevent CSRF
-        const savedState = sessionStorage.getItem('vdid_oauth_state');
-        if (state !== savedState) {
+        if (!validateOAuthState(state)) {
           setStatus('error');
           setErrorMessage('Invalid state parameter - possible CSRF attack');
           return;
         }
 
-        // Clear used state
-        sessionStorage.removeItem('vdid_oauth_state');
+        logger.debug('Authorization code received, state verified');
 
-        // ============================================================
-        // ⚠️ SECURITY WARNING - DEMO ONLY CODE
-        // ============================================================
-        // In production, Token exchange MUST be done server-side!
-        // Client-side token exchange exposes your client_secret.
-        //
-        // Production implementation should:
-        // 1. Send the authorization code to your backend
-        // 2. Backend exchanges code for tokens using client_secret
-        // 3. Backend creates session and returns user data
-        //
-        // Example production flow:
-        // const response = await fetch('/api/auth/vdid/callback', {
-        //   method: 'POST',
-        //   headers: { 'Content-Type': 'application/json' },
-        //   body: JSON.stringify({ code, state })
-        // });
-        // ============================================================
+        // Exchange authorization code for access token
+        // This goes through our server proxy at /api/vdid/token
+        // to protect the client_secret
+        let accessToken: string;
+        try {
+          const tokenResponse = await exchangeCodeForToken(code);
+          accessToken = tokenResponse.access_token;
+          logger.debug('Token exchange successful');
+        } catch (tokenError) {
+          logger.error('Token exchange failed:', tokenError);
+          setStatus('error');
+          setErrorMessage('Failed to exchange authorization code. Please try again.');
+          return;
+        }
 
-        // Demo: Simulate server-side Token exchange process
-        logger.debug('Authorization code received:', code);
-        logger.debug('State verified successfully');
-        logger.warn('⚠️ DEMO MODE: Token exchange should be server-side in production');
+        // Get user info from VDID
+        let vdidUser: VDIDUser;
+        try {
+          vdidUser = await getUserInfo(accessToken);
+          logger.debug('User info retrieved:', { vid: vdidUser.vid });
+        } catch (userError) {
+          logger.error('Failed to get user info:', userError);
+          setStatus('error');
+          setErrorMessage('Failed to retrieve user information. Please try again.');
+          return;
+        }
 
-        // Simulate getting user info
-        const mockVDIDUser = {
-          sub: '1',
-          vid: 'VID-DEMO-2024-0001',
-          did: 'did:vdid:base:abc123def456789',
-          display_name: 'Demo User',
-          avatar: null,
-          email: 'demo@vdid.io',
-          email_verified: true,
-          wallet_address: '0x1234567890abcdef1234567890abcdef12345678',
-          wallet_verified: true,
-          vscore: {
-            total: 250,
-            level: 'Trusted',
-            trust: 100,
-            activity: 50,
-            verification: 100
-          },
-          created_at: new Date().toISOString()
-        };
-
-        // Store user info locally
-        localStorage.setItem('vdid_user', JSON.stringify(mockVDIDUser));
-        localStorage.setItem('auth_method', 'vdid');
+        // Store VDID user data
+        storeVDIDUser(vdidUser);
 
         logger.info('VDID Login Success:', {
-          vid: mockVDIDUser.vid,
-          did: mockVDIDUser.did,
-          vscore: mockVDIDUser.vscore?.total,
-          level: mockVDIDUser.vscore?.level
+          vid: vdidUser.vid,
+          did: vdidUser.did,
+          vscore: vdidUser.vscore?.total,
+          level: vdidUser.vscore?.level
         });
 
         setStatus('success');
