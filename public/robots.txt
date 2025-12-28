@@ -1,0 +1,55 @@
+# VSPEC Robots.txt
+# https://vspec.app/robots.txt
+
+# Allow all bots to crawl public pages
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /_*
+Disallow: /test/
+Disallow: /showcase/
+Disallow: /icons/
+Disallow: /buttons/
+Disallow: /logo/
+Disallow: /white-theme/
+Disallow: /empty-states/
+Disallow: /wireframe-visualization/
+
+# Sitemaps
+Sitemap: https://vspec.app/sitemap.xml
+Sitemap: https://vspec.app/sitemap-pages.xml
+
+# Crawl delay for all bots (be nice to servers)
+Crawl-delay: 1
+
+# Google-specific rules
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0
+Disallow: /api/
+Disallow: /_*
+
+# Bing-specific rules
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 0
+Disallow: /api/
+Disallow: /_*
+
+# Block bad bots
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Crawl-delay: 5
+
+# Allow media indexing
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Googlebot-Video
+Allow: /

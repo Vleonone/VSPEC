@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Strategy - VSPEC</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Sidebar Navigation -->
+  <nav class="sidebar">
+    <a href="index.html" class="nav-logo">VSPEC</a>
+
+    <div class="nav-section">
+      <div class="nav-section-title">Overview</div>
+      <a href="index.html" class="nav-link">Introduction</a>
+      <a href="product-spec.html" class="nav-link">Product Spec</a>
+      <a href="ai-strategy.html" class="nav-link active">AI Strategy</a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-title">This Document</div>
+      <a href="#capabilities" class="nav-link">Capabilities</a>
+      <a href="#limits" class="nav-link">Token Limits</a>
+      <a href="#preflight" class="nav-link">Preflight Check</a>
+      <a href="#chunking" class="nav-link">Chunking</a>
+      <a href="#cost" class="nav-link">Cost Control</a>
+      <a href="#errors" class="nav-link">Error Handling</a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <h1>AI Strategy</h1>
+    <p>Core Principles: Maximum Efficiency, Minimum Cost, Never Inaccurate</p>
+
+    <!-- Design Philosophy -->
+    <h2>Design Philosophy</h2>
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-title">🎯 Core Principles</div>
+        <ol>
+          <li>最高效率 - Maximum efficiency</li>
+          <li>最低成本 - Minimum cost</li>
+          <li>用户无感知限制 - User-transparent limits</li>
+          <li>绝不产生不准确结果 - Never inaccurate</li>
+        </ol>
+      </div>
+      <div class="card">
+        <div class="card-title">⚖️ Trade-off Decision</div>
+        <p><strong>Reject rather than return inaccurate results.</strong></p>
+        <p>If we cannot process fully, we tell user and suggest alternatives.</p>
+      </div>
+    </div>
+
+    <!-- Capabilities -->
+    <h2 id="capabilities">AI Capability Boundaries</h2>
+
+    <h3>✅ What AI Can Do</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Capability</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Analysis</td><td>Grammar check</td><td>Spelling, punctuation, syntax</td></tr>
+        <tr><td>Analysis</td><td>Structure analysis</td><td>Document organization, flow</td></tr>
+        <tr><td>Analysis</td><td>Terminology</td><td>Consistent term usage</td></tr>
+        <tr><td>Analysis</td><td>Logic detection</td><td>Contradictions, gaps</td></tr>
+        <tr><td>Generation</td><td>Outline</td><td>Structure from topic</td></tr>
+        <tr><td>Generation</td><td>Summary</td><td>Condensed version</td></tr>
+        <tr><td>Generation</td><td>Section</td><td>Paragraph from context</td></tr>
+        <tr><td>Transform</td><td>Translate</td><td>Multi-language conversion</td></tr>
+        <tr><td>Transform</td><td>Formalize</td><td>Professional tone</td></tr>
+      </tbody>
+    </table>
+
+    <h3>❌ What AI Cannot Do</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Request</th>
+          <th>Response</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Casual chat</td><td>"I'm a professional document assistant"</td></tr>
+        <tr><td>Off-topic</td><td>"Let's focus on the current document"</td></tr>
+        <tr><td>Harmful content</td><td>"Cannot generate this type of content"</td></tr>
+        <tr><td>Real-time info</td><td>"Please provide specific content"</td></tr>
+        <tr><td>Execute code</td><td>"I can only help write and analyze code"</td></tr>
+      </tbody>
+    </table>
+
+    <!-- Token Limits -->
+    <h2 id="limits">Token Limits by Tier</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Tier</th>
+          <th>Input Limit</th>
+          <th>~Chinese</th>
+          <th>~English</th>
+          <th>Daily Limit</th>
+          <th>Priority</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge badge-warning">Personal</span></td>
+          <td>4,000 tokens</td>
+          <td>3,000 字</td>
+          <td>2,000 words</td>
+          <td>20</td>
+          <td>Low</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-primary">PRO</span></td>
+          <td>16,000 tokens</td>
+          <td>12,000 字</td>
+          <td>8,000 words</td>
+          <td>Unlimited</td>
+          <td>Normal</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-success">Team</span></td>
+          <td>32,000 tokens</td>
+          <td>24,000 字</td>
+          <td>16,000 words</td>
+          <td>Unlimited</td>
+          <td>High</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Token Estimation Formula</h3>
+    <pre><code>function estimateTokens(text: string): number {
+  const chineseChars = (text.match(/[\u4e00-\u9fa5]/g) || []).length;
+  const englishWords = (text.match(/[a-zA-Z]+/g) || []).length;
+  const others = text.length - chineseChars - englishWords;
+  return Math.ceil(chineseChars * 1.5 + englishWords * 1.3 + others * 0.5);
+}</code></pre>
+
+    <!-- Preflight Check -->
+    <h2 id="preflight">Preflight Check System</h2>
+
+    <div class="callout callout-warning">
+      <strong>Principle: Reject rather than return inaccurate results.</strong>
+    </div>
+
+    <pre><code>Request Received
+       ↓
+Estimate Token Count
+       ↓
+├── ≤ Limit → Process fully (full)
+├── > Limit but ≤ 4x (Pro/Team) → Chunk processing (chunked)
+├── > Limit (Personal) → Reject + Upgrade prompt
+└── Too long (any tier) → Reject + Suggest split document</code></pre>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Strategy</th>
+          <th>Condition</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>full</code></td><td>Within limit</td><td>Process entire document</td></tr>
+        <tr><td><code>chunked</code></td><td>1-4x limit (Pro/Team)</td><td>Split with overlap context</td></tr>
+        <tr><td><code>rejected</code></td><td>Over limit (Personal)</td><td>Show limit + upgrade CTA</td></tr>
+        <tr><td><code>rejected</code></td><td>Over 4x limit (any)</td><td>Suggest manual split</td></tr>
+      </tbody>
+    </table>
+
+    <!-- Chunking -->
+    <h2 id="chunking">Chunking Strategy</h2>
+
+    <h3>Split Priority</h3>
+    <ol>
+      <li><strong>By Heading</strong> - Maintain semantic integrity</li>
+      <li><strong>By Paragraph</strong> - Fallback for no headings</li>
+      <li><strong>By Sentence</strong> - Last resort</li>
+    </ol>
+
+    <h3>Overlap Context</h3>
+    <pre><code>// Each chunk includes overlap from previous chunk
+// Prevents context loss at boundaries
+
+chunks.map((chunk, index) => {
+  if (index === 0) return chunk;
+  const prevChunk = chunks[index - 1];
+  const overlapText = prevChunk.slice(-overlapSize);
+  return `[Previous context: ${overlapText}...]\n\n${chunk}`;
+});</code></pre>
+
+    <!-- Cost Control -->
+    <h2 id="cost">Cost Control</h2>
+
+    <h3>Model Selection</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Task Type</th>
+          <th>Model</th>
+          <th>Cost/1K tokens</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Simple (grammar, spelling)</td><td>gpt-3.5-turbo</td><td>$0.002</td></tr>
+        <tr><td>Complex (structure, logic)</td><td>gpt-4o-mini</td><td>$0.01</td></tr>
+        <tr><td>Advanced (full analysis)</td><td>gpt-4o</td><td>$0.03</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Optimization Strategies</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Strategy</th>
+          <th>Implementation</th>
+          <th>Benefit</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Caching</td><td>24-hour TTL, content hash key</td><td>Avoid duplicate calls</td></tr>
+        <tr><td>Debounce</td><td>3s after typing stops</td><td>Reduce frivolous calls</td></tr>
+        <tr><td>Batching</td><td>1s window, max 5 requests</td><td>Combine requests</td></tr>
+        <tr><td>Model routing</td><td>Task-based selection</td><td>Use cheap model when possible</td></tr>
+      </tbody>
+    </table>
+
+    <!-- Idle State -->
+    <h2>Idle State Management</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>State</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Idle (30s no activity)</td><td>Pause auto-analysis, reduce queue priority</td></tr>
+        <tr><td>Active again</td><td>Wait 1s, then resume analysis</td></tr>
+        <tr><td>Page hidden</td><td>Pause all AI ops, save state</td></tr>
+      </tbody>
+    </table>
+
+    <!-- Error Handling -->
+    <h2 id="errors">Error Handling</h2>
+
+    <h3>Retry Strategy</h3>
+    <pre><code>const RETRY_CONFIG = {
+  maxRetries: 3,
+  backoffMultiplier: 2,      // Exponential: 1s → 2s → 4s
+  initialDelay: 1000,
+
+  retryable: ['RATE_LIMIT', 'TIMEOUT', 'NETWORK_ERROR', 'SERVER_ERROR'],
+  nonRetryable: ['INVALID_INPUT', 'CONTENT_POLICY', 'QUOTA_EXCEEDED']
+};</code></pre>
+
+    <h3>Fallback Strategy</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Error</th>
+          <th>Fallback</th>
+          <th>Message</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Service unavailable</td><td>Local basic check</td><td>"Using basic check"</td></tr>
+        <tr><td>Timeout</td><td>Partial result</td><td>"Returning partial result"</td></tr>
+      </tbody>
+    </table>
+
+    <h3>User-Friendly Messages</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Error Code</th>
+          <th>User Message</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>RATE_LIMIT</td><td>请求过于频繁，请稍后再试</td></tr>
+        <tr><td>TIMEOUT</td><td>处理超时，请重试或缩短文档</td></tr>
+        <tr><td>NETWORK_ERROR</td><td>网络连接失败，请检查网络</td></tr>
+        <tr><td>SERVER_ERROR</td><td>服务器繁忙，请稍后再试</td></tr>
+        <tr><td>QUOTA_EXCEEDED</td><td>已达使用限制，请升级账户</td></tr>
+      </tbody>
+    </table>
+
+    <!-- Processing Pipeline -->
+    <h2>Full Processing Pipeline</h2>
+    <pre><code>┌─────────────────────────────────────────────────────────────┐
+│                    AI Processing Flow                        │
+├─────────────────────────────────────────────────────────────┤
+│  1. Preflight Check                                          │
+│     └── Estimate tokens, determine strategy                  │
+│                                                              │
+│  2. User Notification (if needed)                            │
+│     └── Show chunking notice, limit warning                  │
+│                                                              │
+│  3. Cache Check                                              │
+│     └── Return cached result if available                    │
+│                                                              │
+│  4. Model Selection                                          │
+│     └── Choose model based on task and token count           │
+│                                                              │
+│  5. Processing                                               │
+│     ├── Full: Single API call                                │
+│     └── Chunked: Multiple calls with context overlap         │
+│                                                              │
+│  6. Cache Result                                             │
+│     └── Store with content hash key                          │
+│                                                              │
+│  7. Return Result                                            │
+│     └── Include metadata (tokens, time, model, cached)       │
+└─────────────────────────────────────────────────────────────┘</code></pre>
+
+    <!-- Implementation -->
+    <h2>Implementation Reference</h2>
+    <div class="callout callout-info">
+      See <code>src/app/ai/AIStrategy.ts</code> for TypeScript implementation.
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>VSPEC Documentation v1.0</p>
+    </footer>
+  </main>
+</body>
+</html>

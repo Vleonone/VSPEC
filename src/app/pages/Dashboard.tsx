@@ -1,0 +1,1146 @@
+import { useState, useEffect, lazy, Suspense, memo } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  FileText,
+  FolderOpen,
+  Users,
+  Clock,
+  ArrowRight,
+  Search,
+  Bell,
+  Settings,
+  LogOut,
+  HardDrive,
+  TrendingUp,
+  ShieldCheck,
+  Brain,
+  Layout,
+  Layers,
+  GitBranch,
+  Sparkles,
+  PenTool,
+  X,
+  ChevronDown
+} from 'lucide-react';
+import { useResponsive } from '../hooks/useResponsive';
+import VspecLogoWithWordmark from '../components/VspecLogoWithWordmark';
+import VspecLogo from '../components/VspecLogo';
+import { GlassButton } from '../components/ui/GlassButton';
+import { ScannerBar } from '../components/ScannerBar';
+import { SectionEmptyStateIllustrated } from '../components/EmptyStateWithIllustration';
+import { DefaultAvatar, getDisplayName, type UserForAvatar } from '../components/DefaultAvatar';
+// import backgroundDots from 'figma:asset/7313e4836adf58257dcd5cd7738c86e96ee03d4f.png';
+const backgroundDots = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"%3E%3Cpattern id="dots" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse"%3E%3Ccircle cx="20" cy="20" r="2" fill="%237C85ED" opacity="0.15"/%3E%3C/pattern%3E%3Crect fill="url(%23dots)" width="400" height="400"/%3E%3C/svg%3E';
+
+// Lazy load heavy components for better performance
+const StructureAnalysisDemo = lazy(() => import('../components/StructureAnalysisDemo').then(m => ({ default: m.StructureAnalysisDemo })));
+const AIProofreadingDemo = lazy(() => import('../components/AIProofreadingDemo').then(m => ({ default: m.AIProofreadingDemo })));
+const SpotlightTour = lazy(() => import('../components/SpotlightTour').then(m => ({ default: m.SpotlightTour })));
+
+// Loading fallback component
+const ComponentLoader = () => (
+  <div className="flex items-center justify-center h-full min-h-[300px]">
+    <div className="animate-pulse">
+      <div className="w-12 h-12 rounded-full bg-gray-200"></div>
+    </div>
+  </div>
+);
+
+// Memoized stat card component
+const StatCard = memo(({ stat, isMobile }: { stat: any; isMobile: boolean }) => {
+  const Icon = stat.icon;
+  return (
+    <div
+      style={{
+        padding: isMobile ? '16px' : '24px',
+        background: 'linear-gradient(160deg, #FFFFFF 0%, #FAFBFC 50%, #F5F7F9 100%)',
+        border: '1px solid rgba(0, 0, 0, 0.06)',
+        borderRadius: '20px',
+        transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
+        boxShadow: `
+          0 1px 2px rgba(0, 0, 0, 0.04),
+          0 4px 8px rgba(0, 0, 0, 0.04),
+          0 8px 16px rgba(0, 0, 0, 0.02),
+          inset 0 1px 0 rgba(255, 255, 255, 0.9),
+          inset 0 -1px 0 rgba(0, 0, 0, 0.02)
+        `,
+        position: 'relative' as const,
+        overflow: 'hidden'
+      }}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.transform = 'translateY(-3px)';
+        e.currentTarget.style.boxShadow = `
+          0 2px 4px rgba(0, 0, 0, 0.04),
+          0 8px 16px rgba(0, 0, 0, 0.06),
+          0 16px 32px rgba(0, 0, 0, 0.04),
+          inset 0 1px 0 rgba(255, 255, 255, 1),
+          inset 0 -1px 0 rgba(0, 0, 0, 0.02)
+        `;
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.transform = 'translateY(0)';
+        e.currentTarget.style.boxShadow = `
+          0 1px 2px rgba(0, 0, 0, 0.04),
+          0 4px 8px rgba(0, 0, 0, 0.04),
+          0 8px 16px rgba(0, 0, 0, 0.02),
+          inset 0 1px 0 rgba(255, 255, 255, 0.9),
+          inset 0 -1px 0 rgba(0, 0, 0, 0.02)
+        `;
+      }}
+    >
+      {/* 3D depth layer */}
+      <div style={{
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
+        background: 'linear-gradient(180deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 40%)',
+        pointerEvents: 'none',
+        borderRadius: '20px'
+      }} />
+
+      <div className="flex items-center gap-2" style={{
+        marginBottom: isMobile ? '8px' : '12px'
+      }}>
+        <Icon className="w-5 h-5 text-gray-500" strokeWidth={1.8} />
+        <div
+          style={{
+            fontFamily: 'Inter, sans-serif',
+            fontWeight: 500,
+            fontSize: isMobile ? '10px' : '11px',
+            color: '#6B7280',
+            textTransform: 'uppercase',
+            letterSpacing: '0.05em'
+          }}
+        >
+          {stat.label}
+        </div>
+      </div>
+      <div
+        style={{
+          fontFamily: 'Inter, sans-serif',
+          fontWeight: 700,
+          fontSize: isMobile ? '24px' : '28px',
+          background: 'linear-gradient(135deg, #1F2937 0%, #374151 100%)',
+          WebkitBackgroundClip: 'text',
+          WebkitTextFillColor: 'transparent',
+          backgroundClip: 'text'
+        }}
+      >
+        {stat.value}
+      </div>
+    </div>
+  );
+});
+
+StatCard.displayName = 'StatCard';
+
+// Memoized action card component - Large icon style without container
+const ActionCard = memo(({
+  title,
+  description,
+  icon: Icon,
+  badge,
+  linkText,
+  to,
+  dataTour,
+  dataOnboarding
+}: any) => {
+  const isPro = badge === 'Pro';
+  const isAI = badge === 'AI';
+
+  return (
+    <Link to={to}>
+      <div
+        className="group relative p-6 rounded-2xl cursor-pointer"
+        data-tour={dataTour}
+        data-onboarding={dataOnboarding}
+        style={{
+          background: 'linear-gradient(160deg, #FFFFFF 0%, #FAFBFC 50%, #F5F7F9 100%)',
+          border: '1px solid rgba(0, 0, 0, 0.06)',
+          boxShadow: `
+            0 1px 2px rgba(0, 0, 0, 0.04),
+            0 4px 8px rgba(0, 0, 0, 0.04),
+            0 8px 16px rgba(0, 0, 0, 0.02),
+            inset 0 1px 0 rgba(255, 255, 255, 0.9)
+          `,
+          transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
+        }}
+        onMouseEnter={(e) => {
+          e.currentTarget.style.transform = 'translateY(-4px)';
+          e.currentTarget.style.boxShadow = `
+            0 2px 4px rgba(0, 0, 0, 0.04),
+            0 8px 16px rgba(0, 0, 0, 0.06),
+            0 20px 40px rgba(124, 133, 237, 0.1),
+            inset 0 1px 0 rgba(255, 255, 255, 1)
+          `;
+          e.currentTarget.style.borderColor = 'rgba(124, 133, 237, 0.3)';
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.transform = 'translateY(0)';
+          e.currentTarget.style.boxShadow = `
+            0 1px 2px rgba(0, 0, 0, 0.04),
+            0 4px 8px rgba(0, 0, 0, 0.04),
+            0 8px 16px rgba(0, 0, 0, 0.02),
+            inset 0 1px 0 rgba(255, 255, 255, 0.9)
+          `;
+          e.currentTarget.style.borderColor = 'rgba(0, 0, 0, 0.06)';
+        }}
+      >
+        {/* 3D depth layer */}
+        <div style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          background: 'linear-gradient(180deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0) 50%)',
+          pointerEvents: 'none',
+          borderRadius: '16px'
+        }} />
+        {/* PRO Badge - Top right corner with glass effect */}
+        {isPro && (
+          <span
+            className="absolute top-4 right-4 px-2.5 py-1 text-[10px] font-bold text-white rounded-full"
+            style={{
+              background: 'linear-gradient(135deg, #7C85ED 0%, #5B63C4 100%)',
+              fontFamily: 'Inter, sans-serif',
+              letterSpacing: '0.05em',
+              boxShadow: '0 2px 8px rgba(124, 133, 237, 0.4)'
+            }}
+          >
+            PRO
+          </span>
+        )}
+        {isAI && (
+          <span
+            className="absolute top-4 right-4 px-2.5 py-1 text-[10px] font-bold text-white rounded-full"
+            style={{
+              background: 'linear-gradient(135deg, #6B7280 0%, #4B5563 100%)',
+              fontFamily: 'Inter, sans-serif',
+              letterSpacing: '0.05em',
+              boxShadow: '0 2px 8px rgba(107, 114, 128, 0.3)'
+            }}
+          >
+            AI
+          </span>
+        )}
+
+        {/* Icon without container - clean minimal style */}
+        <div className="mb-4">
+          <Icon
+            className="w-8 h-8 text-gray-700 group-hover:text-[#7C85ED] group-hover:scale-105 transition-all duration-300"
+            strokeWidth={1.5}
+          />
+        </div>
+
+        {/* Title and Description */}
+        <h3
+          className="text-base font-semibold text-gray-900 mb-1 group-hover:text-[#7C85ED] transition-colors"
+          style={{ fontFamily: 'Inter, sans-serif' }}
+        >
+          {title}
+        </h3>
+        <p
+          className="text-sm text-gray-500 mb-3"
+          style={{ fontFamily: 'Inter, sans-serif', lineHeight: '1.5' }}
+        >
+          {description}
+        </p>
+
+        {/* Link arrow with gradient */}
+        <div className="flex items-center gap-1.5 text-gray-400 group-hover:text-[#7C85ED] transition-colors duration-200">
+          <span className="text-xs font-medium" style={{ fontFamily: 'Inter, sans-serif' }}>
+            {linkText || 'Open'}
+          </span>
+          <ArrowRight
+            className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-200"
+            strokeWidth={2}
+          />
+        </div>
+      </div>
+    </Link>
+  );
+});
+
+ActionCard.displayName = 'ActionCard';
+
+export default function Dashboard() {
+  const { isMobile, isTablet } = useResponsive();
+  const [isLoading, setIsLoading] = useState(true);
+  const [showProModal, setShowProModal] = useState(false);
+
+  // Toolbar state
+  const [showSearch, setShowSearch] = useState(false);
+  const [showNotifications, setShowNotifications] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [showUserMenu, setShowUserMenu] = useState(false);
+
+  // User info from localStorage
+  const [userInfo, setUserInfo] = useState<UserForAvatar | null>(null);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setIsLoading(false), 1000);
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Load user info from localStorage
+  useEffect(() => {
+    try {
+      const vdidUser = localStorage.getItem('vdid_user');
+      if (vdidUser) {
+        const parsed = JSON.parse(vdidUser);
+        setUserInfo({
+          name: parsed.name,
+          username: parsed.username,
+          email: parsed.email || '',
+          avatar: parsed.avatar || parsed.picture,
+          vid: parsed.vid  // VDID number
+        });
+      } else {
+        // Fallback for other auth methods
+        const authMethod = localStorage.getItem('auth_method');
+        if (authMethod) {
+          setUserInfo({
+            username: 'User',
+            email: ''
+          });
+        }
+      }
+    } catch {
+      // Silently handle parse errors
+    }
+  }, []);
+
+  const stats = [
+    { label: 'Total Documents', value: '12,847', icon: HardDrive },
+    { label: 'Active Processes', value: '23', icon: TrendingUp },
+    { label: 'Protected Items', value: '1,204', icon: ShieldCheck },
+    { label: 'Auto-Resolved', value: '156', icon: Brain }
+  ];
+
+  const recentActivity = [
+    { action: 'Document updated', doc: 'API Guide v2.1', time: '5m ago' },
+    { action: 'Comment added', doc: 'Onboarding Flow', time: '12m ago' },
+    { action: 'Document created', doc: 'Security Policy', time: '1h ago' }
+  ];
+
+  return (
+    <div 
+      className="min-h-screen"
+      style={{ 
+        fontFamily: 'Inter, sans-serif',
+        position: 'relative',
+        backgroundColor: '#FAFAFA'
+      }}
+    >
+      {/* Dot pattern background */}
+      <div
+        style={{
+          position: 'fixed',
+          inset: 0,
+          backgroundImage: `url(${backgroundDots})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+          opacity: 0.06,
+          filter: 'grayscale(100%) brightness(0)',
+          zIndex: 0,
+          pointerEvents: 'none',
+          maskImage: 'linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.7) 40%, rgba(0, 0, 0, 0.3) 70%, rgba(0, 0, 0, 0) 100%)',
+          WebkitMaskImage: 'linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.7) 40%, rgba(0, 0, 0, 0.3) 70%, rgba(0, 0, 0, 0) 100%)'
+        }}
+      />
+
+      {/* Lottie animation background */}
+      <div
+        style={{
+          position: 'fixed',
+          inset: 0,
+          zIndex: 0,
+          pointerEvents: 'none',
+          display: 'flex',
+          alignItems: 'flex-start',
+          justifyContent: 'center',
+          opacity: 0.6
+        }}
+      >
+        <dotlottie-wc
+          src="https://lottie.host/350b22c6-c28e-438f-9c80-cfd72fce74c4/XwVk9hAGw6.lottie"
+          style={{ width: '100%', height: '100%' }}
+          autoplay
+          loop
+        />
+      </div>
+
+      {/* Content wrapper */}
+      <div style={{ position: 'relative', zIndex: 1 }}>
+        {/* Header */}
+        <header 
+          className="sticky top-0 z-50"
+          style={{
+            background: 'rgba(255, 255, 255, 0.72)',
+            backdropFilter: 'blur(20px) saturate(180%)',
+            WebkitBackdropFilter: 'blur(20px) saturate(180%)',
+            borderBottom: '1px solid rgba(124, 133, 237, 0.2)'
+          }}
+        >
+          <div className="max-w-[1280px] mx-auto" style={{
+            paddingLeft: isMobile ? '16px' : '32px',
+            paddingRight: isMobile ? '16px' : '32px',
+            paddingTop: isMobile ? '12px' : '16px',
+            paddingBottom: isMobile ? '12px' : '16px'
+          }}>
+            <div className="flex items-center justify-between" style={{
+              flexDirection: 'row',
+              gap: '12px',
+              alignItems: 'flex-start',
+              flexWrap: 'wrap'
+            }}>
+              <div className="flex items-center gap-3">
+                <VspecLogoWithWordmark size={isMobile ? 36 : 48} />
+                {!isMobile && (
+                  <div>
+                    <p
+                      className="text-xs"
+                      style={{ fontFamily: 'Inter, sans-serif', fontWeight: 500, color: 'var(--text-secondary, #4A4A4A)' }}
+                    >
+                      Corporate Knowledge OS
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              <div className="flex items-center" style={{
+                gap: isMobile ? '8px' : '12px',
+                width: isMobile ? '100%' : 'auto',
+                justifyContent: isMobile ? 'space-between' : 'flex-end'
+              }}>
+                <GlassButton
+                  icon={Search}
+                  variant="secondary"
+                  size={isMobile ? 'sm' : 'md'}
+                  title="Search"
+                  onClick={() => setShowSearch(!showSearch)}
+                />
+                <GlassButton
+                  icon={Bell}
+                  variant="secondary"
+                  size={isMobile ? 'sm' : 'md'}
+                  title="Notifications"
+                  onClick={() => setShowNotifications(!showNotifications)}
+                />
+                <Link to="/settings">
+                  <GlassButton icon={Settings} variant="secondary" size={isMobile ? 'sm' : 'md'} title="Settings" />
+                </Link>
+
+                {/* User Avatar with Dropdown */}
+                <div className="relative">
+                  <button
+                    onClick={() => setShowUserMenu(!showUserMenu)}
+                    className="flex items-center gap-2 px-2 py-1.5 rounded-xl hover:bg-gray-100/80 transition-all"
+                    style={{
+                      background: showUserMenu ? 'rgba(124, 133, 237, 0.1)' : 'transparent',
+                      border: '1px solid transparent',
+                    }}
+                  >
+                    {/* Avatar */}
+                    <DefaultAvatar
+                      user={userInfo}
+                      size={isMobile ? 32 : 36}
+                    />
+                    {!isMobile && (
+                      <>
+                        <div className="text-left">
+                          <p style={{
+                            fontSize: '13px',
+                            fontWeight: 500,
+                            color: '#1F2937',
+                            fontFamily: 'Inter, sans-serif',
+                            lineHeight: 1.2
+                          }}>
+                            {getDisplayName(userInfo)}
+                          </p>
+                          <p style={{
+                            fontSize: '11px',
+                            color: '#7C85ED',
+                            fontFamily: 'Inter, sans-serif'
+                          }}>
+                            ● Online
+                          </p>
+                        </div>
+                        <ChevronDown
+                          className="text-gray-400"
+                          style={{
+                            width: 16,
+                            height: 16,
+                            transform: showUserMenu ? 'rotate(180deg)' : 'rotate(0deg)',
+                            transition: 'transform 0.2s'
+                          }}
+                        />
+                      </>
+                    )}
+                  </button>
+
+                  {/* User Dropdown Menu */}
+                  {showUserMenu && (
+                    <>
+                      <div
+                        className="fixed inset-0 z-40"
+                        onClick={() => setShowUserMenu(false)}
+                      />
+                      <div
+                        className="absolute right-0 top-full mt-2 z-50 py-2 bg-white rounded-xl shadow-xl border border-gray-100"
+                        style={{ width: '220px' }}
+                      >
+                        {/* User Info */}
+                        <div className="px-4 py-3 border-b border-gray-100">
+                          <p style={{
+                            fontSize: '14px',
+                            fontWeight: 600,
+                            color: '#1F2937',
+                            fontFamily: 'Inter, sans-serif'
+                          }}>
+                            {getDisplayName(userInfo)}
+                          </p>
+                          {userInfo?.email && (
+                            <p style={{
+                              fontSize: '12px',
+                              color: '#6B7280',
+                              fontFamily: 'Inter, sans-serif'
+                            }}>
+                              {userInfo.email}
+                            </p>
+                          )}
+                          <div className="flex items-center gap-1.5 mt-1">
+                            <span style={{
+                              width: 8,
+                              height: 8,
+                              borderRadius: '50%',
+                              background: '#7C85ED'
+                            }} />
+                            <span style={{
+                              fontSize: '11px',
+                              color: '#7C85ED',
+                              fontFamily: 'Inter, sans-serif'
+                            }}>
+                              Online
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Menu Items */}
+                        <div className="py-1">
+                          <Link
+                            to="/settings"
+                            onClick={() => setShowUserMenu(false)}
+                            className="flex items-center gap-3 px-4 py-2.5 hover:bg-gray-50 transition-colors"
+                          >
+                            <Settings className="w-4 h-4 text-gray-400" />
+                            <span style={{
+                              fontSize: '13px',
+                              color: '#374151',
+                              fontFamily: 'Inter, sans-serif'
+                            }}>
+                              Settings
+                            </span>
+                          </Link>
+                          <Link
+                            to="/documents"
+                            onClick={() => setShowUserMenu(false)}
+                            className="flex items-center gap-3 px-4 py-2.5 hover:bg-gray-50 transition-colors"
+                          >
+                            <FileText className="w-4 h-4 text-gray-400" />
+                            <span style={{
+                              fontSize: '13px',
+                              color: '#374151',
+                              fontFamily: 'Inter, sans-serif'
+                            }}>
+                              My Documents
+                            </span>
+                          </Link>
+                        </div>
+
+                        {/* Sign Out */}
+                        <div className="border-t border-gray-100 pt-1">
+                          <Link
+                            to="/"
+                            onClick={() => {
+                              setShowUserMenu(false);
+                              localStorage.removeItem('auth_method');
+                              localStorage.removeItem('vdid_user');
+                            }}
+                            className="flex items-center gap-3 px-4 py-2.5 hover:bg-red-50 transition-colors"
+                          >
+                            <LogOut className="w-4 h-4 text-red-500" />
+                            <span style={{
+                              fontSize: '13px',
+                              color: '#EF4444',
+                              fontFamily: 'Inter, sans-serif'
+                            }}>
+                              Sign Out
+                            </span>
+                          </Link>
+                        </div>
+                      </div>
+                    </>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {isLoading && (
+              <div className="mt-3">
+                <ScannerBar />
+              </div>
+            )}
+          </div>
+        </header>
+
+        {/* Main content */}
+        <main className="max-w-[1280px] mx-auto" style={{
+          paddingLeft: isMobile ? '16px' : '32px',
+          paddingRight: isMobile ? '16px' : '32px'
+        }}>
+          {/* Search Modal */}
+          {showSearch && (
+            <div
+              className="fixed inset-0 z-50 flex items-start justify-center pt-20"
+              onClick={() => { setShowSearch(false); setSearchQuery(''); }}
+            >
+              <div className="absolute inset-0 bg-black/20 backdrop-blur-sm" />
+              <div
+                className="relative w-full max-w-xl mx-4 p-4 bg-white border border-gray-200 rounded-xl shadow-2xl"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="flex items-center gap-3">
+                  <Search className="w-5 h-5 text-gray-400" />
+                  <input
+                    type="text"
+                    placeholder="Search documents, templates, settings..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="flex-1 text-sm text-gray-900 placeholder-gray-400 outline-none bg-transparent"
+                    style={{ fontFamily: 'Inter, sans-serif' }}
+                    autoFocus
+                  />
+                  <button
+                    onClick={() => { setShowSearch(false); setSearchQuery(''); }}
+                    className="text-xs text-gray-500 hover:text-gray-700 px-2 py-1 rounded bg-gray-100"
+                  >
+                    ESC
+                  </button>
+                </div>
+                {searchQuery && (
+                  <div className="mt-3 pt-3 border-t border-gray-100">
+                    <p className="text-sm text-gray-500">No results for "{searchQuery}"</p>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* Notifications Dropdown */}
+          {showNotifications && (
+            <div
+              className="fixed inset-0 z-50"
+              onClick={() => setShowNotifications(false)}
+            >
+              <div
+                className="absolute top-16 right-4 md:right-8 w-80 p-4 bg-white border border-gray-200 rounded-xl shadow-2xl"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="flex items-center justify-between mb-3">
+                  <h4 className="text-sm font-semibold text-gray-900" style={{ fontFamily: 'Inter, sans-serif' }}>
+                    Notifications
+                  </h4>
+                  <button
+                    onClick={() => setShowNotifications(false)}
+                    className="text-xs text-gray-500 hover:text-gray-700"
+                  >
+                    Close
+                  </button>
+                </div>
+                <div className="space-y-2">
+                  <div className="flex items-start gap-3 p-2 rounded-lg hover:bg-gray-50">
+                    <div className="w-2 h-2 mt-1.5 bg-blue-500 rounded-full"></div>
+                    <div>
+                      <p className="text-sm text-gray-900">Document "API Guide" was updated</p>
+                      <p className="text-xs text-gray-500">2 minutes ago</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3 p-2 rounded-lg hover:bg-gray-50">
+                    <div className="w-2 h-2 mt-1.5 bg-[#7C85ED] rounded-full"></div>
+                    <div>
+                      <p className="text-sm text-gray-900">New team member joined</p>
+                      <p className="text-xs text-gray-500">1 hour ago</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Hero Section */}
+          <section style={{
+            paddingTop: isMobile ? '16px' : '32px',
+            paddingBottom: isMobile ? '40px' : '96px'
+          }}>
+            <Link to="/workspace">
+              <div
+                className="group relative rounded-3xl hover:scale-[1.01] transition-all duration-700 cursor-pointer overflow-hidden"
+                data-tour="create-document"
+                data-onboarding="create-document"
+                style={{
+                  height: isMobile ? '280px' : isTablet ? '320px' : '384px',
+                  padding: isMobile ? '24px' : isTablet ? '32px' : '48px',
+                  background: 'linear-gradient(135deg, #F8F8F8 0%, #FFFFFF 50%, #F5F5F5 100%)',
+                  boxShadow: '0 8px 40px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.8)',
+                  border: '1px solid rgba(0, 0, 0, 0.08)',
+                  transition: 'all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1)'
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.boxShadow = '0 12px 60px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 1)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.boxShadow = '0 8px 40px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.8)';
+                }}
+              >
+                {/* 2.5D visual anchor */}
+                <div className="absolute inset-0 pointer-events-none">
+                  <div 
+                    className="absolute top-1/2 right-32 w-64 h-64 rounded-full transition-all duration-1000 group-hover:scale-110"
+                    style={{ 
+                      background: 'radial-gradient(circle at 30% 30%, #FFFFFF 0%, #F0F0F0 40%, #E0E0E0 100%)',
+                      boxShadow: '0 20px 60px rgba(0, 0, 0, 0.08), inset 0 2px 4px rgba(255, 255, 255, 0.8)',
+                      transform: 'translate(0, -50%)',
+                      opacity: 0.6
+                    }}
+                  ></div>
+                  
+                  <div 
+                    className="absolute bottom-20 left-20 w-48 h-48 rounded-full transition-all duration-1000 group-hover:scale-110"
+                    style={{ 
+                      background: 'radial-gradient(circle at 40% 40%, #FFFFFF 0%, #F5F5F5 50%, #E8E8E8 100%)',
+                      boxShadow: '0 15px 40px rgba(0, 0, 0, 0.05), inset 0 1px 2px rgba(255, 255, 255, 0.9)',
+                      opacity: 0.5
+                    }}
+                  ></div>
+
+                  <div 
+                    className="absolute top-1/4 left-1/3 w-96 h-96 rounded-full blur-3xl transition-all duration-1000 group-hover:scale-125"
+                    style={{ 
+                      background: 'radial-gradient(circle, rgba(124, 133, 237, 0.03) 0%, transparent 70%)'
+                    }}
+                  ></div>
+                </div>
+
+                {/* Content layer */}
+                <div className="relative z-10 h-full flex flex-col justify-between">
+                  <div className="flex items-start justify-between">
+                    <div style={{
+                      width: isMobile ? '48px' : '64px',
+                      height: isMobile ? '48px' : '64px',
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      justifyContent: 'center'
+                    }}
+                    className="transform group-hover:scale-105 transition-transform duration-700">
+                      <FileText style={{
+                        width: isMobile ? '48px' : '64px',
+                        height: isMobile ? '48px' : '64px'
+                      }} className="text-gray-900" strokeWidth={1.5} />
+                    </div>
+                  </div>
+
+                  <div className="flex-1 flex flex-col justify-center" style={{
+                    marginTop: isMobile ? '20px' : '32px',
+                    marginBottom: isMobile ? '20px' : '32px'
+                  }}>
+                    <h2 
+                      className="transform group-hover:translate-x-2 transition-transform duration-700"
+                      style={{ 
+                        fontFamily: 'Inter, sans-serif',
+                        fontWeight: 800,
+                        fontSize: isMobile ? '32px' : isTablet ? '48px' : '60px',
+                        letterSpacing: '-0.04em',
+                        lineHeight: 1.1,
+                        marginBottom: isMobile ? '12px' : '20px'
+                      }}
+                    >
+                      <span style={{ color: 'var(--text-primary)' }}>Create{' '}</span>
+                      <span className="transition-all duration-500" style={{ color: '#7C85ED' }}>Document</span>
+                    </h2>
+                    <p 
+                      className="transform group-hover:translate-x-2 transition-transform duration-700 delay-75"
+                      style={{ 
+                        fontFamily: 'Inter, sans-serif', 
+                        fontWeight: 400,
+                        fontSize: isMobile ? '14px' : isTablet ? '16px' : '20px',
+                        color: 'var(--text-muted)',
+                        lineHeight: 1.6,
+                        maxWidth: isMobile ? '100%' : '512px'
+                      }}
+                    >
+                      Start a new document with AI-powered assistance, templates, and real-time collaboration
+                    </p>
+                  </div>
+
+                  <div 
+                    className="flex items-center transition-all duration-500 group-hover:gap-5"
+                    style={{ 
+                      color: '#7C85ED',
+                      gap: isMobile ? '8px' : '12px'
+                    }}
+                  >
+                    <span 
+                      style={{ 
+                        fontFamily: 'Inter, sans-serif', 
+                        fontWeight: 600,
+                        fontSize: isMobile ? '16px' : '18px'
+                      }}
+                    >
+                      Start Writing
+                    </span>
+                    <ArrowRight style={{
+                      width: isMobile ? '20px' : '24px',
+                      height: isMobile ? '20px' : '24px'
+                    }} className="transform group-hover:translate-x-2 transition-transform duration-500" strokeWidth={2.5} />
+                  </div>
+                </div>
+              </div>
+            </Link>
+          </section>
+
+          {/* Workspace - Unified Section with 2.5D styling */}
+          <section className="pb-10">
+            <div className="mb-6">
+              <div className="flex items-center gap-3 mb-2">
+                <Layout className="w-6 h-6 text-gray-600" strokeWidth={1.5} />
+                <h2
+                  style={{
+                    fontFamily: 'Inter, sans-serif',
+                    fontWeight: 600,
+                    fontSize: '20px',
+                    background: 'linear-gradient(135deg, #1F2937 0%, #4B5563 100%)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                    backgroundClip: 'text'
+                  }}
+                >
+                  Workspace
+                </h2>
+              </div>
+              <p className="text-sm text-gray-500" style={{ fontFamily: 'Inter, sans-serif' }}>
+                Your tools and documents
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <ActionCard
+                title="My Documents"
+                description="Browse and manage your document library"
+                icon={FolderOpen}
+                badge=""
+                linkText="Browse"
+                to="/documents"
+                dataTour="my-documents"
+                dataOnboarding="my-documents"
+              />
+              <ActionCard
+                title="Workspace"
+                description="Write with AI-powered assistance"
+                icon={PenTool}
+                badge=""
+                linkText="Open Workspace"
+                to="/workspace"
+                dataTour="editor"
+              />
+              <ActionCard
+                title="Canvas"
+                description="Visual mind mapping workspace"
+                icon={Layout}
+                badge="Pro"
+                linkText="Open Canvas"
+                to="/canvas"
+                dataTour="canvas"
+              />
+              <ActionCard
+                title="Templates"
+                description="100+ professional templates"
+                icon={Layers}
+                badge=""
+                linkText="Browse"
+                to="/templates"
+                dataTour="templates"
+              />
+              <ActionCard
+                title="AI Processor"
+                description="Intelligent document analysis"
+                icon={Sparkles}
+                badge="AI"
+                linkText="Process"
+                to="/ai-processor"
+                dataTour="ai-processor"
+              />
+              <ActionCard
+                title="Git Sync"
+                description="Sync with GitHub or GitLab"
+                icon={GitBranch}
+                badge="Pro"
+                linkText="Configure"
+                to="/git-sync"
+                dataTour="git-sync"
+              />
+            </div>
+          </section>
+
+          {/* Info Section */}
+          <section style={{
+            paddingBottom: isMobile ? '40px' : '96px'
+          }}>
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: isMobile ? '1fr' : isTablet ? '1fr' : 'repeat(3, 1fr)',
+              gap: isMobile ? '16px' : '32px'
+            }}>
+              {/* Recent Activity */}
+              <div style={{
+                gridColumn: isMobile ? '1' : isTablet ? '1' : '1',
+                background: 'linear-gradient(145deg, #FFFFFF 0%, #FAFAFA 100%)',
+                border: '1px solid rgba(229, 231, 235, 0.6)',
+                borderRadius: '16px',
+                padding: isMobile ? '16px' : '24px',
+                boxShadow: '0 4px 16px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.8)',
+                position: 'relative',
+                overflow: 'hidden'
+              }}>
+                {/* Decorative gradient */}
+                <div style={{
+                  position: 'absolute',
+                  top: -30,
+                  right: -30,
+                  width: 100,
+                  height: 100,
+                  background: 'radial-gradient(circle, rgba(107, 114, 128, 0.06) 0%, transparent 70%)',
+                  pointerEvents: 'none'
+                }} />
+                <div className="flex items-center gap-2.5 mb-4">
+                  <Clock className="w-5 h-5 text-gray-500" strokeWidth={1.8} />
+                  <h3
+                    className="text-sm font-semibold text-gray-900"
+                    style={{ fontFamily: 'Inter, sans-serif', fontWeight: 600 }}
+                  >
+                    Recent Activity
+                  </h3>
+                </div>
+                <div className="space-y-3">
+                  {recentActivity.length > 0 ? (
+                    recentActivity.map((item, idx) => (
+                      <div key={idx} className="flex items-start gap-3 pb-3 border-b border-gray-200 last:border-0">
+                        <div className="w-1.5 h-1.5 rounded-full bg-gray-400 mt-1.5"></div>
+                        <div className="flex-1 min-w-0">
+                          <p className="text-xs text-gray-900 font-medium truncate" style={{ fontFamily: 'Inter, sans-serif' }}>
+                            {item.action}
+                          </p>
+                          <p className="text-xs text-gray-500 truncate" style={{ fontFamily: 'Inter, sans-serif' }}>
+                            {item.doc}
+                          </p>
+                          <p className="text-xs text-gray-400 mt-0.5" style={{ fontFamily: 'Inter, sans-serif' }}>
+                            {item.time}
+                          </p>
+                        </div>
+                      </div>
+                    ))
+                  ) : (
+                    <SectionEmptyStateIllustrated 
+                      type="unresolved"
+                      context="activity"
+                    />
+                  )}
+                </div>
+                <button
+                  onClick={() => {
+                    // Activity page coming soon
+                  }}
+                  className="mt-4 text-xs text-gray-600 hover:text-gray-900 font-medium flex items-center gap-1 transition-colors cursor-pointer"
+                  style={{ fontFamily: 'Inter, sans-serif', background: 'none', border: 'none', padding: 0 }}
+                >
+                  View all activity
+                  <ArrowRight className="w-3 h-3" strokeWidth={2} />
+                </button>
+              </div>
+
+              {/* System Stats */}
+              <div style={{
+                gridColumn: isMobile ? '1' : isTablet ? '1' : 'span 2',
+                display: 'grid',
+                gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, 1fr)',
+                gap: isMobile ? '12px' : '16px'
+              }}>
+                {stats.map((stat, index) => (
+                  <StatCard key={index} stat={stat} isMobile={isMobile} />
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* AI Tools Preview - Simplified with 2.5D styling */}
+          <section
+            style={{
+              paddingBottom: isMobile ? '64px' : '128px'
+            }}
+          >
+            <div style={{
+              marginBottom: isMobile ? '24px' : '48px'
+            }}>
+              <div className="flex items-center gap-3 mb-3">
+                <Brain className="w-7 h-7 text-[#7C85ED]" strokeWidth={1.5} />
+                <h2
+                  style={{
+                    fontFamily: 'Inter, sans-serif',
+                    fontWeight: 700,
+                    fontSize: isMobile ? '24px' : isTablet ? '28px' : '30px',
+                    letterSpacing: '-0.02em',
+                    background: 'linear-gradient(135deg, #1F2937 0%, #4B5563 100%)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                    backgroundClip: 'text'
+                  }}
+                >
+                  AI Tools Preview
+                </h2>
+              </div>
+              <p
+                style={{
+                  fontFamily: 'Inter, sans-serif',
+                  fontWeight: 400,
+                  fontSize: isMobile ? '14px' : '16px',
+                  color: '#6B7280'
+                }}
+              >
+                Preview of AI-powered document analysis features
+              </p>
+            </div>
+
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, 1fr)',
+              gap: isMobile ? '16px' : '24px'
+            }}>
+              {/* Structure Analysis - 2.5D OS style */}
+              <Suspense fallback={<ComponentLoader />}>
+                <div className="group rounded-2xl transition-all duration-500"
+                  style={{
+                    padding: isMobile ? '20px' : '32px',
+                    minHeight: isMobile ? '300px' : '400px',
+                    background: 'linear-gradient(145deg, #FFFFFF 0%, #F8FAFC 100%)',
+                    border: '1px solid rgba(229, 231, 235, 0.6)',
+                    boxShadow: '0 4px 16px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.8)',
+                    position: 'relative',
+                    overflow: 'hidden'
+                  }}>
+                  {/* Decorative gradient */}
+                  <div style={{
+                    position: 'absolute',
+                    top: -40,
+                    left: -40,
+                    width: 120,
+                    height: 120,
+                    background: 'radial-gradient(circle, rgba(124, 133, 237, 0.06) 0%, transparent 70%)',
+                    pointerEvents: 'none'
+                  }} />
+                  <StructureAnalysisDemo />
+                </div>
+              </Suspense>
+
+              {/* AI Proofreading - 2.5D OS style */}
+              <Suspense fallback={<ComponentLoader />}>
+                <div className="group rounded-2xl transition-all duration-500"
+                  style={{
+                    padding: isMobile ? '20px' : '32px',
+                    minHeight: isMobile ? '300px' : '400px',
+                    background: 'linear-gradient(145deg, #FFFFFF 0%, #F8FAFC 100%)',
+                    border: '1px solid rgba(229, 231, 235, 0.6)',
+                    boxShadow: '0 4px 16px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.8)',
+                    position: 'relative',
+                    overflow: 'hidden'
+                  }}>
+                  {/* Decorative gradient */}
+                  <div style={{
+                    position: 'absolute',
+                    top: -40,
+                    right: -40,
+                    width: 120,
+                    height: 120,
+                    background: 'radial-gradient(circle, rgba(16, 185, 129, 0.06) 0%, transparent 70%)',
+                    pointerEvents: 'none'
+                  }} />
+                  <AIProofreadingDemo />
+                </div>
+              </Suspense>
+            </div>
+          </section>
+        </main>
+
+        {/* Footer */}
+        <footer className="py-12 border-t border-gray-100 bg-gray-50">
+          <div className="max-w-[1280px] mx-auto px-8">
+            <p 
+              className="text-xs text-gray-400 text-center"
+              style={{ fontFamily: 'Inter, sans-serif', fontWeight: 400 }}
+            >
+              VSPEC is part of Velon.one ecosystem • Technical support by VelonLabs • © 2025 Velon Group LLC
+            </p>
+          </div>
+        </footer>
+      </div>
+
+      {/* Spotlight Tour - Element-targeting guided tour for Dashboard */}
+      <Suspense fallback={null}>
+        <SpotlightTour
+          storageKey="vspec_dashboard_tour_complete"
+          steps={[
+            {
+              target: '[data-tour="create-document"]',
+              title: 'Create New Document',
+              description: 'Click here to start a new document. You can write with AI assistance, use templates, or start from scratch.',
+              position: 'bottom'
+            },
+            {
+              target: '[data-tour="my-documents"]',
+              title: 'My Documents',
+              description: 'Access all your saved documents here. You can search, filter, organize into folders, and manage your library.',
+              position: 'bottom'
+            },
+            {
+              target: '[data-tour="editor"]',
+              title: 'AI Editor',
+              description: 'Open the AI-powered editor. Get real-time suggestions, grammar fixes, and intelligent writing assistance.',
+              position: 'bottom'
+            },
+            {
+              target: '[data-tour="templates"]',
+              title: 'Templates Library',
+              description: 'Browse 100+ professional templates for PRDs, API docs, legal documents, and more. Save time with ready-made formats.',
+              position: 'bottom'
+            },
+            {
+              target: '[data-tour="canvas"]',
+              title: 'Visual Canvas',
+              description: 'Create mind maps and visual documentation plans. Perfect for brainstorming and organizing complex projects. (PRO feature)',
+              position: 'bottom'
+            },
+            {
+              target: '[data-tour="ai-processor"]',
+              title: 'AI Document Processor',
+              description: 'Analyze documents with AI. Get quality scores, find inconsistencies, and receive improvement suggestions.',
+              position: 'bottom'
+            }
+          ]}
+        />
+      </Suspense>
+
+    </div>
+  );
+}
