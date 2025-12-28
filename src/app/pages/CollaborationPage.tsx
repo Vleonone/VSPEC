@@ -64,104 +64,10 @@ interface ChangeRequest {
   reviewedBy?: string;
 }
 
-// Mock data
-const mockMembers: TeamMember[] = [
-  {
-    id: '1',
-    name: 'John Smith',
-    email: 'john@company.com',
-    role: 'owner',
-    status: 'active',
-    joinedAt: '2025-01-15'
-  },
-  {
-    id: '2',
-    name: 'Sarah Johnson',
-    email: 'sarah@company.com',
-    role: 'editor',
-    status: 'active',
-    joinedAt: '2025-02-01'
-  },
-  {
-    id: '3',
-    name: 'Mike Davis',
-    email: 'mike@company.com',
-    role: 'reviewer',
-    status: 'active',
-    joinedAt: '2025-02-10'
-  },
-  {
-    id: '4',
-    name: 'Emily Wilson',
-    email: 'emily@company.com',
-    role: 'viewer',
-    status: 'pending',
-    joinedAt: '2025-03-01'
-  }
-];
-
-const mockComments: Comment[] = [
-  {
-    id: 'c1',
-    userId: '3',
-    userName: 'Mike Davis',
-    content: 'This description is not clear enough, suggest adding specific operational steps',
-    line: 15,
-    timestamp: '2025-03-15 10:30',
-    resolved: false
-  },
-  {
-    id: 'c2',
-    userId: '2',
-    userName: 'Sarah Johnson',
-    content: 'The term "API" needs a full explanation when it first appears',
-    line: 23,
-    timestamp: '2025-03-15 11:45',
-    resolved: true
-  }
-];
-
-const mockChangeRequests: ChangeRequest[] = [
-  {
-    id: 'cr1',
-    requesterId: '2',
-    requesterName: 'Sarah Johnson',
-    title: 'Fix Technical Terminology Spelling Errors',
-    description: 'Found spelling errors in API terms on lines 12 and 34',
-    changes: [
-      {
-        line: 12,
-        original: 'Application Programing Interface',
-        proposed: 'Application Programming Interface'
-      },
-      {
-        line: 34,
-        original: 'RESTful API endpont',
-        proposed: 'RESTful API endpoint'
-      }
-    ],
-    status: 'pending',
-    createdAt: '2025-03-15 14:20'
-  },
-  {
-    id: 'cr2',
-    requesterId: '3',
-    requesterName: 'Mike Davis',
-    title: 'Optimize Security Section Description',
-    description: 'Current security measures description is too simple, suggest adding specific implementation details',
-    changes: [
-      {
-        line: 45,
-        original: 'We use encryption for data security.',
-        proposed: 'We implement AES-256 encryption for data at rest and TLS 1.3 for data in transit, ensuring comprehensive data security across all layers.'
-      }
-    ],
-    status: 'approved',
-    createdAt: '2025-03-14 09:15',
-    reviewedAt: '2025-03-14 16:30',
-    reviewedBy: 'John Smith'
-  }
-];
+// Initial empty data - real data will come from Supabase team integration
+const initialMembers: TeamMember[] = [];
+const initialComments: Comment[] = [];
+const initialChangeRequests: ChangeRequest[] = [];
 
 const roleConfig = {
   owner: {
@@ -192,9 +98,9 @@ const roleConfig = {
 
 export default function CollaborationPage() {
   const [activeTab, setActiveTab] = useState<'members' | 'comments' | 'requests'>('members');
-  const [teamMembers, setTeamMembers] = useState<TeamMember[]>(mockMembers);
-  const [comments, setComments] = useState<Comment[]>(mockComments);
-  const [changeRequests, setChangeRequests] = useState<ChangeRequest[]>(mockChangeRequests);
+  const [teamMembers, setTeamMembers] = useState<TeamMember[]>(initialMembers);
+  const [comments, setComments] = useState<Comment[]>(initialComments);
+  const [changeRequests, setChangeRequests] = useState<ChangeRequest[]>(initialChangeRequests);
   const [showInviteModal, setShowInviteModal] = useState(false);
   const [newMemberEmail, setNewMemberEmail] = useState('');
   const [newMemberRole, setNewMemberRole] = useState<Role>('viewer');
@@ -524,7 +430,28 @@ export default function CollaborationPage() {
                 </div>
 
                 <div className="space-y-3">
-                  {teamMembers.map((member) => (
+                  {teamMembers.length === 0 ? (
+                    <div className="text-center py-12" style={{
+                      background: '#FFFFFF',
+                      borderRadius: '16px',
+                      border: '1px solid #E5E5E5'
+                    }}>
+                      <Users className="w-12 h-12 mx-auto mb-4" style={{ color: '#D1D5DB' }} />
+                      <h4 style={{ fontSize: '16px', fontWeight: '600', marginBottom: '8px' }}>
+                        No Team Members Yet
+                      </h4>
+                      <p style={{ fontSize: '14px', color: '#9CA3AF', marginBottom: '16px' }}>
+                        Invite team members to start collaborating on documents
+                      </p>
+                      <Button
+                        onClick={() => setShowInviteModal(true)}
+                        style={{ background: '#7C85ED', borderColor: '#7C85ED' }}
+                      >
+                        <UserPlus className="w-4 h-4 mr-2" />
+                        Invite First Member
+                      </Button>
+                    </div>
+                  ) : teamMembers.map((member) => (
                     <div
                       key={member.id}
                       className="p-4 flex items-center justify-between"
@@ -635,7 +562,8 @@ export default function CollaborationPage() {
                         )}
                       </div>
                     </div>
-                  ))}
+                  ))
+                  }
                 </div>
               </div>
             )}

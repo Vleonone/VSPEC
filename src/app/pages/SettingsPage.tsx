@@ -301,8 +301,9 @@ export default function SettingsPage() {
     if (vdidUser) {
       try {
         const userData = JSON.parse(vdidUser);
+        userData.display_name = profile.username;  // VDID uses display_name
         userData.username = profile.username;
-        userData.name = profile.username; // Also update name field
+        userData.name = profile.username;
         userData.email = profile.email;
         userData.avatar = profile.avatar;
         localStorage.setItem('vdid_user', JSON.stringify(userData));
@@ -310,6 +311,10 @@ export default function SettingsPage() {
         // Ignore parse errors
       }
     }
+
+    // Show success toast
+    setShowToast('Settings saved successfully');
+    setTimeout(() => setShowToast(null), 3000);
 
     setIsSaving(false);
     setSaveSuccess(true);

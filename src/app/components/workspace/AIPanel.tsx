@@ -197,7 +197,20 @@ export function AIPanel({ colors }: AIPanelProps) {
       setIssues(aiIssues);
     } catch (error) {
       console.error('Proofreading failed:', error);
-      // Show error as a single issue
+      const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+
+      // Provide helpful guidance based on error type
+      let issue = 'Failed to analyze document';
+      let suggestion = 'Please try again or check your connection';
+
+      if (errorMessage.toLowerCase().includes('demo limit') || errorMessage.includes('403')) {
+        issue = 'AI usage limit reached';
+        suggestion = 'Demo users have 3 free analyses per day. Please log in for higher limits, or wait 24 hours.';
+      } else if (errorMessage.toLowerCase().includes('api key') || errorMessage.includes('500')) {
+        issue = 'AI service temporarily unavailable';
+        suggestion = 'Please try again in a few moments.';
+      }
+
       setIssues([{
         id: 'error',
         severity: 'warning',
@@ -205,9 +218,9 @@ export function AIPanel({ colors }: AIPanelProps) {
         line: 0,
         column: 0,
         originalText: '',
-        issue: 'Failed to analyze document',
-        evidence: error instanceof Error ? error.message : 'Unknown error',
-        suggestion: 'Please try again or check your connection',
+        issue,
+        evidence: errorMessage,
+        suggestion,
         autoFixable: false
       }]);
     } finally {
@@ -412,9 +425,18 @@ export function AIPanel({ colors }: AIPanelProps) {
       });
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'An error occurred while processing your request.';
+
+      // Provide helpful guidance based on error type
+      let helpMessage = 'Please try again or check your connection.';
+      if (errorMessage.toLowerCase().includes('demo limit') || errorMessage.includes('403')) {
+        helpMessage = 'Demo users have 3 free AI uses per day. Log in for higher limits (20/day), or wait 24 hours.';
+      } else if (errorMessage.toLowerCase().includes('api key') || errorMessage.includes('500')) {
+        helpMessage = 'AI service is temporarily unavailable. Please try again in a few moments.';
+      }
+
       addMessage({
         role: 'assistant',
-        content: `❌ Error: ${errorMessage}\n\nPlease try again or check your connection.`,
+        content: `❌ Error: ${errorMessage}\n\n${helpMessage}`,
         capability
       });
     } finally {

@@ -5,6 +5,8 @@
 
 import { VSPEC_SYSTEM_PROMPT, PROMPTS, RESPONSES, isOffTopic, TOKEN_STRATEGIES } from './ai-config';
 import { logger } from './logger';
+import { getVDIDToken } from './vdid';
+import { supabase } from './supabase';
 
 // ============================================
 // Types
@@ -104,6 +106,27 @@ const API_ENDPOINT = '/api/ai';  // Works with both Vercel dev and production
 const isDev = import.meta.env.DEV;
 
 // ============================================
+// Get current auth token for API requests
+// ============================================
+async function getAuthToken(): Promise<string | null> {
+  // Try VDID token first
+  const vdidToken = getVDIDToken();
+  if (vdidToken) {
+    return vdidToken;
+  }
+
+  // Try Supabase session
+  if (supabase) {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (session?.access_token) {
+      return session.access_token;
+    }
+  }
+
+  return null;
+}
+
+// ============================================
 // Call AI via secure backend proxy
 // ============================================
 async function callAI(
@@ -113,11 +136,21 @@ async function callAI(
   model: 'haiku' | 'sonnet' = 'haiku'
 ): Promise<any> {
   try {
+    // Get auth token for authenticated users (higher rate limits)
+    const authToken = await getAuthToken();
+
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json',
+    };
+
+    // Include auth token if available
+    if (authToken) {
+      headers['Authorization'] = `Bearer ${authToken}`;
+    }
+
     const response = await fetch(API_ENDPOINT, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers,
       body: JSON.stringify({ task, content, documents, model }),
     });
 

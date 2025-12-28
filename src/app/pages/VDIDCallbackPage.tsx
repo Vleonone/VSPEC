@@ -7,6 +7,7 @@ import {
   exchangeCodeForToken,
   getUserInfo,
   storeVDIDUser,
+  storeVDIDToken,
   VDIDUser
 } from '../../lib/vdid';
 import { trackUserLogin } from '../../lib/admin-api';
@@ -84,7 +85,8 @@ export default function VDIDCallbackPage() {
           return;
         }
 
-        // Store VDID user data
+        // Store VDID user data and access token
+        storeVDIDToken(accessToken);
         storeVDIDUser(vdidUser);
 
         // Track login for admin analytics
