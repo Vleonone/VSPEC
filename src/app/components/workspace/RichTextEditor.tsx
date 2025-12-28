@@ -138,6 +138,16 @@ export function RichTextEditor({ content, onChange, colors, isPro = false, onIma
     }
   }, [editor, colors.text]);
 
+  // CRITICAL: Update editor content when prop changes (e.g., when switching documents)
+  useEffect(() => {
+    if (editor && content !== editor.getHTML()) {
+      // Use setTimeout to avoid React state update conflicts
+      setTimeout(() => {
+        editor.commands.setContent(content, false);
+      }, 0);
+    }
+  }, [editor, content]);
+
   // Handle link insertion
   const handleSetLink = useCallback(() => {
     if (!editor) return;
