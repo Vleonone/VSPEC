@@ -4,6 +4,7 @@ import { Loader2, CheckCircle, XCircle } from 'lucide-react';
 import VspecLogo from '../components/VspecLogo';
 import { supabase } from '../../lib/supabase';
 import { getOrCreateUserId } from '../../lib/user-id';
+import { trackUserLogin } from '../../lib/admin-api';
 
 export default function AuthCallbackPage() {
   const navigate = useNavigate();
@@ -32,7 +33,10 @@ export default function AuthCallbackPage() {
           }
 
           // Generate user ID for admin tracking
-          getOrCreateUserId();
+          const userId = getOrCreateUserId();
+
+          // Track login for admin analytics
+          trackUserLogin(userId, { authMethod: provider || 'oauth' });
 
           setStatus('success');
 

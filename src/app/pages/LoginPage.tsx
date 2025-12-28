@@ -11,6 +11,7 @@ import { Label } from '../components/ui/label';
 import Shield3D from '../components/Shield3D';
 import { supabase } from '../../lib/supabase';
 import { getOrCreateUserId } from '../../lib/user-id';
+import { trackUserLogin } from '../../lib/admin-api';
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -133,7 +134,11 @@ export default function LoginPage() {
 
       if (data.session) {
         localStorage.setItem('auth_method', 'email');
-        getOrCreateUserId(); // Generate user ID for admin tracking
+        const userId = getOrCreateUserId(); // Generate user ID for admin tracking
+
+        // Track login for admin analytics
+        trackUserLogin(userId, { authMethod: 'email' });
+
         navigate('/dashboard');
       }
     } catch (err) {
