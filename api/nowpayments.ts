@@ -48,6 +48,7 @@ const ALLOWED_ORIGINS = [
   'http://localhost:5175',
   'https://vspec.app',
   'https://www.vspec.app',
+  'https://vspec.vercel.app',
 ];
 
 function setCorsHeaders(req: VercelRequest, res: VercelResponse) {

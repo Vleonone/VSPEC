@@ -84,6 +84,7 @@ const ALLOWED_ORIGINS = [
   'http://localhost:5175',
   'https://vspec.app',
   'https://www.vspec.app',
+  'https://vspec.vercel.app',
 ];
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
