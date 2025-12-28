@@ -152,24 +152,35 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   res.setHeader('X-Rate-Limit', limit.toString());
 
   try {
-    const { task, content, documents, model = 'fast' } = req.body;
+    const { task, content, documents, model = 'fast' } = req.body || {};
+
+    // Log incoming request for debugging
+    console.log('[AI API] Request:', { task, model, hasContent: !!content, docsCount: documents?.length || 0 });
 
     // Validate input
     if (!task) {
-      return res.status(400).json({ error: 'Task is required' });
+      console.log('[AI API] Error: Task is required');
+      return res.status(400).json({ error: 'Task is required', received: { task, content: !!content, documents: !!documents } });
     }
 
     // Build prompt based on task
     const prompt = buildPrompt(task, content, documents);
     if (!prompt) {
-      return res.status(400).json({ error: 'Invalid task or missing content' });
+      console.log('[AI API] Error: Invalid task or missing content for task:', task);
+      return res.status(400).json({
+        error: 'Invalid task or missing content',
+        task,
+        hint: 'For proofread/narrative: provide content. For duplicate/version/merge: provide documents array.'
+      });
     }
 
     // Select model - OpenAI models
     // gpt-4o-mini: fast and cheap, good for most tasks
     // gpt-4o: more capable, for complex tasks
-    const modelId = model === 'advanced' ? 'gpt-4o' : 'gpt-4o-mini';
-    const maxTokens = model === 'advanced' ? 4000 : 1000;
+    // Accept both old names (haiku/sonnet) and new names (fast/advanced)
+    const isAdvanced = model === 'advanced' || model === 'sonnet';
+    const modelId = isAdvanced ? 'gpt-4o' : 'gpt-4o-mini';
+    const maxTokens = isAdvanced ? 4000 : 1000;
 
     // Call OpenAI API
     const response = await fetch('https://api.openai.com/v1/chat/completions', {

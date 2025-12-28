@@ -58,6 +58,19 @@ export default defineConfig({
           'vendor-syntax': ['react-syntax-highlighter'],
           // Lottie animations
           'vendor-lottie': ['lottie-react'],
+          // TipTap editor (large)
+          'vendor-tiptap': [
+            '@tiptap/react',
+            '@tiptap/core',
+            '@tiptap/extension-placeholder',
+            '@tiptap/extension-text-align',
+            '@tiptap/extension-underline',
+            '@tiptap/extension-link',
+            '@tiptap/extension-image',
+            '@tiptap/extension-highlight',
+            '@tiptap/extension-code-block',
+            '@tiptap/extension-color',
+          ],
         },
       },
     },

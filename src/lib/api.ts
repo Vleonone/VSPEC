@@ -96,7 +96,6 @@ export async function publishDocument(documentData: {
       user_id: 'mock-user-id',
       ...documentData,
       tags: documentData.tags || [],
-      published_at: documentData.visibility !== 'private' ? new Date().toISOString() : undefined,
       created_at: new Date().toISOString(),
       updated_at: new Date().toISOString()
     };
@@ -112,8 +111,7 @@ export async function publishDocument(documentData: {
     .from('documents')
     .insert({
       user_id: user.id,
-      ...documentData,
-      published_at: documentData.visibility !== 'private' ? new Date().toISOString() : null
+      ...documentData
     })
     .select()
     .single();
@@ -168,7 +166,7 @@ export async function getPublicDocuments(userId: string) {
     `)
     .eq('user_id', userId)
     .eq('visibility', 'public')
-    .order('published_at', { ascending: false });
+    .order('updated_at', { ascending: false });
 
   if (error) {
     logger.error('Error fetching documents:', error);
@@ -371,7 +369,7 @@ export async function getGalleryDocuments(options: {
   }
 
   if (sort === 'latest') {
-    query = query.order('published_at', { ascending: false });
+    query = query.order('updated_at', { ascending: false });
   } else if (sort === 'popular') {
     // Note: Ordering by foreign table requires special handling
     query = query.order('created_at', { ascending: false });

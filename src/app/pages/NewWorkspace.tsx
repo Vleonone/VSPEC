@@ -452,7 +452,6 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
             content: markdownContent,
             user_id: user.id,
             visibility: 'public',
-            published_at: new Date().toISOString(),
             updated_at: new Date().toISOString()
           }, { onConflict: 'id' });
 
