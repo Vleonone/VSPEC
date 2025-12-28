@@ -138,6 +138,20 @@ export function validateOAuthState(returnedState: string): boolean {
 }
 
 /**
+ * Store VDID access token
+ */
+export function storeVDIDToken(accessToken: string): void {
+  localStorage.setItem('vdid_access_token', accessToken);
+}
+
+/**
+ * Get stored VDID access token
+ */
+export function getVDIDToken(): string | null {
+  return localStorage.getItem('vdid_access_token');
+}
+
+/**
  * Store VDID user data in localStorage
  */
 export function storeVDIDUser(user: VDIDUser): void {
@@ -164,6 +178,7 @@ export function getStoredVDIDUser(): VDIDUser | null {
  */
 export function clearVDIDAuth(): void {
   localStorage.removeItem('vdid_user');
+  localStorage.removeItem('vdid_access_token');
   localStorage.removeItem('auth_method');
   sessionStorage.removeItem('vdid_oauth_state');
 }

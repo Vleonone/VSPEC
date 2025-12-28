@@ -23,11 +23,28 @@ function validateUserTier(authHeader: string | undefined): { tier: string; limit
   }
 
   try {
-    // Decode JWT payload (in production, verify signature with secret)
     const token = authHeader.replace('Bearer ', '');
-    const payload = JSON.parse(Buffer.from(token.split('.')[1], 'base64').toString());
-    const tier = payload?.subscription?.tier || 'personal';
-    return { tier, limit: TIER_LIMITS[tier] || TIER_LIMITS.personal };
+
+    // Check if it's a valid token (non-empty)
+    if (!token || token.length < 10) {
+      return { tier: 'demo', limit: TIER_LIMITS.demo };
+    }
+
+    // Try to decode as JWT to check for subscription tier
+    try {
+      const parts = token.split('.');
+      if (parts.length === 3) {
+        const payload = JSON.parse(Buffer.from(parts[1], 'base64').toString());
+        const tier = payload?.subscription?.tier || 'personal';
+        return { tier, limit: TIER_LIMITS[tier] || TIER_LIMITS.personal };
+      }
+    } catch {
+      // Not a JWT, could be VDID OAuth token or Supabase token
+    }
+
+    // For non-JWT tokens (VDID, etc.), grant personal tier
+    // In production, you would validate the token against the auth provider
+    return { tier: 'personal', limit: TIER_LIMITS.personal };
   } catch {
     return { tier: 'demo', limit: TIER_LIMITS.demo };
   }
