@@ -1,6 +1,7 @@
 /**
  * VSPEC AI Proxy - Vercel Serverless Function
  * Keeps API key safe on server side
+ * Using OpenAI API
  */
 
 import type { VercelRequest, VercelResponse } from '@vercel/node';
@@ -124,7 +125,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   // Get API key from environment (safe, never exposed to browser)
-  const apiKey = process.env.ANTHROPIC_API_KEY;
+  const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) {
     return res.status(500).json({ error: 'API key not configured' });
   }
@@ -151,7 +152,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   res.setHeader('X-Rate-Limit', limit.toString());
 
   try {
-    const { task, content, documents, model = 'haiku' } = req.body;
+    const { task, content, documents, model = 'fast' } = req.body;
 
     // Validate input
     if (!task) {
@@ -164,36 +165,36 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(400).json({ error: 'Invalid task or missing content' });
     }
 
-    // Select model
-    const modelId = model === 'sonnet'
-      ? 'claude-sonnet-4-20250514'
-      : 'claude-3-haiku-20240307';
+    // Select model - OpenAI models
+    // gpt-4o-mini: fast and cheap, good for most tasks
+    // gpt-4o: more capable, for complex tasks
+    const modelId = model === 'advanced' ? 'gpt-4o' : 'gpt-4o-mini';
+    const maxTokens = model === 'advanced' ? 4000 : 1000;
 
-    const maxTokens = model === 'sonnet' ? 4000 : 1000;
-
-    // Call Claude API
-    const response = await fetch('https://api.anthropic.com/v1/messages', {
+    // Call OpenAI API
+    const response = await fetch('https://api.openai.com/v1/chat/completions', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-api-key': apiKey,
-        'anthropic-version': '2023-06-01',
+        'Authorization': `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
         model: modelId,
         max_tokens: maxTokens,
         temperature: 0,
-        system: SYSTEM_PROMPT,
-        messages: [{ role: 'user', content: prompt }],
+        messages: [
+          { role: 'system', content: SYSTEM_PROMPT },
+          { role: 'user', content: prompt }
+        ],
       }),
     });
 
     if (!response.ok) {
       const error = await response.json();
-      const errorMessage = error.error?.message || 'Claude API error';
+      const errorMessage = error.error?.message || 'OpenAI API error';
 
-      // Handle specific Anthropic error types with user-friendly messages
-      if (errorMessage.includes('credit balance') || errorMessage.includes('billing')) {
+      // Handle specific OpenAI error types with user-friendly messages
+      if (errorMessage.includes('insufficient_quota') || errorMessage.includes('billing')) {
         return res.status(503).json({
           error: 'AI service temporarily unavailable',
           message: 'The AI service is experiencing high demand. Please try again later.',
@@ -215,7 +216,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
 
     const data = await response.json();
-    const result = data.content[0].text;
+    const result = data.choices?.[0]?.message?.content || '';
 
     // Try to parse as JSON if possible
     try {
