@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Loader2, CheckCircle, AlertCircle } from 'lucide-react';
 import { logger } from '../../lib/logger';
-import { getOrCreateUserId } from '../../lib/user-id';
 
 /**
  * VDID OAuth 2.0 Callback Processing Page
@@ -76,13 +75,9 @@ export default function VDIDCallbackPage() {
         logger.debug('State verified successfully');
         logger.warn('⚠️ DEMO MODE: Token exchange should be server-side in production');
 
-        // Generate user ID for admin tracking
-        const userId = getOrCreateUserId();
-
         // Simulate getting user info
         const mockVDIDUser = {
           sub: '1',
-          vid: 'VID-DEMO-2024-0001',
           did: 'did:vdid:base:abc123def456789',
           display_name: 'Demo User',
           avatar: null,
@@ -97,8 +92,7 @@ export default function VDIDCallbackPage() {
             activity: 50,
             verification: 100
           },
-          created_at: new Date().toISOString(),
-          userId: userId
+          created_at: new Date().toISOString()
         };
 
         // Store user info locally

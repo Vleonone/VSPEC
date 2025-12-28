@@ -165,7 +165,6 @@ export default function SignupPage() {
     // VDID 登录，赠送 1 个月 Pro
     localStorage.setItem('auth_method', 'vdid');
     localStorage.setItem('vspec_subscription', JSON.stringify({ tier: 'pro' }));
-    getOrCreateUserId(); // Generate user ID for admin tracking
     // Redirect to dashboard with promo applied
     setTimeout(() => {
       navigate('/dashboard?vdid_promo=applied');

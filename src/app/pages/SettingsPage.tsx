@@ -39,8 +39,8 @@ interface UserProfile {
   email: string;
   avatar: string | null;
   createdAt: string;
-  vid?: string;  // VDID number
-  userId?: string;  // User ID for admin tracking
+  did?: string;  // Decentralized Identity (DID)
+  userId?: string;  // User ID for admin tracking (non-VDID users)
 }
 
 type SettingsTab = 'profile' | 'security' | 'notifications' | 'billing';

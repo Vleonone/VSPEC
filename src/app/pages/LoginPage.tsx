@@ -148,12 +148,10 @@ export default function LoginPage() {
 
     // Save VDID user data to localStorage
     if (result.did && result.address) {
-      const userId = getOrCreateUserId(); // Generate user ID for admin tracking
       localStorage.setItem('vdid_user', JSON.stringify({
         did: result.did,
         address: result.address,
-        vid: result.address.slice(0, 8).toUpperCase(),
-        userId: userId
+        vid: result.address.slice(0, 8).toUpperCase()
       }));
       localStorage.setItem('auth_method', 'vdid');
     }
