@@ -68,69 +68,7 @@ interface AIIssue {
   autoFixable: boolean;
 }
 
-// Mock AI proofreading issues
-const mockAIIssues: AIIssue[] = [
-  {
-    id: '1',
-    severity: 'error',
-    category: 'grammar',
-    line: 7,
-    column: 89,
-    originalText: 'technical documentation The platform',
-    issue: 'Missing punctuation at end of sentence',
-    evidence: 'Missing period between "documentation" and "The", causing improper connection of two independent sentences',
-    suggestion: 'technical documentation. The platform',
-    autoFixable: true
-  },
-  {
-    id: '2',
-    severity: 'error',
-    category: 'grammar',
-    line: 15,
-    column: 53,
-    originalText: 'clarity Our AI',
-    issue: 'Missing punctuation at end of sentence',
-    evidence: 'Missing period between "clarity" and "Our"',
-    suggestion: 'clarity. Our AI',
-    autoFixable: true
-  },
-  {
-    id: '3',
-    severity: 'warning',
-    category: 'logic',
-    line: 36,
-    column: 0,
-    originalText: '### 2.2 Smart Organization',
-    issue: 'Heading level jump without transition',
-    evidence: 'Jumping directly from code example to new section lacks transition paragraph',
-    suggestion: 'Add transition sentence before 2.2',
-    autoFixable: false
-  },
-  {
-    id: '4',
-    severity: 'warning',
-    category: 'structure',
-    line: 52,
-    column: 0,
-    originalText: '## 3. Technical Requirements',
-    issue: 'Missing transition between major sections',
-    evidence: 'Jumping from Chapter 2 to Chapter 3 without summary',
-    suggestion: 'Add summary paragraph for Chapter 2 before entering Chapter 3',
-    autoFixable: false
-  },
-  {
-    id: '5',
-    severity: 'suggestion',
-    category: 'terminology',
-    line: 54,
-    column: 18,
-    originalText: 'support Markdown, DOCX',
-    issue: 'Inconsistent terminology format',
-    evidence: '"Markdown" is capitalized but "DOCX" is all caps',
-    suggestion: 'support Markdown, .docx',
-    autoFixable: true
-  }
-];
+// Note: mockAIIssues removed - now using real AI proofreading
 
 // AI capability groups
 const AI_CAPABILITIES: {
@@ -208,9 +146,11 @@ export function AIPanel({ colors }: AIPanelProps) {
   // Tab state: proofreading or assistant
   const [activeTab, setActiveTab] = useState<'proofreading' | 'assistant'>('proofreading');
 
-  // Proofreading state
-  const [issues, setIssues] = useState<AIIssue[]>(mockAIIssues);
+  // Proofreading state - initialized empty, populated by real AI analysis
+  const [issues, setIssues] = useState<AIIssue[]>([]);
   const [activeIssueId, setActiveIssueId] = useState<string | null>(null);
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
 
   const [inputValue, setInputValue] = useState('');
   const [expandedCategory, setExpandedCategory] = useState<string | null>('Smart Writing');
@@ -221,7 +161,7 @@ export function AIPanel({ colors }: AIPanelProps) {
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
   // Get document store actions
-  const { toggleDocumentSelection, clearSelection, selectAllDocuments } = useDocumentStore();
+  const { toggleDocumentSelection, clearSelection, selectAllDocuments, updateDocument } = useDocumentStore();
 
   // Issue statistics
   const errorCount = issues.filter(i => i.severity === 'error').length;
@@ -229,16 +169,100 @@ export function AIPanel({ colors }: AIPanelProps) {
   const suggestionCount = issues.filter(i => i.severity === 'suggestion').length;
   const autoFixableCount = issues.filter(i => i.autoFixable).length;
 
-  // Apply single fix
+  // Run real AI proofreading on active document
+  const runProofreading = useCallback(async () => {
+    const activeDoc = documents.find(d => d.id === activeDocId);
+    if (!activeDoc || isAnalyzing || !activeDoc.content) return;
+
+    setIsAnalyzing(true);
+    setIssues([]);
+
+    try {
+      const result = await proofreadDocument(activeDoc.content);
+
+      // Transform AI response to AIIssue format
+      const aiIssues: AIIssue[] = result.errors.map((error, index) => ({
+        id: String(index + 1),
+        severity: (error.severity as AIIssue['severity']) || 'warning',
+        category: (error.type as AIIssue['category']) || 'grammar',
+        line: error.line || 0,
+        column: error.column || 0,
+        originalText: error.original || '',
+        issue: error.error || 'Issue found',
+        evidence: error.context || '',
+        suggestion: error.fix || '',
+        autoFixable: error.autoFixable !== false && !!error.fix
+      }));
+
+      setIssues(aiIssues);
+    } catch (error) {
+      console.error('Proofreading failed:', error);
+      // Show error as a single issue
+      setIssues([{
+        id: 'error',
+        severity: 'warning',
+        category: 'grammar',
+        line: 0,
+        column: 0,
+        originalText: '',
+        issue: 'Failed to analyze document',
+        evidence: error instanceof Error ? error.message : 'Unknown error',
+        suggestion: 'Please try again or check your connection',
+        autoFixable: false
+      }]);
+    } finally {
+      setIsAnalyzing(false);
+    }
+  }, [activeDocId, documents, isAnalyzing]);
+
+  // Auto-run proofreading when tab is active and document changes
+  useEffect(() => {
+    if (activeTab === 'proofreading' && activeDocId && issues.length === 0 && !isAnalyzing) {
+      // Only run if we haven't analyzed yet
+      const activeDoc = documents.find(d => d.id === activeDocId);
+      if (activeDoc?.content && activeDoc.content.length > 10) {
+        runProofreading();
+      }
+    }
+  }, [activeTab, activeDocId]);
+
+  // Apply single fix - actually modifies document content
   const applyFix = useCallback((issue: AIIssue) => {
-    if (!issue.autoFixable) return;
-    setIssues(prev => prev.filter(i => i.id !== issue.id));
-  }, []);
+    if (!issue.autoFixable || !issue.originalText || !issue.suggestion) return;
+
+    const activeDoc = documents.find(d => d.id === activeDocId);
+    if (!activeDoc) return;
+
+    // Replace the original text with the suggestion in document content
+    const newContent = activeDoc.content.replace(issue.originalText, issue.suggestion);
+
+    if (newContent !== activeDoc.content) {
+      updateDocument(activeDocId!, { content: newContent });
+      setIssues(prev => prev.filter(i => i.id !== issue.id));
+    } else {
+      // If replacement failed, just remove from list
+      setIssues(prev => prev.filter(i => i.id !== issue.id));
+    }
+  }, [activeDocId, documents, updateDocument]);
 
   // Apply all auto-fixable fixes
   const applyAllFixes = useCallback(() => {
+    const activeDoc = documents.find(d => d.id === activeDocId);
+    if (!activeDoc) return;
+
+    let newContent = activeDoc.content;
+    const fixableIssues = issues.filter(i => i.autoFixable && i.originalText && i.suggestion);
+
+    fixableIssues.forEach(issue => {
+      newContent = newContent.replace(issue.originalText, issue.suggestion);
+    });
+
+    if (newContent !== activeDoc.content) {
+      updateDocument(activeDocId!, { content: newContent });
+    }
+
     setIssues(prev => prev.filter(i => !i.autoFixable));
-  }, []);
+  }, [activeDocId, documents, issues, updateDocument]);
 
   // Get severity color
   const getSeverityColor = (severity: string) => {
@@ -478,20 +502,57 @@ export function AIPanel({ colors }: AIPanelProps) {
             <Trash2 size={14} />
           </button>
           <button
+            onClick={() => setShowSettings(!showSettings)}
             title="Settings"
             style={{
               padding: '6px',
-              background: 'transparent',
+              background: showSettings ? `${colors.accent}20` : 'transparent',
               border: 'none',
               borderRadius: '4px',
               cursor: 'pointer',
-              color: colors.textSecondary
+              color: showSettings ? colors.accent : colors.textSecondary
             }}
           >
             <Settings2 size={14} />
           </button>
         </div>
       </div>
+
+      {/* Settings Panel */}
+      {showSettings && (
+        <div style={{
+          padding: '12px 16px',
+          borderBottom: `1px solid ${colors.border}`,
+          background: `${colors.surface}`,
+          fontSize: '12px'
+        }}>
+          <div style={{ fontWeight: 600, marginBottom: '8px', color: colors.text }}>AI Settings</div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <label style={{ display: 'flex', alignItems: 'center', gap: '8px', color: colors.textSecondary }}>
+              <input type="checkbox" defaultChecked style={{ accentColor: colors.accent }} />
+              Auto-analyze on document open
+            </label>
+            <label style={{ display: 'flex', alignItems: 'center', gap: '8px', color: colors.textSecondary }}>
+              <input type="checkbox" defaultChecked style={{ accentColor: colors.accent }} />
+              Show suggestions in editor
+            </label>
+            <div style={{ marginTop: '4px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <span style={{ color: colors.textSecondary }}>Language:</span>
+              <select style={{
+                padding: '4px 8px',
+                borderRadius: '4px',
+                border: `1px solid ${colors.border}`,
+                background: colors.background,
+                color: colors.text,
+                fontSize: '11px'
+              }}>
+                <option value="en">English</option>
+                <option value="zh">中文</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Tab switcher */}
       <div style={{
