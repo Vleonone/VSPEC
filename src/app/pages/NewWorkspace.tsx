@@ -11,6 +11,7 @@ import WorkspaceLayout from '../components/workspace/WorkspaceLayout';
 import { FileTree } from '../components/workspace/FileTree';
 import AIPanel from '../components/workspace/AIPanel';
 import WorkspaceTour from '../components/workspace/WorkspaceTour';
+import IndustryTemplateSelector from '../components/IndustryTemplateSelector';
 import { RichTextEditor, markdownToHtml, htmlToMarkdown } from '../components/workspace/RichTextEditor';
 import { useDocumentStore } from '../stores/documentStore';
 import { useWorkspaceStore } from '../stores/workspaceStore';
@@ -43,7 +44,14 @@ import {
   ShieldAlert,
   Sun,
   Moon,
-  Palette
+  Palette,
+  Command,
+  Search,
+  Settings,
+  Keyboard,
+  Upload,
+  LogOut,
+  Home
 } from 'lucide-react';
 
 // Theme colors matching WorkspaceLayout
@@ -207,9 +215,84 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
   const [showPublishModal, setShowPublishModal] = useState(false);
   const [showExportMenu, setShowExportMenu] = useState(false);
   const [showThemeMenu, setShowThemeMenu] = useState(false);
+  const [showTemplateSelector, setShowTemplateSelector] = useState(false);
   const [saveStatus, setSaveStatus] = useState<'saved' | 'saving' | 'unsaved'>('saved');
   const [publishStatus, setPublishStatus] = useState<'idle' | 'publishing' | 'published'>('idle');
   const autoSaveTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const [showKeyboardHelp, setShowKeyboardHelp] = useState(false);
+  const [showCommandPalette, setShowCommandPalette] = useState(false);
+  const [commandSearch, setCommandSearch] = useState('');
+  const commandInputRef = useRef<HTMLInputElement>(null);
+
+  // Keyboard shortcuts
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const isMod = e.metaKey || e.ctrlKey;
+
+      // Cmd/Ctrl + S = Save
+      if (isMod && e.key === 's') {
+        e.preventDefault();
+        if (activeDoc) {
+          setSaveStatus('saving');
+          const markdownContent = htmlToMarkdown(htmlContent);
+          updateDocument(activeDoc.id, { content: markdownContent });
+          setTimeout(() => setSaveStatus('saved'), 500);
+        }
+      }
+
+      // Cmd/Ctrl + N = New document
+      if (isMod && e.key === 'n') {
+        e.preventDefault();
+        const newDoc = addDocument({ title: 'Untitled Document' });
+        openDocumentTab(newDoc.id, newDoc.title);
+      }
+
+      // Cmd/Ctrl + Shift + T = Open template selector
+      if (isMod && e.shiftKey && e.key === 't') {
+        e.preventDefault();
+        setShowTemplateSelector(true);
+      }
+
+      // Cmd/Ctrl + E = Toggle export menu
+      if (isMod && e.key === 'e') {
+        e.preventDefault();
+        setShowExportMenu(!showExportMenu);
+      }
+
+      // Cmd/Ctrl + P = Publish
+      if (isMod && e.key === 'p' && !e.shiftKey) {
+        e.preventDefault();
+        if (activeDoc) setShowPublishModal(true);
+      }
+
+      // Escape = Close modals
+      if (e.key === 'Escape') {
+        setShowTemplateSelector(false);
+        setShowPublishModal(false);
+        setShowExportMenu(false);
+        setShowAIToolsMenu(false);
+        setShowKeyboardHelp(false);
+        setShowCommandPalette(false);
+      }
+
+      // Cmd/Ctrl + / = Show keyboard shortcuts
+      if (isMod && e.key === '/') {
+        e.preventDefault();
+        setShowKeyboardHelp(!showKeyboardHelp);
+      }
+
+      // Cmd/Ctrl + K = Command palette
+      if (isMod && e.key === 'k') {
+        e.preventDefault();
+        setShowCommandPalette(true);
+        setCommandSearch('');
+        setTimeout(() => commandInputRef.current?.focus(), 100);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activeDoc, htmlContent, updateDocument, addDocument, openDocumentTab, showExportMenu, showKeyboardHelp]);
 
   // Update HTML content when active document changes
   useEffect(() => {
@@ -243,6 +326,29 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
   const handleCreateNewDocument = useCallback(() => {
     const newDoc = addDocument({ title: 'Untitled Document' });
     openDocumentTab(newDoc.id, newDoc.title);
+  }, [addDocument, openDocumentTab]);
+
+  // Create document from template
+  const handleCreateFromTemplate = useCallback((template: { name: string; structure: { title: string; children?: string[] }[] }) => {
+    // Generate markdown content from template structure
+    let content = `# ${template.name}\n\n`;
+    template.structure.forEach(section => {
+      content += `## ${section.title}\n\n`;
+      if (section.children) {
+        section.children.forEach(child => {
+          content += `### ${child}\n\n`;
+          content += `_Add content for ${child} here..._\n\n`;
+        });
+      }
+    });
+
+    const newDoc = addDocument({
+      title: template.name,
+      content: content,
+      tags: ['Template', template.name]
+    });
+    openDocumentTab(newDoc.id, newDoc.title);
+    setShowTemplateSelector(false);
   }, [addDocument, openDocumentTab]);
 
   // Save document handler - converts HTML to markdown for storage
@@ -1313,34 +1419,62 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
             <p style={{ fontSize: '14px', marginBottom: '24px' }}>
               Select a document from the file tree, or create a new one
             </p>
-            <button
-              onClick={handleCreateNewDocument}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '10px 20px',
-                background: colors.accent,
-                color: '#fff',
-                border: 'none',
-                borderRadius: '8px',
-                cursor: 'pointer',
-                fontSize: '14px',
-                fontWeight: 500,
-                transition: 'all 0.2s ease',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'scale(1.02)';
-                e.currentTarget.style.boxShadow = '0 4px 12px rgba(124, 133, 237, 0.3)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'scale(1)';
-                e.currentTarget.style.boxShadow = 'none';
-              }}
-            >
-              <Plus size={18} />
-              Create New Document
-            </button>
+            <div style={{ display: 'flex', gap: '12px' }}>
+              <button
+                onClick={handleCreateNewDocument}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  padding: '10px 20px',
+                  background: colors.accent,
+                  color: '#fff',
+                  border: 'none',
+                  borderRadius: '8px',
+                  cursor: 'pointer',
+                  fontSize: '14px',
+                  fontWeight: 500,
+                  transition: 'all 0.2s ease',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.transform = 'scale(1.02)';
+                  e.currentTarget.style.boxShadow = '0 4px 12px rgba(124, 133, 237, 0.3)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.transform = 'scale(1)';
+                  e.currentTarget.style.boxShadow = 'none';
+                }}
+              >
+                <Plus size={18} />
+                Blank Document
+              </button>
+              <button
+                onClick={() => setShowTemplateSelector(true)}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  padding: '10px 20px',
+                  background: 'transparent',
+                  color: colors.accent,
+                  border: `1px solid ${colors.accent}`,
+                  borderRadius: '8px',
+                  cursor: 'pointer',
+                  fontSize: '14px',
+                  fontWeight: 500,
+                  transition: 'all 0.2s ease',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = `${colors.accent}10`;
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = 'transparent';
+                }}
+              >
+                <Layers size={18} />
+                From Template
+              </button>
+            </div>
           </div>
         )}
       </div>
@@ -1430,6 +1564,258 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
                   </>
                 )}
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Template Selector Modal */}
+      {showTemplateSelector && (
+        <IndustryTemplateSelector
+          onSelect={handleCreateFromTemplate}
+          onCancel={() => setShowTemplateSelector(false)}
+        />
+      )}
+
+      {/* Keyboard Shortcuts Help */}
+      {showKeyboardHelp && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(0, 0, 0, 0.5)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 100,
+          }}
+          onClick={() => setShowKeyboardHelp(false)}
+        >
+          <div
+            style={{
+              background: colors.surface,
+              borderRadius: '12px',
+              padding: '24px',
+              maxWidth: '400px',
+              width: '90%',
+              boxShadow: '0 20px 60px rgba(0, 0, 0, 0.3)',
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3 style={{ margin: '0 0 16px', fontSize: '18px', fontWeight: 600, color: colors.text }}>
+              Keyboard Shortcuts
+            </h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              {[
+                { keys: '⌘/Ctrl + K', action: 'Command palette' },
+                { keys: '⌘/Ctrl + S', action: 'Save document' },
+                { keys: '⌘/Ctrl + N', action: 'New document' },
+                { keys: '⌘/Ctrl + Shift + T', action: 'From template' },
+                { keys: '⌘/Ctrl + E', action: 'Export menu' },
+                { keys: '⌘/Ctrl + P', action: 'Publish' },
+                { keys: '⌘/Ctrl + /', action: 'Show shortcuts' },
+                { keys: 'Escape', action: 'Close modal' },
+              ].map(({ keys, action }) => (
+                <div key={keys} style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: `1px solid ${colors.border}` }}>
+                  <span style={{ color: colors.textSecondary, fontSize: '13px' }}>{action}</span>
+                  <kbd style={{
+                    background: colors.background,
+                    padding: '4px 8px',
+                    borderRadius: '4px',
+                    fontSize: '12px',
+                    fontFamily: 'monospace',
+                    color: colors.text,
+                    border: `1px solid ${colors.border}`,
+                  }}>{keys}</kbd>
+                </div>
+              ))}
+            </div>
+            <button
+              onClick={() => setShowKeyboardHelp(false)}
+              style={{
+                marginTop: '16px',
+                width: '100%',
+                padding: '10px',
+                background: colors.accent,
+                color: '#fff',
+                border: 'none',
+                borderRadius: '8px',
+                cursor: 'pointer',
+                fontSize: '14px',
+                fontWeight: 500,
+              }}
+            >
+              Got it
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Command Palette */}
+      {showCommandPalette && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(0, 0, 0, 0.5)',
+            display: 'flex',
+            alignItems: 'flex-start',
+            justifyContent: 'center',
+            paddingTop: '15vh',
+            zIndex: 100,
+          }}
+          onClick={() => setShowCommandPalette(false)}
+        >
+          <div
+            style={{
+              background: colors.surface,
+              borderRadius: '12px',
+              maxWidth: '560px',
+              width: '90%',
+              boxShadow: '0 20px 60px rgba(0, 0, 0, 0.3)',
+              overflow: 'hidden',
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Search Input */}
+            <div style={{
+              padding: '16px',
+              borderBottom: `1px solid ${colors.border}`,
+              display: 'flex',
+              alignItems: 'center',
+              gap: '12px',
+            }}>
+              <Search size={20} style={{ color: colors.textSecondary }} />
+              <input
+                ref={commandInputRef}
+                type="text"
+                placeholder="Type a command or search..."
+                value={commandSearch}
+                onChange={(e) => setCommandSearch(e.target.value)}
+                style={{
+                  flex: 1,
+                  background: 'transparent',
+                  border: 'none',
+                  outline: 'none',
+                  fontSize: '16px',
+                  color: colors.text,
+                }}
+              />
+              <kbd style={{
+                background: colors.background,
+                padding: '4px 8px',
+                borderRadius: '4px',
+                fontSize: '11px',
+                fontFamily: 'monospace',
+                color: colors.textSecondary,
+                border: `1px solid ${colors.border}`,
+              }}>ESC</kbd>
+            </div>
+
+            {/* Commands List */}
+            <div style={{ maxHeight: '400px', overflowY: 'auto', padding: '8px' }}>
+              {[
+                { icon: Plus, label: 'New Document', shortcut: '⌘N', action: () => { const newDoc = addDocument({ title: 'Untitled Document' }); openDocumentTab(newDoc.id, newDoc.title); setShowCommandPalette(false); } },
+                { icon: Zap, label: 'From Template', shortcut: '⌘⇧T', action: () => { setShowTemplateSelector(true); setShowCommandPalette(false); } },
+                { icon: Save, label: 'Save Document', shortcut: '⌘S', action: () => { if (activeDoc) { setSaveStatus('saving'); const md = htmlToMarkdown(htmlContent); updateDocument(activeDoc.id, { content: md }); setTimeout(() => setSaveStatus('saved'), 500); } setShowCommandPalette(false); } },
+                { icon: Download, label: 'Export Document', shortcut: '⌘E', action: () => { setShowExportMenu(true); setShowCommandPalette(false); } },
+                { icon: Globe, label: 'Publish Document', shortcut: '⌘P', action: () => { if (activeDoc) setShowPublishModal(true); setShowCommandPalette(false); } },
+                { icon: Sparkles, label: 'AI Tools', action: () => { setShowAIToolsMenu(true); setShowCommandPalette(false); } },
+                { icon: Keyboard, label: 'Keyboard Shortcuts', shortcut: '⌘/', action: () => { setShowKeyboardHelp(true); setShowCommandPalette(false); } },
+                { icon: Settings, label: 'Settings', action: () => { window.location.href = '/settings'; } },
+                { icon: Home, label: 'Dashboard', action: () => { window.location.href = '/dashboard'; } },
+              ]
+                .filter(cmd =>
+                  commandSearch === '' ||
+                  cmd.label.toLowerCase().includes(commandSearch.toLowerCase())
+                )
+                .map((cmd, idx) => (
+                  <button
+                    key={cmd.label}
+                    onClick={cmd.action}
+                    style={{
+                      width: '100%',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '12px',
+                      padding: '12px',
+                      background: idx === 0 && commandSearch ? colors.accentBg : 'transparent',
+                      border: 'none',
+                      borderRadius: '8px',
+                      cursor: 'pointer',
+                      textAlign: 'left',
+                    }}
+                    onMouseEnter={(e) => e.currentTarget.style.background = colors.accentBg}
+                    onMouseLeave={(e) => e.currentTarget.style.background = idx === 0 && commandSearch ? colors.accentBg : 'transparent'}
+                  >
+                    <cmd.icon size={18} style={{ color: colors.accent }} />
+                    <span style={{ flex: 1, fontSize: '14px', color: colors.text }}>{cmd.label}</span>
+                    {cmd.shortcut && (
+                      <kbd style={{
+                        background: colors.background,
+                        padding: '4px 8px',
+                        borderRadius: '4px',
+                        fontSize: '11px',
+                        fontFamily: 'monospace',
+                        color: colors.textSecondary,
+                        border: `1px solid ${colors.border}`,
+                      }}>{cmd.shortcut}</kbd>
+                    )}
+                  </button>
+                ))}
+
+              {commandSearch && documents
+                .filter(doc => doc.title.toLowerCase().includes(commandSearch.toLowerCase()))
+                .slice(0, 5)
+                .map(doc => (
+                  <button
+                    key={doc.id}
+                    onClick={() => {
+                      setActiveDocument(doc.id);
+                      openDocumentTab(doc.id, doc.title);
+                      setShowCommandPalette(false);
+                    }}
+                    style={{
+                      width: '100%',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '12px',
+                      padding: '12px',
+                      background: 'transparent',
+                      border: 'none',
+                      borderRadius: '8px',
+                      cursor: 'pointer',
+                      textAlign: 'left',
+                    }}
+                    onMouseEnter={(e) => e.currentTarget.style.background = colors.accentBg}
+                    onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
+                  >
+                    <FileText size={18} style={{ color: colors.textSecondary }} />
+                    <span style={{ flex: 1, fontSize: '14px', color: colors.text }}>{doc.title}</span>
+                    <span style={{ fontSize: '12px', color: colors.textMuted }}>Document</span>
+                  </button>
+                ))}
+            </div>
+
+            {/* Footer */}
+            <div style={{
+              padding: '12px 16px',
+              borderTop: `1px solid ${colors.border}`,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              fontSize: '12px',
+              color: colors.textSecondary,
+            }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <Command size={14} />
+                <span>Command Palette</span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                <span>↑↓ Navigate</span>
+                <span style={{ margin: '0 4px' }}>•</span>
+                <span>↵ Select</span>
+              </div>
             </div>
           </div>
         </div>
