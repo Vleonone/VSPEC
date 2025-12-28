@@ -111,9 +111,9 @@ Email: {{client_email}}
 
 | Description | Unit | Qty | Unit Price | Amount |
 |-------------|------|-----|------------|--------|
-| Software Development Services | Day | {{qty_1}} | ${{price_1}} | ${{amount_1}} |
-| System Maintenance | Month | {{qty_2}} | ${{price_2}} | ${{amount_2}} |
-| Technical Consulting | Hour | {{qty_3}} | ${{price_3}} | ${{amount_3}} |
+| Software Development Services | Day | {{qty_1}} | \${{price_1}} | \${{amount_1}} |
+| System Maintenance | Month | {{qty_2}} | \${{price_2}} | \${{amount_2}} |
+| Technical Consulting | Hour | {{qty_3}} | \${{price_3}} | \${{amount_3}} |
 
 ---
 
@@ -121,9 +121,9 @@ Email: {{client_email}}
 
 | Item | Amount |
 |------|--------|
-| Subtotal | ${{subtotal}} |
-| Tax ({{tax_rate}}%) | ${{tax}} |
-| **Total Due** | **${{total}}** |
+| Subtotal | \${{subtotal}} |
+| Tax ({{tax_rate}}%) | \${{tax}} |
+| **Total Due** | **\${{total}}** |
 
 ---
 
@@ -189,9 +189,9 @@ Phone: {{client_phone}}
 
 | Product Name | SKU | Qty | Unit Price | Subtotal |
 |--------------|-----|-----|------------|----------|
-| {{product_1}} | {{sku_1}} | {{qty_1}} | ${{price_1}} | ${{amount_1}} |
-| {{product_2}} | {{sku_2}} | {{qty_2}} | ${{price_2}} | ${{amount_2}} |
-| {{product_3}} | {{sku_3}} | {{qty_3}} | ${{price_3}} | ${{amount_3}} |
+| {{product_1}} | {{sku_1}} | {{qty_1}} | \${{price_1}} | \${{amount_1}} |
+| {{product_2}} | {{sku_2}} | {{qty_2}} | \${{price_2}} | \${{amount_2}} |
+| {{product_3}} | {{sku_3}} | {{qty_3}} | \${{price_3}} | \${{amount_3}} |
 
 ---
 
@@ -199,11 +199,11 @@ Phone: {{client_phone}}
 
 | Item | Amount |
 |------|--------|
-| Product Subtotal | ${{subtotal}} |
-| Shipping | ${{shipping_fee}} |
-| Discount | -${{discount}} |
-| Tax | ${{tax}} |
-| **Total Paid** | **${{total}}** |
+| Product Subtotal | \${{subtotal}} |
+| Shipping | \${{shipping_fee}} |
+| Discount | -\${{discount}} |
+| Tax | \${{tax}} |
+| **Total Paid** | **\${{total}}** |
 
 ---
 
@@ -273,9 +273,9 @@ Email: {{client_email}}
 
 | Service Description | Time | Rate | Amount |
 |---------------------|------|------|--------|
-| {{service_1}} | {{hours_1}} hrs | ${{rate_1}}/hr | ${{amount_1}} |
-| {{service_2}} | {{hours_2}} hrs | ${{rate_2}}/hr | ${{amount_2}} |
-| {{service_3}} | Fixed Fee | - | ${{amount_3}} |
+| {{service_1}} | {{hours_1}} hrs | \${{rate_1}}/hr | \${{amount_1}} |
+| {{service_2}} | {{hours_2}} hrs | \${{rate_2}}/hr | \${{amount_2}} |
+| {{service_3}} | Fixed Fee | - | \${{amount_3}} |
 
 ---
 
@@ -283,11 +283,11 @@ Email: {{client_email}}
 
 | Item | Amount |
 |------|--------|
-| Services Subtotal | ${{subtotal}} |
-| Travel Expenses | ${{travel_expense}} |
-| Other Expenses | ${{other_expense}} |
-| Tax ({{tax_rate}}%) | ${{tax}} |
-| **Total Due** | **${{total}}** |
+| Services Subtotal | \${{subtotal}} |
+| Travel Expenses | \${{travel_expense}} |
+| Other Expenses | \${{other_expense}} |
+| Tax ({{tax_rate}}%) | \${{tax}} |
+| **Total Due** | **\${{total}}** |
 
 ---
 
@@ -355,9 +355,9 @@ Phone: {{purchaser_phone}}
 
 | Product Name | Model/Spec | Unit | Qty | Unit Price | Amount |
 |--------------|------------|------|-----|------------|--------|
-| {{product_1}} | {{spec_1}} | {{unit_1}} | {{qty_1}} | ${{price_1}} | ${{amount_1}} |
-| {{product_2}} | {{spec_2}} | {{unit_2}} | {{qty_2}} | ${{price_2}} | ${{amount_2}} |
-| {{product_3}} | {{spec_3}} | {{unit_3}} | {{qty_3}} | ${{price_3}} | ${{amount_3}} |
+| {{product_1}} | {{spec_1}} | {{unit_1}} | {{qty_1}} | \${{price_1}} | \${{amount_1}} |
+| {{product_2}} | {{spec_2}} | {{unit_2}} | {{qty_2}} | \${{price_2}} | \${{amount_2}} |
+| {{product_3}} | {{spec_3}} | {{unit_3}} | {{qty_3}} | \${{price_3}} | \${{amount_3}} |
 
 ---
 
@@ -365,12 +365,12 @@ Phone: {{purchaser_phone}}
 
 | Item | Amount |
 |------|--------|
-| Product Subtotal | ${{subtotal}} |
-| Packaging | ${{packaging_fee}} |
-| Freight | ${{freight}} |
-| Insurance | ${{insurance}} |
-| VAT ({{vat_rate}}%) | ${{vat}} |
-| **Total Amount** | **${{total}}** |
+| Product Subtotal | \${{subtotal}} |
+| Packaging | \${{packaging_fee}} |
+| Freight | \${{freight}} |
+| Insurance | \${{insurance}} |
+| VAT ({{vat_rate}}%) | \${{vat}} |
+| **Total Amount** | **\${{total}}** |
 
 ---
 
@@ -571,7 +571,7 @@ Email: {{client_email}}
 
 ## Article 2: Fees
 
-2.1 Total Service Fee: ${{total_fee}}
+2.1 Total Service Fee: \${{total_fee}}
 
 2.2 Payment Schedule:
 - Deposit: {{deposit_percent}}% due within {{deposit_days}} days of signing
@@ -730,9 +730,9 @@ Phone: {{employee_phone}}
 
 4.1 Salary Type: ☐ Monthly ☐ Daily ☐ Piece Rate
 
-4.2 Monthly Salary: ${{monthly_salary}}
+4.2 Monthly Salary: \${{monthly_salary}}
 
-4.3 Probation Salary: ${{probation_salary}}
+4.3 Probation Salary: \${{probation_salary}}
 
 4.4 Pay Date: {{pay_day}} of each month
 
