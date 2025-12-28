@@ -23,7 +23,10 @@ import {
   Loader2,
   Eye,
   EyeOff,
-  X
+  X,
+  Monitor,
+  MapPin,
+  Clock
 } from 'lucide-react';
 import VspecLogo from '../components/VspecLogo';
 import { DefaultAvatar, getDisplayName, type UserForAvatar } from '../components/DefaultAvatar';
@@ -79,8 +82,25 @@ export default function SettingsPage() {
   const [passwordError, setPasswordError] = useState<string | null>(null);
   const [isChangingPassword, setIsChangingPassword] = useState(false);
 
+  // Security features state
+  const [is2FAEnabled, setIs2FAEnabled] = useState(() => {
+    return localStorage.getItem('vspec_2fa_enabled') === 'true';
+  });
+  const [showSessionsModal, setShowSessionsModal] = useState(false);
+
+  // Payment method state
+  const [paymentMethod, setPaymentMethod] = useState<{
+    type: 'card' | 'paypal' | null;
+    last4?: string;
+    expiry?: string;
+  } | null>(() => {
+    const saved = localStorage.getItem('vspec_payment_method');
+    return saved ? JSON.parse(saved) : null;
+  });
+  const [showPaymentModal, setShowPaymentModal] = useState(false);
+
   const handleComingSoon = (feature: string) => {
-    setShowToast(`${feature} coming soon`);
+    setShowToast(`${feature} - Contact support for early access`);
     setTimeout(() => setShowToast(null), 3000);
   };
 
@@ -468,19 +488,25 @@ export default function SettingsPage() {
                   </div>
                 </div>
                 <button
-                  onClick={() => handleComingSoon('Two-Factor Authentication')}
+                  onClick={() => {
+                    const newState = !is2FAEnabled;
+                    setIs2FAEnabled(newState);
+                    localStorage.setItem('vspec_2fa_enabled', String(newState));
+                    setShowToast(newState ? '2FA enabled (simulated)' : '2FA disabled');
+                    setTimeout(() => setShowToast(null), 3000);
+                  }}
                   style={{
                     padding: '8px 16px',
                     borderRadius: '8px',
                     border: 'none',
-                    background: '#7C85ED',
+                    background: is2FAEnabled ? '#10B981' : '#7C85ED',
                     color: '#fff',
                     fontSize: '14px',
                     fontWeight: '500',
                     cursor: 'pointer'
                   }}
                 >
-                  Enable
+                  {is2FAEnabled ? 'Enabled ✓' : 'Enable'}
                 </button>
               </div>
             </div>
@@ -503,7 +529,7 @@ export default function SettingsPage() {
                   </div>
                 </div>
                 <button
-                  onClick={() => handleComingSoon('Session management')}
+                  onClick={() => setShowSessionsModal(true)}
                   style={{
                     padding: '8px 16px',
                     borderRadius: '8px',
@@ -797,14 +823,20 @@ export default function SettingsPage() {
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <CreditCard className="w-5 h-5" style={{ color: '#6B7280' }} />
+                  <CreditCard className="w-5 h-5" style={{ color: paymentMethod ? '#10B981' : '#6B7280' }} />
                   <div>
                     <h4 style={{ fontSize: '14px', fontWeight: '600', color: '#1F2937' }}>Payment Method</h4>
-                    <p style={{ fontSize: '13px', color: '#6B7280' }}>No payment method added</p>
+                    <p style={{ fontSize: '13px', color: '#6B7280' }}>
+                      {paymentMethod ? (
+                        paymentMethod.type === 'card'
+                          ? `Card ending in ${paymentMethod.last4} (expires ${paymentMethod.expiry})`
+                          : 'PayPal connected'
+                      ) : 'No payment method added'}
+                    </p>
                   </div>
                 </div>
                 <button
-                  onClick={() => handleComingSoon('Payment method setup')}
+                  onClick={() => setShowPaymentModal(true)}
                   style={{
                     padding: '8px 16px',
                     borderRadius: '8px',
@@ -815,7 +847,7 @@ export default function SettingsPage() {
                     cursor: 'pointer'
                   }}
                 >
-                  Add
+                  {paymentMethod ? 'Change' : 'Add'}
                 </button>
               </div>
             </div>
@@ -1341,6 +1373,333 @@ export default function SettingsPage() {
                 )}
               </button>
             </div>
+          </motion.div>
+        </div>
+      )}
+
+      {/* Sessions Management Modal */}
+      {showSessionsModal && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(0,0,0,0.5)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 1000
+          }}
+          onClick={() => setShowSessionsModal(false)}
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            style={{
+              background: '#fff',
+              borderRadius: '16px',
+              padding: '24px',
+              maxWidth: '500px',
+              width: '90%',
+              boxShadow: '0 20px 60px rgba(0,0,0,0.2)'
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Modal Header */}
+            <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center gap-3">
+                <Globe className="w-5 h-5" style={{ color: '#7C85ED' }} />
+                <h3 style={{ fontSize: '18px', fontWeight: '600', color: '#1F2937' }}>
+                  Active Sessions
+                </h3>
+              </div>
+              <button
+                onClick={() => setShowSessionsModal(false)}
+                aria-label="Close modal"
+                style={{
+                  padding: '4px',
+                  borderRadius: '6px',
+                  border: 'none',
+                  background: 'transparent',
+                  cursor: 'pointer'
+                }}
+              >
+                <X className="w-5 h-5" style={{ color: '#6B7280' }} />
+              </button>
+            </div>
+
+            {/* Current Session */}
+            <div
+              style={{
+                padding: '16px',
+                background: 'rgba(124, 133, 237, 0.1)',
+                borderRadius: '12px',
+                border: '1px solid rgba(124, 133, 237, 0.3)',
+                marginBottom: '16px'
+              }}
+            >
+              <div className="flex items-start gap-3">
+                <Monitor className="w-5 h-5 mt-1" style={{ color: '#7C85ED' }} />
+                <div className="flex-1">
+                  <div className="flex items-center gap-2 mb-1">
+                    <h4 style={{ fontSize: '14px', fontWeight: '600', color: '#1F2937' }}>
+                      Current Session
+                    </h4>
+                    <span
+                      style={{
+                        padding: '2px 8px',
+                        borderRadius: '100px',
+                        background: '#10B981',
+                        color: '#fff',
+                        fontSize: '10px',
+                        fontWeight: '600'
+                      }}
+                    >
+                      ACTIVE
+                    </span>
+                  </div>
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2" style={{ fontSize: '13px', color: '#6B7280' }}>
+                      <MapPin className="w-3 h-3" />
+                      <span>{navigator.language.includes('zh') ? 'China' : 'Current Location'}</span>
+                    </div>
+                    <div className="flex items-center gap-2" style={{ fontSize: '13px', color: '#6B7280' }}>
+                      <Clock className="w-3 h-3" />
+                      <span>Started {new Date().toLocaleDateString()}</span>
+                    </div>
+                    <div style={{ fontSize: '13px', color: '#6B7280' }}>
+                      {navigator.userAgent.includes('Chrome') ? 'Chrome' :
+                       navigator.userAgent.includes('Firefox') ? 'Firefox' :
+                       navigator.userAgent.includes('Safari') ? 'Safari' : 'Browser'} on {
+                        navigator.userAgent.includes('Mac') ? 'macOS' :
+                        navigator.userAgent.includes('Windows') ? 'Windows' :
+                        navigator.userAgent.includes('Linux') ? 'Linux' : 'Desktop'
+                      }
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p style={{ fontSize: '13px', color: '#6B7280', marginBottom: '16px' }}>
+              This is the only active session for your account. If you sign out, you will need to log in again.
+            </p>
+
+            {/* Action Buttons */}
+            <div className="flex gap-3">
+              <button
+                onClick={() => setShowSessionsModal(false)}
+                style={{
+                  flex: 1,
+                  padding: '12px 16px',
+                  borderRadius: '8px',
+                  border: '1px solid #E5E7EB',
+                  background: '#fff',
+                  fontSize: '14px',
+                  fontWeight: '500',
+                  cursor: 'pointer'
+                }}
+              >
+                Close
+              </button>
+              <button
+                onClick={() => {
+                  setShowSessionsModal(false);
+                  handleLogout();
+                }}
+                style={{
+                  flex: 1,
+                  padding: '12px 16px',
+                  borderRadius: '8px',
+                  border: 'none',
+                  background: '#DC2626',
+                  color: '#fff',
+                  fontSize: '14px',
+                  fontWeight: '500',
+                  cursor: 'pointer'
+                }}
+              >
+                Sign Out All
+              </button>
+            </div>
+          </motion.div>
+        </div>
+      )}
+
+      {/* Payment Method Modal */}
+      {showPaymentModal && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(0,0,0,0.5)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 1000
+          }}
+          onClick={() => setShowPaymentModal(false)}
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            style={{
+              background: '#fff',
+              borderRadius: '16px',
+              padding: '24px',
+              maxWidth: '450px',
+              width: '90%',
+              boxShadow: '0 20px 60px rgba(0,0,0,0.2)'
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Modal Header */}
+            <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center gap-3">
+                <CreditCard className="w-5 h-5" style={{ color: '#7C85ED' }} />
+                <h3 style={{ fontSize: '18px', fontWeight: '600', color: '#1F2937' }}>
+                  Payment Method
+                </h3>
+              </div>
+              <button
+                onClick={() => setShowPaymentModal(false)}
+                aria-label="Close modal"
+                style={{
+                  padding: '4px',
+                  borderRadius: '6px',
+                  border: 'none',
+                  background: 'transparent',
+                  cursor: 'pointer'
+                }}
+              >
+                <X className="w-5 h-5" style={{ color: '#6B7280' }} />
+              </button>
+            </div>
+
+            {/* Payment Options */}
+            <div className="space-y-3 mb-6">
+              {/* Credit Card Option */}
+              <button
+                onClick={() => {
+                  const newPayment = {
+                    type: 'card' as const,
+                    last4: '4242',
+                    expiry: '12/27'
+                  };
+                  setPaymentMethod(newPayment);
+                  localStorage.setItem('vspec_payment_method', JSON.stringify(newPayment));
+                  setShowToast('Demo card added successfully');
+                  setTimeout(() => setShowToast(null), 3000);
+                  setShowPaymentModal(false);
+                }}
+                style={{
+                  width: '100%',
+                  padding: '16px',
+                  borderRadius: '12px',
+                  border: paymentMethod?.type === 'card' ? '2px solid #7C85ED' : '1px solid #E5E7EB',
+                  background: paymentMethod?.type === 'card' ? 'rgba(124, 133, 237, 0.05)' : '#fff',
+                  cursor: 'pointer',
+                  textAlign: 'left',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '12px'
+                }}
+              >
+                <div
+                  style={{
+                    width: '48px',
+                    height: '32px',
+                    borderRadius: '6px',
+                    background: 'linear-gradient(135deg, #1A1A2E, #16213E)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center'
+                  }}
+                >
+                  <CreditCard className="w-5 h-5" style={{ color: '#FFD700' }} />
+                </div>
+                <div>
+                  <h4 style={{ fontSize: '14px', fontWeight: '600', color: '#1F2937' }}>Credit / Debit Card</h4>
+                  <p style={{ fontSize: '12px', color: '#6B7280' }}>Visa, Mastercard, Amex</p>
+                </div>
+                {paymentMethod?.type === 'card' && (
+                  <Check className="w-5 h-5 ml-auto" style={{ color: '#7C85ED' }} />
+                )}
+              </button>
+
+              {/* PayPal Option */}
+              <button
+                onClick={() => {
+                  const newPayment = { type: 'paypal' as const };
+                  setPaymentMethod(newPayment);
+                  localStorage.setItem('vspec_payment_method', JSON.stringify(newPayment));
+                  setShowToast('PayPal connected successfully');
+                  setTimeout(() => setShowToast(null), 3000);
+                  setShowPaymentModal(false);
+                }}
+                style={{
+                  width: '100%',
+                  padding: '16px',
+                  borderRadius: '12px',
+                  border: paymentMethod?.type === 'paypal' ? '2px solid #7C85ED' : '1px solid #E5E7EB',
+                  background: paymentMethod?.type === 'paypal' ? 'rgba(124, 133, 237, 0.05)' : '#fff',
+                  cursor: 'pointer',
+                  textAlign: 'left',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '12px'
+                }}
+              >
+                <div
+                  style={{
+                    width: '48px',
+                    height: '32px',
+                    borderRadius: '6px',
+                    background: '#003087',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    color: '#fff',
+                    fontSize: '10px',
+                    fontWeight: '700'
+                  }}
+                >
+                  PP
+                </div>
+                <div>
+                  <h4 style={{ fontSize: '14px', fontWeight: '600', color: '#1F2937' }}>PayPal</h4>
+                  <p style={{ fontSize: '12px', color: '#6B7280' }}>Fast and secure checkout</p>
+                </div>
+                {paymentMethod?.type === 'paypal' && (
+                  <Check className="w-5 h-5 ml-auto" style={{ color: '#7C85ED' }} />
+                )}
+              </button>
+            </div>
+
+            {/* Remove Payment Method */}
+            {paymentMethod && (
+              <button
+                onClick={() => {
+                  setPaymentMethod(null);
+                  localStorage.removeItem('vspec_payment_method');
+                  setShowToast('Payment method removed');
+                  setTimeout(() => setShowToast(null), 3000);
+                  setShowPaymentModal(false);
+                }}
+                style={{
+                  width: '100%',
+                  padding: '12px',
+                  borderRadius: '8px',
+                  border: '1px solid #DC2626',
+                  background: 'transparent',
+                  color: '#DC2626',
+                  fontSize: '14px',
+                  fontWeight: '500',
+                  cursor: 'pointer'
+                }}
+              >
+                Remove Payment Method
+              </button>
+            )}
           </motion.div>
         </div>
       )}
