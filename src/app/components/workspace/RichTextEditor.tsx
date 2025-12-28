@@ -777,42 +777,49 @@ export function RichTextEditor({ content, onChange, colors, isPro = false, onIma
         }}
       />
 
-      {/* Editor Styles */}
+      {/* Editor Styles - EXPLICIT COLORS FOR DARK MODE COMPATIBILITY */}
       <style>{`
         .rich-text-editor-content {
           outline: none;
+          color: ${colors.text};
         }
 
         .rich-text-editor-content p {
           margin: 0 0 1em 0;
+          color: ${colors.text};
         }
 
         .rich-text-editor-content h1 {
           font-size: 2em;
           font-weight: 700;
           margin: 1.5em 0 0.5em 0;
+          color: ${colors.text};
         }
 
         .rich-text-editor-content h2 {
           font-size: 1.5em;
           font-weight: 600;
           margin: 1.25em 0 0.5em 0;
+          color: ${colors.text};
         }
 
         .rich-text-editor-content h3 {
           font-size: 1.25em;
           font-weight: 600;
           margin: 1em 0 0.5em 0;
+          color: ${colors.text};
         }
 
         .rich-text-editor-content ul,
         .rich-text-editor-content ol {
           padding-left: 1.5em;
           margin: 0 0 1em 0;
+          color: ${colors.text};
         }
 
         .rich-text-editor-content li {
           margin: 0.25em 0;
+          color: ${colors.text};
         }
 
         .rich-text-editor-content blockquote {
@@ -829,6 +836,7 @@ export function RichTextEditor({ content, onChange, colors, isPro = false, onIma
           border-radius: 4px;
           font-family: 'Fira Code', monospace;
           font-size: 0.9em;
+          color: ${colors.accent};
         }
 
         .rich-text-editor-content pre {
@@ -842,6 +850,7 @@ export function RichTextEditor({ content, onChange, colors, isPro = false, onIma
         .rich-text-editor-content pre code {
           background: none;
           padding: 0;
+          color: ${colors.text};
         }
 
         .rich-text-editor-content .text-link {
@@ -867,6 +876,11 @@ export function RichTextEditor({ content, onChange, colors, isPro = false, onIma
 
         .ProseMirror-focused {
           outline: none;
+        }
+
+        /* Ensure TipTap selection is visible in dark mode */
+        .ProseMirror ::selection {
+          background: ${colors.accentBg};
         }
       `}</style>
     </div>
