@@ -84,13 +84,16 @@ export default function MockWorkspace({
   return (
     <div
       style={{
-        width: '100%',
-        height: '100%',
+        width: compact ? '140%' : '100%',
+        height: compact ? '140%' : '100%',
         display: 'flex',
         flexDirection: 'column',
         background: '#FAFAFA',
         borderRadius: '8px',
         overflow: 'hidden',
+        // Scale down on mobile to show full workspace
+        transform: compact ? 'scale(0.72)' : 'none',
+        transformOrigin: 'center center',
       }}
     >
       {/* Top Bar */}
@@ -131,8 +134,7 @@ export default function MockWorkspace({
 
       {/* Main Content */}
       <div style={{ flex: 1, display: 'flex', overflow: 'hidden' }}>
-        {/* File Tree Sidebar - Hidden in compact mode */}
-        {!compact && (
+        {/* File Tree Sidebar - Always shown, scaled on mobile */}
         <motion.div
           animate={{
             boxShadow: highlightFileTree
@@ -177,7 +179,6 @@ export default function MockWorkspace({
             ))}
           </div>
         </motion.div>
-        )}
 
         {/* Editor Area */}
         <motion.div
@@ -263,8 +264,8 @@ export default function MockWorkspace({
           </div>
         </motion.div>
 
-        {/* AI Panel - Hidden in compact mode */}
-        {showAIPanel && !compact && (
+        {/* AI Panel - Always shown when enabled, scaled on mobile */}
+        {showAIPanel && (
           <motion.div
             initial={{ width: 0, opacity: 0 }}
             animate={{

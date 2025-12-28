@@ -202,10 +202,22 @@ textarea {
 /* ========== 安全区域适配 (iPhone X+) ========== */
 @supports (padding: max(0px)) {
   body {
-    padding-top: max(0px, env(safe-area-inset-top));
     padding-left: max(0px, env(safe-area-inset-left));
     padding-right: max(0px, env(safe-area-inset-right));
-    padding-bottom: max(0px, env(safe-area-inset-bottom));
+    /* Note: top/bottom handled by sticky headers and toolbars */
+  }
+
+  /* All sticky top headers need safe-area-inset-top */
+  .sticky.top-0,
+  [class*="sticky"][class*="top-0"],
+  header.sticky {
+    padding-top: env(safe-area-inset-top, 0px) !important;
+  }
+
+  /* Bottom toolbars need safe-area-inset-bottom */
+  .fixed.bottom-0,
+  [class*="fixed"][class*="bottom-0"] {
+    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
   }
 }
 
