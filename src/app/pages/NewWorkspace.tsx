@@ -1694,7 +1694,21 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
                 { keys: '⌘/Ctrl + G', action: 'Structure view' },
                 { keys: '⌘/Ctrl + /', action: 'Show shortcuts' },
                 { keys: 'Escape', action: 'Close modal' },
+                { keys: '─── Editor ───', action: '' },
+                { keys: '⌘/Ctrl + C', action: 'Copy' },
+                { keys: '⌘/Ctrl + V', action: 'Paste' },
+                { keys: '⌘/Ctrl + X', action: 'Cut' },
+                { keys: '⌘/Ctrl + Z', action: 'Undo' },
+                { keys: '⌘/Ctrl + Shift + Z', action: 'Redo' },
+                { keys: '⌘/Ctrl + B', action: 'Bold' },
+                { keys: '⌘/Ctrl + I', action: 'Italic' },
+                { keys: '⌘/Ctrl + U', action: 'Underline' },
               ].map(({ keys, action }) => (
+                action === '' ? (
+                  <div key={keys} style={{ padding: '12px 0 4px', fontSize: '11px', fontWeight: 600, color: colors.textMuted || colors.textSecondary, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                    {keys.replace(/─/g, '').trim()}
+                  </div>
+                ) : (
                 <div key={keys} style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: `1px solid ${colors.border}` }}>
                   <span style={{ color: colors.textSecondary, fontSize: '13px' }}>{action}</span>
                   <kbd style={{
@@ -1707,6 +1721,7 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
                     border: `1px solid ${colors.border}`,
                   }}>{keys}</kbd>
                 </div>
+                )
               ))}
             </div>
             <button
