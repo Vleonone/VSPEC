@@ -808,12 +808,22 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
               value={renameValue}
               onChange={(e) => setRenameValue(e.target.value)}
               onBlur={() => {
+                // Save the new title on blur
+                if (renameValue.trim() && renameValue.trim() !== doc.title) {
+                  updateDocument(doc.id, { title: renameValue.trim() });
+                }
                 setRenamingId(null);
               }}
               onKeyDown={(e) => {
                 if (e.key === 'Enter') {
+                  // Save the new title on Enter
+                  if (renameValue.trim() && renameValue.trim() !== doc.title) {
+                    updateDocument(doc.id, { title: renameValue.trim() });
+                  }
                   setRenamingId(null);
                 } else if (e.key === 'Escape') {
+                  // Cancel - restore original title
+                  setRenameValue(doc.title);
                   setRenamingId(null);
                 }
               }}
