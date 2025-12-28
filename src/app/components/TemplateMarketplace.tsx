@@ -421,16 +421,16 @@ export default function TemplateMarketplace() {
               onClick={e => e.stopPropagation()}
             >
               {/* Modal Header */}
-              <div className="px-6 py-4 flex items-center justify-between" style={{ borderBottom: '1px solid rgba(0,0,0,0.06)' }}>
+              <div className="px-6 py-4 flex items-center justify-between" style={{ borderBottom: '1px solid rgba(0,0,0,0.06)', background: '#FFFFFF' }}>
                 <div>
-                  <h3 className="font-semibold text-lg" style={{ color: 'var(--text-primary)' }}>
+                  <h3 className="font-semibold text-lg" style={{ color: '#1A1A1A' }}>
                     {previewTemplate.name}
                   </h3>
-                  <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
+                  <p className="text-sm" style={{ color: '#6B7280' }}>
                     {previewTemplate.description}
                   </p>
                 </div>
-                <button onClick={() => setPreviewTemplate(null)} className="p-2 rounded-lg transition-colors hover:bg-gray-100">
+                <button onClick={() => setPreviewTemplate(null)} className="p-2 rounded-lg transition-colors hover:bg-gray-100" style={{ color: '#6B7280' }}>
                   <X className="w-5 h-5" />
                 </button>
               </div>
@@ -438,15 +438,22 @@ export default function TemplateMarketplace() {
               {/* Modal Content - Template Preview */}
               <div className="flex-1 overflow-auto p-6" style={{ background: '#FAFAFA' }}>
                 <div className="prose prose-sm max-w-none p-6 rounded-xl" style={{ background: '#FFFFFF', border: '1px solid rgba(0,0,0,0.06)' }}>
-                  <pre className="whitespace-pre-wrap text-sm" style={{ fontFamily: 'var(--font-sans)', lineHeight: '1.8' }}>
+                  <pre className="whitespace-pre-wrap text-sm" style={{
+                    fontFamily: 'var(--font-sans)',
+                    lineHeight: '1.8',
+                    color: '#1A1A1A',
+                    background: 'transparent',
+                    margin: 0,
+                    padding: 0,
+                  }}>
                     {previewTemplateWithSampleData(previewTemplate)}
                   </pre>
                 </div>
               </div>
 
               {/* Modal Footer */}
-              <div className="px-6 py-4 flex items-center justify-between" style={{ borderTop: '1px solid rgba(0,0,0,0.06)' }}>
-                <div className="flex items-center gap-4 text-sm" style={{ color: 'var(--text-muted)' }}>
+              <div className="px-6 py-4 flex items-center justify-between" style={{ borderTop: '1px solid rgba(0,0,0,0.06)', background: '#FFFFFF' }}>
+                <div className="flex items-center gap-4 text-sm" style={{ color: '#6B7280' }}>
                   <span className="flex items-center gap-1">
                     <Download className="w-4 h-4" />
                     {previewTemplate.downloads.toLocaleString()} downloads
@@ -460,7 +467,7 @@ export default function TemplateMarketplace() {
                   <button
                     onClick={() => setPreviewTemplate(null)}
                     className="px-4 py-2 rounded-lg font-medium"
-                    style={{ border: '1px solid rgba(0,0,0,0.1)' }}
+                    style={{ border: '1px solid rgba(0,0,0,0.1)', color: '#1A1A1A', background: '#FFFFFF' }}
                   >
                     Close
                   </button>
