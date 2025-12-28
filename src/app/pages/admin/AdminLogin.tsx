@@ -7,9 +7,9 @@ import { useNavigate } from 'react-router-dom';
 import { Shield, Eye, EyeOff, Loader2 } from 'lucide-react';
 import VspecLogo from '../../components/VspecLogo';
 
-// Admin password - Change this to your desired password
-// In production, this should be an environment variable
-const ADMIN_PASSWORD = 'vspec2024admin';
+// Admin password from environment variable
+// Set VITE_ADMIN_PASSWORD in your .env file
+const ADMIN_PASSWORD = import.meta.env.VITE_ADMIN_PASSWORD || '';
 
 export default function AdminLogin() {
   const navigate = useNavigate();
@@ -22,6 +22,13 @@ export default function AdminLogin() {
     e.preventDefault();
     setError(null);
     setIsLoading(true);
+
+    // Check if admin password is configured
+    if (!ADMIN_PASSWORD) {
+      setError('Admin password not configured. Set VITE_ADMIN_PASSWORD in environment.');
+      setIsLoading(false);
+      return;
+    }
 
     // Simulate a brief delay for security
     await new Promise(resolve => setTimeout(resolve, 500));
