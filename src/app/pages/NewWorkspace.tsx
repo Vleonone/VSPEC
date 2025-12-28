@@ -15,6 +15,7 @@ import { RichTextEditor, markdownToHtml, htmlToMarkdown } from '../components/wo
 import { useDocumentStore } from '../stores/documentStore';
 import { useWorkspaceStore } from '../stores/workspaceStore';
 import useSubscription from '../hooks/useSubscription';
+import { supabase } from '../../lib/supabase';
 import {
   FileText,
   X,
@@ -289,16 +290,50 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
     setShowPublishModal(true);
   }, [activeDoc]);
 
-  // Confirm publish
-  const confirmPublish = useCallback(() => {
+  // Confirm publish - saves document to database
+  const confirmPublish = useCallback(async () => {
+    if (!activeDoc) return;
     setPublishStatus('publishing');
-    // Simulate publish process
-    setTimeout(() => {
+
+    try {
+      // Get current user
+      const { data: { user } } = await supabase.auth.getUser();
+
+      // Save document content to store first (ensures local persistence)
+      const markdownContent = htmlToMarkdown(htmlContent);
+      updateDocument(activeDoc.id, {
+        content: markdownContent,
+        isPublished: true,
+        publishedAt: new Date().toISOString()
+      });
+
+      // If user is authenticated, also save to Supabase
+      if (user) {
+        const { error } = await supabase
+          .from('documents')
+          .upsert({
+            id: activeDoc.id,
+            title: activeDoc.title,
+            content: markdownContent,
+            user_id: user.id,
+            is_published: true,
+            published_at: new Date().toISOString(),
+            updated_at: new Date().toISOString()
+          }, { onConflict: 'id' });
+
+        if (error) {
+          console.warn('Cloud save failed, document saved locally:', error.message);
+        }
+      }
+
       setPublishStatus('published');
       setShowPublishModal(false);
       setTimeout(() => setPublishStatus('idle'), 2000);
-    }, 1500);
-  }, []);
+    } catch (error) {
+      console.error('Publish error:', error);
+      setPublishStatus('idle');
+    }
+  }, [activeDoc, htmlContent, updateDocument]);
 
   // Handle export functionality for different formats
   const handleExportMarkdown = useCallback(() => {
@@ -1212,9 +1247,46 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
                 colors={colors}
                 isPro={isPro}
                 onImageUpload={async (file) => {
-                  // TODO: Implement actual image upload to storage
-                  // For now, create a local URL (this won't persist)
-                  return URL.createObjectURL(file);
+                  // Validate file type and size
+                  const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+                  if (!allowedTypes.includes(file.type)) {
+                    console.error('Unsupported image format');
+                    return URL.createObjectURL(file); // Fallback
+                  }
+                  if (file.size > 5 * 1024 * 1024) {
+                    console.error('Image size exceeds 5MB limit');
+                    return URL.createObjectURL(file); // Fallback
+                  }
+
+                  try {
+                    // Generate unique filename
+                    const ext = file.name.split('.').pop() || 'png';
+                    const fileName = `${crypto.randomUUID()}.${ext}`;
+                    const filePath = `documents/${activeDoc?.id || 'uploads'}/${fileName}`;
+
+                    // Upload to Supabase Storage
+                    const { data, error } = await supabase.storage
+                      .from('images')
+                      .upload(filePath, file, {
+                        cacheControl: '3600',
+                        contentType: file.type
+                      });
+
+                    if (error) {
+                      console.warn('Cloud upload failed, using local URL:', error.message);
+                      return URL.createObjectURL(file);
+                    }
+
+                    // Get public URL
+                    const { data: { publicUrl } } = supabase.storage
+                      .from('images')
+                      .getPublicUrl(filePath);
+
+                    return publicUrl;
+                  } catch (error) {
+                    console.error('Image upload error:', error);
+                    return URL.createObjectURL(file); // Fallback to local
+                  }
                 }}
               />
             </div>

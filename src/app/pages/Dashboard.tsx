@@ -1,5 +1,7 @@
-import { useState, useEffect, lazy, Suspense, memo } from 'react';
-import { Link } from 'react-router-dom';
+import { useState, useEffect, lazy, Suspense, memo, useMemo, useCallback } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useDocumentStore } from '../stores/documentStore';
+import { supabase } from '../../lib/supabase';
 import {
   FileText,
   FolderOpen,
@@ -266,8 +268,22 @@ const ActionCard = memo(({
 
 ActionCard.displayName = 'ActionCard';
 
+// Helper function to format relative time
+function formatRelativeTime(dateString: string): string {
+  const date = new Date(dateString);
+  const now = new Date();
+  const diffMs = now.getTime() - date.getTime();
+  const diffMins = Math.floor(diffMs / 60000);
+
+  if (diffMins < 1) return 'just now';
+  if (diffMins < 60) return `${diffMins}m ago`;
+  if (diffMins < 1440) return `${Math.floor(diffMins / 60)}h ago`;
+  return `${Math.floor(diffMins / 1440)}d ago`;
+}
+
 export default function Dashboard() {
   const { isMobile, isTablet } = useResponsive();
+  const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(true);
   const [showProModal, setShowProModal] = useState(false);
 
@@ -279,6 +295,9 @@ export default function Dashboard() {
 
   // User info from localStorage
   const [userInfo, setUserInfo] = useState<UserForAvatar | null>(null);
+
+  // Get documents from store for real stats
+  const { documents } = useDocumentStore();
 
   useEffect(() => {
     const timer = setTimeout(() => setIsLoading(false), 1000);
@@ -313,18 +332,61 @@ export default function Dashboard() {
     }
   }, []);
 
-  const stats = [
-    { label: 'Total Documents', value: '12,847', icon: HardDrive },
-    { label: 'Active Processes', value: '23', icon: TrendingUp },
-    { label: 'Protected Items', value: '1,204', icon: ShieldCheck },
-    { label: 'Auto-Resolved', value: '156', icon: Brain }
-  ];
+  // Calculate real stats from document store
+  const stats = useMemo(() => {
+    const lockedDocs = documents.filter(d => d.isLocked);
+    const thisWeek = documents.filter(d => {
+      const updatedAt = new Date(d.updatedAt);
+      const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+      return updatedAt > weekAgo;
+    });
 
-  const recentActivity = [
-    { action: 'Document updated', doc: 'API Guide v2.1', time: '5m ago' },
-    { action: 'Comment added', doc: 'Onboarding Flow', time: '12m ago' },
-    { action: 'Document created', doc: 'Security Policy', time: '1h ago' }
-  ];
+    return [
+      { label: 'Total Documents', value: documents.length.toString(), icon: HardDrive },
+      { label: 'This Week', value: thisWeek.length.toString(), icon: TrendingUp },
+      { label: 'Protected', value: lockedDocs.length.toString(), icon: ShieldCheck },
+      { label: 'Folders', value: '—', icon: Brain }
+    ];
+  }, [documents]);
+
+  // Generate real recent activity from documents
+  const recentActivity = useMemo(() => {
+    return documents
+      .filter(d => d.updatedAt)
+      .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())
+      .slice(0, 5)
+      .map(doc => ({
+        action: doc.createdAt === doc.updatedAt ? 'Document created' : 'Document updated',
+        doc: doc.title,
+        time: formatRelativeTime(doc.updatedAt)
+      }));
+  }, [documents]);
+
+  // Search results calculation
+  const searchResults = useMemo(() => {
+    if (!searchQuery.trim()) return [];
+    const query = searchQuery.toLowerCase();
+    return documents.filter(doc =>
+      doc.title.toLowerCase().includes(query) ||
+      doc.content?.toLowerCase().includes(query) ||
+      doc.tags?.some(tag => tag.toLowerCase().includes(query))
+    ).slice(0, 8);
+  }, [searchQuery, documents]);
+
+  // Handle logout with Supabase signOut
+  const handleLogout = useCallback(async () => {
+    setShowUserMenu(false);
+    try {
+      await supabase.auth.signOut();
+    } catch (error) {
+      console.error('Supabase signOut error:', error);
+    }
+    localStorage.removeItem('auth_method');
+    localStorage.removeItem('vdid_user');
+    localStorage.removeItem('vspec_user');
+    sessionStorage.clear();
+    navigate('/');
+  }, [navigate]);
 
   return (
     <div 
@@ -564,14 +626,9 @@ export default function Dashboard() {
 
                         {/* Sign Out */}
                         <div className="border-t border-gray-100 pt-1">
-                          <Link
-                            to="/"
-                            onClick={() => {
-                              setShowUserMenu(false);
-                              localStorage.removeItem('auth_method');
-                              localStorage.removeItem('vdid_user');
-                            }}
-                            className="flex items-center gap-3 px-4 py-2.5 hover:bg-red-50 transition-colors"
+                          <button
+                            onClick={handleLogout}
+                            className="flex items-center gap-3 px-4 py-2.5 hover:bg-red-50 transition-colors w-full text-left"
                           >
                             <LogOut className="w-4 h-4 text-red-500" />
                             <span style={{
@@ -581,7 +638,7 @@ export default function Dashboard() {
                             }}>
                               Sign Out
                             </span>
-                          </Link>
+                          </button>
                         </div>
                       </div>
                     </>
@@ -634,7 +691,29 @@ export default function Dashboard() {
                 </div>
                 {searchQuery && (
                   <div className="mt-3 pt-3 border-t border-gray-100">
-                    <p className="text-sm text-gray-500">No results for "{searchQuery}"</p>
+                    {searchResults.length > 0 ? (
+                      <div className="space-y-1">
+                        <p className="text-xs text-gray-400 mb-2">{searchResults.length} result{searchResults.length > 1 ? 's' : ''}</p>
+                        {searchResults.map(doc => (
+                          <Link
+                            key={doc.id}
+                            to={`/workspace?doc=${doc.id}`}
+                            onClick={() => { setShowSearch(false); setSearchQuery(''); }}
+                            className="flex items-center gap-3 p-2 hover:bg-gray-50 rounded-lg transition-colors"
+                          >
+                            <FileText className="w-4 h-4 text-gray-400" />
+                            <div className="flex-1 min-w-0">
+                              <p className="text-sm text-gray-900 truncate">{doc.title}</p>
+                              {doc.tags && doc.tags.length > 0 && (
+                                <p className="text-xs text-gray-400 truncate">{doc.tags.join(', ')}</p>
+                              )}
+                            </div>
+                          </Link>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="text-sm text-gray-500">No results for "{searchQuery}"</p>
+                    )}
                   </div>
                 )}
               </div>
