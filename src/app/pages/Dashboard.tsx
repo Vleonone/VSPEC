@@ -285,7 +285,6 @@ export default function Dashboard() {
   const { isMobile, isTablet } = useResponsive();
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(true);
-  const [showProModal, setShowProModal] = useState(false);
 
   // Toolbar state
   const [showSearch, setShowSearch] = useState(false);
@@ -296,8 +295,8 @@ export default function Dashboard() {
   // User info from localStorage
   const [userInfo, setUserInfo] = useState<UserForAvatar | null>(null);
 
-  // Get documents from store for real stats
-  const { documents } = useDocumentStore();
+  // Get documents and folders from store for real stats
+  const { documents, folders } = useDocumentStore();
 
   useEffect(() => {
     const timer = setTimeout(() => setIsLoading(false), 1000);
@@ -345,20 +344,37 @@ export default function Dashboard() {
       { label: 'Total Documents', value: documents.length.toString(), icon: HardDrive },
       { label: 'This Week', value: thisWeek.length.toString(), icon: TrendingUp },
       { label: 'Protected', value: lockedDocs.length.toString(), icon: ShieldCheck },
-      { label: 'Folders', value: '—', icon: Brain }
+      { label: 'Folders', value: folders.length.toString(), icon: Brain }
     ];
-  }, [documents]);
+  }, [documents, folders]);
 
-  // Generate real recent activity from documents
+  // Generate real recent activity from documents with doc ID for navigation
   const recentActivity = useMemo(() => {
     return documents
       .filter(d => d.updatedAt)
       .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())
       .slice(0, 5)
       .map(doc => ({
+        id: doc.id,
         action: doc.createdAt === doc.updatedAt ? 'Document created' : 'Document updated',
         doc: doc.title,
         time: formatRelativeTime(doc.updatedAt)
+      }));
+  }, [documents]);
+
+  // Generate real notifications from recent document changes
+  const notifications = useMemo(() => {
+    return documents
+      .filter(d => d.updatedAt)
+      .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())
+      .slice(0, 3)
+      .map(doc => ({
+        id: doc.id,
+        message: doc.createdAt === doc.updatedAt
+          ? `Document "${doc.title}" was created`
+          : `Document "${doc.title}" was updated`,
+        time: formatRelativeTime(doc.updatedAt),
+        isNew: (Date.now() - new Date(doc.updatedAt).getTime()) < 3600000 // Less than 1 hour
       }));
   }, [documents]);
 
@@ -742,20 +758,24 @@ export default function Dashboard() {
                   </button>
                 </div>
                 <div className="space-y-2">
-                  <div className="flex items-start gap-3 p-2 rounded-lg hover:bg-gray-50">
-                    <div className="w-2 h-2 mt-1.5 bg-blue-500 rounded-full"></div>
-                    <div>
-                      <p className="text-sm text-gray-900">Document "API Guide" was updated</p>
-                      <p className="text-xs text-gray-500">2 minutes ago</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3 p-2 rounded-lg hover:bg-gray-50">
-                    <div className="w-2 h-2 mt-1.5 bg-[#7C85ED] rounded-full"></div>
-                    <div>
-                      <p className="text-sm text-gray-900">New team member joined</p>
-                      <p className="text-xs text-gray-500">1 hour ago</p>
-                    </div>
-                  </div>
+                  {notifications.length > 0 ? (
+                    notifications.map((notif) => (
+                      <Link
+                        key={notif.id}
+                        to={`/workspace?doc=${notif.id}`}
+                        onClick={() => setShowNotifications(false)}
+                        className="flex items-start gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors"
+                      >
+                        <div className={`w-2 h-2 mt-1.5 rounded-full ${notif.isNew ? 'bg-blue-500' : 'bg-gray-400'}`}></div>
+                        <div>
+                          <p className="text-sm text-gray-900">{notif.message}</p>
+                          <p className="text-xs text-gray-500">{notif.time}</p>
+                        </div>
+                      </Link>
+                    ))
+                  ) : (
+                    <p className="text-sm text-gray-500 text-center py-4">No recent notifications</p>
+                  )}
                 </div>
               </div>
             </div>
@@ -1015,8 +1035,12 @@ export default function Dashboard() {
                 </div>
                 <div className="space-y-3">
                   {recentActivity.length > 0 ? (
-                    recentActivity.map((item, idx) => (
-                      <div key={idx} className="flex items-start gap-3 pb-3 border-b border-gray-200 last:border-0">
+                    recentActivity.map((item) => (
+                      <Link
+                        key={item.id}
+                        to={`/workspace?doc=${item.id}`}
+                        className="flex items-start gap-3 pb-3 border-b border-gray-200 last:border-0 hover:bg-gray-50 rounded transition-colors cursor-pointer"
+                      >
                         <div className="w-1.5 h-1.5 rounded-full bg-gray-400 mt-1.5"></div>
                         <div className="flex-1 min-w-0">
                           <p className="text-xs text-gray-900 font-medium truncate" style={{ fontFamily: 'Inter, sans-serif' }}>
@@ -1029,25 +1053,23 @@ export default function Dashboard() {
                             {item.time}
                           </p>
                         </div>
-                      </div>
+                      </Link>
                     ))
                   ) : (
-                    <SectionEmptyStateIllustrated 
+                    <SectionEmptyStateIllustrated
                       type="unresolved"
                       context="activity"
                     />
                   )}
                 </div>
-                <button
-                  onClick={() => {
-                    // Activity page coming soon
-                  }}
+                <Link
+                  to="/documents"
                   className="mt-4 text-xs text-gray-600 hover:text-gray-900 font-medium flex items-center gap-1 transition-colors cursor-pointer"
-                  style={{ fontFamily: 'Inter, sans-serif', background: 'none', border: 'none', padding: 0 }}
+                  style={{ fontFamily: 'Inter, sans-serif' }}
                 >
-                  View all activity
+                  View all documents
                   <ArrowRight className="w-3 h-3" strokeWidth={2} />
-                </button>
+                </Link>
               </div>
 
               {/* System Stats */}
