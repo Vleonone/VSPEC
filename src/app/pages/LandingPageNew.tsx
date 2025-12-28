@@ -141,6 +141,7 @@ export default function LandingPageNew() {
         borderBottom: isAtTop ? '1px solid rgba(0, 0, 0, 0.03)' : '1px solid rgba(0, 0, 0, 0.08)',
         transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
         boxShadow: isAtTop ? 'none' : '0 2px 8px rgba(0, 0, 0, 0.04)',
+        paddingTop: 'env(safe-area-inset-top, 0px)',
       }}>
         <div className="max-w-7xl mx-auto flex items-center justify-between" style={{
           paddingLeft: isMobile ? '16px' : '24px',
