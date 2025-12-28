@@ -78,7 +78,7 @@ export default function Pricing() {
 
     // Get the correct product based on tier and billing cycle
     const productKey = tierId === 'pro'
-      ? (billingCycle === 'monthly' ? 'pro_monthly' : 'pro_annual')
+      ? (billingCycle === 'monthly' ? 'pro-monthly' : 'pro-annual')
       : 'lifetime';
 
     try {
