@@ -2334,7 +2334,7 @@ export default function LandingPageNew() {
             color: 'rgba(255,255,255,0.5)',
             textAlign: 'center'
           }}>
-            © 2025 Vspec. Supported by VelonLabs.
+            © 2025 VSPEC. Powered by VelonLabs
           </div>
         </div>
       </footer>
