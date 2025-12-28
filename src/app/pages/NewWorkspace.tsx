@@ -13,6 +13,7 @@ import AIPanel from '../components/workspace/AIPanel';
 import WorkspaceTour from '../components/workspace/WorkspaceTour';
 import IndustryTemplateSelector from '../components/IndustryTemplateSelector';
 import { RichTextEditor, markdownToHtml, htmlToMarkdown } from '../components/workspace/RichTextEditor';
+import DocumentStructurePanel from '../components/workspace/DocumentStructurePanel';
 import { useDocumentStore } from '../stores/documentStore';
 import { useWorkspaceStore } from '../stores/workspaceStore';
 import useSubscription from '../hooks/useSubscription';
@@ -51,7 +52,11 @@ import {
   Keyboard,
   Upload,
   LogOut,
-  Home
+  Home,
+  GitBranch,
+  PanelRightClose,
+  PanelRightOpen,
+  Layers
 } from 'lucide-react';
 
 // Theme colors matching WorkspaceLayout
@@ -223,6 +228,13 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
   const [showCommandPalette, setShowCommandPalette] = useState(false);
   const [commandSearch, setCommandSearch] = useState('');
   const commandInputRef = useRef<HTMLInputElement>(null);
+  const [showStructureView, setShowStructureView] = useState(false);
+  const [structureViewExpanded, setStructureViewExpanded] = useState(false);
+
+  // Get current markdown content for structure view
+  const currentMarkdownContent = useMemo(() => {
+    return htmlToMarkdown(htmlContent);
+  }, [htmlContent]);
 
   // Keyboard shortcuts
   useEffect(() => {
@@ -288,11 +300,17 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
         setCommandSearch('');
         setTimeout(() => commandInputRef.current?.focus(), 100);
       }
+
+      // Cmd/Ctrl + G = Toggle structure view
+      if (isMod && e.key === 'g') {
+        e.preventDefault();
+        setShowStructureView(!showStructureView);
+      }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [activeDoc, htmlContent, updateDocument, addDocument, openDocumentTab, showExportMenu, showKeyboardHelp]);
+  }, [activeDoc, htmlContent, updateDocument, addDocument, openDocumentTab, showExportMenu, showKeyboardHelp, showStructureView]);
 
   // Update HTML content when active document changes
   useEffect(() => {
@@ -872,6 +890,31 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
             </button>
           </div>
 
+          {/* Structure View Toggle */}
+          <button
+            onClick={() => setShowStructureView(!showStructureView)}
+            title="Toggle Structure View (⌘G)"
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '4px',
+              padding: '6px 10px',
+              background: showStructureView ? `${colors.accent}15` : 'transparent',
+              color: showStructureView ? colors.accent : colors.textSecondary,
+              border: `1px solid ${showStructureView ? colors.accent : colors.border}`,
+              borderRadius: '6px',
+              cursor: 'pointer',
+              fontSize: '12px',
+              fontWeight: 500,
+              marginRight: '8px',
+              transition: 'all 0.15s ease',
+            }}
+          >
+            <GitBranch size={14} />
+            Structure
+            {showStructureView ? <PanelRightClose size={12} /> : <PanelRightOpen size={12} />}
+          </button>
+
           {/* Export dropdown */}
           <div style={{ position: 'relative', marginRight: '4px' }}>
             <button
@@ -1192,12 +1235,19 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
         </div>
       )}
 
-      {/* Editor body */}
+      {/* Editor body with optional split view */}
       <div style={{
         flex: 1,
-        overflow: 'auto',
-        padding: '24px',
+        display: 'flex',
+        overflow: 'hidden',
       }}>
+        {/* Main Editor Area */}
+        <div style={{
+          flex: showStructureView ? '1 1 60%' : '1 1 100%',
+          overflow: 'auto',
+          padding: '24px',
+          transition: 'flex 0.3s ease',
+        }}>
         {activeDoc ? (
           isLocked ? (
             // Locked document UI
@@ -1477,6 +1527,34 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
             </div>
           </div>
         )}
+        </div>
+
+        {/* Structure View Panel */}
+        {showStructureView && activeDoc && !isLocked && (
+          <div style={{
+            flex: structureViewExpanded ? '1 1 50%' : '1 1 40%',
+            minWidth: '300px',
+            maxWidth: structureViewExpanded ? '60%' : '500px',
+            borderLeft: `1px solid ${colors.border}`,
+            transition: 'all 0.3s ease',
+          }}>
+            <DocumentStructurePanel
+              content={currentMarkdownContent}
+              documentTitle={activeDoc.title}
+              onClose={() => setShowStructureView(false)}
+              isExpanded={structureViewExpanded}
+              onToggleExpand={() => setStructureViewExpanded(!structureViewExpanded)}
+              themeColors={{
+                background: colors.bg,
+                surface: colors.sidebar,
+                text: colors.text,
+                textSecondary: colors.textSecondary,
+                border: colors.border,
+                accent: colors.accent,
+              }}
+            />
+          </div>
+        )}
       </div>
 
       {/* Publish Modal */}
@@ -1613,6 +1691,7 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
                 { keys: '⌘/Ctrl + Shift + T', action: 'From template' },
                 { keys: '⌘/Ctrl + E', action: 'Export menu' },
                 { keys: '⌘/Ctrl + P', action: 'Publish' },
+                { keys: '⌘/Ctrl + G', action: 'Structure view' },
                 { keys: '⌘/Ctrl + /', action: 'Show shortcuts' },
                 { keys: 'Escape', action: 'Close modal' },
               ].map(({ keys, action }) => (
@@ -1720,6 +1799,7 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
                 { icon: Save, label: 'Save Document', shortcut: '⌘S', action: () => { if (activeDoc) { setSaveStatus('saving'); const md = htmlToMarkdown(htmlContent); updateDocument(activeDoc.id, { content: md }); setTimeout(() => setSaveStatus('saved'), 500); } setShowCommandPalette(false); } },
                 { icon: Download, label: 'Export Document', shortcut: '⌘E', action: () => { setShowExportMenu(true); setShowCommandPalette(false); } },
                 { icon: Globe, label: 'Publish Document', shortcut: '⌘P', action: () => { if (activeDoc) setShowPublishModal(true); setShowCommandPalette(false); } },
+                { icon: GitBranch, label: 'Structure View', shortcut: '⌘G', action: () => { setShowStructureView(!showStructureView); setShowCommandPalette(false); } },
                 { icon: Sparkles, label: 'AI Tools', action: () => { setShowAIToolsMenu(true); setShowCommandPalette(false); } },
                 { icon: Keyboard, label: 'Keyboard Shortcuts', shortcut: '⌘/', action: () => { setShowKeyboardHelp(true); setShowCommandPalette(false); } },
                 { icon: Settings, label: 'Settings', action: () => { window.location.href = '/settings'; } },
