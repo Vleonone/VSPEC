@@ -44,6 +44,7 @@ const DocumentsPage = lazy(() => import('./pages/DocumentsPage'));
 const NewWorkspace = lazy(() => import('./pages/NewWorkspace'));
 
 // Lazy load admin pages
+const AdminLogin = lazy(() => import('./pages/admin/AdminLogin'));
 const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'));
 const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
 const AdminUsers = lazy(() => import('./pages/admin/AdminUsers'));
@@ -146,6 +147,9 @@ export default function App() {
 
                 {/* Published Documents */}
                 <Route path="/d/:slug" element={<PublishedDoc />} />
+
+                {/* Admin Login */}
+                <Route path="/admin-login" element={<AdminLogin />} />
 
                 {/* Admin Routes */}
                 <Route path="/admin" element={<AdminRoute><AdminLayout /></AdminRoute>}>

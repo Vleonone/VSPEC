@@ -2,8 +2,9 @@
  * AdminHeader - Top header bar for admin pages
  */
 
-import { Bell, Search, User } from 'lucide-react';
-import { useAdminAuth } from '../../hooks/useAdminAuth';
+import { Bell, Search, LogOut, Shield } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { logoutAdmin } from '../../pages/admin/AdminLogin';
 
 interface AdminHeaderProps {
   title: string;
@@ -11,7 +12,12 @@ interface AdminHeaderProps {
 }
 
 export function AdminHeader({ title, subtitle }: AdminHeaderProps) {
-  const { user } = useAdminAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logoutAdmin();
+    navigate('/admin-login');
+  };
 
   return (
     <header className="bg-white border-b border-gray-200 px-8 py-4">
@@ -45,27 +51,23 @@ export function AdminHeader({ title, subtitle }: AdminHeaderProps) {
             <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full" />
           </button>
 
-          {/* User */}
+          {/* Admin Info & Logout */}
           <div className="flex items-center gap-3 pl-4 border-l border-gray-200">
             <div className="text-right">
-              <p className="text-sm font-medium text-gray-900">
-                {user?.name || 'Admin'}
-              </p>
-              <p className="text-xs text-gray-500">
-                {user?.email || 'admin@vspec.app'}
-              </p>
+              <p className="text-sm font-medium text-gray-900">Administrator</p>
+              <p className="text-xs text-gray-500">VSPEC Admin</p>
             </div>
             <div className="w-10 h-10 bg-[#7C85ED] rounded-full flex items-center justify-center">
-              {user?.avatar ? (
-                <img
-                  src={user.avatar}
-                  alt={user.name}
-                  className="w-10 h-10 rounded-full object-cover"
-                />
-              ) : (
-                <User className="w-5 h-5 text-white" />
-              )}
+              <Shield className="w-5 h-5 text-white" />
             </div>
+            <button
+              onClick={handleLogout}
+              className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+              aria-label="Logout"
+              title="Logout"
+            >
+              <LogOut className="w-5 h-5" />
+            </button>
           </div>
         </div>
       </div>
