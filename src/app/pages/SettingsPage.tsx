@@ -32,6 +32,7 @@ import VspecLogo from '../components/VspecLogo';
 import { DefaultAvatar, getDisplayName, type UserForAvatar } from '../components/DefaultAvatar';
 import { useSubscription } from '../hooks/useSubscription';
 import { supabase } from '../../lib/supabase';
+import { getOrCreateUserId } from '../../lib/user-id';
 
 interface UserProfile {
   username: string;
@@ -39,6 +40,7 @@ interface UserProfile {
   avatar: string | null;
   createdAt: string;
   vid?: string;  // VDID number
+  userId?: string;  // User ID for admin tracking
 }
 
 type SettingsTab = 'profile' | 'security' | 'notifications' | 'billing';
@@ -242,6 +244,9 @@ export default function SettingsPage() {
     const vdidUser = localStorage.getItem('vdid_user');
     const authMethod = localStorage.getItem('auth_method');
 
+    // Get or create user ID
+    const userId = getOrCreateUserId();
+
     if (vdidUser) {
       try {
         const userData = JSON.parse(vdidUser);
@@ -250,10 +255,12 @@ export default function SettingsPage() {
           email: userData.email || '',
           avatar: userData.avatar || null,
           createdAt: userData.createdAt || new Date().toISOString(),
-          vid: userData.vid  // VDID number
+          vid: userData.vid,  // VDID number
+          userId: userId  // User ID for admin tracking
         });
       } catch {
         // Use default profile
+        setProfile(prev => ({ ...prev, userId }));
       }
     } else if (authMethod === 'email') {
       // Demo registered user
@@ -261,8 +268,12 @@ export default function SettingsPage() {
         username: 'Demo User',
         email: 'demo@example.com',
         avatar: null,
-        createdAt: new Date().toISOString()
+        createdAt: new Date().toISOString(),
+        userId: userId
       });
+    } else {
+      // No auth, still set userId
+      setProfile(prev => ({ ...prev, userId }));
     }
 
     // Load notification settings
@@ -444,6 +455,32 @@ export default function SettingsPage() {
                 </p>
               )}
             </div>
+
+            {/* User ID Field (Read-only) */}
+            {profile.userId && (
+              <div>
+                <label style={{ display: 'block', fontSize: '14px', fontWeight: '500', color: '#374151', marginBottom: '8px' }}>
+                  User ID
+                </label>
+                <div
+                  style={{
+                    width: '100%',
+                    padding: '12px 16px',
+                    borderRadius: '8px',
+                    border: '1px solid #E5E7EB',
+                    fontSize: '14px',
+                    background: '#F9FAFB',
+                    color: '#6B7280',
+                    fontFamily: 'monospace'
+                  }}
+                >
+                  {profile.userId}
+                </div>
+                <p style={{ marginTop: '6px', fontSize: '12px', color: '#9CA3AF' }}>
+                  This is your unique identifier used for support and account management
+                </p>
+              </div>
+            )}
           </div>
         );
 

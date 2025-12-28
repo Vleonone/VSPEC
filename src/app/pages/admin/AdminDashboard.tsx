@@ -17,31 +17,27 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-// Mock data for demo
+// Stats - populated from real data (TODO: integrate with backend)
 const stats = {
-  totalUsers: 2847,
-  activeSubscriptions: 523,
-  totalDocuments: 12453,
-  monthlyRevenue: 15420,
-  userGrowth: 12.5,
-  subscriptionGrowth: 8.3,
-  documentGrowth: 24.7,
-  revenueGrowth: 18.2,
+  totalUsers: 0,
+  activeSubscriptions: 0,
+  totalDocuments: 0,
+  monthlyRevenue: 0,
+  userGrowth: 0,
+  subscriptionGrowth: 0,
+  documentGrowth: 0,
+  revenueGrowth: 0,
 };
 
-const recentActivity = [
-  { id: 1, type: 'user', message: 'New user registered: john@example.com', time: '5 min ago', status: 'success' },
-  { id: 2, type: 'subscription', message: 'Pro subscription activated: sarah@startup.io', time: '12 min ago', status: 'success' },
-  { id: 3, type: 'error', message: 'Payment failed for user: mike@company.com', time: '23 min ago', status: 'error' },
-  { id: 4, type: 'document', message: 'Document published: "API Documentation v2"', time: '1 hour ago', status: 'info' },
-  { id: 5, type: 'subscription', message: 'Team plan upgraded from Pro', time: '2 hours ago', status: 'success' },
-];
+// Activity log - populated from real data (TODO: integrate with backend)
+const recentActivity: { id: number; type: string; message: string; time: string; status: string }[] = [];
 
+// System health status
 const systemHealth = [
-  { name: 'API Server', status: 'healthy', uptime: '99.98%' },
-  { name: 'Database', status: 'healthy', uptime: '99.95%' },
-  { name: 'CDN', status: 'healthy', uptime: '100%' },
-  { name: 'Auth Service', status: 'warning', uptime: '99.2%' },
+  { name: 'API Server', status: 'healthy', uptime: '-' },
+  { name: 'Database', status: 'healthy', uptime: '-' },
+  { name: 'CDN', status: 'healthy', uptime: '-' },
+  { name: 'Auth Service', status: 'healthy', uptime: '-' },
 ];
 
 export function AdminDashboard() {

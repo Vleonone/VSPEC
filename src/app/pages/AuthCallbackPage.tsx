@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Loader2, CheckCircle, XCircle } from 'lucide-react';
 import VspecLogo from '../components/VspecLogo';
 import { supabase } from '../../lib/supabase';
+import { getOrCreateUserId } from '../../lib/user-id';
 
 export default function AuthCallbackPage() {
   const navigate = useNavigate();
@@ -29,6 +30,9 @@ export default function AuthCallbackPage() {
           if (provider) {
             localStorage.setItem('auth_method', provider);
           }
+
+          // Generate user ID for admin tracking
+          getOrCreateUserId();
 
           setStatus('success');
 
