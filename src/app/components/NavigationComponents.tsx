@@ -74,6 +74,8 @@ export function MobileMenu({ isOpen, onClose, items, logo, actions, onNavigate }
               background: 'rgba(0, 0, 0, 0.5)',
               backdropFilter: 'blur(4px)',
               zIndex: 9998,
+              // Ensure it covers the notch area too
+              paddingTop: 'env(safe-area-inset-top, 0px)',
             }}
           />
 
@@ -101,6 +103,7 @@ export function MobileMenu({ isOpen, onClose, items, logo, actions, onNavigate }
               flexDirection: 'column',
               overflowY: 'auto',
               WebkitOverflowScrolling: 'touch', // iOS smooth scrolling
+              paddingTop: 'env(safe-area-inset-top, 0px)',
             }}
           >
             {/* Header */}

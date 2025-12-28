@@ -199,7 +199,43 @@ textarea {
   line-height: 1.5;
 }
 
-/* ========== 安全区域适配 (iPhone X+) ========== */
+/* ========== 安全区域适配 (iPhone X+ / PWA) ========== */
+
+/* Global CSS variables for safe areas - accessible by JS */
+:root {
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+
+  /* Z-index hierarchy system */
+  --z-base: 0;
+  --z-content: 10;
+  --z-elevated: 20;
+  --z-dropdown: 50;
+  --z-sticky: 100;
+  --z-fixed: 200;
+  --z-modal-backdrop: 500;
+  --z-modal: 510;
+  --z-popover: 600;
+  --z-tooltip: 700;
+  --z-notification: 800;
+  --z-overlay: 9000;
+  --z-tour: 9500;
+  --z-mobile-menu: 9900;
+  --z-max: 99999;
+
+  /* Responsive container widths */
+  --container-sm: min(100%, 640px);
+  --container-md: min(100%, 768px);
+  --container-lg: min(100%, 1024px);
+  --container-xl: min(100%, 1280px);
+
+  /* Mobile-safe tooltip/panel widths */
+  --tooltip-width: min(360px, calc(100vw - 32px));
+  --panel-width: min(400px, calc(100vw - 16px));
+}
+
 @supports (padding: max(0px)) {
   body {
     padding-left: max(0px, env(safe-area-inset-left));
@@ -218,6 +254,52 @@ textarea {
   .fixed.bottom-0,
   [class*="fixed"][class*="bottom-0"] {
     padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+  }
+}
+
+/* ========== Z-Index Layer Classes ========== */
+.z-base { z-index: var(--z-base); }
+.z-content { z-index: var(--z-content); }
+.z-elevated { z-index: var(--z-elevated); }
+.z-dropdown { z-index: var(--z-dropdown); }
+.z-sticky { z-index: var(--z-sticky); }
+.z-fixed { z-index: var(--z-fixed); }
+.z-modal-backdrop { z-index: var(--z-modal-backdrop); }
+.z-modal { z-index: var(--z-modal); }
+.z-popover { z-index: var(--z-popover); }
+.z-tooltip { z-index: var(--z-tooltip); }
+.z-notification { z-index: var(--z-notification); }
+.z-overlay { z-index: var(--z-overlay); }
+.z-tour { z-index: var(--z-tour); }
+.z-mobile-menu { z-index: var(--z-mobile-menu); }
+.z-max { z-index: var(--z-max); }
+
+/* ========== Responsive Width Utilities ========== */
+.w-responsive-tooltip {
+  width: var(--tooltip-width);
+  max-width: 100%;
+}
+
+.w-responsive-panel {
+  width: var(--panel-width);
+  max-width: 100%;
+}
+
+/* ========== Mobile Demo/Animation Container ========== */
+@media (max-width: 768px) {
+  .demo-container {
+    /* Scale down and contain */
+    transform: scale(0.75);
+    transform-origin: center top;
+    overflow: hidden;
+  }
+
+  .demo-workspace-preview {
+    /* Ensure full visibility with scaling */
+    width: 133% !important;
+    height: 133% !important;
+    transform: scale(0.75);
+    transform-origin: top left;
   }
 }
 

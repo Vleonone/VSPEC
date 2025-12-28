@@ -170,7 +170,7 @@ const TOUR_STEPS: TourStep[] = [
 
 export default function WorkspaceTour({ isOpen, onClose, onComplete }: WorkspaceTourProps) {
   const [currentStep, setCurrentStep] = useState(0);
-  const [tooltipPosition, setTooltipPosition] = useState({ top: 0, left: 0 });
+  const [tooltipPosition, setTooltipPosition] = useState({ top: 0, left: 0, width: 360 });
   const [highlightRect, setHighlightRect] = useState<DOMRect | null>(null);
   const tooltipRef = useRef<HTMLDivElement>(null);
 
@@ -195,14 +195,22 @@ export default function WorkspaceTour({ isOpen, onClose, onComplete }: Workspace
     const rect = targetEl.getBoundingClientRect();
     setHighlightRect(rect);
 
-    const tooltipWidth = 360;
+    // Responsive tooltip dimensions
+    const viewportWidth = window.innerWidth;
+    const viewportHeight = window.innerHeight;
+    const isMobile = viewportWidth < 768;
+    const tooltipWidth = isMobile ? Math.min(320, viewportWidth - 32) : 360;
     const tooltipHeight = 200;
     const padding = 16;
+    const safeMargin = 16;
 
     let top = 0;
     let left = 0;
 
-    switch (step.position) {
+    // On mobile, prefer bottom/center positions
+    const effectivePosition = isMobile ? 'bottom' : step.position;
+
+    switch (effectivePosition) {
       case 'top':
         top = rect.top - tooltipHeight - padding;
         left = rect.left + rect.width / 2 - tooltipWidth / 2;
@@ -221,13 +229,19 @@ export default function WorkspaceTour({ isOpen, onClose, onComplete }: Workspace
         break;
     }
 
-    // Keep tooltip within viewport
-    const maxLeft = window.innerWidth - tooltipWidth - 20;
-    const maxTop = window.innerHeight - tooltipHeight - 20;
-    left = Math.max(20, Math.min(left, maxLeft));
-    top = Math.max(20, Math.min(top, maxTop));
+    // Keep tooltip within viewport with safe margins
+    left = Math.max(safeMargin, Math.min(left, viewportWidth - tooltipWidth - safeMargin));
 
-    setTooltipPosition({ top, left });
+    // Adjust vertical position if out of bounds
+    if (top < safeMargin) {
+      top = rect.bottom + padding;
+    }
+    if (top + tooltipHeight > viewportHeight - safeMargin) {
+      top = rect.top - tooltipHeight - padding;
+    }
+    top = Math.max(safeMargin, Math.min(top, viewportHeight - tooltipHeight - safeMargin));
+
+    setTooltipPosition({ top, left, width: tooltipWidth });
   }, [step]);
 
   useEffect(() => {
@@ -308,7 +322,8 @@ export default function WorkspaceTour({ isOpen, onClose, onComplete }: Workspace
             top: isCenterPosition ? '50%' : tooltipPosition.top,
             left: isCenterPosition ? '50%' : tooltipPosition.left,
             transform: isCenterPosition ? 'translate(-50%, -50%)' : 'none',
-            width: '360px',
+            width: isCenterPosition ? Math.min(360, window.innerWidth - 32) : tooltipPosition.width,
+            maxWidth: 'calc(100vw - 32px)',
             background: '#1F2937',
             borderRadius: '12px',
             boxShadow: '0 20px 60px rgba(0, 0, 0, 0.4)',

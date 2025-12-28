@@ -129,18 +129,20 @@ export default function LandingPageNew() {
       <GlobalMotionBackground />
       
       {/* DID Promo Banner */}
-      <div style={{ position: 'relative', zIndex: 1001 }}>
+      <div style={{ position: 'relative', zIndex: 100 }}>
         <VDIDPromoBanner />
       </div>
-      
-      {/* Navigation */}
-      <nav className="sticky top-0 w-full z-50" style={{
+
+      {/* Navigation - Must be above promo banner and all content */}
+      <nav className="sticky top-0 w-full" style={{
+        zIndex: 1000,
         background: isAtTop ? 'rgba(250, 250, 250, 0.5)' : 'rgba(250, 250, 250, 0.85)',
         backdropFilter: 'blur(20px) saturate(180%)',
         WebkitBackdropFilter: 'blur(20px) saturate(180%)',
         borderBottom: isAtTop ? '1px solid rgba(0, 0, 0, 0.03)' : '1px solid rgba(0, 0, 0, 0.08)',
         transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
         boxShadow: isAtTop ? 'none' : '0 2px 8px rgba(0, 0, 0, 0.04)',
+        paddingTop: 'env(safe-area-inset-top, 0px)',
       }}>
         <div className="max-w-7xl mx-auto flex items-center justify-between" style={{
           paddingLeft: isMobile ? '16px' : '24px',

@@ -152,6 +152,7 @@ export default function OnboardingTour({ onComplete, steps }: OnboardingTourProp
               left: tooltipPosition.x,
               top: tooltipPosition.y,
               pointerEvents: 'auto',
+              width: tooltipPosition.width,
             }}
           >
             <div
@@ -160,8 +161,8 @@ export default function OnboardingTour({ onComplete, steps }: OnboardingTourProp
                 borderRadius: '16px',
                 boxShadow: '0 20px 60px rgba(0, 0, 0, 0.3)',
                 border: '1px solid rgba(124, 133, 237, 0.2)',
-                padding: '24px',
-                maxWidth: '360px',
+                padding: window.innerWidth < 768 ? '16px' : '24px',
+                width: '100%',
                 position: 'relative',
               }}
             >
@@ -339,44 +340,84 @@ export default function OnboardingTour({ onComplete, steps }: OnboardingTourProp
   );
 }
 
-// Helper function to calculate tooltip position
+// Get safe area insets for PWA/mobile
+function getSafeAreaInsets() {
+  const style = getComputedStyle(document.documentElement);
+  return {
+    top: parseInt(style.getPropertyValue('--sat') || '0') || 0,
+    bottom: parseInt(style.getPropertyValue('--sab') || '0') || 0,
+    left: parseInt(style.getPropertyValue('--sal') || '0') || 0,
+    right: parseInt(style.getPropertyValue('--sar') || '0') || 0,
+  };
+}
+
+// Check if running as PWA
+function isPWA() {
+  return window.matchMedia('(display-mode: standalone)').matches ||
+         (window.navigator as any).standalone === true;
+}
+
+// Helper function to calculate tooltip position with mobile/PWA support
 function getTooltipPosition(
   targetRect: DOMRect | null,
   position: 'top' | 'bottom' | 'left' | 'right'
-): { x: number; y: number } | null {
+): { x: number; y: number; width: number } | null {
   if (!targetRect) return null;
 
-  const offset = 20;
-  const tooltipWidth = 360;
+  const offset = 16;
+  const viewportWidth = window.innerWidth;
+  const viewportHeight = window.innerHeight;
+  const isMobile = viewportWidth < 768;
+
+  // Responsive tooltip width
+  const tooltipWidth = isMobile ? Math.min(320, viewportWidth - 32) : 360;
   const tooltipHeight = 200;
 
-  switch (position) {
+  // Safe area padding
+  const safeInsets = getSafeAreaInsets();
+  const safeTop = Math.max(16, safeInsets.top + 8);
+  const safeBottom = Math.max(16, safeInsets.bottom + 8);
+  const safeLeft = Math.max(16, safeInsets.left + 8);
+  const safeRight = Math.max(16, safeInsets.right + 8);
+
+  let x = 0;
+  let y = 0;
+
+  // On mobile, always position below or center for better visibility
+  const effectivePosition = isMobile ? 'bottom' : position;
+
+  switch (effectivePosition) {
     case 'top':
-      return {
-        x: targetRect.left + targetRect.width / 2 - tooltipWidth / 2,
-        y: targetRect.top - tooltipHeight - offset,
-      };
+      x = targetRect.left + targetRect.width / 2 - tooltipWidth / 2;
+      y = targetRect.top - tooltipHeight - offset;
+      break;
     case 'bottom':
-      return {
-        x: targetRect.left + targetRect.width / 2 - tooltipWidth / 2,
-        y: targetRect.bottom + offset,
-      };
+      x = targetRect.left + targetRect.width / 2 - tooltipWidth / 2;
+      y = targetRect.bottom + offset;
+      break;
     case 'left':
-      return {
-        x: targetRect.left - tooltipWidth - offset,
-        y: targetRect.top + targetRect.height / 2 - tooltipHeight / 2,
-      };
+      x = targetRect.left - tooltipWidth - offset;
+      y = targetRect.top + targetRect.height / 2 - tooltipHeight / 2;
+      break;
     case 'right':
-      return {
-        x: targetRect.right + offset,
-        y: targetRect.top + targetRect.height / 2 - tooltipHeight / 2,
-      };
+      x = targetRect.right + offset;
+      y = targetRect.top + targetRect.height / 2 - tooltipHeight / 2;
+      break;
     default:
-      return {
-        x: targetRect.left + targetRect.width / 2 - tooltipWidth / 2,
-        y: targetRect.bottom + offset,
-      };
+      x = targetRect.left + targetRect.width / 2 - tooltipWidth / 2;
+      y = targetRect.bottom + offset;
   }
+
+  // Clamp to viewport with safe areas
+  x = Math.max(safeLeft, Math.min(x, viewportWidth - tooltipWidth - safeRight));
+  y = Math.max(safeTop, Math.min(y, viewportHeight - tooltipHeight - safeBottom));
+
+  // If tooltip would be off-screen vertically, center it
+  if (y < safeTop || y + tooltipHeight > viewportHeight - safeBottom) {
+    y = Math.max(safeTop, (viewportHeight - tooltipHeight) / 2);
+  }
+
+  return { x, y, width: tooltipWidth };
 }
 
 // Helper function to render arrow pointing to target
