@@ -73,7 +73,7 @@ export function MobileMenu({ isOpen, onClose, items, logo, actions, onNavigate }
               bottom: 0,
               background: 'rgba(0, 0, 0, 0.5)',
               backdropFilter: 'blur(4px)',
-              zIndex: 9998,
+              zIndex: 99998,
               // Ensure it covers the notch area too
               paddingTop: 'env(safe-area-inset-top, 0px)',
             }}
@@ -98,7 +98,7 @@ export function MobileMenu({ isOpen, onClose, items, logo, actions, onNavigate }
               maxWidth: '400px',
               background: 'var(--color-bg-base)',
               boxShadow: '-4px 0 20px rgba(0, 0, 0, 0.1)',
-              zIndex: 9999,
+              zIndex: 99999,
               display: 'flex',
               flexDirection: 'column',
               overflowY: 'auto',
