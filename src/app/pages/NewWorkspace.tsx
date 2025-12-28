@@ -1396,55 +1396,69 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
                 placeholder="Untitled Document"
               />
 
-              {/* WYSIWYG Rich Text Editor */}
-              <RichTextEditor
-                content={htmlContent}
-                onChange={setHtmlContent}
-                colors={colors}
-                isPro={isPro}
-                onImageUpload={async (file) => {
-                  // Validate file type and size
-                  const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
-                  if (!allowedTypes.includes(file.type)) {
-                    console.error('Unsupported image format');
-                    return URL.createObjectURL(file); // Fallback
-                  }
-                  if (file.size > 5 * 1024 * 1024) {
-                    console.error('Image size exceeds 5MB limit');
-                    return URL.createObjectURL(file); // Fallback
-                  }
-
-                  try {
-                    // Generate unique filename
-                    const ext = file.name.split('.').pop() || 'png';
-                    const fileName = `${crypto.randomUUID()}.${ext}`;
-                    const filePath = `documents/${activeDoc?.id || 'uploads'}/${fileName}`;
-
-                    // Upload to Supabase Storage
-                    const { data, error } = await supabase.storage
-                      .from('images')
-                      .upload(filePath, file, {
-                        cacheControl: '3600',
-                        contentType: file.type
-                      });
-
-                    if (error) {
-                      console.warn('Cloud upload failed, using local URL:', error.message);
-                      return URL.createObjectURL(file);
+              {/* Editor / Preview Toggle */}
+              {editorMode === 'preview' ? (
+                // Preview Mode - Rendered HTML
+                <div
+                  className="prose prose-lg max-w-none"
+                  style={{
+                    color: colors.text,
+                    lineHeight: 1.8,
+                    fontSize: '16px',
+                  }}
+                  dangerouslySetInnerHTML={{ __html: htmlContent }}
+                />
+              ) : (
+                // Edit Mode - WYSIWYG Rich Text Editor
+                <RichTextEditor
+                  content={htmlContent}
+                  onChange={setHtmlContent}
+                  colors={colors}
+                  isPro={isPro}
+                  onImageUpload={async (file) => {
+                    // Validate file type and size
+                    const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+                    if (!allowedTypes.includes(file.type)) {
+                      console.error('Unsupported image format');
+                      return URL.createObjectURL(file); // Fallback
+                    }
+                    if (file.size > 5 * 1024 * 1024) {
+                      console.error('Image size exceeds 5MB limit');
+                      return URL.createObjectURL(file); // Fallback
                     }
 
-                    // Get public URL
-                    const { data: { publicUrl } } = supabase.storage
-                      .from('images')
-                      .getPublicUrl(filePath);
+                    try {
+                      // Generate unique filename
+                      const ext = file.name.split('.').pop() || 'png';
+                      const fileName = `${crypto.randomUUID()}.${ext}`;
+                      const filePath = `documents/${activeDoc?.id || 'uploads'}/${fileName}`;
 
-                    return publicUrl;
-                  } catch (error) {
-                    console.error('Image upload error:', error);
-                    return URL.createObjectURL(file); // Fallback to local
-                  }
-                }}
-              />
+                      // Upload to Supabase Storage
+                      const { data, error } = await supabase.storage
+                        .from('images')
+                        .upload(filePath, file, {
+                          cacheControl: '3600',
+                          contentType: file.type
+                        });
+
+                      if (error) {
+                        console.warn('Cloud upload failed, using local URL:', error.message);
+                        return URL.createObjectURL(file);
+                      }
+
+                      // Get public URL
+                      const { data: { publicUrl } } = supabase.storage
+                        .from('images')
+                        .getPublicUrl(filePath);
+
+                      return publicUrl;
+                    } catch (error) {
+                      console.error('Image upload error:', error);
+                      return URL.createObjectURL(file); // Fallback to local
+                    }
+                  }}
+                />
+              )}
             </div>
           )
         ) : (
