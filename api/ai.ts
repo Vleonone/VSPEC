@@ -190,8 +190,27 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     if (!response.ok) {
       const error = await response.json();
+      const errorMessage = error.error?.message || 'Claude API error';
+
+      // Handle specific Anthropic error types with user-friendly messages
+      if (errorMessage.includes('credit balance') || errorMessage.includes('billing')) {
+        return res.status(503).json({
+          error: 'AI service temporarily unavailable',
+          message: 'The AI service is experiencing high demand. Please try again later.',
+          retryable: true
+        });
+      }
+
+      if (response.status === 429) {
+        return res.status(429).json({
+          error: 'Rate limit exceeded',
+          message: 'Too many requests. Please wait a moment and try again.',
+          retryable: true
+        });
+      }
+
       return res.status(response.status).json({
-        error: error.error?.message || 'Claude API error'
+        error: errorMessage
       });
     }
 

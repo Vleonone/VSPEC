@@ -16,6 +16,10 @@ import { generateDefaultDocuments, DEFAULT_DOCS_INITIALIZED_KEY } from '../data/
 
 // Document state interface
 interface DocumentState {
+  // Hydration state
+  _hasHydrated: boolean;
+  setHasHydrated: (state: boolean) => void;
+
   // Data
   documents: Document[];
   folders: Folder[];
@@ -99,6 +103,12 @@ const generateId = () => `doc_${Date.now()}_${Math.random().toString(36).substr(
 export const useDocumentStore = create<DocumentState>()(
   persist(
     immer((set, get) => ({
+      // Hydration state - prevents initialization before data is loaded
+      _hasHydrated: false,
+      setHasHydrated: (state: boolean) => {
+        set({ _hasHydrated: state });
+      },
+
       // Initial state
       documents: [],
       folders: [],
@@ -570,12 +580,21 @@ export const useDocumentStore = create<DocumentState>()(
 
       // Initialize default documents for new users
       initializeDefaultDocuments: () => {
+        // CRITICAL: Wait for hydration to complete before checking documents
+        // This prevents re-adding default documents after user deletes them
+        const state = get();
+        if (!state._hasHydrated) {
+          // Hydration not complete, schedule retry
+          setTimeout(() => get().initializeDefaultDocuments(), 100);
+          return;
+        }
+
         // Check if already initialized
         const isInitialized = localStorage.getItem(DEFAULT_DOCS_INITIALIZED_KEY);
         if (isInitialized) return;
 
-        // Check if user already has documents (returning user or migration)
-        const state = get();
+        // Check if user already has documents (including soft-deleted ones)
+        // This prevents re-adding defaults after user deletes them
         if (state.documents.length > 0) {
           // Mark as initialized to avoid future checks
           localStorage.setItem(DEFAULT_DOCS_INITIALIZED_KEY, 'true');
@@ -619,6 +638,10 @@ export const useDocumentStore = create<DocumentState>()(
         sortBy: state.sortBy,
         sortOrder: state.sortOrder,
       }),
+      onRehydrateStorage: () => (state) => {
+        // Mark hydration as complete so initializeDefaultDocuments knows it's safe to check
+        state?.setHasHydrated(true);
+      },
     }
   )
 );

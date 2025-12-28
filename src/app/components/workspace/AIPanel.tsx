@@ -206,9 +206,15 @@ export function AIPanel({ colors }: AIPanelProps) {
       if (errorMessage.toLowerCase().includes('demo limit') || errorMessage.includes('403')) {
         issue = 'AI usage limit reached';
         suggestion = 'Demo users have 3 free analyses per day. Please log in for higher limits, or wait 24 hours.';
-      } else if (errorMessage.toLowerCase().includes('api key') || errorMessage.includes('500')) {
+      } else if (errorMessage.toLowerCase().includes('temporarily unavailable') || errorMessage.includes('503') || errorMessage.toLowerCase().includes('high demand')) {
         issue = 'AI service temporarily unavailable';
-        suggestion = 'Please try again in a few moments.';
+        suggestion = 'The AI service is experiencing high demand. Please try again in a few moments.';
+      } else if (errorMessage.toLowerCase().includes('rate limit') || errorMessage.includes('429')) {
+        issue = 'Too many requests';
+        suggestion = 'Please wait a moment before trying again.';
+      } else if (errorMessage.toLowerCase().includes('api key') || errorMessage.includes('500')) {
+        issue = 'AI service configuration error';
+        suggestion = 'Please try again later or contact support if the issue persists.';
       }
 
       setIssues([{
