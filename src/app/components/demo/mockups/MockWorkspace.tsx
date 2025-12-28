@@ -84,16 +84,16 @@ export default function MockWorkspace({
   return (
     <div
       style={{
-        width: compact ? '140%' : '100%',
-        height: compact ? '140%' : '100%',
+        width: '100%',
+        height: '100%',
         display: 'flex',
         flexDirection: 'column',
         background: '#FAFAFA',
         borderRadius: '8px',
         overflow: 'hidden',
-        // Scale down on mobile to show full workspace
-        transform: compact ? 'scale(0.72)' : 'none',
-        transformOrigin: 'center center',
+        // Mobile: use smaller, simpler layout without complex scaling
+        minWidth: compact ? '280px' : 'auto',
+        minHeight: compact ? '200px' : 'auto',
       }}
     >
       {/* Top Bar */}
@@ -134,21 +134,22 @@ export default function MockWorkspace({
 
       {/* Main Content */}
       <div style={{ flex: 1, display: 'flex', overflow: 'hidden' }}>
-        {/* File Tree Sidebar - Always shown, scaled on mobile */}
-        <motion.div
-          animate={{
-            boxShadow: highlightFileTree
-              ? '0 0 0 2px rgba(124, 133, 237, 0.5)'
-              : 'none',
-          }}
-          style={{
-            width: '140px',
-            background: '#F5F5F5',
-            borderRight: '1px solid #E5E5E5',
-            overflow: 'hidden',
-            borderRadius: highlightFileTree ? '4px' : '0',
-          }}
-        >
+        {/* File Tree Sidebar - Hidden on mobile compact mode for better visibility */}
+        {!compact && (
+          <motion.div
+            animate={{
+              boxShadow: highlightFileTree
+                ? '0 0 0 2px rgba(124, 133, 237, 0.5)'
+                : 'none',
+            }}
+            style={{
+              width: '140px',
+              background: '#F5F5F5',
+              borderRight: '1px solid #E5E5E5',
+              overflow: 'hidden',
+              borderRadius: highlightFileTree ? '4px' : '0',
+            }}
+          >
           {/* Sidebar Header */}
           <div
             style={{
@@ -179,6 +180,7 @@ export default function MockWorkspace({
             ))}
           </div>
         </motion.div>
+        )}
 
         {/* Editor Area */}
         <motion.div
@@ -264,8 +266,8 @@ export default function MockWorkspace({
           </div>
         </motion.div>
 
-        {/* AI Panel - Always shown when enabled, scaled on mobile */}
-        {showAIPanel && (
+        {/* AI Panel - Hidden on mobile compact mode for better visibility */}
+        {showAIPanel && !compact && (
           <motion.div
             initial={{ width: 0, opacity: 0 }}
             animate={{
