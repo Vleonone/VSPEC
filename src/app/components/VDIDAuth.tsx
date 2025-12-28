@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Shield, Check, AlertCircle, Loader2 } from 'lucide-react';
+import { Check, AlertCircle, Loader2 } from 'lucide-react';
+import VDIDLogoIcon from './VDIDLogoIcon';
 
 interface VDIDAuthResult {
   success: boolean;
@@ -148,7 +149,7 @@ function VDIDAuthButton({
           </>
         ) : (
           <>
-            <Shield style={{ width: '18px', height: '18px' }} />
+            <VDIDLogoIcon size={18} color="#FFFFFF" />
             {isSignup ? 'Sign up with VDID' : 'Login with VDID'}
           </>
         )}
@@ -214,7 +215,7 @@ function VDIDBenefitsCard() {
             marginBottom: '8px'
           }}
         >
-          <Shield style={{ width: '20px', height: '20px', color: '#7C85ED' }} />
+          <VDIDLogoIcon size={20} color="#7C85ED" />
           <h3
             style={{
               fontFamily: 'Inter, sans-serif',
@@ -346,7 +347,7 @@ function VDIDStatusBadge({ did, address }: VDIDStatusBadgeProps) {
       >
         {truncateAddress(address)}
       </span>
-      <Shield style={{ width: '14px', height: '14px', color: '#7C85ED' }} />
+      <VDIDLogoIcon size={14} color="#7C85ED" />
     </div>
   );
 }
