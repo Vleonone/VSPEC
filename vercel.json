@@ -39,7 +39,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https: blob:; connect-src 'self' https://*.supabase.co https://api.anthropic.com https://api.nowpayments.io https://api.lemonsqueezy.com https://api.vdid.io https://lottie.host; frame-src https://my.spline.design https://prod.spline.design; frame-ancestors 'none'"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https: blob:; connect-src 'self' https://*.supabase.co https://api.anthropic.com https://api.nowpayments.io https://api.lemonsqueezy.com https://api.vdid.io https://lottie.host https://cdn.jsdelivr.net https://unpkg.com; frame-src https://my.spline.design https://prod.spline.design; frame-ancestors 'none'"
         },
         {
           "key": "Strict-Transport-Security",
