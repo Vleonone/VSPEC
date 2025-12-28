@@ -129,12 +129,13 @@ export default function LandingPageNew() {
       <GlobalMotionBackground />
       
       {/* DID Promo Banner */}
-      <div style={{ position: 'relative', zIndex: 1001 }}>
+      <div style={{ position: 'relative', zIndex: 100 }}>
         <VDIDPromoBanner />
       </div>
-      
-      {/* Navigation */}
-      <nav className="sticky top-0 w-full z-50" style={{
+
+      {/* Navigation - Must be above promo banner and all content */}
+      <nav className="sticky top-0 w-full" style={{
+        zIndex: 1000,
         background: isAtTop ? 'rgba(250, 250, 250, 0.5)' : 'rgba(250, 250, 250, 0.85)',
         backdropFilter: 'blur(20px) saturate(180%)',
         WebkitBackdropFilter: 'blur(20px) saturate(180%)',

@@ -282,9 +282,24 @@ export default function SettingsPage() {
     // Simulate save operation
     await new Promise(resolve => setTimeout(resolve, 800));
 
-    // Save to localStorage
+    // Save to localStorage - both vspec_user_profile and vdid_user for consistency
     localStorage.setItem('vspec_user_profile', JSON.stringify(profile));
     localStorage.setItem('vspec_notifications', JSON.stringify(notifications));
+
+    // Also update vdid_user to ensure changes are reflected across the app
+    const vdidUser = localStorage.getItem('vdid_user');
+    if (vdidUser) {
+      try {
+        const userData = JSON.parse(vdidUser);
+        userData.username = profile.username;
+        userData.name = profile.username; // Also update name field
+        userData.email = profile.email;
+        userData.avatar = profile.avatar;
+        localStorage.setItem('vdid_user', JSON.stringify(userData));
+      } catch {
+        // Ignore parse errors
+      }
+    }
 
     setIsSaving(false);
     setSaveSuccess(true);

@@ -37,6 +37,7 @@ interface TooltipPosition {
   top: number;
   left: number;
   arrowPosition: 'top' | 'bottom' | 'left' | 'right';
+  width?: number;
 }
 
 export function SpotlightTour({
@@ -73,7 +74,7 @@ export function SpotlightTour({
     return () => clearTimeout(timer);
   }, [storageKey, delay, requireAuth]);
 
-  // Find target element and calculate position
+  // Find target element and calculate position with mobile/PWA support
   const updateTargetPosition = useCallback(() => {
     if (!isVisible || currentStep >= steps.length) return;
 
@@ -84,10 +85,19 @@ export function SpotlightTour({
       const rect = element.getBoundingClientRect();
       setTargetRect(rect);
 
-      // Calculate tooltip position - always below the element
+      // Responsive tooltip width
+      const viewportWidth = window.innerWidth;
+      const viewportHeight = window.innerHeight;
+      const isMobile = viewportWidth < 768;
+      const tooltipWidth = isMobile ? Math.min(320, viewportWidth - 32) : 340;
+      const tooltipHeight = 160;
+
+      // Safe margins
+      const safeMargin = 16;
       const padding = 12;
-      const tooltipWidth = 340;
-      const position = step.position || 'bottom';
+
+      // On mobile, prefer bottom position for better visibility
+      const position = isMobile ? 'bottom' : (step.position || 'bottom');
 
       let top = 0;
       let left = 0;
@@ -95,7 +105,7 @@ export function SpotlightTour({
 
       switch (position) {
         case 'top':
-          top = rect.top - padding - 160;
+          top = rect.top - padding - tooltipHeight;
           left = rect.left + rect.width / 2 - tooltipWidth / 2;
           arrowPosition = 'bottom';
           break;
@@ -106,27 +116,33 @@ export function SpotlightTour({
           arrowPosition = 'top';
           break;
         case 'left':
-          top = rect.top + rect.height / 2 - 80;
+          top = rect.top + rect.height / 2 - tooltipHeight / 2;
           left = rect.left - tooltipWidth - padding;
           arrowPosition = 'right';
           break;
         case 'right':
-          top = rect.top + rect.height / 2 - 80;
+          top = rect.top + rect.height / 2 - tooltipHeight / 2;
           left = rect.right + padding;
           arrowPosition = 'left';
           break;
       }
 
-      // Keep tooltip within viewport
-      const viewportWidth = window.innerWidth;
-      const viewportHeight = window.innerHeight;
+      // Keep tooltip within viewport with safe margins
+      left = Math.max(safeMargin, Math.min(left, viewportWidth - tooltipWidth - safeMargin));
 
-      if (left < 16) left = 16;
-      if (left + tooltipWidth > viewportWidth - 16) left = viewportWidth - tooltipWidth - 16;
-      if (top < 16) top = rect.bottom + padding; // If above viewport, show below
-      if (top > viewportHeight - 180) top = rect.top - 160 - padding; // If below viewport, show above
+      // Adjust vertical position if out of bounds
+      if (top < safeMargin) {
+        top = rect.bottom + padding;
+        arrowPosition = 'top';
+      }
+      if (top + tooltipHeight > viewportHeight - safeMargin) {
+        top = rect.top - tooltipHeight - padding;
+        arrowPosition = 'bottom';
+      }
+      // Final clamp
+      top = Math.max(safeMargin, Math.min(top, viewportHeight - tooltipHeight - safeMargin));
 
-      setTooltipPosition({ top, left, arrowPosition });
+      setTooltipPosition({ top, left, arrowPosition, width: tooltipWidth });
     } else {
       setTargetRect(null);
       setTooltipPosition(null);
@@ -268,7 +284,8 @@ export function SpotlightTour({
               top: tooltipPosition.top,
               left: tooltipPosition.left,
               zIndex: 9999,
-              width: 340,
+              width: tooltipPosition.width || 340,
+              maxWidth: 'calc(100vw - 32px)',
               background: '#1F2937',
               borderRadius: '12px',
               boxShadow: '0 20px 40px rgba(0, 0, 0, 0.25)',
