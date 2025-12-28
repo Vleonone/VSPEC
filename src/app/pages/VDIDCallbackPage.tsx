@@ -9,6 +9,7 @@ import {
   storeVDIDUser,
   VDIDUser
 } from '../../lib/vdid';
+import { trackUserLogin } from '../../lib/admin-api';
 
 /**
  * VDID OAuth 2.0 Callback Processing Page
@@ -85,6 +86,9 @@ export default function VDIDCallbackPage() {
 
         // Store VDID user data
         storeVDIDUser(vdidUser);
+
+        // Track login for admin analytics
+        trackUserLogin(vdidUser.sub || vdidUser.vid, { authMethod: 'vdid' });
 
         logger.info('VDID Login Success:', {
           vid: vdidUser.vid,

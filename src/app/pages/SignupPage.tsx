@@ -12,6 +12,7 @@ import SignupBackgroundBlob from '../components/SignupBackgroundBlob';
 import { MultitaskCharacterIllustration } from '../../assets';
 import { supabase } from '../../lib/supabase';
 import { getOrCreateUserId } from '../../lib/user-id';
+import { trackUserLogin } from '../../lib/admin-api';
 
 export default function SignupPage() {
   const navigate = useNavigate();
@@ -150,7 +151,11 @@ export default function SignupPage() {
       if (data.user) {
         localStorage.setItem('auth_method', 'email');
         localStorage.setItem('vspec_subscription', JSON.stringify({ tier: 'personal' }));
-        getOrCreateUserId(); // Generate user ID for admin tracking
+        const userId = getOrCreateUserId(); // Generate user ID for admin tracking
+
+        // Track signup for admin analytics
+        trackUserLogin(userId, { authMethod: 'email' });
+
         navigate('/dashboard');
       }
     } catch (err) {
