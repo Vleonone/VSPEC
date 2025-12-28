@@ -102,7 +102,8 @@ export function NavigationHeader({
       style={{
         background: bgColor,
         borderBottom: `1px solid ${borderColor}`,
-        backdropFilter: 'blur(8px)'
+        backdropFilter: 'blur(8px)',
+        paddingTop: 'env(safe-area-inset-top, 0px)',
       }}
     >
       <div

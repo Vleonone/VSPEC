@@ -526,8 +526,8 @@ export default function InteractiveDemoPanel() {
           <div
             style={{
               flex: 1,
-              minHeight: isMobile ? '280px' : '400px',
-              maxHeight: isMobile ? '360px' : 'none',
+              minHeight: isMobile ? '320px' : '400px',
+              maxHeight: isMobile ? '400px' : 'none',
               background: 'linear-gradient(135deg, #FAFAFA 0%, #F5F5F7 100%)',
               borderRadius: '16px',
               overflow: 'hidden',
