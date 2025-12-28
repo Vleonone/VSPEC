@@ -1123,7 +1123,7 @@ export const useTemplateStore = create<TemplateState>()(
       templates: allOfficialTemplates,
       userTemplates: [],
       installedTemplateIds: new Set<string>(),
-      recentlyUsed: [],
+      recentlyUsed: [] as string[],
 
       getTemplateById: (id: string) => {
         const { templates, userTemplates } = get();
@@ -1207,6 +1207,19 @@ export const useTemplateStore = create<TemplateState>()(
         installedTemplateIds: Array.from(state.installedTemplateIds),
         recentlyUsed: state.recentlyUsed,
       }),
+      merge: (persistedState: unknown, currentState: TemplateState) => {
+        const persisted = persistedState as {
+          userTemplates?: Template[];
+          installedTemplateIds?: string[];
+          recentlyUsed?: string[];
+        } | null;
+        return {
+          ...currentState,
+          userTemplates: persisted?.userTemplates ?? [],
+          installedTemplateIds: new Set(persisted?.installedTemplateIds ?? []),
+          recentlyUsed: persisted?.recentlyUsed ?? [],
+        };
+      },
     }
   )
 );
