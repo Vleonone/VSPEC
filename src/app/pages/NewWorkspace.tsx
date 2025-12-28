@@ -414,10 +414,14 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
     setShowPublishModal(true);
   }, [activeDoc]);
 
+  // Toast state for publish feedback
+  const [publishToast, setPublishToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
+
   // Confirm publish - saves document to database
   const confirmPublish = useCallback(async () => {
     if (!activeDoc) return;
     setPublishStatus('publishing');
+    setPublishToast(null);
 
     try {
       // Get current user
@@ -433,29 +437,65 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
 
       // If user is authenticated, also save to Supabase
       if (user) {
+        // Generate a URL-friendly slug from the title
+        const slug = activeDoc.title
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/(^-|-$)/g, '') || 'untitled';
+
         const { error } = await supabase
           .from('documents')
           .upsert({
             id: activeDoc.id,
             title: activeDoc.title,
+            slug: slug,
             content: markdownContent,
             user_id: user.id,
-            is_published: true,
+            visibility: 'public',
             published_at: new Date().toISOString(),
             updated_at: new Date().toISOString()
           }, { onConflict: 'id' });
 
         if (error) {
-          console.warn('Cloud save failed, document saved locally:', error.message);
+          console.warn('Cloud save failed:', error.message);
+          setPublishToast({
+            message: `Document saved locally. Cloud sync failed: ${error.message}`,
+            type: 'error'
+          });
+          setPublishStatus('idle');
+          setShowPublishModal(false);
+          setTimeout(() => setPublishToast(null), 5000);
+          return;
         }
+
+        // Success - published to cloud
+        setPublishToast({
+          message: '🎉 Document published successfully!',
+          type: 'success'
+        });
+      } else {
+        // No user - only local save
+        setPublishToast({
+          message: 'Document saved locally. Log in to publish to the cloud.',
+          type: 'success'
+        });
       }
 
       setPublishStatus('published');
       setShowPublishModal(false);
-      setTimeout(() => setPublishStatus('idle'), 2000);
+      setTimeout(() => {
+        setPublishStatus('idle');
+        setPublishToast(null);
+      }, 3000);
     } catch (error) {
       console.error('Publish error:', error);
+      setPublishToast({
+        message: `Publish failed: ${error instanceof Error ? error.message : 'Unknown error'}`,
+        type: 'error'
+      });
       setPublishStatus('idle');
+      setShowPublishModal(false);
+      setTimeout(() => setPublishToast(null), 5000);
     }
   }, [activeDoc, htmlContent, updateDocument]);
 
@@ -1570,6 +1610,30 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
           </div>
         )}
       </div>
+
+      {/* Publish Toast Notification */}
+      {publishToast && (
+        <div style={{
+          position: 'fixed',
+          bottom: '24px',
+          right: '24px',
+          padding: '12px 20px',
+          borderRadius: '8px',
+          background: publishToast.type === 'success' ? '#10B981' : '#DC2626',
+          color: '#fff',
+          fontSize: '14px',
+          fontWeight: 500,
+          boxShadow: '0 4px 20px rgba(0, 0, 0, 0.2)',
+          zIndex: 10001,
+          display: 'flex',
+          alignItems: 'center',
+          gap: '8px',
+          animation: 'slideIn 0.3s ease',
+        }}>
+          {publishToast.type === 'success' ? <CheckCircle size={18} /> : <ShieldAlert size={18} />}
+          {publishToast.message}
+        </div>
+      )}
 
       {/* Publish Modal */}
       {showPublishModal && (
