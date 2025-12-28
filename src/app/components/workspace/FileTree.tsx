@@ -896,10 +896,16 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
     const isDropTarget = dropTargetId === folder.id;
     const isDragging = draggedItem?.id === folder.id;
 
-    // Hide empty system folders except AI Generated
-    if (isSystem && docs.length === 0 && folder.id !== 'ai-generated') {
-      return null;
-    }
+    // Always show system folders with helpful hints
+    const getEmptyHint = (folderId: string) => {
+      switch (folderId) {
+        case 'ai-generated': return 'Use AI tools to generate content';
+        case 'favorites': return '⭐ Right-click document → Add to Favorites';
+        case 'recent': return 'Recently edited docs appear here';
+        case 'trash': return 'Deleted docs can be restored';
+        default: return 'Drag files here or create new';
+      }
+    };
 
     // Drop indicator styles for folder
     const dropIndicatorStyle = isDropTarget && dropPosition ? {
@@ -1003,11 +1009,12 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
             {docs.length === 0 && (
               <div style={{
                 padding: '8px 28px',
-                fontSize: '12px',
+                fontSize: '11px',
                 color: colors.textSecondary,
-                fontStyle: 'italic'
+                fontStyle: 'italic',
+                opacity: 0.8
               }}>
-                {folder.id === 'ai-generated' ? 'AI generated content will appear here' : 'No documents'}
+                {getEmptyHint(folder.id)}
               </div>
             )}
           </div>
