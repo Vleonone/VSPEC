@@ -14,6 +14,7 @@ import WorkspaceTour from '../components/workspace/WorkspaceTour';
 import IndustryTemplateSelector from '../components/IndustryTemplateSelector';
 import { RichTextEditor, markdownToHtml, htmlToMarkdown } from '../components/workspace/RichTextEditor';
 import DocumentStructurePanel from '../components/workspace/DocumentStructurePanel';
+import PublishModal, { type PublishOptions } from '../components/PublishModal';
 import { useDocumentStore } from '../stores/documentStore';
 import { useWorkspaceStore } from '../stores/workspaceStore';
 import useSubscription from '../hooks/useSubscription';
@@ -416,9 +417,10 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
 
   // Toast state for publish feedback
   const [publishToast, setPublishToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
+  const [publishedSlug, setPublishedSlug] = useState<string | null>(null);
 
-  // Confirm publish - saves document to database
-  const confirmPublish = useCallback(async () => {
+  // Confirm publish - saves document to database with options
+  const confirmPublish = useCallback(async (options: PublishOptions) => {
     if (!activeDoc) return;
     setPublishStatus('publishing');
     setPublishToast(null);
@@ -437,21 +439,18 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
 
       // If user is authenticated, also save to Supabase
       if (user) {
-        // Generate a URL-friendly slug from the title
-        const slug = activeDoc.title
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, '-')
-          .replace(/(^-|-$)/g, '') || 'untitled';
-
         const { error } = await supabase
           .from('documents')
           .upsert({
             id: activeDoc.id,
             title: activeDoc.title,
-            slug: slug,
+            slug: options.slug,
             content: markdownContent,
+            description: options.description || null,
+            tags: options.tags,
+            theme: options.theme,
             user_id: user.id,
-            visibility: 'public',
+            visibility: options.visibility,
             published_at: new Date().toISOString(),
             updated_at: new Date().toISOString()
           }, { onConflict: 'id' });
@@ -469,6 +468,7 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
         }
 
         // Success - published to cloud
+        setPublishedSlug(options.slug);
         setPublishToast({
           message: '🎉 Document published successfully!',
           type: 'success'
@@ -1602,95 +1602,17 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
         </div>
       )}
 
-      {/* Publish Modal */}
-      {showPublishModal && (
-        <div style={{
-          position: 'fixed',
-          inset: 0,
-          background: 'rgba(0, 0, 0, 0.5)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          zIndex: 10000,
-        }}>
-          <div style={{
-            background: colors.surface,
-            borderRadius: '12px',
-            padding: '24px',
-            width: '400px',
-            boxShadow: '0 20px 60px rgba(0, 0, 0, 0.3)',
-          }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-              <h3 style={{ fontSize: '18px', fontWeight: 600, color: colors.text, margin: 0 }}>
-                Publish Document
-              </h3>
-              <button
-                onClick={() => setShowPublishModal(false)}
-                style={{
-                  background: 'transparent',
-                  border: 'none',
-                  cursor: 'pointer',
-                  color: colors.textSecondary,
-                  padding: '4px',
-                }}
-              >
-                <X size={18} />
-              </button>
-            </div>
-
-            <p style={{ color: colors.textSecondary, fontSize: '14px', marginBottom: '20px' }}>
-              This will publish "{activeDoc?.title}" and make it publicly accessible. You can unpublish at any time.
-            </p>
-
-            <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end' }}>
-              <button
-                onClick={() => setShowPublishModal(false)}
-                style={{
-                  padding: '8px 16px',
-                  background: 'transparent',
-                  border: `1px solid ${colors.border}`,
-                  borderRadius: '6px',
-                  cursor: 'pointer',
-                  color: colors.text,
-                  fontSize: '13px',
-                }}
-              >
-                Cancel
-              </button>
-              <button
-                onClick={confirmPublish}
-                disabled={publishStatus === 'publishing'}
-                style={{
-                  padding: '8px 16px',
-                  background: colors.accent,
-                  border: 'none',
-                  borderRadius: '6px',
-                  cursor: 'pointer',
-                  color: '#fff',
-                  fontSize: '13px',
-                  fontWeight: 500,
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  opacity: publishStatus === 'publishing' ? 0.7 : 1,
-                }}
-              >
-                {publishStatus === 'publishing' ? (
-                  <>
-                    <Loader2 size={14} style={{ animation: 'spin 1s linear infinite' }} />
-                    Publishing...
-                  </>
-                ) : (
-                  <>
-                    <CheckCircle size={14} />
-                    Publish Now
-                  </>
-                )}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Publish Modal - GitBook Style */}
+      <PublishModal
+        isOpen={showPublishModal}
+        onClose={() => setShowPublishModal(false)}
+        onPublish={confirmPublish}
+        documentTitle={activeDoc?.title || 'Untitled'}
+        currentSlug={publishedSlug || undefined}
+        isPublished={publishStatus === 'published'}
+        publishedUrl={publishedSlug ? `${window.location.origin}/d/${publishedSlug}` : undefined}
+        colors={colors}
+      />
 
       {/* Template Selector Modal */}
       {showTemplateSelector && (
