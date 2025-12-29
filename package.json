@@ -14,7 +14,10 @@
     "format:check": "prettier --check \"src/**/*.{ts,tsx,css,md}\"",
     "type-check": "tsc --noEmit",
     "validate": "npm run type-check && npm run lint && npm run format:check && npm run check:text-visibility",
-    "analyze": "vite-bundle-visualizer"
+    "analyze": "vite-bundle-visualizer",
+    "i18n:check": "npx ts-node scripts/i18n-check.ts",
+    "i18n:check:fix": "npx ts-node scripts/i18n-check.ts --fix",
+    "i18n:report": "npx ts-node scripts/i18n-check.ts --report"
   },
   "dependencies": {
     "@emotion/react": "11.14.0",

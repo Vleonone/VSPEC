@@ -37,6 +37,7 @@ export interface TranslationKeys {
   hero: {
     title: string;
     titleHighlight: string;
+    rotatingWords: string[];
     description: string;
     cta: {
       start: string;
@@ -121,6 +122,7 @@ const translations: Record<LocaleCode, TranslationKeys> = {
     hero: {
       title: 'Documentation platform,',
       titleHighlight: 'for every',
+      rotatingWords: ['spec', 'API', 'guide', 'PRD'],
       description: 'VSPEC powers the complete documentation workflow — from AI-driven error checking to narrative integration. Create high-quality specs with automated structure analysis.',
       cta: {
         start: 'Get Started',
@@ -198,6 +200,7 @@ const translations: Record<LocaleCode, TranslationKeys> = {
     hero: {
       title: 'Plataforma de documentación,',
       titleHighlight: 'para cada',
+      rotatingWords: ['spec', 'API', 'guía', 'PRD'],
       description: 'VSPEC impulsa el flujo de trabajo de documentación completo — desde la verificación de errores con IA hasta la integración narrativa.',
       cta: {
         start: 'Comenzar',
@@ -275,6 +278,7 @@ const translations: Record<LocaleCode, TranslationKeys> = {
     hero: {
       title: 'แพลตฟอร์มเอกสาร,',
       titleHighlight: 'สำหรับทุก',
+      rotatingWords: ['สเปค', 'API', 'คู่มือ', 'PRD'],
       description: 'VSPEC ขับเคลื่อนเวิร์กโฟลว์เอกสารที่สมบูรณ์ — ตั้งแต่การตรวจสอบข้อผิดพลาดด้วย AI ไปจนถึงการบูรณาการเนื้อหา',
       cta: {
         start: 'เริ่มต้นใช้งาน',
@@ -352,6 +356,7 @@ const translations: Record<LocaleCode, TranslationKeys> = {
     hero: {
       title: '文档平台，',
       titleHighlight: '适用于每一个',
+      rotatingWords: ['规范', 'API', '指南', 'PRD'],
       description: 'VSPEC 驱动完整的文档工作流程 — 从 AI 错误检测到叙事整合。通过自动结构分析创建高质量规范。',
       cta: {
         start: '开始使用',
@@ -429,6 +434,7 @@ const translations: Record<LocaleCode, TranslationKeys> = {
     hero: {
       title: 'ドキュメントプラットフォーム、',
       titleHighlight: 'すべての',
+      rotatingWords: ['仕様書', 'API', 'ガイド', 'PRD'],
       description: 'VSPECは、AIエラーチェックからナラティブ統合まで、完全なドキュメントワークフローを実現します。',
       cta: {
         start: '始める',
@@ -506,6 +512,7 @@ const translations: Record<LocaleCode, TranslationKeys> = {
     hero: {
       title: '문서 플랫폼,',
       titleHighlight: '모든',
+      rotatingWords: ['스펙', 'API', '가이드', 'PRD'],
       description: 'VSPEC은 AI 오류 검사부터 내러티브 통합까지 완전한 문서 워크플로우를 제공합니다.',
       cta: {
         start: '시작하기',
