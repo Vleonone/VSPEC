@@ -32,8 +32,8 @@ import {
   Expand,
   FolderSync,
   Zap,
-  Lock
 } from 'lucide-react';
+import { ProLockAnimation } from '../animations';
 import { useAIStore } from '../../stores/aiStore';
 import { useResponsive } from '../../hooks/useResponsive';
 import { useSubscription } from '../../hooks/useSubscription';
@@ -676,64 +676,60 @@ export function AIPanel({ colors }: AIPanelProps) {
               Writing Assistant
             </div>
             <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-              <button
-                onClick={() => {
-                  if (!isProUser) {
-                    window.location.href = '/pricing';
-                    return;
-                  }
-                  addMessage({ role: 'user', content: '✍️ Continue writing...' });
-                  // Implement continue writing logic
-                }}
-                disabled={!hasActiveDoc || isProcessing}
-                style={{
-                  ...buttonStyle('secondary', !hasActiveDoc || isProcessing),
-                  opacity: !isProUser ? 0.7 : 1,
-                  position: 'relative',
-                }}
-              >
-                {!isProUser && <Lock size={10} style={{ position: 'absolute', top: 2, right: 2 }} />}
-                <Expand size={13} />
-                Continue
-              </button>
-              <button
-                onClick={() => {
-                  if (!isProUser) {
-                    window.location.href = '/pricing';
-                    return;
-                  }
-                  addMessage({ role: 'user', content: '📝 Expand content...' });
-                }}
-                disabled={!hasActiveDoc || isProcessing}
-                style={{
-                  ...buttonStyle('secondary', !hasActiveDoc || isProcessing),
-                  opacity: !isProUser ? 0.7 : 1,
-                  position: 'relative',
-                }}
-              >
-                {!isProUser && <Lock size={10} style={{ position: 'absolute', top: 2, right: 2 }} />}
-                <PenLine size={13} />
-                Expand
-              </button>
-              <button
-                onClick={() => {
-                  if (!isProUser) {
-                    window.location.href = '/pricing';
-                    return;
-                  }
-                  addMessage({ role: 'user', content: '📋 Generate outline...' });
-                }}
-                disabled={!hasActiveDoc || isProcessing}
-                style={{
-                  ...buttonStyle('secondary', !hasActiveDoc || isProcessing),
-                  opacity: !isProUser ? 0.7 : 1,
-                  position: 'relative',
-                }}
-              >
-                {!isProUser && <Lock size={10} style={{ position: 'absolute', top: 2, right: 2 }} />}
-                <ListTree size={13} />
-                Outline
-              </button>
+              {!isProUser ? (
+                <ProLockAnimation
+                  size={36}
+                  label="Continue Writing"
+                  showUpgradeModal={true}
+                />
+              ) : (
+                <button
+                  onClick={() => {
+                    addMessage({ role: 'user', content: '✍️ Continue writing...' });
+                  }}
+                  disabled={!hasActiveDoc || isProcessing}
+                  style={buttonStyle('secondary', !hasActiveDoc || isProcessing)}
+                >
+                  <Expand size={13} />
+                  Continue
+                </button>
+              )}
+              {!isProUser ? (
+                <ProLockAnimation
+                  size={36}
+                  label="Expand Content"
+                  showUpgradeModal={true}
+                />
+              ) : (
+                <button
+                  onClick={() => {
+                    addMessage({ role: 'user', content: '📝 Expand content...' });
+                  }}
+                  disabled={!hasActiveDoc || isProcessing}
+                  style={buttonStyle('secondary', !hasActiveDoc || isProcessing)}
+                >
+                  <PenLine size={13} />
+                  Expand
+                </button>
+              )}
+              {!isProUser ? (
+                <ProLockAnimation
+                  size={36}
+                  label="Generate Outline"
+                  showUpgradeModal={true}
+                />
+              ) : (
+                <button
+                  onClick={() => {
+                    addMessage({ role: 'user', content: '📋 Generate outline...' });
+                  }}
+                  disabled={!hasActiveDoc || isProcessing}
+                  style={buttonStyle('secondary', !hasActiveDoc || isProcessing)}
+                >
+                  <ListTree size={13} />
+                  Outline
+                </button>
+              )}
             </div>
           </div>
 
@@ -751,44 +747,42 @@ export function AIPanel({ colors }: AIPanelProps) {
               Batch Operations
             </div>
             <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-              <button
-                onClick={() => {
-                  if (!isProUser) {
-                    window.location.href = '/pricing';
-                    return;
-                  }
-                  addMessage({ role: 'user', content: '📚 Batch proofread all documents...' });
-                }}
-                disabled={documents.length < 2 || isProcessing}
-                style={{
-                  ...buttonStyle('secondary', documents.length < 2 || isProcessing),
-                  opacity: !isProUser ? 0.7 : 1,
-                  position: 'relative',
-                }}
-              >
-                {!isProUser && <Lock size={10} style={{ position: 'absolute', top: 2, right: 2 }} />}
-                <CheckCircle size={13} />
-                Batch Proofread
-              </button>
-              <button
-                onClick={() => {
-                  if (!isProUser) {
-                    window.location.href = '/pricing';
-                    return;
-                  }
-                  addMessage({ role: 'user', content: '🌐 Batch translate all documents...' });
-                }}
-                disabled={documents.length < 2 || isProcessing}
-                style={{
-                  ...buttonStyle('secondary', documents.length < 2 || isProcessing),
-                  opacity: !isProUser ? 0.7 : 1,
-                  position: 'relative',
-                }}
-              >
-                {!isProUser && <Lock size={10} style={{ position: 'absolute', top: 2, right: 2 }} />}
-                <Languages size={13} />
-                Batch Translate
-              </button>
+              {!isProUser ? (
+                <ProLockAnimation
+                  size={36}
+                  label="Batch Proofread"
+                  showUpgradeModal={true}
+                />
+              ) : (
+                <button
+                  onClick={() => {
+                    addMessage({ role: 'user', content: '📚 Batch proofread all documents...' });
+                  }}
+                  disabled={documents.length < 2 || isProcessing}
+                  style={buttonStyle('secondary', documents.length < 2 || isProcessing)}
+                >
+                  <CheckCircle size={13} />
+                  Batch Proofread
+                </button>
+              )}
+              {!isProUser ? (
+                <ProLockAnimation
+                  size={36}
+                  label="Batch Translate"
+                  showUpgradeModal={true}
+                />
+              ) : (
+                <button
+                  onClick={() => {
+                    addMessage({ role: 'user', content: '🌐 Batch translate all documents...' });
+                  }}
+                  disabled={documents.length < 2 || isProcessing}
+                  style={buttonStyle('secondary', documents.length < 2 || isProcessing)}
+                >
+                  <Languages size={13} />
+                  Batch Translate
+                </button>
+              )}
             </div>
           </div>
 
@@ -812,6 +806,7 @@ export function AIPanel({ colors }: AIPanelProps) {
                 top: '50%',
                 transform: 'translateY(-50%)',
                 color: colors.textSecondary,
+                zIndex: 1,
               }} />
               <input
                 type="text"
@@ -820,6 +815,7 @@ export function AIPanel({ colors }: AIPanelProps) {
                 style={{
                   width: '100%',
                   padding: '10px 10px 10px 34px',
+                  paddingRight: !isProUser ? '44px' : '10px',
                   borderRadius: '8px',
                   border: `1px solid ${colors.border}`,
                   background: colors.background,
@@ -830,13 +826,18 @@ export function AIPanel({ colors }: AIPanelProps) {
                 }}
               />
               {!isProUser && (
-                <Lock size={12} style={{
+                <div style={{
                   position: 'absolute',
-                  right: '10px',
+                  right: '6px',
                   top: '50%',
                   transform: 'translateY(-50%)',
-                  color: colors.textSecondary,
-                }} />
+                }}>
+                  <ProLockAnimation
+                    size={24}
+                    label="Semantic Search"
+                    showUpgradeModal={true}
+                  />
+                </div>
               )}
             </div>
           </div>
