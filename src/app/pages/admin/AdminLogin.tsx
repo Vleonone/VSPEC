@@ -1,15 +1,11 @@
 /**
- * AdminLogin - Simple password-only admin authentication
+ * AdminLogin - Server-side password verification for admin authentication
+ * SECURITY: Password verification must happen server-side via API
  */
 
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Shield, Eye, EyeOff, Loader2 } from 'lucide-react';
-import VspecLogo from '../../components/VspecLogo';
-
-// Admin password from environment variable
-// Set VITE_ADMIN_PASSWORD in your .env file
-const ADMIN_PASSWORD = import.meta.env.VITE_ADMIN_PASSWORD || '';
 
 export default function AdminLogin() {
   const navigate = useNavigate();
@@ -23,24 +19,30 @@ export default function AdminLogin() {
     setError(null);
     setIsLoading(true);
 
-    // Check if admin password is configured
-    if (!ADMIN_PASSWORD) {
-      setError('Admin password not configured. Set VITE_ADMIN_PASSWORD in environment.');
-      setIsLoading(false);
-      return;
-    }
+    try {
+      // Verify password via secure server-side API
+      const response = await fetch('/api/admin-auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password }),
+      });
 
-    // Simulate a brief delay for security
-    await new Promise(resolve => setTimeout(resolve, 500));
+      const data = await response.json();
 
-    if (password === ADMIN_PASSWORD) {
-      // Store admin session
-      sessionStorage.setItem('vspec_admin_authenticated', 'true');
-      sessionStorage.setItem('vspec_admin_auth_time', Date.now().toString());
-      navigate('/admin');
-    } else {
-      setError('Incorrect password');
-      setPassword('');
+      if (response.ok && data.success) {
+        // Store admin session with server-provided token
+        sessionStorage.setItem('vspec_admin_authenticated', 'true');
+        sessionStorage.setItem('vspec_admin_auth_time', Date.now().toString());
+        if (data.token) {
+          sessionStorage.setItem('vspec_admin_token', data.token);
+        }
+        navigate('/admin');
+      } else {
+        setError(data.error || 'Incorrect password');
+        setPassword('');
+      }
+    } catch {
+      setError('Authentication service unavailable. Please try again.');
     }
 
     setIsLoading(false);
@@ -222,30 +224,4 @@ export default function AdminLogin() {
       </div>
     </div>
   );
-}
-
-// Helper function to check if admin is authenticated
-export function isAdminAuthenticated(): boolean {
-  const authenticated = sessionStorage.getItem('vspec_admin_authenticated');
-  const authTime = sessionStorage.getItem('vspec_admin_auth_time');
-
-  if (!authenticated || !authTime) {
-    return false;
-  }
-
-  // Session expires after 4 hours
-  const fourHours = 4 * 60 * 60 * 1000;
-  if (Date.now() - parseInt(authTime) > fourHours) {
-    sessionStorage.removeItem('vspec_admin_authenticated');
-    sessionStorage.removeItem('vspec_admin_auth_time');
-    return false;
-  }
-
-  return true;
-}
-
-// Helper function to logout admin
-export function logoutAdmin(): void {
-  sessionStorage.removeItem('vspec_admin_authenticated');
-  sessionStorage.removeItem('vspec_admin_auth_time');
 }

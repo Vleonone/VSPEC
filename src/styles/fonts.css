@@ -4,15 +4,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&display=swap');
 
 /* VSPEC Brand Font - Geist (by Vercel) */
-/* Modern geometric sans-serif, perfect for tech branding */
-/* Also supports local fonts if placed in /public/fonts/ */
-@font-face {
-  font-family: 'Geist';
-  src: url('/fonts/GeistVF.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
+/* Modern geometric sans-serif, loaded via Google Fonts */
 
 /* Logo font variable - Geist as primary, fallback to Space Grotesk */
 :root {

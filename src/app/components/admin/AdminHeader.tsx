@@ -4,7 +4,7 @@
 
 import { Bell, Search, LogOut, Shield } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { logoutAdmin } from '../../pages/admin/AdminLogin';
+import { logoutAdmin } from '../../utils/adminAuth';
 
 interface AdminHeaderProps {
   title: string;
