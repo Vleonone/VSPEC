@@ -148,17 +148,34 @@ export function DefaultAvatar({
 
 /**
  * Hook to get current user from localStorage
+ * Priority: saved profile > vdid_user > defaults
  */
 export function useCurrentUser(): UserForAvatar | null {
-  const vdidUser = localStorage.getItem('vdid_user');
-  const authMethod = localStorage.getItem('auth_method');
+  // FIRST: Check for saved profile (user's edited data)
+  const savedProfile = localStorage.getItem('vspec_user_profile');
+  if (savedProfile) {
+    try {
+      const profileData = JSON.parse(savedProfile);
+      return {
+        avatar: profileData.avatar || null,
+        username: profileData.username,
+        name: profileData.username,
+        email: profileData.email,
+        vid: profileData.vid
+      };
+    } catch {
+      // Continue to fallback
+    }
+  }
 
+  // FALLBACK: Check vdid_user
+  const vdidUser = localStorage.getItem('vdid_user');
   if (vdidUser) {
     try {
       const userData = JSON.parse(vdidUser);
       return {
         avatar: userData.avatar || null,
-        username: userData.username,
+        username: userData.display_name || userData.username || userData.name,
         name: userData.name,
         email: userData.email,
         vid: userData.vid
@@ -168,6 +185,7 @@ export function useCurrentUser(): UserForAvatar | null {
     }
   }
 
+  const authMethod = localStorage.getItem('auth_method');
   if (authMethod === 'email') {
     // Email login fallback
     return {

@@ -245,13 +245,25 @@ export default function SettingsPage() {
     // Load user profile from localStorage
     const authMethod = localStorage.getItem('auth_method');
 
-    // Check for VDID user first
+    // FIRST: Check for saved profile data (from previous saves)
+    const savedProfile = localStorage.getItem('vspec_user_profile');
+    if (savedProfile) {
+      try {
+        const parsedProfile = JSON.parse(savedProfile);
+        setProfile(parsedProfile);
+        return; // Use saved profile, skip default loading
+      } catch {
+        // If parse fails, continue with default loading
+      }
+    }
+
+    // FALLBACK: Load from VDID user or defaults
     const vdidUser = getStoredVDIDUser();
 
     if (vdidUser) {
       // VDID user - show VID, no random user ID
       setProfile({
-        username: vdidUser.display_name || 'VDID User',
+        username: vdidUser.display_name || vdidUser.username || vdidUser.name || 'VDID User',
         email: vdidUser.email || '',
         avatar: vdidUser.avatar || null,
         createdAt: vdidUser.created_at || new Date().toISOString(),
@@ -263,8 +275,8 @@ export default function SettingsPage() {
       // Non-VDID user - use random user ID
       const userId = getOrCreateUserId();
       setProfile({
-        username: 'Demo User',
-        email: 'demo@example.com',
+        username: 'User',
+        email: 'user@example.com',
         avatar: null,
         createdAt: new Date().toISOString(),
         userId: userId
@@ -325,6 +337,8 @@ export default function SettingsPage() {
     localStorage.removeItem('vdid_user');
     localStorage.removeItem('auth_method');
     localStorage.removeItem('vspec_subscription');
+    localStorage.removeItem('vspec_user_profile');
+    localStorage.removeItem('vspec_notifications');
     navigate('/login');
   };
 
