@@ -23,10 +23,20 @@ import {
   Check,
   FolderUp,
   Files,
-  Wand2
+  Wand2,
+  Crown,
+  ArrowRight,
+  Search,
+  PenLine,
+  ListTree,
+  Expand,
+  FolderSync,
+  Zap,
+  Lock
 } from 'lucide-react';
 import { useAIStore } from '../../stores/aiStore';
 import { useResponsive } from '../../hooks/useResponsive';
+import { useSubscription } from '../../hooks/useSubscription';
 import type { AICapability } from '../../types/ai';
 import { useDocumentStore } from '../../stores/documentStore';
 import {
@@ -63,6 +73,10 @@ export function AIPanel({ colors }: AIPanelProps) {
   // Responsive
   const { isMobile, isTablet } = useResponsive();
   const isCompact = isMobile || isTablet;
+
+  // Subscription/Pro status
+  const { tier, isPro, hasFeature } = useSubscription();
+  const isProUser = isPro || tier === 'pro' || tier === 'team';
 
   // Stores
   const chatMessages = useAIStore((state) => state.chatMessages);
@@ -590,6 +604,241 @@ export function AIPanel({ colors }: AIPanelProps) {
               <GitCompare size={14} />
               Compare
             </button>
+          </div>
+        </div>
+
+        {/* Pro Features Section */}
+        <div
+          style={{
+            padding: '14px',
+            background: isProUser ? colors.surface : `linear-gradient(135deg, ${colors.accent}08, ${colors.accent}15)`,
+            borderRadius: '10px',
+            border: `1px solid ${isProUser ? colors.border : colors.accent}40`,
+          }}
+        >
+          <div style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            marginBottom: '12px',
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <Crown size={14} style={{ color: colors.accent }} />
+              <span style={{ fontSize: '12px', fontWeight: 600, color: colors.text }}>
+                Pro Features
+              </span>
+              {!isProUser && (
+                <span style={{
+                  fontSize: '10px',
+                  padding: '2px 6px',
+                  background: colors.accent,
+                  color: '#FFF',
+                  borderRadius: '4px',
+                }}>
+                  Upgrade
+                </span>
+              )}
+            </div>
+            {!isProUser && (
+              <button
+                onClick={() => window.location.href = '/pricing'}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '4px',
+                  padding: '6px 10px',
+                  background: colors.accent,
+                  border: 'none',
+                  borderRadius: '6px',
+                  color: '#FFF',
+                  fontSize: '11px',
+                  fontWeight: 500,
+                  cursor: 'pointer',
+                }}
+              >
+                Upgrade Now
+                <ArrowRight size={12} />
+              </button>
+            )}
+          </div>
+
+          {/* Writing Assistant */}
+          <div style={{ marginBottom: '12px' }}>
+            <div style={{
+              fontSize: '11px',
+              color: colors.textSecondary,
+              marginBottom: '6px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '4px',
+            }}>
+              <PenLine size={11} />
+              Writing Assistant
+            </div>
+            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+              <button
+                onClick={() => {
+                  if (!isProUser) {
+                    window.location.href = '/pricing';
+                    return;
+                  }
+                  addMessage({ role: 'user', content: '✍️ Continue writing...' });
+                  // Implement continue writing logic
+                }}
+                disabled={!hasActiveDoc || isProcessing}
+                style={{
+                  ...buttonStyle('secondary', !hasActiveDoc || isProcessing),
+                  opacity: !isProUser ? 0.7 : 1,
+                  position: 'relative',
+                }}
+              >
+                {!isProUser && <Lock size={10} style={{ position: 'absolute', top: 2, right: 2 }} />}
+                <Expand size={13} />
+                Continue
+              </button>
+              <button
+                onClick={() => {
+                  if (!isProUser) {
+                    window.location.href = '/pricing';
+                    return;
+                  }
+                  addMessage({ role: 'user', content: '📝 Expand content...' });
+                }}
+                disabled={!hasActiveDoc || isProcessing}
+                style={{
+                  ...buttonStyle('secondary', !hasActiveDoc || isProcessing),
+                  opacity: !isProUser ? 0.7 : 1,
+                  position: 'relative',
+                }}
+              >
+                {!isProUser && <Lock size={10} style={{ position: 'absolute', top: 2, right: 2 }} />}
+                <PenLine size={13} />
+                Expand
+              </button>
+              <button
+                onClick={() => {
+                  if (!isProUser) {
+                    window.location.href = '/pricing';
+                    return;
+                  }
+                  addMessage({ role: 'user', content: '📋 Generate outline...' });
+                }}
+                disabled={!hasActiveDoc || isProcessing}
+                style={{
+                  ...buttonStyle('secondary', !hasActiveDoc || isProcessing),
+                  opacity: !isProUser ? 0.7 : 1,
+                  position: 'relative',
+                }}
+              >
+                {!isProUser && <Lock size={10} style={{ position: 'absolute', top: 2, right: 2 }} />}
+                <ListTree size={13} />
+                Outline
+              </button>
+            </div>
+          </div>
+
+          {/* Batch Operations */}
+          <div style={{ marginBottom: '12px' }}>
+            <div style={{
+              fontSize: '11px',
+              color: colors.textSecondary,
+              marginBottom: '6px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '4px',
+            }}>
+              <FolderSync size={11} />
+              Batch Operations
+            </div>
+            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+              <button
+                onClick={() => {
+                  if (!isProUser) {
+                    window.location.href = '/pricing';
+                    return;
+                  }
+                  addMessage({ role: 'user', content: '📚 Batch proofread all documents...' });
+                }}
+                disabled={documents.length < 2 || isProcessing}
+                style={{
+                  ...buttonStyle('secondary', documents.length < 2 || isProcessing),
+                  opacity: !isProUser ? 0.7 : 1,
+                  position: 'relative',
+                }}
+              >
+                {!isProUser && <Lock size={10} style={{ position: 'absolute', top: 2, right: 2 }} />}
+                <CheckCircle size={13} />
+                Batch Proofread
+              </button>
+              <button
+                onClick={() => {
+                  if (!isProUser) {
+                    window.location.href = '/pricing';
+                    return;
+                  }
+                  addMessage({ role: 'user', content: '🌐 Batch translate all documents...' });
+                }}
+                disabled={documents.length < 2 || isProcessing}
+                style={{
+                  ...buttonStyle('secondary', documents.length < 2 || isProcessing),
+                  opacity: !isProUser ? 0.7 : 1,
+                  position: 'relative',
+                }}
+              >
+                {!isProUser && <Lock size={10} style={{ position: 'absolute', top: 2, right: 2 }} />}
+                <Languages size={13} />
+                Batch Translate
+              </button>
+            </div>
+          </div>
+
+          {/* Semantic Search */}
+          <div>
+            <div style={{
+              fontSize: '11px',
+              color: colors.textSecondary,
+              marginBottom: '6px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '4px',
+            }}>
+              <Zap size={11} />
+              AI-Powered Search
+            </div>
+            <div style={{ position: 'relative' }}>
+              <Search size={14} style={{
+                position: 'absolute',
+                left: '10px',
+                top: '50%',
+                transform: 'translateY(-50%)',
+                color: colors.textSecondary,
+              }} />
+              <input
+                type="text"
+                placeholder={isProUser ? "Search by meaning..." : "Upgrade to Pro for semantic search"}
+                disabled={!isProUser}
+                style={{
+                  width: '100%',
+                  padding: '10px 10px 10px 34px',
+                  borderRadius: '8px',
+                  border: `1px solid ${colors.border}`,
+                  background: colors.background,
+                  color: colors.text,
+                  fontSize: '12px',
+                  outline: 'none',
+                  opacity: !isProUser ? 0.6 : 1,
+                }}
+              />
+              {!isProUser && (
+                <Lock size={12} style={{
+                  position: 'absolute',
+                  right: '10px',
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  color: colors.textSecondary,
+                }} />
+              )}
+            </div>
           </div>
         </div>
 

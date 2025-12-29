@@ -2039,6 +2039,54 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
               </button>
             </div>
 
+            {/* AI Auto-Tag Button */}
+            <button
+              onClick={() => {
+                // AI auto-tag: generate suggested tags from document content
+                const doc = documents.find(d => d.id === tagsModal?.docId);
+                if (!doc) return;
+
+                // Simple keyword extraction (in production, use AI service)
+                const content = doc.content.toLowerCase();
+                const commonTags = [
+                  'api', 'documentation', 'guide', 'tutorial', 'reference',
+                  'technical', 'product', 'feature', 'update', 'changelog',
+                  'design', 'architecture', 'backend', 'frontend', 'database',
+                  'security', 'performance', 'testing', 'deployment', 'integration'
+                ];
+
+                const suggestedTags = commonTags.filter(tag =>
+                  content.includes(tag) && !tagsModal?.currentTags.includes(tag)
+                ).slice(0, 3);
+
+                if (suggestedTags.length > 0 && tagsModal) {
+                  setTagsModal({
+                    ...tagsModal,
+                    currentTags: [...tagsModal.currentTags, ...suggestedTags]
+                  });
+                }
+              }}
+              style={{
+                width: '100%',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '6px',
+                padding: '10px',
+                background: `linear-gradient(135deg, ${colors.accent}15, ${colors.accent}25)`,
+                border: `1px solid ${colors.accent}40`,
+                borderRadius: '8px',
+                cursor: 'pointer',
+                color: colors.accent,
+                fontSize: '13px',
+                fontWeight: 500,
+                marginBottom: '16px',
+              }}
+            >
+              <Sparkles size={14} />
+              AI Auto-Tag
+            </button>
+
             <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end' }}>
               <button
                 onClick={closeTagsModal}
