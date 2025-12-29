@@ -1,9 +1,9 @@
 /**
  * VSPEC AI Service
- * Claude API integration for document processing
+ * OpenAI API integration for document processing
  */
 
-import { VSPEC_SYSTEM_PROMPT, PROMPTS, RESPONSES, isOffTopic, TOKEN_STRATEGIES } from './ai-config';
+import { PROMPTS, RESPONSES, isOffTopic, TOKEN_STRATEGIES } from './ai-config';
 import { logger } from './logger';
 import { getVDIDToken } from './vdid';
 import { supabase } from './supabase';
@@ -127,13 +127,26 @@ async function getAuthToken(): Promise<string | null> {
 }
 
 // ============================================
+// Model mapping: legacy names to OpenAI-compatible names
+// ============================================
+type LegacyModel = 'haiku' | 'sonnet';
+type OpenAIModel = 'fast' | 'advanced';
+
+function mapModelName(model: LegacyModel): OpenAIModel {
+  // Map Anthropic model names to OpenAI equivalents
+  // haiku (fast/cheap) -> fast (gpt-4o-mini)
+  // sonnet (capable) -> advanced (gpt-4o)
+  return model === 'sonnet' ? 'advanced' : 'fast';
+}
+
+// ============================================
 // Call AI via secure backend proxy
 // ============================================
 async function callAI(
   task: string,
   content?: string,
   documents?: Array<{ name: string; content: string }>,
-  model: 'haiku' | 'sonnet' = 'haiku'
+  model: LegacyModel = 'haiku'
 ): Promise<any> {
   try {
     // Get auth token for authenticated users (higher rate limits)
@@ -148,10 +161,13 @@ async function callAI(
       headers['Authorization'] = `Bearer ${authToken}`;
     }
 
+    // Map legacy model name to OpenAI-compatible name
+    const openaiModel = mapModelName(model);
+
     const response = await fetch(API_ENDPOINT, {
       method: 'POST',
       headers,
-      body: JSON.stringify({ task, content, documents, model }),
+      body: JSON.stringify({ task, content, documents, model: openaiModel }),
     });
 
     if (!response.ok) {
