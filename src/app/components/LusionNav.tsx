@@ -136,13 +136,12 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
         animate={{ y: 0 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          right: 0,
-          zIndex: 1000,
+          position: 'relative',
+          width: '100%',
+          zIndex: 100,
           padding: '0 24px',
           paddingTop: 'env(safe-area-inset-top, 0px)',
+          background: 'transparent',
         }}
       >
         <div
@@ -575,7 +574,7 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
                 }}
               >
                 <span style={{ fontSize: '13px', color: '#9CA3AF' }}>
-                  2024 VSPEC. All rights reserved.
+                  2025 VSPEC. All rights reserved.
                 </span>
                 <a
                   href="mailto:hello@vspec.io"

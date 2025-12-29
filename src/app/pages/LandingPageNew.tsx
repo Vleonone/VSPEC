@@ -150,13 +150,13 @@ export default function LandingPageNew() {
       {/* GLOBAL MOTION SYSTEM - Level 0: Page-Level Motion */}
       <GlobalMotionBackground />
       
-      {/* DID Promo Banner */}
-      <div style={{ position: 'relative', zIndex: 100 }}>
+      {/* Sticky Header Container: Promo Banner + Navigation */}
+      <div style={{ position: 'sticky', top: 0, zIndex: 1000 }}>
+        {/* DID Promo Banner */}
         <VDIDPromoBanner />
+        {/* Lusion-style Navigation */}
+        <LusionNav variant="transparent" />
       </div>
-
-      {/* Lusion-style Navigation */}
-      <LusionNav variant="transparent" />
 
       {/* Hero Section - Privy Style */}
       <section className="relative" style={{
