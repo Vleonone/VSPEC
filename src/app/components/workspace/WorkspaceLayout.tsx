@@ -288,7 +288,7 @@ export default function WorkspaceLayout({
               cursor: 'pointer',
               padding: '4px',
             }}
-            title="返回主页"
+            title="Back to Home"
           >
             <VspecLogoWithWordmark size={32} />
           </button>
@@ -474,7 +474,7 @@ export default function WorkspaceLayout({
               borderRadius: '6px',
               transition: 'all 0.15s ease',
             }}
-            title="返回主页"
+            title="Back to Home"
             onMouseEnter={(e) => {
               e.currentTarget.style.background = colors.accentBg;
             }}
@@ -502,7 +502,7 @@ export default function WorkspaceLayout({
               cursor: 'pointer',
               transition: 'all 0.15s ease',
             }}
-            title="返回仪表盘"
+            title="Back to Dashboard"
             onMouseEnter={(e) => {
               e.currentTarget.style.background = colors.accentBg;
               e.currentTarget.style.borderColor = colors.accent;

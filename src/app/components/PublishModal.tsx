@@ -53,26 +53,26 @@ export interface PublishOptions {
 const PUBLISH_THEMES = [
   {
     id: 'default',
-    name: '标准',
-    desc: '干净专业的阅读体验',
+    name: 'Standard',
+    desc: 'Clean, professional reading experience',
     preview: '📄',
   },
   {
     id: 'minimal',
-    name: '极简',
-    desc: '专注内容，无干扰',
+    name: 'Minimal',
+    desc: 'Focus on content, distraction-free',
     preview: '✨',
   },
   {
     id: 'docs',
-    name: '文档',
-    desc: '技术文档风格，含目录',
+    name: 'Docs',
+    desc: 'Technical documentation with TOC',
     preview: '📚',
   },
   {
     id: 'blog',
-    name: '博客',
-    desc: '适合文章和故事',
+    name: 'Blog',
+    desc: 'Perfect for articles and stories',
     preview: '📝',
   },
 ] as const;
@@ -258,7 +258,7 @@ export function PublishModal({
             </div>
             <div>
               <h2 style={{ margin: 0, fontSize: '16px', fontWeight: 600, color: colors.text }}>
-                {isPublished ? '更新发布' : '发布文档'}
+                {isPublished ? 'Update Publication' : 'Publish Document'}
               </h2>
               <p style={{ margin: 0, fontSize: '12px', color: colors.textSecondary }}>
                 {documentTitle}
@@ -296,7 +296,7 @@ export function PublishModal({
           <div style={{ marginBottom: '20px' }}>
             <label style={labelStyle}>
               <Link2 size={12} style={{ marginRight: '6px', verticalAlign: 'middle' }} />
-              URL 路径
+              URL Path
             </label>
             <div
               style={{
@@ -343,7 +343,7 @@ export function PublishModal({
                   display: 'flex',
                   alignItems: 'center',
                 }}
-                title="复制链接"
+                title="Copy link"
               >
                 {copied ? <Check size={14} /> : <Copy size={14} />}
               </button>
@@ -357,13 +357,13 @@ export function PublishModal({
           <div style={{ marginBottom: '20px' }}>
             <label style={labelStyle}>
               <Eye size={12} style={{ marginRight: '6px', verticalAlign: 'middle' }} />
-              可见性
+              Visibility
             </label>
             <div style={{ display: 'flex', gap: isCompact ? '6px' : '8px' }}>
               {[
-                { value: 'public', label: '公开', icon: Globe, desc: '所有人可见' },
-                { value: 'unlisted', label: '仅链接', icon: Link2, desc: '有链接可访问' },
-                { value: 'private', label: '私密', icon: Lock, desc: '仅自己可见' },
+                { value: 'public', label: 'Public', icon: Globe, desc: 'Visible to everyone' },
+                { value: 'unlisted', label: 'Unlisted', icon: Link2, desc: 'Anyone with link' },
+                { value: 'private', label: 'Private', icon: Lock, desc: 'Only you' },
               ].map((option) => (
                 <button
                   key={option.value}
@@ -408,7 +408,7 @@ export function PublishModal({
           <div style={{ marginBottom: '20px' }}>
             <label style={labelStyle}>
               <Image size={12} style={{ marginRight: '6px', verticalAlign: 'middle' }} />
-              发布风格
+              Publish Style
             </label>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px' }}>
               {PUBLISH_THEMES.map((t) => (
@@ -454,7 +454,7 @@ export function PublishModal({
           <div style={{ marginBottom: '20px' }}>
             <label style={labelStyle}>
               <Tag size={12} style={{ marginRight: '6px', verticalAlign: 'middle' }} />
-              标签 <span style={{ fontWeight: 400, color: colors.textSecondary }}>(最多5个)</span>
+              Tags <span style={{ fontWeight: 400, color: colors.textSecondary }}>(max 5)</span>
             </label>
             <div
               style={{
@@ -506,7 +506,7 @@ export function PublishModal({
                   onChange={(e) => setTagInput(e.target.value)}
                   onKeyDown={handleTagKeyPress}
                   onBlur={addTag}
-                  placeholder={tags.length === 0 ? '添加标签...' : ''}
+                  placeholder={tags.length === 0 ? 'Add tags...' : ''}
                   style={{
                     flex: 1,
                     minWidth: '80px',
@@ -526,12 +526,12 @@ export function PublishModal({
           <div style={{ marginBottom: '20px' }}>
             <label style={labelStyle}>
               <Sparkles size={12} style={{ marginRight: '6px', verticalAlign: 'middle' }} />
-              简介 <span style={{ fontWeight: 400, color: colors.textSecondary }}>(可选)</span>
+              Description <span style={{ fontWeight: 400, color: colors.textSecondary }}>(optional)</span>
             </label>
             <textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="简短描述这篇文档的内容..."
+              placeholder="Briefly describe this document..."
               maxLength={200}
               style={{
                 ...inputStyle,
@@ -574,7 +574,7 @@ export function PublishModal({
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <CheckCircle size={14} style={{ color: '#10B981' }} />
                 <span style={{ fontSize: '12px', color: '#10B981', fontWeight: 500 }}>
-                  已发布
+                  Published
                 </span>
               </div>
               <a
@@ -624,7 +624,7 @@ export function PublishModal({
               width: isMobile ? '100%' : 'auto',
             }}
           >
-            取消
+            Cancel
           </button>
           <button
             onClick={handlePublish}
@@ -649,12 +649,12 @@ export function PublishModal({
             {isPublishing ? (
               <>
                 <Loader2 size={14} style={{ animation: 'spin 1s linear infinite' }} />
-                发布中...
+                Publishing...
               </>
             ) : (
               <>
                 <Globe size={14} />
-                {isPublished ? '更新发布' : '立即发布'}
+                {isPublished ? 'Update' : 'Publish Now'}
               </>
             )}
           </button>

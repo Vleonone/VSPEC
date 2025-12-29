@@ -145,7 +145,7 @@ export function AIPanel({ colors }: AIPanelProps) {
     if (!hasActiveDoc || isProcessing) return;
 
     setProcessing('processing', 'proofread');
-    addMessage({ role: 'user', content: '✨ 智能优化 (校对 + 润色)' });
+    addMessage({ role: 'user', content: '✨ Smart Optimize (Proofread + Polish)' });
 
     try {
       const content = selectedDocs[0].content;
@@ -156,7 +156,7 @@ export function AIPanel({ colors }: AIPanelProps) {
       // Step 2: Rewrite for better style
       const rewriteResult = await rewriteDocument(content, 'formal');
 
-      const response = `## 智能优化完成\n\n### 校对结果\n发现 ${proofResult.errors.length} 个问题\n\n### 润色建议\n${rewriteResult.content.substring(0, 500)}${rewriteResult.content.length > 500 ? '...' : ''}`;
+      const response = `## Smart Optimization Complete\n\n### Proofreading Results\nFound ${proofResult.errors.length} issues\n\n### Polish Suggestions\n${rewriteResult.content.substring(0, 500)}${rewriteResult.content.length > 500 ? '...' : ''}`;
 
       addMessage({ role: 'assistant', content: response });
 
@@ -168,7 +168,7 @@ export function AIPanel({ colors }: AIPanelProps) {
         suggestion: e.fix
       })));
     } catch (error) {
-      addMessage({ role: 'assistant', content: '❌ 处理失败，请重试' });
+      addMessage({ role: 'assistant', content: '❌ Processing failed, please try again' });
     } finally {
       setProcessing('idle', null);
     }
@@ -180,13 +180,13 @@ export function AIPanel({ colors }: AIPanelProps) {
     if (!hasActiveDoc || isProcessing) return;
 
     setProcessing('processing', 'proofread');
-    addMessage({ role: 'user', content: '📝 校对文档' });
+    addMessage({ role: 'user', content: '📝 Proofread Document' });
 
     try {
       const result = await proofreadDocument(selectedDocs[0].content);
       const response = result.errors.length > 0
-        ? `发现 ${result.errors.length} 个问题:\n\n${result.errors.map(e => `• ${e.error}\n  建议: ${e.fix}`).join('\n\n')}`
-        : '✅ 文档没有发现问题！';
+        ? `Found ${result.errors.length} issues:\n\n${result.errors.map(e => `• ${e.error}\n  Suggestion: ${e.fix}`).join('\n\n')}`
+        : '✅ No issues found in document!';
 
       addMessage({ role: 'assistant', content: response });
       setIssues(result.errors.map((e, i) => ({
@@ -196,7 +196,7 @@ export function AIPanel({ colors }: AIPanelProps) {
         suggestion: e.fix
       })));
     } catch (error) {
-      addMessage({ role: 'assistant', content: '❌ 校对失败' });
+      addMessage({ role: 'assistant', content: '❌ Proofreading failed' });
     } finally {
       setProcessing('idle', null);
     }
@@ -208,13 +208,13 @@ export function AIPanel({ colors }: AIPanelProps) {
     if (!hasActiveDoc || isProcessing) return;
 
     setProcessing('processing', 'rewrite');
-    addMessage({ role: 'user', content: '✏️ 润色文档' });
+    addMessage({ role: 'user', content: '✏️ Polish Document' });
 
     try {
       const result = await rewriteDocument(selectedDocs[0].content, 'formal');
-      addMessage({ role: 'assistant', content: `## 润色后的内容\n\n${result.content}` });
+      addMessage({ role: 'assistant', content: `## Polished Content\n\n${result.content}` });
     } catch (error) {
-      addMessage({ role: 'assistant', content: '❌ 润色失败' });
+      addMessage({ role: 'assistant', content: '❌ Polishing failed' });
     } finally {
       setProcessing('idle', null);
     }
@@ -226,13 +226,13 @@ export function AIPanel({ colors }: AIPanelProps) {
     if (!hasActiveDoc || isProcessing) return;
 
     setProcessing('processing', 'translate');
-    addMessage({ role: 'user', content: '🌐 翻译文档' });
+    addMessage({ role: 'user', content: '🌐 Translate Document' });
 
     try {
       const result = await translateDocument(selectedDocs[0].content, 'zh');
-      addMessage({ role: 'assistant', content: `## 翻译结果\n\n${result.content}` });
+      addMessage({ role: 'assistant', content: `## Translation Result\n\n${result.content}` });
     } catch (error) {
-      addMessage({ role: 'assistant', content: '❌ 翻译失败' });
+      addMessage({ role: 'assistant', content: '❌ Translation failed' });
     } finally {
       setProcessing('idle', null);
     }
@@ -244,17 +244,17 @@ export function AIPanel({ colors }: AIPanelProps) {
     if (!hasMultipleSelection || isProcessing) return;
 
     setProcessing('processing', 'merge');
-    addMessage({ role: 'user', content: `📄 合并 ${selectedDocs.length} 个文档` });
+    addMessage({ role: 'user', content: `📄 Merge ${selectedDocs.length} documents` });
 
     try {
       const docsForMerge = selectedDocs.map(d => ({ name: d.title, content: d.content }));
       const result = await mergeDocuments(docsForMerge);
       addMessage({
         role: 'assistant',
-        content: `## 合并完成\n\n去除了 ${result.removedDuplicates} 处重复内容\n\n${result.content.substring(0, 1000)}${result.content.length > 1000 ? '\n\n...(内容已截断)' : ''}`
+        content: `## Merge Complete\n\nRemoved ${result.removedDuplicates} duplicate sections\n\n${result.content.substring(0, 1000)}${result.content.length > 1000 ? '\n\n...(content truncated)' : ''}`
       });
     } catch (error) {
-      addMessage({ role: 'assistant', content: '❌ 合并失败' });
+      addMessage({ role: 'assistant', content: '❌ Merge failed' });
     } finally {
       setProcessing('idle', null);
     }
@@ -266,7 +266,7 @@ export function AIPanel({ colors }: AIPanelProps) {
     if (!hasMultipleSelection || isProcessing) return;
 
     setProcessing('processing', 'deduplicate');
-    addMessage({ role: 'user', content: `🔍 检测 ${selectedDocs.length} 个文档的重复内容` });
+    addMessage({ role: 'user', content: `🔍 Detect duplicates in ${selectedDocs.length} documents` });
 
     try {
       const docsForCheck = selectedDocs.map(d => ({ name: d.title, content: d.content }));
@@ -274,14 +274,14 @@ export function AIPanel({ colors }: AIPanelProps) {
 
       if (result.duplicates.length > 0) {
         const dupInfo = result.duplicates.map(d =>
-          `• ${d.doc1} ↔ ${d.doc2}: ${Math.round(d.similarity * 100)}% 相似\n  建议: ${d.recommendation === 'merge' ? '合并' : d.recommendation === 'keep_first' ? '保留第一个' : '保留第二个'}`
+          `• ${d.doc1} ↔ ${d.doc2}: ${Math.round(d.similarity * 100)}% similar\n  Suggestion: ${d.recommendation === 'merge' ? 'Merge' : d.recommendation === 'keep_first' ? 'Keep first' : 'Keep second'}`
         ).join('\n\n');
-        addMessage({ role: 'assistant', content: `## 发现重复内容\n\n${dupInfo}` });
+        addMessage({ role: 'assistant', content: `## Duplicates Found\n\n${dupInfo}` });
       } else {
-        addMessage({ role: 'assistant', content: '✅ 没有发现重复内容' });
+        addMessage({ role: 'assistant', content: '✅ No duplicates found' });
       }
     } catch (error) {
-      addMessage({ role: 'assistant', content: '❌ 检测失败' });
+      addMessage({ role: 'assistant', content: '❌ Detection failed' });
     } finally {
       setProcessing('idle', null);
     }
@@ -293,17 +293,17 @@ export function AIPanel({ colors }: AIPanelProps) {
     if (!hasMultipleSelection || isProcessing) return;
 
     setProcessing('processing', 'compare');
-    addMessage({ role: 'user', content: `📊 比较 ${selectedDocs.length} 个文档` });
+    addMessage({ role: 'user', content: `📊 Compare ${selectedDocs.length} documents` });
 
     try {
       const docsForCompare = selectedDocs.map(d => ({ name: d.title, content: d.content }));
       const result = await selectBestVersion(docsForCompare);
       addMessage({
         role: 'assistant',
-        content: `## 比较结果\n\n**推荐版本**: ${selectedDocs[result.best].title}\n\n**原因**: ${result.reason}\n\n**依据**:\n${result.evidence.map(e => `• ${e}`).join('\n')}`
+        content: `## Comparison Result\n\n**Recommended**: ${selectedDocs[result.best].title}\n\n**Reason**: ${result.reason}\n\n**Evidence**:\n${result.evidence.map(e => `• ${e}`).join('\n')}`
       });
     } catch (error) {
-      addMessage({ role: 'assistant', content: '❌ 比较失败' });
+      addMessage({ role: 'assistant', content: '❌ Comparison failed' });
     } finally {
       setProcessing('idle', null);
     }
@@ -328,7 +328,7 @@ export function AIPanel({ colors }: AIPanelProps) {
       const response = await handleUserInput(userMessage, docsContext);
       addMessage({ role: 'assistant', content: response });
     } catch (error) {
-      addMessage({ role: 'assistant', content: '❌ 处理失败，请重试' });
+      addMessage({ role: 'assistant', content: '❌ Processing failed, please try again' });
     } finally {
       setProcessing('idle', null);
     }
@@ -388,13 +388,13 @@ export function AIPanel({ colors }: AIPanelProps) {
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <Sparkles size={18} style={{ color: colors.accent }} />
-          <span style={{ fontWeight: 600, color: colors.text }}>AI 助手</span>
+          <span style={{ fontWeight: 600, color: colors.text }}>AI Assistant</span>
         </div>
         {chatMessages.length > 0 && (
           <button
             onClick={clearHistory}
             style={buttonStyle('ghost')}
-            title="清空对话"
+            title="Clear chat"
           >
             <Trash2 size={14} />
           </button>
@@ -438,10 +438,10 @@ export function AIPanel({ colors }: AIPanelProps) {
           />
           <FolderUp size={24} style={{ color: colors.textSecondary, marginBottom: '8px' }} />
           <div style={{ fontSize: '13px', color: colors.textSecondary }}>
-            拖拽文件到这里，或点击上传
+            Drag files here, or click to upload
           </div>
           <div style={{ fontSize: '11px', color: colors.textSecondary, marginTop: '4px' }}>
-            支持 .txt, .md, .json
+            Supports .txt, .md, .json
           </div>
         </div>
 
@@ -449,7 +449,7 @@ export function AIPanel({ colors }: AIPanelProps) {
         {uploadedFiles.length > 0 && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             <div style={{ fontSize: '12px', color: colors.textSecondary, fontWeight: 500 }}>
-              已上传 {uploadedFiles.length} 个文件
+              {uploadedFiles.length} file(s) uploaded
             </div>
             {uploadedFiles.map((file, index) => (
               <div
@@ -492,8 +492,8 @@ export function AIPanel({ colors }: AIPanelProps) {
             <Files size={14} style={{ color: colors.accent }} />
             <span style={{ fontSize: '12px', fontWeight: 500, color: colors.text }}>
               {hasActiveDoc
-                ? `已选择 ${selectedDocs.length} 个文档`
-                : '请选择文档'}
+                ? `${selectedDocs.length} document(s) selected`
+                : 'Select a document'}
             </span>
           </div>
           {selectedDocs.length > 0 && (
@@ -517,12 +517,12 @@ export function AIPanel({ colors }: AIPanelProps) {
           {isProcessing ? (
             <>
               <Loader2 size={16} className="animate-spin" />
-              处理中...
+              Processing...
             </>
           ) : (
             <>
               <Wand2 size={16} />
-              ✨ 智能优化
+              ✨ Smart Optimize
             </>
           )}
         </button>
@@ -530,7 +530,7 @@ export function AIPanel({ colors }: AIPanelProps) {
         {/* Single Document Actions */}
         <div>
           <div style={{ fontSize: '12px', color: colors.textSecondary, marginBottom: '8px', fontWeight: 500 }}>
-            单文档操作
+            Single Document
           </div>
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
             <button
@@ -539,7 +539,7 @@ export function AIPanel({ colors }: AIPanelProps) {
               style={buttonStyle('secondary', !hasActiveDoc || isProcessing)}
             >
               <CheckCircle size={14} />
-              校对
+              Proofread
             </button>
             <button
               onClick={handleRewrite}
@@ -547,7 +547,7 @@ export function AIPanel({ colors }: AIPanelProps) {
               style={buttonStyle('secondary', !hasActiveDoc || isProcessing)}
             >
               <PenTool size={14} />
-              润色
+              Polish
             </button>
             <button
               onClick={handleTranslate}
@@ -555,7 +555,7 @@ export function AIPanel({ colors }: AIPanelProps) {
               style={buttonStyle('secondary', !hasActiveDoc || isProcessing)}
             >
               <Languages size={14} />
-              翻译
+              Translate
             </button>
           </div>
         </div>
@@ -563,7 +563,7 @@ export function AIPanel({ colors }: AIPanelProps) {
         {/* Multi-Document Actions */}
         <div>
           <div style={{ fontSize: '12px', color: colors.textSecondary, marginBottom: '8px', fontWeight: 500 }}>
-            多文档操作 {!hasMultipleSelection && <span style={{ opacity: 0.7 }}>(选择≥2个文档)</span>}
+            Multi-Document {!hasMultipleSelection && <span style={{ opacity: 0.7 }}>(select ≥2 docs)</span>}
           </div>
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
             <button
@@ -572,7 +572,7 @@ export function AIPanel({ colors }: AIPanelProps) {
               style={buttonStyle('secondary', !hasMultipleSelection || isProcessing)}
             >
               <Merge size={14} />
-              合并
+              Merge
             </button>
             <button
               onClick={handleDeduplicate}
@@ -580,7 +580,7 @@ export function AIPanel({ colors }: AIPanelProps) {
               style={buttonStyle('secondary', !hasMultipleSelection || isProcessing)}
             >
               <Files size={14} />
-              去重
+              Dedupe
             </button>
             <button
               onClick={handleCompare}
@@ -588,7 +588,7 @@ export function AIPanel({ colors }: AIPanelProps) {
               style={buttonStyle('secondary', !hasMultipleSelection || isProcessing)}
             >
               <GitCompare size={14} />
-              比较
+              Compare
             </button>
           </div>
         </div>
@@ -610,7 +610,7 @@ export function AIPanel({ colors }: AIPanelProps) {
               marginBottom: '12px'
             }}>
               <span style={{ fontSize: '12px', fontWeight: 600, color: colors.text }}>
-                发现 {issues.length} 个问题
+                Found {issues.length} issue(s)
               </span>
               <button
                 onClick={() => setIssues([])}
@@ -644,7 +644,7 @@ export function AIPanel({ colors }: AIPanelProps) {
               ))}
               {issues.length > 5 && (
                 <div style={{ fontSize: '11px', color: colors.textSecondary, textAlign: 'center' }}>
-                  还有 {issues.length - 5} 个问题...
+                  {issues.length - 5} more issue(s)...
                 </div>
               )}
             </div>
@@ -665,7 +665,7 @@ export function AIPanel({ colors }: AIPanelProps) {
             }}
           >
             <div style={{ fontSize: '12px', fontWeight: 600, color: colors.text }}>
-              对话记录
+              Chat History
             </div>
             {chatMessages.map((msg) => (
               <div
@@ -692,13 +692,13 @@ export function AIPanel({ colors }: AIPanelProps) {
                     fontWeight: 600,
                     color: msg.role === 'user' ? colors.accent : colors.textSecondary
                   }}>
-                    {msg.role === 'user' ? '你' : 'AI'}
+                    {msg.role === 'user' ? 'You' : 'AI'}
                   </span>
                   {msg.role === 'assistant' && (
                     <button
                       onClick={() => handleCopy(msg.content, msg.id)}
                       style={{ ...buttonStyle('ghost'), padding: '4px' }}
-                      title="复制"
+                      title="Copy"
                     >
                       {copiedId === msg.id ? <Check size={12} /> : <Copy size={12} />}
                     </button>
@@ -746,7 +746,7 @@ export function AIPanel({ colors }: AIPanelProps) {
                 handleChatSubmit();
               }
             }}
-            placeholder="有问题？直接问我..."
+            placeholder="Ask me anything..."
             disabled={isProcessing}
             style={{
               flex: 1,
@@ -782,7 +782,7 @@ export function AIPanel({ colors }: AIPanelProps) {
           marginTop: '8px',
           textAlign: 'center'
         }}>
-          Enter 发送 · Shift+Enter 换行
+          Enter to send · Shift+Enter for new line
         </div>
       </div>
     </div>

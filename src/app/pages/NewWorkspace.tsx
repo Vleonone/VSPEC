@@ -803,42 +803,6 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
                 overflow: 'hidden',
               }}>
                 <Link
-                  to="/ai-processor"
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '10px',
-                    padding: '10px 14px',
-                    color: colors.text,
-                    textDecoration: 'none',
-                    fontSize: '13px',
-                    transition: 'background 0.15s ease',
-                  }}
-                  onMouseEnter={(e) => e.currentTarget.style.background = colors.accentBg}
-                  onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
-                >
-                  <Zap size={16} color={colors.accent} />
-                  AI Document Processor
-                </Link>
-                <Link
-                  to="/structure-graph"
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '10px',
-                    padding: '10px 14px',
-                    color: colors.text,
-                    textDecoration: 'none',
-                    fontSize: '13px',
-                    transition: 'background 0.15s ease',
-                  }}
-                  onMouseEnter={(e) => e.currentTarget.style.background = colors.accentBg}
-                  onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
-                >
-                  <Network size={16} color={colors.accent} />
-                  Structure Graph
-                </Link>
-                <Link
                   to="/templates"
                   style={{
                     display: 'flex',
@@ -856,8 +820,6 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
                   <FileSearch size={16} color={colors.accent} />
                   Template Marketplace
                 </Link>
-                <div style={{ height: '1px', background: colors.border, margin: '4px 0' }} />
-                {/* Future features - hidden until implemented */}
               </div>
             )}
           </div>
@@ -909,32 +871,6 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
             </button>
           </div>
 
-          {/* Structure View Toggle - hide on mobile */}
-          {!isCompact && (
-            <button
-              onClick={() => setShowStructureView(!showStructureView)}
-              title="Toggle Structure View (⌘G)"
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '4px',
-                padding: '6px 10px',
-                background: showStructureView ? `${colors.accent}15` : 'transparent',
-                color: showStructureView ? colors.accent : colors.textSecondary,
-                border: `1px solid ${showStructureView ? colors.accent : colors.border}`,
-                borderRadius: '6px',
-                cursor: 'pointer',
-                fontSize: '12px',
-                fontWeight: 500,
-                marginRight: '8px',
-                transition: 'all 0.15s ease',
-              }}
-            >
-              <GitBranch size={14} />
-              Structure
-              {showStructureView ? <PanelRightClose size={12} /> : <PanelRightOpen size={12} />}
-            </button>
-          )}
 
           {/* Export dropdown */}
           <div style={{ position: 'relative', marginRight: '4px' }}>
