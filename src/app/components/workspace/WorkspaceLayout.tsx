@@ -99,12 +99,9 @@ export default function WorkspaceLayout({
   // Mobile view state
   const [mobileActiveView, setMobileActiveView] = useState<'docs' | 'ai' | 'search' | 'settings'>('docs');
 
-  // Sample notifications data
-  const notifications = [
-    { id: '1', type: 'success', title: 'Document saved', message: 'Your document has been auto-saved', time: '2 min ago' },
-    { id: '2', type: 'info', title: 'New feature', message: 'Try our new AI proofreading tool', time: '1 hour ago' },
-    { id: '3', type: 'warning', title: 'Subscription reminder', message: 'Your demo mode has 8 hours remaining', time: '3 hours ago' },
-  ];
+  // Notifications - empty by default, will be populated by real notifications system
+  // TODO: Connect to real notification store/service when implemented
+  const notifications: { id: string; type: string; title: string; message: string; time: string }[] = [];
 
   // Navigation handlers
   const handleGoHome = useCallback(() => {
@@ -633,71 +630,89 @@ export default function WorkspaceLayout({
 
                     {/* Notification List */}
                     <div style={{ maxHeight: '320px', overflowY: 'auto' }}>
-                      {notifications.map((notif) => (
-                        <div
-                          key={notif.id}
-                          style={{
-                            padding: '12px 16px',
-                            borderBottom: `1px solid ${colors.border}`,
-                            display: 'flex',
-                            gap: '12px',
-                            cursor: 'pointer',
-                            transition: 'background 0.15s ease',
-                          }}
-                          onMouseEnter={(e) => e.currentTarget.style.background = colors.accentBg}
-                          onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
-                        >
-                          <div style={{
-                            width: '32px',
-                            height: '32px',
-                            borderRadius: '50%',
-                            background: notif.type === 'success' ? 'rgba(16, 185, 129, 0.1)' :
-                                       notif.type === 'warning' ? 'rgba(245, 158, 11, 0.1)' :
-                                       'rgba(124, 133, 237, 0.1)',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            flexShrink: 0,
-                          }}>
-                            {notif.type === 'success' && <CheckCircle size={16} color="#10B981" />}
-                            {notif.type === 'warning' && <AlertCircle size={16} color="#F59E0B" />}
-                            {notif.type === 'info' && <Info size={16} color="#7C85ED" />}
+                      {notifications.length === 0 ? (
+                        <div style={{
+                          padding: '32px 16px',
+                          textAlign: 'center',
+                          color: colors.textSecondary,
+                        }}>
+                          <Bell size={32} style={{ opacity: 0.3, marginBottom: '12px' }} />
+                          <div style={{ fontSize: '13px', fontWeight: 500, marginBottom: '4px', color: colors.text }}>
+                            No notifications
                           </div>
-                          <div style={{ flex: 1, minWidth: 0 }}>
-                            <div style={{ fontWeight: 500, fontSize: '13px', color: colors.text }}>
-                              {notif.title}
-                            </div>
-                            <div style={{ fontSize: '12px', color: colors.textSecondary, marginTop: '2px' }}>
-                              {notif.message}
-                            </div>
-                            <div style={{ fontSize: '11px', color: colors.textMuted, marginTop: '4px', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                              <Clock size={10} />
-                              {notif.time}
-                            </div>
+                          <div style={{ fontSize: '12px' }}>
+                            You're all caught up!
                           </div>
                         </div>
-                      ))}
+                      ) : (
+                        notifications.map((notif) => (
+                          <div
+                            key={notif.id}
+                            style={{
+                              padding: '12px 16px',
+                              borderBottom: `1px solid ${colors.border}`,
+                              display: 'flex',
+                              gap: '12px',
+                              cursor: 'pointer',
+                              transition: 'background 0.15s ease',
+                            }}
+                            onMouseEnter={(e) => e.currentTarget.style.background = colors.accentBg}
+                            onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
+                          >
+                            <div style={{
+                              width: '32px',
+                              height: '32px',
+                              borderRadius: '50%',
+                              background: notif.type === 'success' ? 'rgba(16, 185, 129, 0.1)' :
+                                         notif.type === 'warning' ? 'rgba(245, 158, 11, 0.1)' :
+                                         'rgba(124, 133, 237, 0.1)',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              flexShrink: 0,
+                            }}>
+                              {notif.type === 'success' && <CheckCircle size={16} color="#10B981" />}
+                              {notif.type === 'warning' && <AlertCircle size={16} color="#F59E0B" />}
+                              {notif.type === 'info' && <Info size={16} color="#7C85ED" />}
+                            </div>
+                            <div style={{ flex: 1, minWidth: 0 }}>
+                              <div style={{ fontWeight: 500, fontSize: '13px', color: colors.text }}>
+                                {notif.title}
+                              </div>
+                              <div style={{ fontSize: '12px', color: colors.textSecondary, marginTop: '2px' }}>
+                                {notif.message}
+                              </div>
+                              <div style={{ fontSize: '11px', color: colors.textMuted, marginTop: '4px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                                <Clock size={10} />
+                                {notif.time}
+                              </div>
+                            </div>
+                          </div>
+                        ))
+                      )}
                     </div>
 
-                    {/* Footer */}
-                    <div style={{
-                      padding: '10px 16px',
-                      background: colors.sidebar,
-                      textAlign: 'center',
-                    }}>
-                      <button
-                        style={{
-                          background: 'transparent',
-                          border: 'none',
-                          color: colors.accent,
-                          fontSize: '13px',
-                          fontWeight: 500,
-                          cursor: 'pointer',
-                        }}
-                      >
-                        View all notifications
-                      </button>
-                    </div>
+                    {/* Footer - only show when there are notifications */}
+                    {notifications.length > 0 && (
+                      <div style={{
+                        padding: '10px 16px',
+                        background: colors.sidebar,
+                        textAlign: 'center',
+                      }}>
+                        <button
+                          style={{
+                            background: 'transparent',
+                            border: 'none',
+                            color: colors.accent,
+                            fontSize: '13px',
+                            fontWeight: 500,
+                            cursor: 'pointer',
+                          }}
+                        >
+                          View all notifications
+                        </button>
+                      </div>
+                    )}
                   </motion.div>
                 </>
               )}
