@@ -17,6 +17,7 @@ import DocumentStructurePanel from '../components/workspace/DocumentStructurePan
 import PublishModal, { type PublishOptions } from '../components/PublishModal';
 import { useDocumentStore } from '../stores/documentStore';
 import { useWorkspaceStore } from '../stores/workspaceStore';
+import { useResponsive } from '../hooks/useResponsive';
 import useSubscription from '../hooks/useSubscription';
 import { supabase } from '../../lib/supabase';
 import {
@@ -211,6 +212,8 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
   const { documents, addDocument, updateDocument, unlockDocument, isDocumentUnlockedInSession } = useDocumentStore();
   const { openDocumentTab, theme, setTheme } = useWorkspaceStore();
   const { isPro } = useSubscription();
+  const { isMobile, isTablet } = useResponsive();
+  const isCompact = isMobile || isTablet;
 
   // Convert stored markdown to HTML for the editor
   const [htmlContent, setHtmlContent] = useState(() =>
@@ -692,94 +695,98 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
           style={{
             display: 'flex',
             alignItems: 'center',
-            padding: '8px 16px',
+            padding: isCompact ? '6px 12px' : '8px 16px',
             background: colors.surface,
             borderBottom: `1px solid ${colors.border}`,
-            gap: '8px',
+            gap: isCompact ? '4px' : '8px',
             flexWrap: 'wrap',
+            overflowX: isCompact ? 'auto' : 'visible',
           }}
         >
 
-          {/* Quick access buttons */}
-          <div data-tour="quick-access" style={{ display: 'flex', gap: '4px' }}>
-            <Link
-              to="/templates"
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '4px',
-                padding: '6px 10px',
-                background: 'transparent',
-                color: colors.textSecondary,
-                border: `1px solid ${colors.border}`,
-                borderRadius: '6px',
-                textDecoration: 'none',
-                fontSize: '12px',
-                transition: 'all 0.15s ease',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = colors.accent;
-                e.currentTarget.style.color = colors.accent;
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = colors.border;
-                e.currentTarget.style.color = colors.textSecondary;
-              }}
-            >
-              <FileStack size={14} />
-              Templates
-            </Link>
+          {/* Quick access buttons - hide on mobile */}
+          {!isCompact && (
+            <div data-tour="quick-access" style={{ display: 'flex', gap: '4px' }}>
+              <Link
+                to="/templates"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '4px',
+                  padding: '6px 10px',
+                  background: 'transparent',
+                  color: colors.textSecondary,
+                  border: `1px solid ${colors.border}`,
+                  borderRadius: '6px',
+                  textDecoration: 'none',
+                  fontSize: '12px',
+                  transition: 'all 0.15s ease',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.borderColor = colors.accent;
+                  e.currentTarget.style.color = colors.accent;
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.borderColor = colors.border;
+                  e.currentTarget.style.color = colors.textSecondary;
+                }}
+              >
+                <FileStack size={14} />
+                Templates
+              </Link>
 
-            <Link
-              to="/canvas"
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '4px',
-                padding: '6px 10px',
-                background: 'transparent',
-                color: colors.textSecondary,
-                border: `1px solid ${colors.border}`,
-                borderRadius: '6px',
-                textDecoration: 'none',
-                fontSize: '12px',
-                transition: 'all 0.15s ease',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = colors.accent;
-                e.currentTarget.style.color = colors.accent;
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = colors.border;
-                e.currentTarget.style.color = colors.textSecondary;
-              }}
-            >
-              <Layout size={14} />
-              Canvas
-            </Link>
-          </div>
+              <Link
+                to="/canvas"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '4px',
+                  padding: '6px 10px',
+                  background: 'transparent',
+                  color: colors.textSecondary,
+                  border: `1px solid ${colors.border}`,
+                  borderRadius: '6px',
+                  textDecoration: 'none',
+                  fontSize: '12px',
+                  transition: 'all 0.15s ease',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.borderColor = colors.accent;
+                  e.currentTarget.style.color = colors.accent;
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.borderColor = colors.border;
+                  e.currentTarget.style.color = colors.textSecondary;
+                }}
+              >
+                <Layout size={14} />
+                Canvas
+              </Link>
+            </div>
+          )}
 
-          {/* AI Tools dropdown */}
-          <div data-tour="ai-tools" style={{ position: 'relative', marginLeft: '8px', marginRight: '8px' }}>
-            <button
-              onClick={() => setShowAIToolsMenu(!showAIToolsMenu)}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '6px',
-                padding: '6px 12px',
-                background: showAIToolsMenu ? colors.accentBg : 'transparent',
-                color: showAIToolsMenu ? colors.accent : colors.textSecondary,
-                border: `1px solid ${showAIToolsMenu ? colors.accent : colors.border}`,
-                borderRadius: '6px',
-                cursor: 'pointer',
-                fontSize: '12px',
-                fontWeight: 500,
-              }}
-            >
-              <Sparkles size={14} />
-              AI Tools
-            </button>
+          {/* AI Tools dropdown - hide on mobile (use AI panel instead) */}
+          {!isCompact && (
+            <div data-tour="ai-tools" style={{ position: 'relative', marginLeft: '8px', marginRight: '8px' }}>
+              <button
+                onClick={() => setShowAIToolsMenu(!showAIToolsMenu)}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  padding: '6px 12px',
+                  background: showAIToolsMenu ? colors.accentBg : 'transparent',
+                  color: showAIToolsMenu ? colors.accent : colors.textSecondary,
+                  border: `1px solid ${showAIToolsMenu ? colors.accent : colors.border}`,
+                  borderRadius: '6px',
+                  cursor: 'pointer',
+                  fontSize: '12px',
+                  fontWeight: 500,
+                }}
+              >
+                <Sparkles size={14} />
+                AI Tools
+              </button>
 
             {showAIToolsMenu && (
               <div style={{
@@ -854,16 +861,18 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
               </div>
             )}
           </div>
+          )}
 
           {/* Mode toggle */}
-          <div style={{ display: 'flex', gap: '4px', marginRight: '8px' }}>
+          <div style={{ display: 'flex', gap: '4px', marginRight: isCompact ? '4px' : '8px' }}>
             <button
               onClick={() => setEditorMode('edit')}
+              title="Edit mode"
               style={{
                 display: 'flex',
                 alignItems: 'center',
                 gap: '4px',
-                padding: '6px 10px',
+                padding: isCompact ? '6px 8px' : '6px 10px',
                 background: editorMode === 'edit' ? colors.accent : 'transparent',
                 color: editorMode === 'edit' ? '#fff' : colors.textSecondary,
                 border: `1px solid ${editorMode === 'edit' ? colors.accent : colors.border}`,
@@ -871,18 +880,20 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
                 cursor: 'pointer',
                 fontSize: '12px',
                 fontWeight: 500,
+                minHeight: '32px',
               }}
             >
               <Edit3 size={14} />
-              Edit
+              {!isCompact && 'Edit'}
             </button>
             <button
               onClick={() => setEditorMode('preview')}
+              title="Preview mode"
               style={{
                 display: 'flex',
                 alignItems: 'center',
                 gap: '4px',
-                padding: '6px 10px',
+                padding: isCompact ? '6px 8px' : '6px 10px',
                 background: editorMode === 'preview' ? colors.accent : 'transparent',
                 color: editorMode === 'preview' ? '#fff' : colors.textSecondary,
                 border: `1px solid ${editorMode === 'preview' ? colors.accent : colors.border}`,
@@ -890,61 +901,68 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
                 cursor: 'pointer',
                 fontSize: '12px',
                 fontWeight: 500,
+                minHeight: '32px',
               }}
             >
               <Eye size={14} />
-              Preview
+              {!isCompact && 'Preview'}
             </button>
           </div>
 
-          {/* Structure View Toggle */}
-          <button
-            onClick={() => setShowStructureView(!showStructureView)}
-            title="Toggle Structure View (⌘G)"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '4px',
-              padding: '6px 10px',
-              background: showStructureView ? `${colors.accent}15` : 'transparent',
-              color: showStructureView ? colors.accent : colors.textSecondary,
-              border: `1px solid ${showStructureView ? colors.accent : colors.border}`,
-              borderRadius: '6px',
-              cursor: 'pointer',
-              fontSize: '12px',
-              fontWeight: 500,
-              marginRight: '8px',
-              transition: 'all 0.15s ease',
-            }}
-          >
-            <GitBranch size={14} />
-            Structure
-            {showStructureView ? <PanelRightClose size={12} /> : <PanelRightOpen size={12} />}
-          </button>
-
-          {/* Export dropdown */}
-          <div style={{ position: 'relative', marginRight: '4px' }}>
+          {/* Structure View Toggle - hide on mobile */}
+          {!isCompact && (
             <button
-              onClick={() => setShowExportMenu(!showExportMenu)}
+              onClick={() => setShowStructureView(!showStructureView)}
+              title="Toggle Structure View (⌘G)"
               style={{
                 display: 'flex',
                 alignItems: 'center',
                 gap: '4px',
                 padding: '6px 10px',
+                background: showStructureView ? `${colors.accent}15` : 'transparent',
+                color: showStructureView ? colors.accent : colors.textSecondary,
+                border: `1px solid ${showStructureView ? colors.accent : colors.border}`,
+                borderRadius: '6px',
+                cursor: 'pointer',
+                fontSize: '12px',
+                fontWeight: 500,
+                marginRight: '8px',
+                transition: 'all 0.15s ease',
+              }}
+            >
+              <GitBranch size={14} />
+              Structure
+              {showStructureView ? <PanelRightClose size={12} /> : <PanelRightOpen size={12} />}
+            </button>
+          )}
+
+          {/* Export dropdown */}
+          <div style={{ position: 'relative', marginRight: '4px' }}>
+            <button
+              onClick={() => setShowExportMenu(!showExportMenu)}
+              title="Export"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '4px',
+                padding: isCompact ? '6px 8px' : '6px 10px',
                 background: showExportMenu ? `${colors.accent}10` : 'transparent',
                 color: showExportMenu ? colors.accent : colors.textSecondary,
                 border: `1px solid ${showExportMenu ? colors.accent : colors.border}`,
                 borderRadius: '6px',
                 cursor: 'pointer',
                 fontSize: '12px',
+                minHeight: '32px',
               }}
             >
               <Download size={14} />
-              Export
-              <ChevronDown size={12} style={{
-                transform: showExportMenu ? 'rotate(180deg)' : 'rotate(0deg)',
-                transition: 'transform 0.2s ease'
-              }} />
+              {!isCompact && 'Export'}
+              {!isCompact && (
+                <ChevronDown size={12} style={{
+                  transform: showExportMenu ? 'rotate(180deg)' : 'rotate(0deg)',
+                  transition: 'transform 0.2s ease'
+                }} />
+              )}
             </button>
 
             {/* Export menu dropdown */}
@@ -1042,27 +1060,30 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
             )}
           </div>
 
-          <Link
-            to="/collaboration"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '4px',
-              padding: '6px 10px',
-              background: 'transparent',
-              color: colors.textSecondary,
-              border: `1px solid ${colors.border}`,
-              borderRadius: '6px',
-              textDecoration: 'none',
-              fontSize: '12px',
-              marginRight: '4px',
-            }}
-          >
-            <Users size={14} />
-            Team
-          </Link>
+          {/* Team link - hide on mobile */}
+          {!isCompact && (
+            <Link
+              to="/collaboration"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '4px',
+                padding: '6px 10px',
+                background: 'transparent',
+                color: colors.textSecondary,
+                border: `1px solid ${colors.border}`,
+                borderRadius: '6px',
+                textDecoration: 'none',
+                fontSize: '12px',
+                marginRight: '4px',
+              }}
+            >
+              <Users size={14} />
+              Team
+            </Link>
+          )}
 
-          {/* Theme selector dropdown */}
+          {/* Theme selector dropdown - simplified on mobile */}
           <div style={{ position: 'relative', marginRight: '4px' }}>
             <button
               onClick={() => setShowThemeMenu(!showThemeMenu)}
@@ -1071,23 +1092,26 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
                 display: 'flex',
                 alignItems: 'center',
                 gap: '4px',
-                padding: '6px 10px',
+                padding: isCompact ? '6px 8px' : '6px 10px',
                 background: showThemeMenu ? `${colors.accent}10` : 'transparent',
                 color: showThemeMenu ? colors.accent : colors.textSecondary,
                 border: `1px solid ${showThemeMenu ? colors.accent : colors.border}`,
                 borderRadius: '6px',
                 cursor: 'pointer',
                 fontSize: '12px',
+                minHeight: '32px',
               }}
             >
               {theme === 'light' && <Sun size={14} />}
               {theme === 'dark' && <Moon size={14} />}
               {theme === 'sepia' && <Palette size={14} />}
               {theme === 'auto' && <Sun size={14} />}
-              <ChevronDown size={12} style={{
-                transform: showThemeMenu ? 'rotate(180deg)' : 'rotate(0deg)',
-                transition: 'transform 0.2s ease'
-              }} />
+              {!isCompact && (
+                <ChevronDown size={12} style={{
+                  transform: showThemeMenu ? 'rotate(180deg)' : 'rotate(0deg)',
+                  transition: 'transform 0.2s ease'
+                }} />
+              )}
             </button>
 
             {/* Theme menu dropdown */}
@@ -1197,14 +1221,15 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
             )}
           </div>
 
-          <div data-tour="save-publish" style={{ display: 'flex', gap: '4px' }}>
+          <div data-tour="save-publish" style={{ display: 'flex', gap: '4px', marginLeft: isCompact ? 'auto' : 0 }}>
             <button
               onClick={handlePublish}
+              title="Publish"
               style={{
                 display: 'flex',
                 alignItems: 'center',
                 gap: '4px',
-                padding: '6px 10px',
+                padding: isCompact ? '6px 8px' : '6px 10px',
                 background: publishStatus === 'published' ? '#10B98120' : 'transparent',
                 color: publishStatus === 'published' ? '#10B981' : colors.textSecondary,
                 border: `1px solid ${publishStatus === 'published' ? '#10B981' : colors.border}`,
@@ -1212,19 +1237,21 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
                 cursor: 'pointer',
                 fontSize: '12px',
                 transition: 'all 0.2s ease',
+                minHeight: '32px',
               }}
             >
               <Globe size={14} />
-              {publishStatus === 'publishing' ? 'Publishing...' : publishStatus === 'published' ? 'Published!' : 'Publish'}
+              {!isCompact && (publishStatus === 'publishing' ? 'Publishing...' : publishStatus === 'published' ? 'Published!' : 'Publish')}
             </button>
 
             <button
               onClick={handleSave}
+              title="Save"
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: '6px',
-                padding: '6px 12px',
+                gap: isCompact ? '4px' : '6px',
+                padding: isCompact ? '6px 10px' : '6px 12px',
                 background: saveStatus === 'saving' ? colors.textSecondary : colors.accent,
                 color: '#fff',
                 border: 'none',
@@ -1233,6 +1260,7 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
                 fontSize: '12px',
                 fontWeight: 500,
                 transition: 'all 0.2s ease',
+                minHeight: '32px',
               }}
             >
               <Save size={14} />

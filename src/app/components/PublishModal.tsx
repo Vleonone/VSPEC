@@ -20,6 +20,7 @@ import {
   Sparkles,
   ExternalLink
 } from 'lucide-react';
+import { useResponsive } from '../hooks/useResponsive';
 
 interface PublishModalProps {
   isOpen: boolean;
@@ -86,6 +87,10 @@ export function PublishModal({
   publishedUrl,
   colors
 }: PublishModalProps) {
+  // Responsive
+  const { isMobile, isTablet } = useResponsive();
+  const isCompact = isMobile || isTablet;
+
   // Generate initial slug from title
   const generateSlug = (title: string) => {
     return title
@@ -181,19 +186,19 @@ export function PublishModal({
 
   const inputStyle = {
     width: '100%',
-    padding: '10px 12px',
+    padding: isCompact ? '12px 14px' : '10px 12px',
     borderRadius: '8px',
     border: `1px solid ${colors.border}`,
     background: colors.background,
     color: colors.text,
-    fontSize: '13px',
+    fontSize: isCompact ? '16px' : '13px', // Prevent iOS zoom on focus
     outline: 'none',
     transition: 'border-color 0.15s ease',
   };
 
   const labelStyle = {
     display: 'block',
-    fontSize: '12px',
+    fontSize: isCompact ? '13px' : '12px',
     fontWeight: 600 as const,
     color: colors.text,
     marginBottom: '8px',
@@ -204,24 +209,27 @@ export function PublishModal({
       style={{
         position: 'fixed',
         inset: 0,
-        background: 'rgba(0, 0, 0, 0.6)',
+        background: isMobile ? colors.surface : 'rgba(0, 0, 0, 0.6)',
         display: 'flex',
-        alignItems: 'center',
+        alignItems: isMobile ? 'stretch' : 'center',
         justifyContent: 'center',
         zIndex: 10000,
-        padding: '20px',
+        padding: isMobile ? 0 : '20px',
       }}
-      onClick={(e) => e.target === e.currentTarget && onClose()}
+      onClick={(e) => e.target === e.currentTarget && !isMobile && onClose()}
     >
       <div
         style={{
           background: colors.surface,
-          borderRadius: '16px',
+          borderRadius: isMobile ? 0 : '16px',
           width: '100%',
-          maxWidth: '480px',
-          maxHeight: '90vh',
+          maxWidth: isMobile ? '100%' : '480px',
+          height: isMobile ? '100%' : 'auto',
+          maxHeight: isMobile ? '100%' : '90vh',
           overflow: 'hidden',
-          boxShadow: '0 25px 80px rgba(0, 0, 0, 0.4)',
+          boxShadow: isMobile ? 'none' : '0 25px 80px rgba(0, 0, 0, 0.4)',
+          display: 'flex',
+          flexDirection: 'column',
         }}
       >
         {/* Header */}
@@ -278,9 +286,10 @@ export function PublishModal({
         {/* Content */}
         <div
           style={{
-            padding: '24px',
+            padding: isCompact ? '16px' : '24px',
             overflowY: 'auto',
-            maxHeight: 'calc(90vh - 180px)',
+            flex: isMobile ? 1 : 'none',
+            maxHeight: isMobile ? 'none' : 'calc(90vh - 180px)',
           }}
         >
           {/* URL Slug */}
@@ -350,7 +359,7 @@ export function PublishModal({
               <Eye size={12} style={{ marginRight: '6px', verticalAlign: 'middle' }} />
               可见性
             </label>
-            <div style={{ display: 'flex', gap: '8px' }}>
+            <div style={{ display: 'flex', gap: isCompact ? '6px' : '8px' }}>
               {[
                 { value: 'public', label: '公开', icon: Globe, desc: '所有人可见' },
                 { value: 'unlisted', label: '仅链接', icon: Link2, desc: '有链接可访问' },
@@ -361,32 +370,35 @@ export function PublishModal({
                   onClick={() => setVisibility(option.value as typeof visibility)}
                   style={{
                     flex: 1,
-                    padding: '12px',
+                    padding: isCompact ? '10px 8px' : '12px',
                     background: visibility === option.value ? `${colors.accent}15` : colors.background,
                     border: `1px solid ${visibility === option.value ? colors.accent : colors.border}`,
                     borderRadius: '8px',
                     cursor: 'pointer',
                     textAlign: 'center',
                     transition: 'all 0.15s ease',
+                    minHeight: isCompact ? '60px' : 'auto',
                   }}
                 >
                   <option.icon
-                    size={16}
+                    size={isCompact ? 18 : 16}
                     style={{
                       color: visibility === option.value ? colors.accent : colors.textSecondary,
                       marginBottom: '4px',
                     }}
                   />
                   <div style={{
-                    fontSize: '12px',
+                    fontSize: isCompact ? '11px' : '12px',
                     fontWeight: 500,
                     color: visibility === option.value ? colors.accent : colors.text,
                   }}>
                     {option.label}
                   </div>
-                  <div style={{ fontSize: '10px', color: colors.textSecondary, marginTop: '2px' }}>
-                    {option.desc}
-                  </div>
+                  {!isCompact && (
+                    <div style={{ fontSize: '10px', color: colors.textSecondary, marginTop: '2px' }}>
+                      {option.desc}
+                    </div>
+                  )}
                 </button>
               ))}
             </div>
@@ -589,24 +601,27 @@ export function PublishModal({
         {/* Footer */}
         <div
           style={{
-            padding: '16px 24px',
+            padding: isCompact ? '16px' : '16px 24px',
+            paddingBottom: isMobile ? 'calc(16px + env(safe-area-inset-bottom))' : '16px',
             borderTop: `1px solid ${colors.border}`,
             display: 'flex',
             gap: '12px',
-            justifyContent: 'flex-end',
+            justifyContent: isMobile ? 'stretch' : 'flex-end',
+            flexDirection: isMobile ? 'column-reverse' : 'row',
           }}
         >
           <button
             onClick={onClose}
             style={{
-              padding: '10px 20px',
+              padding: isCompact ? '14px 20px' : '10px 20px',
               background: 'transparent',
               border: `1px solid ${colors.border}`,
               borderRadius: '8px',
               cursor: 'pointer',
               color: colors.text,
-              fontSize: '13px',
+              fontSize: isCompact ? '15px' : '13px',
               fontWeight: 500,
+              width: isMobile ? '100%' : 'auto',
             }}
           >
             取消
@@ -615,18 +630,20 @@ export function PublishModal({
             onClick={handlePublish}
             disabled={isPublishing || !slug.trim()}
             style={{
-              padding: '10px 24px',
+              padding: isCompact ? '14px 24px' : '10px 24px',
               background: isPublishing ? colors.textSecondary : colors.accent,
               border: 'none',
               borderRadius: '8px',
               cursor: isPublishing ? 'not-allowed' : 'pointer',
               color: '#FFF',
-              fontSize: '13px',
+              fontSize: isCompact ? '15px' : '13px',
               fontWeight: 500,
               display: 'flex',
               alignItems: 'center',
+              justifyContent: 'center',
               gap: '6px',
               opacity: !slug.trim() ? 0.5 : 1,
+              width: isMobile ? '100%' : 'auto',
             }}
           >
             {isPublishing ? (

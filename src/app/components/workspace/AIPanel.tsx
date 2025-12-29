@@ -26,6 +26,7 @@ import {
   Wand2
 } from 'lucide-react';
 import { useAIStore } from '../../stores/aiStore';
+import { useResponsive } from '../../hooks/useResponsive';
 import type { AICapability } from '../../types/ai';
 import { useDocumentStore } from '../../stores/documentStore';
 import {
@@ -59,6 +60,10 @@ interface AIIssue {
 }
 
 export function AIPanel({ colors }: AIPanelProps) {
+  // Responsive
+  const { isMobile, isTablet } = useResponsive();
+  const isCompact = isMobile || isTablet;
+
   // Stores
   const chatMessages = useAIStore((state) => state.chatMessages);
   const operationStatus = useAIStore((state) => state.operationStatus);
@@ -338,13 +343,13 @@ export function AIPanel({ colors }: AIPanelProps) {
     setTimeout(() => setCopiedId(null), 2000);
   }, []);
 
-  // Button style helper
+  // Button style helper - responsive
   const buttonStyle = (variant: 'primary' | 'secondary' | 'ghost' = 'secondary', disabled = false) => ({
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: '6px',
-    padding: '8px 12px',
+    gap: isCompact ? '4px' : '6px',
+    padding: isCompact ? '6px 10px' : '8px 12px',
     borderRadius: '8px',
     border: variant === 'ghost' ? 'none' : `1px solid ${colors.border}`,
     background: variant === 'primary'
@@ -353,11 +358,12 @@ export function AIPanel({ colors }: AIPanelProps) {
         ? 'transparent'
         : colors.surface,
     color: variant === 'primary' ? '#FFF' : colors.text,
-    fontSize: '13px',
+    fontSize: isCompact ? '12px' : '13px',
     fontWeight: 500,
     cursor: disabled ? 'not-allowed' : 'pointer',
     opacity: disabled ? 0.5 : 1,
     transition: 'all 0.15s ease',
+    minHeight: isCompact ? '36px' : '40px', // Touch-friendly on mobile
   });
 
   return (
@@ -373,7 +379,7 @@ export function AIPanel({ colors }: AIPanelProps) {
       {/* Header */}
       <div
         style={{
-          padding: '16px',
+          padding: isCompact ? '12px' : '16px',
           borderBottom: `1px solid ${colors.border}`,
           display: 'flex',
           alignItems: 'center',
@@ -400,10 +406,10 @@ export function AIPanel({ colors }: AIPanelProps) {
         style={{
           flex: 1,
           overflowY: 'auto',
-          padding: '16px',
+          padding: isCompact ? '12px' : '16px',
           display: 'flex',
           flexDirection: 'column',
-          gap: '16px',
+          gap: isCompact ? '12px' : '16px',
         }}
       >
         {/* Drop Zone */}
@@ -413,9 +419,9 @@ export function AIPanel({ colors }: AIPanelProps) {
           onDrop={handleDrop}
           onClick={() => fileInputRef.current?.click()}
           style={{
-            padding: '20px',
+            padding: isCompact ? '16px' : '20px',
             border: `2px dashed ${isDragging ? colors.accent : colors.border}`,
-            borderRadius: '12px',
+            borderRadius: isCompact ? '10px' : '12px',
             background: isDragging ? `${colors.accent}10` : colors.surface,
             textAlign: 'center',
             cursor: 'pointer',
@@ -718,7 +724,8 @@ export function AIPanel({ colors }: AIPanelProps) {
       {/* Chat Input */}
       <div
         style={{
-          padding: '16px',
+          padding: isCompact ? '12px' : '16px',
+          paddingBottom: isCompact ? 'calc(12px + env(safe-area-inset-bottom))' : '16px',
           borderTop: `1px solid ${colors.border}`,
           background: colors.background,
         }}
