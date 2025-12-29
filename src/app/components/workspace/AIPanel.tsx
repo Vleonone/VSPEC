@@ -23,10 +23,21 @@ import {
   Check,
   FolderUp,
   Files,
-  Wand2
+  Wand2,
+  Crown,
+  ArrowRight,
+  Search,
+  PenLine,
+  ListTree,
+  Expand,
+  FolderSync,
+  Zap,
 } from 'lucide-react';
+import { ProLockAnimation } from '../animations';
+import { AIAvatar, AI_IDENTITY, TypingIndicator, AIChatHeader } from '../AIAvatar';
 import { useAIStore } from '../../stores/aiStore';
 import { useResponsive } from '../../hooks/useResponsive';
+import { useSubscription } from '../../hooks/useSubscription';
 import type { AICapability } from '../../types/ai';
 import { useDocumentStore } from '../../stores/documentStore';
 import {
@@ -63,6 +74,10 @@ export function AIPanel({ colors }: AIPanelProps) {
   // Responsive
   const { isMobile, isTablet } = useResponsive();
   const isCompact = isMobile || isTablet;
+
+  // Subscription/Pro status
+  const { tier, isPro, hasFeature } = useSubscription();
+  const isProUser = isPro || tier === 'pro' || tier === 'team';
 
   // Stores
   const chatMessages = useAIStore((state) => state.chatMessages);
@@ -386,9 +401,20 @@ export function AIPanel({ colors }: AIPanelProps) {
           justifyContent: 'space-between',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <Sparkles size={18} style={{ color: colors.accent }} />
-          <span style={{ fontWeight: 600, color: colors.text }}>AI Assistant</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <AIAvatar
+            size={32}
+            isThinking={isProcessing}
+            mood={isProcessing ? 'working' : 'neutral'}
+          />
+          <div style={{ display: 'flex', flexDirection: 'column' }}>
+            <span style={{ fontWeight: 600, fontSize: '14px', color: colors.text }}>
+              {AI_IDENTITY.name}
+            </span>
+            <span style={{ fontSize: '11px', color: isProcessing ? '#10B981' : colors.textSecondary }}>
+              {isProcessing ? 'Working...' : 'AI Assistant'}
+            </span>
+          </div>
         </div>
         {chatMessages.length > 0 && (
           <button
@@ -593,6 +619,242 @@ export function AIPanel({ colors }: AIPanelProps) {
           </div>
         </div>
 
+        {/* Pro Features Section */}
+        <div
+          style={{
+            padding: '14px',
+            background: isProUser ? colors.surface : `linear-gradient(135deg, ${colors.accent}08, ${colors.accent}15)`,
+            borderRadius: '10px',
+            border: `1px solid ${isProUser ? colors.border : colors.accent}40`,
+          }}
+        >
+          <div style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            marginBottom: '12px',
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <Crown size={14} style={{ color: colors.accent }} />
+              <span style={{ fontSize: '12px', fontWeight: 600, color: colors.text }}>
+                Pro Features
+              </span>
+              {!isProUser && (
+                <span style={{
+                  fontSize: '10px',
+                  padding: '2px 6px',
+                  background: colors.accent,
+                  color: '#FFF',
+                  borderRadius: '4px',
+                }}>
+                  Upgrade
+                </span>
+              )}
+            </div>
+            {!isProUser && (
+              <button
+                onClick={() => window.location.href = '/pricing'}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '4px',
+                  padding: '6px 10px',
+                  background: colors.accent,
+                  border: 'none',
+                  borderRadius: '6px',
+                  color: '#FFF',
+                  fontSize: '11px',
+                  fontWeight: 500,
+                  cursor: 'pointer',
+                }}
+              >
+                Upgrade Now
+                <ArrowRight size={12} />
+              </button>
+            )}
+          </div>
+
+          {/* Writing Assistant */}
+          <div style={{ marginBottom: '12px' }}>
+            <div style={{
+              fontSize: '11px',
+              color: colors.textSecondary,
+              marginBottom: '6px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '4px',
+            }}>
+              <PenLine size={11} />
+              Writing Assistant
+            </div>
+            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+              {!isProUser ? (
+                <ProLockAnimation
+                  size={36}
+                  label="Continue Writing"
+                  showUpgradeModal={true}
+                />
+              ) : (
+                <button
+                  onClick={() => {
+                    addMessage({ role: 'user', content: '✍️ Continue writing...' });
+                  }}
+                  disabled={!hasActiveDoc || isProcessing}
+                  style={buttonStyle('secondary', !hasActiveDoc || isProcessing)}
+                >
+                  <Expand size={13} />
+                  Continue
+                </button>
+              )}
+              {!isProUser ? (
+                <ProLockAnimation
+                  size={36}
+                  label="Expand Content"
+                  showUpgradeModal={true}
+                />
+              ) : (
+                <button
+                  onClick={() => {
+                    addMessage({ role: 'user', content: '📝 Expand content...' });
+                  }}
+                  disabled={!hasActiveDoc || isProcessing}
+                  style={buttonStyle('secondary', !hasActiveDoc || isProcessing)}
+                >
+                  <PenLine size={13} />
+                  Expand
+                </button>
+              )}
+              {!isProUser ? (
+                <ProLockAnimation
+                  size={36}
+                  label="Generate Outline"
+                  showUpgradeModal={true}
+                />
+              ) : (
+                <button
+                  onClick={() => {
+                    addMessage({ role: 'user', content: '📋 Generate outline...' });
+                  }}
+                  disabled={!hasActiveDoc || isProcessing}
+                  style={buttonStyle('secondary', !hasActiveDoc || isProcessing)}
+                >
+                  <ListTree size={13} />
+                  Outline
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Batch Operations */}
+          <div style={{ marginBottom: '12px' }}>
+            <div style={{
+              fontSize: '11px',
+              color: colors.textSecondary,
+              marginBottom: '6px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '4px',
+            }}>
+              <FolderSync size={11} />
+              Batch Operations
+            </div>
+            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+              {!isProUser ? (
+                <ProLockAnimation
+                  size={36}
+                  label="Batch Proofread"
+                  showUpgradeModal={true}
+                />
+              ) : (
+                <button
+                  onClick={() => {
+                    addMessage({ role: 'user', content: '📚 Batch proofread all documents...' });
+                  }}
+                  disabled={documents.length < 2 || isProcessing}
+                  style={buttonStyle('secondary', documents.length < 2 || isProcessing)}
+                >
+                  <CheckCircle size={13} />
+                  Batch Proofread
+                </button>
+              )}
+              {!isProUser ? (
+                <ProLockAnimation
+                  size={36}
+                  label="Batch Translate"
+                  showUpgradeModal={true}
+                />
+              ) : (
+                <button
+                  onClick={() => {
+                    addMessage({ role: 'user', content: '🌐 Batch translate all documents...' });
+                  }}
+                  disabled={documents.length < 2 || isProcessing}
+                  style={buttonStyle('secondary', documents.length < 2 || isProcessing)}
+                >
+                  <Languages size={13} />
+                  Batch Translate
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Semantic Search */}
+          <div>
+            <div style={{
+              fontSize: '11px',
+              color: colors.textSecondary,
+              marginBottom: '6px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '4px',
+            }}>
+              <Zap size={11} />
+              AI-Powered Search
+            </div>
+            <div style={{ position: 'relative' }}>
+              <Search size={14} style={{
+                position: 'absolute',
+                left: '10px',
+                top: '50%',
+                transform: 'translateY(-50%)',
+                color: colors.textSecondary,
+                zIndex: 1,
+              }} />
+              <input
+                type="text"
+                placeholder={isProUser ? "Search by meaning..." : "Upgrade to Pro for semantic search"}
+                disabled={!isProUser}
+                style={{
+                  width: '100%',
+                  padding: '10px 10px 10px 34px',
+                  paddingRight: !isProUser ? '44px' : '10px',
+                  borderRadius: '8px',
+                  border: `1px solid ${colors.border}`,
+                  background: colors.background,
+                  color: colors.text,
+                  fontSize: '12px',
+                  outline: 'none',
+                  opacity: !isProUser ? 0.6 : 1,
+                }}
+              />
+              {!isProUser && (
+                <div style={{
+                  position: 'absolute',
+                  right: '6px',
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                }}>
+                  <ProLockAnimation
+                    size={24}
+                    label="Semantic Search"
+                    showUpgradeModal={true}
+                  />
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+
         {/* Issues Panel */}
         {issues.length > 0 && (
           <div
@@ -678,7 +940,7 @@ export function AIPanel({ colors }: AIPanelProps) {
                   borderRadius: '8px',
                   borderLeft: msg.role === 'user'
                     ? `3px solid ${colors.accent}`
-                    : 'none',
+                    : `3px solid ${colors.accent}40`,
                 }}
               >
                 <div style={{
@@ -687,13 +949,26 @@ export function AIPanel({ colors }: AIPanelProps) {
                   justifyContent: 'space-between',
                   marginBottom: '6px'
                 }}>
-                  <span style={{
-                    fontSize: '11px',
-                    fontWeight: 600,
-                    color: msg.role === 'user' ? colors.accent : colors.textSecondary
-                  }}>
-                    {msg.role === 'user' ? 'You' : 'AI'}
-                  </span>
+                  {msg.role === 'assistant' ? (
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      <AIAvatar size={20} mood="happy" variant="chat" />
+                      <span style={{
+                        fontSize: '11px',
+                        fontWeight: 600,
+                        color: colors.accent,
+                      }}>
+                        {AI_IDENTITY.name}
+                      </span>
+                    </div>
+                  ) : (
+                    <span style={{
+                      fontSize: '11px',
+                      fontWeight: 600,
+                      color: colors.accent,
+                    }}>
+                      You
+                    </span>
+                  )}
                   {msg.role === 'assistant' && (
                     <button
                       onClick={() => handleCopy(msg.content, msg.id)}
@@ -716,6 +991,10 @@ export function AIPanel({ colors }: AIPanelProps) {
                 </div>
               </div>
             ))}
+            {/* Typing indicator when AI is processing */}
+            {isProcessing && (
+              <TypingIndicator colors={colors} />
+            )}
             <div ref={chatEndRef} />
           </div>
         )}

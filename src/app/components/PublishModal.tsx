@@ -18,7 +18,14 @@ import {
   Copy,
   Check,
   Sparkles,
-  ExternalLink
+  ExternalLink,
+  Search,
+  Shield,
+  ChevronDown,
+  ChevronUp,
+  Key,
+  Share2,
+  FileText,
 } from 'lucide-react';
 import { useResponsive } from '../hooks/useResponsive';
 
@@ -48,6 +55,16 @@ export interface PublishOptions {
   coverImage?: string;
   description?: string;
   theme: 'default' | 'minimal' | 'docs' | 'blog';
+  // SEO settings
+  seo?: {
+    metaTitle?: string;        // Custom page title for search
+    metaDescription?: string;  // Meta description for search
+    ogImage?: string;          // Open Graph image URL
+    canonicalUrl?: string;     // Canonical URL
+    noIndex?: boolean;         // Hide from search engines
+  };
+  // Password protection
+  password?: string;           // Password for protected access
 }
 
 // URL path schemes
@@ -120,6 +137,19 @@ export function PublishModal({
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  // SEO settings state
+  const [showSeoSettings, setShowSeoSettings] = useState(false);
+  const [seoMetaTitle, setSeoMetaTitle] = useState('');
+  const [seoMetaDescription, setSeoMetaDescription] = useState('');
+  const [seoOgImage, setSeoOgImage] = useState('');
+  const [seoNoIndex, setSeoNoIndex] = useState(false);
+
+  // Password protection state
+  const [showPasswordProtection, setShowPasswordProtection] = useState(false);
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+
   // Computed URL
   const previewUrl = useMemo(() => {
     const baseUrl = window.location.origin;
@@ -173,6 +203,12 @@ export function PublishModal({
       return;
     }
 
+    // Validate password if set
+    if (password && password !== confirmPassword) {
+      setError('Passwords do not match');
+      return;
+    }
+
     setIsPublishing(true);
     setError(null);
 
@@ -183,7 +219,14 @@ export function PublishModal({
         visibility,
         tags,
         description,
-        theme
+        theme,
+        seo: {
+          metaTitle: seoMetaTitle || undefined,
+          metaDescription: seoMetaDescription || undefined,
+          ogImage: seoOgImage || undefined,
+          noIndex: seoNoIndex,
+        },
+        password: password || undefined,
       });
       onClose();
     } catch (err) {
@@ -606,6 +649,258 @@ export function PublishModal({
             <p style={{ fontSize: '11px', color: colors.textSecondary, marginTop: '4px', textAlign: 'right' }}>
               {description.length}/200
             </p>
+          </div>
+
+          {/* SEO Settings (Collapsible) */}
+          <div style={{ marginBottom: '20px' }}>
+            <button
+              onClick={() => setShowSeoSettings(!showSeoSettings)}
+              style={{
+                width: '100%',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                padding: '12px 14px',
+                background: colors.background,
+                border: `1px solid ${colors.border}`,
+                borderRadius: '8px',
+                cursor: 'pointer',
+                color: colors.text,
+              }}
+            >
+              <span style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', fontWeight: 500 }}>
+                <Search size={14} color={colors.accent} />
+                SEO Settings
+                <span style={{ fontSize: '11px', color: colors.textSecondary, fontWeight: 400 }}>
+                  (optional)
+                </span>
+              </span>
+              {showSeoSettings ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+            </button>
+
+            {showSeoSettings && (
+              <div style={{
+                padding: '16px',
+                background: colors.background,
+                border: `1px solid ${colors.border}`,
+                borderTop: 'none',
+                borderRadius: '0 0 8px 8px',
+              }}>
+                {/* Meta Title */}
+                <div style={{ marginBottom: '14px' }}>
+                  <label style={{ ...labelStyle, fontSize: '11px' }}>
+                    Meta Title
+                  </label>
+                  <input
+                    type="text"
+                    value={seoMetaTitle}
+                    onChange={(e) => setSeoMetaTitle(e.target.value)}
+                    placeholder={documentTitle}
+                    maxLength={60}
+                    style={inputStyle}
+                  />
+                  <p style={{ fontSize: '10px', color: colors.textSecondary, marginTop: '4px' }}>
+                    {seoMetaTitle.length}/60 · Custom title for search results
+                  </p>
+                </div>
+
+                {/* Meta Description */}
+                <div style={{ marginBottom: '14px' }}>
+                  <label style={{ ...labelStyle, fontSize: '11px' }}>
+                    Meta Description
+                  </label>
+                  <textarea
+                    value={seoMetaDescription}
+                    onChange={(e) => setSeoMetaDescription(e.target.value)}
+                    placeholder="A brief summary for search engines..."
+                    maxLength={160}
+                    style={{
+                      ...inputStyle,
+                      minHeight: '48px',
+                      resize: 'vertical',
+                      fontFamily: 'inherit',
+                    }}
+                  />
+                  <p style={{ fontSize: '10px', color: colors.textSecondary, marginTop: '4px' }}>
+                    {seoMetaDescription.length}/160 · Shown in search results
+                  </p>
+                </div>
+
+                {/* OG Image */}
+                <div style={{ marginBottom: '14px' }}>
+                  <label style={{ ...labelStyle, fontSize: '11px' }}>
+                    <Share2 size={11} style={{ marginRight: '4px' }} />
+                    Social Share Image (Open Graph)
+                  </label>
+                  <input
+                    type="url"
+                    value={seoOgImage}
+                    onChange={(e) => setSeoOgImage(e.target.value)}
+                    placeholder="https://example.com/image.png"
+                    style={inputStyle}
+                  />
+                  <p style={{ fontSize: '10px', color: colors.textSecondary, marginTop: '4px' }}>
+                    Recommended: 1200×630px · Shown when shared on social media
+                  </p>
+                </div>
+
+                {/* No Index Toggle */}
+                <label style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '10px',
+                  cursor: 'pointer',
+                  padding: '10px 12px',
+                  background: seoNoIndex ? `${colors.accent}10` : 'transparent',
+                  border: `1px solid ${seoNoIndex ? colors.accent : colors.border}`,
+                  borderRadius: '8px',
+                }}>
+                  <input
+                    type="checkbox"
+                    checked={seoNoIndex}
+                    onChange={(e) => setSeoNoIndex(e.target.checked)}
+                    style={{ accentColor: colors.accent, width: '16px', height: '16px' }}
+                  />
+                  <div>
+                    <div style={{ fontSize: '12px', fontWeight: 500, color: colors.text }}>
+                      Hide from search engines
+                    </div>
+                    <div style={{ fontSize: '10px', color: colors.textSecondary }}>
+                      Add noindex meta tag to prevent indexing
+                    </div>
+                  </div>
+                </label>
+              </div>
+            )}
+          </div>
+
+          {/* Password Protection (Collapsible) */}
+          <div style={{ marginBottom: '20px' }}>
+            <button
+              onClick={() => setShowPasswordProtection(!showPasswordProtection)}
+              style={{
+                width: '100%',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                padding: '12px 14px',
+                background: password ? `${colors.accent}10` : colors.background,
+                border: `1px solid ${password ? colors.accent : colors.border}`,
+                borderRadius: showPasswordProtection ? '8px 8px 0 0' : '8px',
+                cursor: 'pointer',
+                color: colors.text,
+              }}
+            >
+              <span style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', fontWeight: 500 }}>
+                <Shield size={14} color={password ? colors.accent : colors.textSecondary} />
+                Password Protection
+                {password && (
+                  <span style={{
+                    fontSize: '10px',
+                    padding: '2px 6px',
+                    background: colors.accent,
+                    color: '#FFF',
+                    borderRadius: '4px',
+                  }}>
+                    Enabled
+                  </span>
+                )}
+              </span>
+              {showPasswordProtection ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+            </button>
+
+            {showPasswordProtection && (
+              <div style={{
+                padding: '16px',
+                background: colors.background,
+                border: `1px solid ${colors.border}`,
+                borderTop: 'none',
+                borderRadius: '0 0 8px 8px',
+              }}>
+                <p style={{ fontSize: '11px', color: colors.textSecondary, marginBottom: '12px' }}>
+                  Require a password to view this published document.
+                </p>
+
+                {/* Password Input */}
+                <div style={{ marginBottom: '12px' }}>
+                  <label style={{ ...labelStyle, fontSize: '11px' }}>
+                    <Key size={11} style={{ marginRight: '4px' }} />
+                    Password
+                  </label>
+                  <div style={{ position: 'relative' }}>
+                    <input
+                      type={showPassword ? 'text' : 'password'}
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="Enter password"
+                      style={{ ...inputStyle, paddingRight: '40px' }}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      style={{
+                        position: 'absolute',
+                        right: '10px',
+                        top: '50%',
+                        transform: 'translateY(-50%)',
+                        background: 'transparent',
+                        border: 'none',
+                        cursor: 'pointer',
+                        color: colors.textSecondary,
+                        padding: '4px',
+                      }}
+                    >
+                      {showPassword ? <EyeOff size={14} /> : <Eye size={14} />}
+                    </button>
+                  </div>
+                </div>
+
+                {/* Confirm Password Input */}
+                <div>
+                  <label style={{ ...labelStyle, fontSize: '11px' }}>
+                    Confirm Password
+                  </label>
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    placeholder="Confirm password"
+                    style={{
+                      ...inputStyle,
+                      borderColor: confirmPassword && password !== confirmPassword ? '#EF4444' : colors.border,
+                    }}
+                  />
+                  {confirmPassword && password !== confirmPassword && (
+                    <p style={{ fontSize: '11px', color: '#EF4444', marginTop: '4px' }}>
+                      Passwords do not match
+                    </p>
+                  )}
+                </div>
+
+                {/* Clear Password */}
+                {password && (
+                  <button
+                    onClick={() => {
+                      setPassword('');
+                      setConfirmPassword('');
+                    }}
+                    style={{
+                      marginTop: '12px',
+                      padding: '8px 12px',
+                      background: 'transparent',
+                      border: `1px solid ${colors.border}`,
+                      borderRadius: '6px',
+                      cursor: 'pointer',
+                      color: colors.textSecondary,
+                      fontSize: '12px',
+                      width: '100%',
+                    }}
+                  >
+                    Remove Password Protection
+                  </button>
+                )}
+              </div>
+            )}
           </div>
 
           {/* Error */}

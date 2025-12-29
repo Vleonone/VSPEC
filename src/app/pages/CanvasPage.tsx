@@ -109,6 +109,9 @@ import DocumentNode from '../components/canvas/DocumentNode';
 import TextNode from '../components/canvas/TextNode';
 import ImageNode from '../components/canvas/ImageNode';
 import GroupNode from '../components/canvas/GroupNode';
+import CodeBlockNode from '../components/canvas/CodeBlockNode';
+import LinkEmbedNode from '../components/canvas/LinkEmbedNode';
+import MarkdownNode from '../components/canvas/MarkdownNode';
 
 // Custom Edge Components
 import AnimatedEdge from '../components/canvas/AnimatedEdge';
@@ -215,6 +218,9 @@ const nodeTypes: NodeTypes = {
   text: TextNode,
   image: ImageNode,
   group: GroupNode,
+  codeblock: CodeBlockNode,
+  linkembed: LinkEmbedNode,
+  markdown: MarkdownNode,
 };
 
 // Edge Types Registration
@@ -394,6 +400,108 @@ const templates: CanvasTemplate[] = [
     nodes: [],
     edges: [],
   },
+  {
+    id: 'userjourney',
+    name: 'User Journey',
+    description: 'Map user experience flow',
+    icon: <User size={20} />,
+    category: 'flow',
+    nodes: [
+      { id: 'awareness', type: 'document', position: { x: 100, y: 200 }, data: { label: 'Awareness', color: colors.info, description: 'User discovers product' } },
+      { id: 'consideration', type: 'document', position: { x: 300, y: 200 }, data: { label: 'Consideration', color: colors.warning, description: 'User evaluates options' } },
+      { id: 'decision', type: 'document', position: { x: 500, y: 200 }, data: { label: 'Decision', color: colors.accent, description: 'User makes purchase' } },
+      { id: 'retention', type: 'document', position: { x: 700, y: 200 }, data: { label: 'Retention', color: colors.success, description: 'User stays engaged' } },
+      { id: 'advocacy', type: 'document', position: { x: 900, y: 200 }, data: { label: 'Advocacy', color: '#A371F7', description: 'User recommends' } },
+      { id: 'note1', type: 'markdown', position: { x: 100, y: 50 }, data: { label: 'Touchpoints', content: '## Touchpoints\n- Social media\n- Ads\n- Word of mouth' } },
+    ],
+    edges: [
+      { id: 'e1', source: 'awareness', target: 'consideration', type: 'smooth', animated: true },
+      { id: 'e2', source: 'consideration', target: 'decision', type: 'smooth', animated: true },
+      { id: 'e3', source: 'decision', target: 'retention', type: 'smooth', animated: true },
+      { id: 'e4', source: 'retention', target: 'advocacy', type: 'smooth', animated: true },
+    ],
+  },
+  {
+    id: 'apiflow',
+    name: 'API Flow',
+    description: 'Document API architecture',
+    icon: <Server size={20} />,
+    category: 'structure',
+    nodes: [
+      { id: 'client', type: 'document', position: { x: 100, y: 200 }, data: { label: 'Client App', color: colors.info, icon: 'globe' } },
+      { id: 'gateway', type: 'document', position: { x: 350, y: 200 }, data: { label: 'API Gateway', color: colors.warning, icon: 'shield' } },
+      { id: 'auth', type: 'document', position: { x: 350, y: 50 }, data: { label: 'Auth Service', color: colors.error, icon: 'lock' } },
+      { id: 'service1', type: 'document', position: { x: 600, y: 100 }, data: { label: 'User Service', color: colors.accent, icon: 'user' } },
+      { id: 'service2', type: 'document', position: { x: 600, y: 250 }, data: { label: 'Order Service', color: colors.accent, icon: 'file' } },
+      { id: 'db', type: 'document', position: { x: 850, y: 175 }, data: { label: 'Database', color: colors.success, icon: 'database' } },
+      { id: 'endpoint', type: 'codeblock', position: { x: 100, y: 350 }, data: { label: 'Endpoint', code: 'GET /api/v1/users\nPOST /api/v1/orders\nPUT /api/v1/users/:id', language: 'text' } },
+    ],
+    edges: [
+      { id: 'e1', source: 'client', target: 'gateway', type: 'smooth', animated: true },
+      { id: 'e2', source: 'gateway', target: 'auth', type: 'smooth' },
+      { id: 'e3', source: 'gateway', target: 'service1', type: 'smooth' },
+      { id: 'e4', source: 'gateway', target: 'service2', type: 'smooth' },
+      { id: 'e5', source: 'service1', target: 'db', type: 'smooth' },
+      { id: 'e6', source: 'service2', target: 'db', type: 'smooth' },
+    ],
+  },
+  {
+    id: 'kanban',
+    name: 'Project Board',
+    description: 'Kanban-style task board',
+    icon: <Layout size={20} />,
+    category: 'structure',
+    nodes: [
+      { id: 'todo-group', type: 'group', position: { x: 50, y: 50 }, data: { label: 'To Do', color: colors.textSecondary, width: 220, height: 300 } },
+      { id: 'progress-group', type: 'group', position: { x: 300, y: 50 }, data: { label: 'In Progress', color: colors.warning, width: 220, height: 300 } },
+      { id: 'done-group', type: 'group', position: { x: 550, y: 50 }, data: { label: 'Done', color: colors.success, width: 220, height: 300 } },
+      { id: 'task1', type: 'text', position: { x: 70, y: 100 }, data: { label: 'Design mockups', color: colors.accent } },
+      { id: 'task2', type: 'text', position: { x: 70, y: 150 }, data: { label: 'Write specs', color: colors.info } },
+      { id: 'task3', type: 'text', position: { x: 320, y: 100 }, data: { label: 'Build API', color: colors.warning } },
+      { id: 'task4', type: 'text', position: { x: 570, y: 100 }, data: { label: 'Setup CI/CD', color: colors.success } },
+    ],
+    edges: [],
+  },
+  {
+    id: 'timeline',
+    name: 'Timeline',
+    description: 'Project timeline view',
+    icon: <Clock size={20} />,
+    category: 'timeline',
+    nodes: [
+      { id: 'q1', type: 'document', position: { x: 100, y: 150 }, data: { label: 'Q1 2024', color: colors.info, description: 'Research & Planning' } },
+      { id: 'q2', type: 'document', position: { x: 350, y: 150 }, data: { label: 'Q2 2024', color: colors.warning, description: 'Development' } },
+      { id: 'q3', type: 'document', position: { x: 600, y: 150 }, data: { label: 'Q3 2024', color: colors.accent, description: 'Testing & QA' } },
+      { id: 'q4', type: 'document', position: { x: 850, y: 150 }, data: { label: 'Q4 2024', color: colors.success, description: 'Launch' } },
+      { id: 'milestone1', type: 'text', position: { x: 100, y: 280 }, data: { label: '🎯 Kickoff', color: colors.info } },
+      { id: 'milestone2', type: 'text', position: { x: 350, y: 280 }, data: { label: '🚀 MVP Ready', color: colors.warning } },
+      { id: 'milestone3', type: 'text', position: { x: 600, y: 280 }, data: { label: '✅ Beta Launch', color: colors.accent } },
+      { id: 'milestone4', type: 'text', position: { x: 850, y: 280 }, data: { label: '🎉 Go Live', color: colors.success } },
+    ],
+    edges: [
+      { id: 'e1', source: 'q1', target: 'q2', type: 'smooth', animated: true },
+      { id: 'e2', source: 'q2', target: 'q3', type: 'smooth', animated: true },
+      { id: 'e3', source: 'q3', target: 'q4', type: 'smooth', animated: true },
+    ],
+  },
+  {
+    id: 'database',
+    name: 'Database Schema',
+    description: 'Entity relationship diagram',
+    icon: <Database size={20} />,
+    category: 'structure',
+    nodes: [
+      { id: 'users', type: 'codeblock', position: { x: 100, y: 100 }, data: { label: 'Users', code: 'CREATE TABLE users (\n  id UUID PRIMARY KEY,\n  email VARCHAR(255),\n  name VARCHAR(100),\n  created_at TIMESTAMP\n);', language: 'sql' } },
+      { id: 'orders', type: 'codeblock', position: { x: 500, y: 100 }, data: { label: 'Orders', code: 'CREATE TABLE orders (\n  id UUID PRIMARY KEY,\n  user_id UUID REFERENCES users,\n  total DECIMAL(10,2),\n  status VARCHAR(50)\n);', language: 'sql' } },
+      { id: 'products', type: 'codeblock', position: { x: 100, y: 350 }, data: { label: 'Products', code: 'CREATE TABLE products (\n  id UUID PRIMARY KEY,\n  name VARCHAR(255),\n  price DECIMAL(10,2),\n  stock INTEGER\n);', language: 'sql' } },
+      { id: 'order_items', type: 'codeblock', position: { x: 500, y: 350 }, data: { label: 'Order Items', code: 'CREATE TABLE order_items (\n  order_id UUID REFERENCES orders,\n  product_id UUID REFERENCES products,\n  quantity INTEGER\n);', language: 'sql' } },
+    ],
+    edges: [
+      { id: 'e1', source: 'users', target: 'orders', type: 'smooth', label: '1:N' },
+      { id: 'e2', source: 'orders', target: 'order_items', type: 'smooth', label: '1:N' },
+      { id: 'e3', source: 'products', target: 'order_items', type: 'smooth', label: '1:N' },
+    ],
+  },
 ];
 
 // Initial empty state
@@ -430,7 +538,7 @@ function ZoomControls({ showHelpPanel, setShowHelpPanel }: { showHelpPanel: bool
 }
 
 // Tool types
-type ToolType = 'select' | 'hand' | 'document' | 'text' | 'image' | 'group';
+type ToolType = 'select' | 'hand' | 'document' | 'text' | 'image' | 'group' | 'codeblock' | 'linkembed' | 'markdown';
 
 // Tab types for sidebar
 type SidebarTab = 'segments' | 'animations';
@@ -599,13 +707,22 @@ export default function CanvasPage() {
   }, [setNodes, setEdges]);
 
   // Add new node
-  const addNode = useCallback((type: 'document' | 'text' | 'image' | 'group', data?: Partial<Node['data']>) => {
+  const addNode = useCallback((type: 'document' | 'text' | 'image' | 'group' | 'codeblock' | 'linkembed' | 'markdown', data?: Partial<Node['data']>) => {
+    const labels: Record<string, string> = {
+      document: 'New Document',
+      text: 'Text',
+      image: 'Image',
+      group: 'Group',
+      codeblock: 'Code Block',
+      linkembed: 'Link',
+      markdown: 'Note',
+    };
     const newNode: Node = {
       id: `node-${Date.now()}`,
       type,
       position: { x: 400 + Math.random() * 100, y: 300 + Math.random() * 100 },
       data: {
-        label: data?.label || (type === 'document' ? 'New Document' : type === 'text' ? 'Text' : type === 'image' ? 'Image' : 'Group'),
+        label: data?.label || labels[type] || 'Node',
         color: data?.color || colors.accent,
         ...data,
       },
@@ -621,7 +738,7 @@ export default function CanvasPage() {
 
   // Handle tool click
   const handleToolClick = useCallback((tool: ToolType) => {
-    if (tool === 'document' || tool === 'text' || tool === 'image' || tool === 'group') {
+    if (tool === 'document' || tool === 'text' || tool === 'image' || tool === 'group' || tool === 'codeblock' || tool === 'linkembed' || tool === 'markdown') {
       addNode(tool);
     } else {
       setActiveTool(tool);
@@ -882,6 +999,9 @@ export default function CanvasPage() {
     setEdges([]);
   }, [setNodes, setEdges]);
 
+  // Export state
+  const [showExportMenu, setShowExportMenu] = useState(false);
+
   // Export as JSON
   const exportCanvas = useCallback(() => {
     const data = {
@@ -897,7 +1017,175 @@ export default function CanvasPage() {
     a.download = `${canvasName}.vspec.json`;
     a.click();
     URL.revokeObjectURL(url);
+    setShowExportMenu(false);
   }, [canvasName, nodes, edges]);
+
+  // Export as PNG
+  const exportAsPng = useCallback(async () => {
+    const flowElement = document.querySelector('.react-flow') as HTMLElement;
+    if (!flowElement) return;
+
+    try {
+      // Use canvas API for simple export
+      const { toPng } = await import('html-to-image');
+      const dataUrl = await toPng(flowElement, {
+        backgroundColor: colors.bgPrimary,
+        quality: 1,
+        pixelRatio: 2,
+      });
+
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = `${canvasName}.png`;
+      a.click();
+    } catch (error) {
+      // Fallback: create a simple canvas export
+      console.log('PNG export requires html-to-image package');
+      alert('PNG export: Install html-to-image package for this feature');
+    }
+    setShowExportMenu(false);
+  }, [canvasName]);
+
+  // Export as SVG
+  const exportAsSvg = useCallback(async () => {
+    const flowElement = document.querySelector('.react-flow') as HTMLElement;
+    if (!flowElement) return;
+
+    try {
+      const { toSvg } = await import('html-to-image');
+      const dataUrl = await toSvg(flowElement, {
+        backgroundColor: colors.bgPrimary,
+      });
+
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = `${canvasName}.svg`;
+      a.click();
+    } catch (error) {
+      console.log('SVG export requires html-to-image package');
+      alert('SVG export: Install html-to-image package for this feature');
+    }
+    setShowExportMenu(false);
+  }, [canvasName]);
+
+  // Export as Mermaid
+  const exportAsMermaid = useCallback(() => {
+    let mermaid = 'graph TD\n';
+
+    // Add nodes
+    nodes.forEach((node) => {
+      const label = (node.data as { label?: string }).label || node.id;
+      const shape = (node.data as { shape?: string }).shape;
+
+      if (shape === 'diamond') {
+        mermaid += `    ${node.id}{{"${label}"}}\n`;
+      } else if (shape === 'rounded') {
+        mermaid += `    ${node.id}("${label}")\n`;
+      } else {
+        mermaid += `    ${node.id}["${label}"]\n`;
+      }
+    });
+
+    mermaid += '\n';
+
+    // Add edges
+    edges.forEach((edge) => {
+      const label = edge.label ? `|${edge.label}|` : '';
+      const arrow = edge.animated ? '==>' : '-->';
+      mermaid += `    ${edge.source} ${arrow}${label} ${edge.target}\n`;
+    });
+
+    // Add styling
+    mermaid += '\n    %% Styling\n';
+    nodes.forEach((node) => {
+      const nodeColor = (node.data as { color?: string }).color;
+      if (nodeColor) {
+        mermaid += `    style ${node.id} fill:${nodeColor}20,stroke:${nodeColor}\n`;
+      }
+    });
+
+    const blob = new Blob([mermaid], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${canvasName}.mmd`;
+    a.click();
+    URL.revokeObjectURL(url);
+    setShowExportMenu(false);
+  }, [canvasName, nodes, edges]);
+
+  // AI Auto-layout
+  const autoLayoutNodes = useCallback(() => {
+    if (nodes.length === 0) return;
+
+    // Find root nodes (nodes with no incoming edges)
+    const incomingEdges = new Map<string, number>();
+    nodes.forEach(n => incomingEdges.set(n.id, 0));
+    edges.forEach(e => {
+      incomingEdges.set(e.target, (incomingEdges.get(e.target) || 0) + 1);
+    });
+
+    const rootNodes = nodes.filter(n => incomingEdges.get(n.id) === 0);
+    const visited = new Set<string>();
+    const levels = new Map<string, number>();
+
+    // BFS to assign levels
+    const queue: { id: string; level: number }[] = rootNodes.map(n => ({ id: n.id, level: 0 }));
+    while (queue.length > 0) {
+      const { id, level } = queue.shift()!;
+      if (visited.has(id)) continue;
+      visited.add(id);
+      levels.set(id, level);
+
+      // Find children
+      edges
+        .filter(e => e.source === id)
+        .forEach(e => {
+          if (!visited.has(e.target)) {
+            queue.push({ id: e.target, level: level + 1 });
+          }
+        });
+    }
+
+    // Handle disconnected nodes
+    nodes.forEach(n => {
+      if (!levels.has(n.id)) {
+        levels.set(n.id, 0);
+      }
+    });
+
+    // Group nodes by level
+    const levelGroups = new Map<number, string[]>();
+    levels.forEach((level, id) => {
+      if (!levelGroups.has(level)) {
+        levelGroups.set(level, []);
+      }
+      levelGroups.get(level)!.push(id);
+    });
+
+    // Calculate positions
+    const horizontalSpacing = 280;
+    const verticalSpacing = 180;
+    const startX = 100;
+    const startY = 100;
+
+    const newNodes = nodes.map(node => {
+      const level = levels.get(node.id) || 0;
+      const nodesInLevel = levelGroups.get(level) || [];
+      const indexInLevel = nodesInLevel.indexOf(node.id);
+      const totalInLevel = nodesInLevel.length;
+
+      return {
+        ...node,
+        position: {
+          x: startX + level * horizontalSpacing,
+          y: startY + indexInLevel * verticalSpacing - ((totalInLevel - 1) * verticalSpacing) / 2 + 200,
+        },
+      };
+    });
+
+    setNodes(newNodes);
+  }, [nodes, edges, setNodes]);
 
   // Default edge options
   const defaultEdgeOptions = useMemo(() => ({
@@ -1605,7 +1893,126 @@ export default function CanvasPage() {
 
           {/* Right: Actions */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <DarkButton icon={<Download size={16} />} onClick={exportCanvas} tooltip="Export" />
+            {/* Auto Layout Button */}
+            <DarkButton
+              icon={<Layout size={16} />}
+              onClick={autoLayoutNodes}
+              tooltip="Auto Layout"
+            />
+
+            {/* Export Dropdown */}
+            <div style={{ position: 'relative' }}>
+              <DarkButton
+                icon={<Download size={16} />}
+                onClick={() => setShowExportMenu(!showExportMenu)}
+                tooltip="Export"
+                active={showExportMenu}
+              />
+              <AnimatePresence>
+                {showExportMenu && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 8 }}
+                    style={{
+                      position: 'absolute',
+                      top: '100%',
+                      right: 0,
+                      marginTop: '8px',
+                      background: colors.bgSecondary,
+                      borderRadius: '8px',
+                      border: `1px solid ${colors.borderPrimary}`,
+                      padding: '4px',
+                      boxShadow: '0 8px 24px rgba(0,0,0,0.4)',
+                      minWidth: '160px',
+                      zIndex: 100,
+                    }}
+                  >
+                    <button
+                      onClick={exportCanvas}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '10px',
+                        width: '100%',
+                        padding: '10px 12px',
+                        background: 'transparent',
+                        border: 'none',
+                        borderRadius: '4px',
+                        color: colors.textPrimary,
+                        fontSize: '13px',
+                        cursor: 'pointer',
+                        textAlign: 'left',
+                      }}
+                    >
+                      <FileText size={16} color={colors.textSecondary} />
+                      JSON (.vspec)
+                    </button>
+                    <button
+                      onClick={exportAsPng}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '10px',
+                        width: '100%',
+                        padding: '10px 12px',
+                        background: 'transparent',
+                        border: 'none',
+                        borderRadius: '4px',
+                        color: colors.textPrimary,
+                        fontSize: '13px',
+                        cursor: 'pointer',
+                        textAlign: 'left',
+                      }}
+                    >
+                      <Image size={16} color={colors.textSecondary} />
+                      PNG Image
+                    </button>
+                    <button
+                      onClick={exportAsSvg}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '10px',
+                        width: '100%',
+                        padding: '10px 12px',
+                        background: 'transparent',
+                        border: 'none',
+                        borderRadius: '4px',
+                        color: colors.textPrimary,
+                        fontSize: '13px',
+                        cursor: 'pointer',
+                        textAlign: 'left',
+                      }}
+                    >
+                      <Code size={16} color={colors.textSecondary} />
+                      SVG Vector
+                    </button>
+                    <div style={{ height: '1px', background: colors.borderPrimary, margin: '4px 0' }} />
+                    <button
+                      onClick={exportAsMermaid}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '10px',
+                        width: '100%',
+                        padding: '10px 12px',
+                        background: 'transparent',
+                        border: 'none',
+                        borderRadius: '4px',
+                        color: colors.textPrimary,
+                        fontSize: '13px',
+                        cursor: 'pointer',
+                        textAlign: 'left',
+                      }}
+                    >
+                      <GitBranch size={16} color={colors.textSecondary} />
+                      Mermaid (.mmd)
+                    </button>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
             <DarkButton 
               icon={<Upload size={16} />} 
               onClick={() => {
@@ -1922,6 +2329,24 @@ export default function CanvasPage() {
               icon={<Layers size={18} />}
               label="Group"
               onClick={() => handleToolClick('group')}
+            />
+
+            <DarkToolDivider />
+
+            <DarkToolButton
+              icon={<Code size={18} />}
+              label="Code"
+              onClick={() => handleToolClick('codeblock')}
+            />
+            <DarkToolButton
+              icon={<Link2 size={18} />}
+              label="Link"
+              onClick={() => handleToolClick('linkembed')}
+            />
+            <DarkToolButton
+              icon={<MessageSquare size={18} />}
+              label="Note"
+              onClick={() => handleToolClick('markdown')}
             />
 
             <DarkToolDivider />

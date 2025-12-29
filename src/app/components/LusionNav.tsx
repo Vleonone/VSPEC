@@ -289,11 +289,12 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
               </Link>
             )}
 
-            {/* Menu Toggle */}
+            {/* Menu Toggle - Mobile/Tablet only */}
             <motion.button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
+              className="lg:hidden"
               style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -304,6 +305,9 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
                 border: 'none',
                 cursor: 'pointer',
                 borderRadius: '50%',
+                minWidth: '44px',
+                minHeight: '44px',
+                WebkitTapHighlightColor: 'transparent',
               }}
               aria-label="Toggle menu"
             >
