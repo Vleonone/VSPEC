@@ -1,15 +1,15 @@
 /**
  * VSPEC Pricing Table
  *
- * Pricing Strategy:
- * - Personal (Free): Hook them, build habit
- * - PRO ($12/mo): Main revenue, power users
- * - Team ($8/user/mo): Collaboration, growth
+ * Pricing Strategy (Updated):
+ * - Personal (Free): Full individual experience, generous limits
+ * - PRO ($12/mo): Team-focused with collaboration + advanced AI
+ * - Team ($8/user/mo): Enterprise-grade team features
  *
- * Psychology:
- * - PRO is highlighted (recommended)
- * - Annual discount is prominent
- * - Feature comparison creates FOMO
+ * Philosophy:
+ * - Free users should have a complete, usable experience
+ * - Pro adds team collaboration + unlimited AI
+ * - Team adds enterprise controls + priority support
  */
 
 import { useState } from 'react';
@@ -49,7 +49,7 @@ const PRICING_TIERS: PricingTier[] = [
   {
     id: 'personal',
     name: 'Personal',
-    description: 'Get started for free',
+    description: 'Complete individual experience',
     monthlyPrice: 0,
     annualPrice: 0,
     highlighted: false,
@@ -59,16 +59,16 @@ const PRICING_TIERS: PricingTier[] = [
         category: 'Documents',
         items: [
           { name: 'Local documents', included: 'Unlimited' },
-          { name: 'Cloud documents', included: '5' },
-          { name: 'Document templates', included: '10' },
+          { name: 'Cloud documents', included: '20' },
+          { name: 'Document templates', included: '50+' },
         ]
       },
       {
         category: 'AI Features',
         items: [
-          { name: 'AI analysis', included: '20/day' },
+          { name: 'AI analysis', included: '50/day' },
           { name: 'Grammar checking', included: true },
-          { name: 'One-click fix all', included: false },
+          { name: 'One-click fix all', included: true },
           { name: 'Batch processing', included: false },
           { name: 'Terminology consistency', included: false },
         ]
@@ -77,9 +77,9 @@ const PRICING_TIERS: PricingTier[] = [
         category: 'Export & Publish',
         items: [
           { name: 'Markdown export', included: true },
-          { name: 'PDF export', included: false },
+          { name: 'PDF export', included: true },
           { name: 'DOCX export', included: false },
-          { name: 'Publish to web', included: false },
+          { name: 'Publish to web', included: '3 pages' },
           { name: 'Custom domain', included: false },
         ]
       },
@@ -89,7 +89,7 @@ const PRICING_TIERS: PricingTier[] = [
           { name: 'Share links', included: true },
           { name: 'Real-time collaboration', included: false },
           { name: 'Comments & mentions', included: false },
-          { name: 'Version history', included: '7 days' },
+          { name: 'Version history', included: '30 days' },
         ]
       },
     ]
@@ -97,7 +97,7 @@ const PRICING_TIERS: PricingTier[] = [
   {
     id: 'pro',
     name: 'PRO',
-    description: 'For serious productivity',
+    description: 'Team collaboration + unlimited AI',
     monthlyPrice: 12,
     annualPrice: 99,
     highlighted: true,
@@ -116,7 +116,7 @@ const PRICING_TIERS: PricingTier[] = [
         items: [
           { name: 'AI analysis', included: 'Unlimited', highlight: true },
           { name: 'Grammar checking', included: true },
-          { name: 'One-click fix all', included: true, highlight: true },
+          { name: 'One-click fix all', included: true },
           { name: 'Batch processing', included: true, highlight: true },
           { name: 'Terminology consistency', included: true, highlight: true },
         ]
@@ -125,9 +125,9 @@ const PRICING_TIERS: PricingTier[] = [
         category: 'Export & Publish',
         items: [
           { name: 'Markdown export', included: true },
-          { name: 'PDF export', included: true, highlight: true },
+          { name: 'PDF export', included: true },
           { name: 'DOCX export', included: true, highlight: true },
-          { name: 'Publish to web', included: true, highlight: true },
+          { name: 'Publish to web', included: 'Unlimited', highlight: true },
           { name: 'Custom domain', included: true, highlight: true },
         ]
       },
@@ -135,9 +135,10 @@ const PRICING_TIERS: PricingTier[] = [
         category: 'Collaboration',
         items: [
           { name: 'Share links', included: true },
-          { name: 'Real-time collaboration', included: '3 users' },
-          { name: 'Comments & mentions', included: true },
+          { name: 'Real-time collaboration', included: '5 users', highlight: true },
+          { name: 'Comments & mentions', included: true, highlight: true },
           { name: 'Version history', included: 'Unlimited', highlight: true },
+          { name: 'Team workspaces', included: true, highlight: true },
         ]
       },
     ]
