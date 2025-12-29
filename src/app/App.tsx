@@ -40,6 +40,7 @@ function SmartLandingRoute() {
 
 // Auth callback pages
 const AuthCallbackPage = lazy(() => import('./pages/AuthCallbackPage'));
+const VerifyEmailPage = lazy(() => import('./pages/VerifyEmailPage'));
 
 // Lazy load heavy pages
 const Dashboard = lazy(() => import('./pages/Dashboard'));
@@ -129,6 +130,7 @@ export default function App() {
                 {/* Auth callbacks */}
                 <Route path="/auth/vdid/callback" element={<VDIDCallbackPage />} />
                 <Route path="/auth/callback" element={<AuthCallbackPage />} />
+                <Route path="/verify-email" element={<VerifyEmailPage />} />
 
                 {/* Protected Routes */}
                 <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />

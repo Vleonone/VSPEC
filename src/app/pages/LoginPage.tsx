@@ -4,14 +4,14 @@ import VspecLogo from '../components/VspecLogo';
 import { VDIDAuthButton } from '../components/VDIDAuth';
 import type { VDIDAuthResult } from '../components/VDIDAuth';
 import { useState, useEffect } from 'react';
-import { ArrowLeft, Github, Mail, Shield, Loader2 } from 'lucide-react';
+import { ArrowLeft, Github, Shield, Loader2 } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
-import Shield3D from '../components/Shield3D';
 import { supabase } from '../../lib/supabase';
 import { getOrCreateUserId } from '../../lib/user-id';
 import { trackUserLogin } from '../../lib/admin-api';
+import OAuthConfirmModal from '../components/OAuthConfirmModal';
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -21,6 +21,10 @@ export default function LoginPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [oauthLoading, setOauthLoading] = useState<'github' | 'google' | null>(null);
+  const [oauthModal, setOauthModal] = useState<{ isOpen: boolean; provider: 'google' | 'github' }>({
+    isOpen: false,
+    provider: 'google',
+  });
 
   // Check if user is already logged in
   useEffect(() => {
@@ -50,44 +54,26 @@ export default function LoginPage() {
     return emailRegex.test(email);
   };
 
-  // Handle GitHub OAuth login
-  const handleGitHubLogin = async () => {
-    if (!supabase) {
-      setError('Authentication service is not available. Please try again later.');
-      return;
-    }
-
-    setOauthLoading('github');
-    setError(null);
-
-    try {
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider: 'github',
-        options: {
-          redirectTo: `${window.location.origin}/auth/callback`
-        }
-      });
-
-      if (error) throw error;
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to sign in with GitHub');
-      setOauthLoading(null);
-    }
+  // Show OAuth confirmation modal
+  const showOAuthModal = (provider: 'github' | 'google') => {
+    setOauthModal({ isOpen: true, provider });
   };
 
-  // Handle Google OAuth login
-  const handleGoogleLogin = async () => {
+  // Handle OAuth confirmation
+  const handleOAuthConfirm = async () => {
     if (!supabase) {
       setError('Authentication service is not available. Please try again later.');
+      setOauthModal({ ...oauthModal, isOpen: false });
       return;
     }
 
-    setOauthLoading('google');
+    const provider = oauthModal.provider;
+    setOauthLoading(provider);
     setError(null);
 
     try {
       const { error } = await supabase.auth.signInWithOAuth({
-        provider: 'google',
+        provider,
         options: {
           redirectTo: `${window.location.origin}/auth/callback`
         }
@@ -95,7 +81,7 @@ export default function LoginPage() {
 
       if (error) throw error;
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to sign in with Google');
+      setError(err instanceof Error ? err.message : `Failed to sign in with ${provider}`);
       setOauthLoading(null);
     }
   };
@@ -351,7 +337,7 @@ export default function LoginPage() {
                 <Button
                   variant="outline"
                   className="w-full justify-start"
-                  onClick={handleGitHubLogin}
+                  onClick={() => showOAuthModal('github')}
                   disabled={oauthLoading !== null}
                   aria-label="Sign in with GitHub"
                   style={{
@@ -372,7 +358,7 @@ export default function LoginPage() {
                 <Button
                   variant="outline"
                   className="w-full justify-start"
-                  onClick={handleGoogleLogin}
+                  onClick={() => showOAuthModal('google')}
                   disabled={oauthLoading !== null}
                   aria-label="Sign in with Google"
                   style={{
@@ -633,6 +619,15 @@ export default function LoginPage() {
           </div>
         </footer>
       </div>
+
+      {/* OAuth Confirmation Modal */}
+      <OAuthConfirmModal
+        isOpen={oauthModal.isOpen}
+        onClose={() => setOauthModal({ ...oauthModal, isOpen: false })}
+        onConfirm={handleOAuthConfirm}
+        provider={oauthModal.provider}
+        isLoading={oauthLoading !== null}
+      />
     </div>
   );
 }

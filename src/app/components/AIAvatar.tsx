@@ -1,18 +1,18 @@
 /**
- * AIAvatar - Animated AI Assistant Avatar
- * A friendly, professional AI character for VSPEC
+ * AIAvatar - VSPEC Branded AI Assistant Avatar
+ * Advanced animated logo with eyes and expressions
  */
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 
-// AI Assistant identity
+// AI Assistant identity - Using VSPEC brand
 export const AI_IDENTITY = {
-  name: 'Kai',
+  name: 'VSPEC',
   title: 'AI Assistant',
-  fullName: 'VSPEC Kai',
-  greeting: "Hi! I'm Kai, your AI documentation assistant.",
-  personality: ['helpful', 'precise', 'friendly'],
+  fullName: 'VSPEC AI',
+  greeting: "Hi! I'm VSPEC, your AI documentation assistant.",
+  personality: ['helpful', 'precise', 'professional'],
 };
 
 interface AIAvatarProps {
@@ -36,108 +36,285 @@ export function AIAvatar({
 }: AIAvatarProps) {
   const [eyeBlink, setEyeBlink] = useState(false);
   const [currentMood, setCurrentMood] = useState(mood);
+  const [eyePosition, setEyePosition] = useState({ x: 0, y: 0 });
+  const [pulsePhase, setPulsePhase] = useState(0);
 
-  // Auto blink effect
+  // Auto blink effect - more natural timing
   useEffect(() => {
     const blinkInterval = setInterval(() => {
       setEyeBlink(true);
-      setTimeout(() => setEyeBlink(false), 150);
-    }, 3000 + Math.random() * 2000);
+      setTimeout(() => setEyeBlink(false), 120);
+    }, 2500 + Math.random() * 2500);
 
     return () => clearInterval(blinkInterval);
   }, []);
+
+  // Subtle eye movement for life-like effect
+  useEffect(() => {
+    const moveInterval = setInterval(() => {
+      if (!isThinking && !isTyping) {
+        setEyePosition({
+          x: (Math.random() - 0.5) * 1.5,
+          y: (Math.random() - 0.5) * 1,
+        });
+      }
+    }, 2000 + Math.random() * 1500);
+
+    return () => clearInterval(moveInterval);
+  }, [isThinking, isTyping]);
+
+  // Pulse animation phase
+  useEffect(() => {
+    if (isThinking || isTyping) {
+      const pulseInterval = setInterval(() => {
+        setPulsePhase(prev => (prev + 1) % 360);
+      }, 50);
+      return () => clearInterval(pulseInterval);
+    }
+  }, [isThinking, isTyping]);
 
   // Update mood based on state
   useEffect(() => {
     if (isThinking || isTyping) {
       setCurrentMood('thinking');
+      setEyePosition({ x: 0, y: -0.5 }); // Look slightly up when thinking
     } else {
       setCurrentMood(mood);
     }
   }, [isThinking, isTyping, mood]);
 
+  // Eye styles based on mood
   const getEyeStyle = () => {
-    if (eyeBlink) return { scaleY: 0.1 };
-    if (currentMood === 'thinking') return { y: -1 };
-    if (currentMood === 'happy') return { scaleY: 0.7, y: 1 };
-    return {};
+    const base = { x: eyePosition.x, y: eyePosition.y };
+    if (eyeBlink) return { ...base, scaleY: 0.1 };
+    if (currentMood === 'thinking') return { ...base, y: -1 };
+    if (currentMood === 'happy') return { ...base, scaleY: 0.75 };
+    return base;
   };
 
-  const getMouthPath = () => {
-    switch (currentMood) {
-      case 'happy':
-        return 'M 8,14 Q 12,18 16,14';
-      case 'thinking':
-        return 'M 9,15 L 15,15';
-      case 'working':
-        return 'M 8,14 Q 12,16 16,14';
-      default:
-        return 'M 9,14 Q 12,16 15,14';
-    }
-  };
+  // Dynamic glow intensity
+  const glowIntensity = isThinking || isTyping
+    ? 0.4 + Math.sin(pulsePhase * Math.PI / 180) * 0.2
+    : 0.15;
+
+  // Scale factor for elements relative to size
+  const scale = size / 48;
 
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-      {/* Avatar Container */}
+      {/* Avatar Container with Glow */}
       <motion.div
-        animate={isThinking ? { scale: [1, 1.05, 1] } : {}}
-        transition={{ duration: 1.5, repeat: isThinking ? Infinity : 0 }}
+        animate={isThinking ? { scale: [1, 1.03, 1] } : {}}
+        transition={{ duration: 2, repeat: isThinking ? Infinity : 0, ease: 'easeInOut' }}
         style={{
           width: size,
           height: size,
-          borderRadius: '50%',
-          background: 'linear-gradient(135deg, #7C85ED 0%, #5B65D8 100%)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
           position: 'relative',
-          boxShadow: isThinking || isTyping
-            ? '0 0 20px rgba(124, 133, 237, 0.4)'
-            : '0 2px 8px rgba(124, 133, 237, 0.2)',
-          transition: 'box-shadow 0.3s ease',
+          filter: `drop-shadow(0 0 ${8 * scale}px rgba(124, 133, 237, ${glowIntensity}))`,
+          transition: 'filter 0.3s ease',
         }}
       >
-        {/* Face SVG */}
+        {/* VSPEC Logo SVG with Animated Eyes */}
         <svg
-          width={size * 0.6}
-          height={size * 0.6}
-          viewBox="0 0 24 24"
+          width={size}
+          height={size}
+          viewBox="0 0 200 200"
           fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          style={{ overflow: 'visible' }}
         >
-          {/* Left Eye */}
-          <motion.ellipse
-            cx="8"
-            cy="10"
-            rx="2"
-            ry="2.5"
-            fill="white"
-            animate={getEyeStyle()}
-            transition={{ duration: 0.1 }}
-          />
-          {/* Right Eye */}
-          <motion.ellipse
-            cx="16"
-            cy="10"
-            rx="2"
-            ry="2.5"
-            fill="white"
-            animate={getEyeStyle()}
-            transition={{ duration: 0.1 }}
-          />
-          {/* Mouth */}
+          <defs>
+            {/* Gradients */}
+            <linearGradient id="ai-grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style={{ stopColor: '#7C85ED', stopOpacity: 1 }} />
+              <stop offset="100%" style={{ stopColor: '#5B65D8', stopOpacity: 1 }} />
+            </linearGradient>
+
+            <linearGradient id="ai-grad2" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style={{ stopColor: '#6B70E0', stopOpacity: 1 }} />
+              <stop offset="100%" style={{ stopColor: '#4A50C8', stopOpacity: 1 }} />
+            </linearGradient>
+
+            <linearGradient id="ai-grad-top" x1="50%" y1="0%" x2="50%" y2="100%">
+              <stop offset="0%" style={{ stopColor: '#9B9FEF', stopOpacity: 1 }} />
+              <stop offset="100%" style={{ stopColor: '#7C85ED', stopOpacity: 1 }} />
+            </linearGradient>
+
+            {/* Eye glow */}
+            <filter id="eye-glow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+              <feMerge>
+                <feMergeNode in="coloredBlur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+
+            {/* Pulse glow for center */}
+            <radialGradient id="pulse-glow" cx="50%" cy="50%">
+              <stop offset="0%" style={{ stopColor: '#FFFFFF', stopOpacity: 0.9 }} />
+              <stop offset="50%" style={{ stopColor: '#7C85ED', stopOpacity: 0.5 }} />
+              <stop offset="100%" style={{ stopColor: '#7C85ED', stopOpacity: 0 }} />
+            </radialGradient>
+          </defs>
+
+          {/* Main V shape - Left face */}
           <motion.path
-            d={getMouthPath()}
-            stroke="white"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            fill="none"
-            initial={false}
-            animate={{ d: getMouthPath() }}
-            transition={{ duration: 0.3 }}
+            d="M 50 60 L 100 30 L 100 120 L 50 150 Z"
+            fill="url(#ai-grad1)"
+            initial={{ opacity: 0.95 }}
+            animate={{ opacity: isThinking ? [0.9, 1, 0.9] : 0.95 }}
+            transition={{ duration: 1.5, repeat: isThinking ? Infinity : 0 }}
+          />
+
+          {/* Main V shape - Right face */}
+          <motion.path
+            d="M 100 30 L 150 60 L 150 150 L 100 120 Z"
+            fill="url(#ai-grad2)"
+            initial={{ opacity: 0.9 }}
+            animate={{ opacity: isThinking ? [0.85, 0.95, 0.85] : 0.9 }}
+            transition={{ duration: 1.5, repeat: isThinking ? Infinity : 0, delay: 0.2 }}
+          />
+
+          {/* V shape - Top */}
+          <path
+            d="M 50 60 L 100 30 L 150 60 L 100 90 Z"
+            fill="url(#ai-grad-top)"
+          />
+
+          {/* Left Eye - Animated */}
+          <motion.g
+            animate={getEyeStyle()}
+            transition={{ duration: eyeBlink ? 0.08 : 0.3, ease: 'easeOut' }}
+            style={{ transformOrigin: '75px 85px' }}
+          >
+            {/* Eye outer glow */}
+            <motion.ellipse
+              cx="75"
+              cy="85"
+              rx={currentMood === 'happy' ? 10 : 8}
+              ry={currentMood === 'happy' ? 8 : 10}
+              fill="#FFFFFF"
+              filter="url(#eye-glow)"
+              animate={{
+                opacity: isThinking ? [0.7, 1, 0.7] : 0.95,
+              }}
+              transition={{ duration: 1, repeat: isThinking ? Infinity : 0 }}
+            />
+            {/* Eye pupil */}
+            <motion.ellipse
+              cx="75"
+              cy="85"
+              rx={currentMood === 'happy' ? 4 : 3}
+              ry={currentMood === 'happy' ? 3 : 4}
+              fill="#1A1A2E"
+              animate={{
+                cx: 75 + eyePosition.x * 2,
+                cy: 85 + eyePosition.y * 2,
+              }}
+              transition={{ duration: 0.2 }}
+            />
+            {/* Eye highlight */}
+            <motion.ellipse
+              cx="73"
+              cy="83"
+              rx="1.5"
+              ry="1.5"
+              fill="#FFFFFF"
+              opacity={0.9}
+            />
+          </motion.g>
+
+          {/* Right Eye - Animated */}
+          <motion.g
+            animate={getEyeStyle()}
+            transition={{ duration: eyeBlink ? 0.08 : 0.3, ease: 'easeOut' }}
+            style={{ transformOrigin: '125px 85px' }}
+          >
+            {/* Eye outer glow */}
+            <motion.ellipse
+              cx="125"
+              cy="85"
+              rx={currentMood === 'happy' ? 10 : 8}
+              ry={currentMood === 'happy' ? 8 : 10}
+              fill="#FFFFFF"
+              filter="url(#eye-glow)"
+              animate={{
+                opacity: isThinking ? [0.7, 1, 0.7] : 0.95,
+              }}
+              transition={{ duration: 1, repeat: isThinking ? Infinity : 0, delay: 0.1 }}
+            />
+            {/* Eye pupil */}
+            <motion.ellipse
+              cx="125"
+              cy="85"
+              rx={currentMood === 'happy' ? 4 : 3}
+              ry={currentMood === 'happy' ? 3 : 4}
+              fill="#1A1A2E"
+              animate={{
+                cx: 125 + eyePosition.x * 2,
+                cy: 85 + eyePosition.y * 2,
+              }}
+              transition={{ duration: 0.2 }}
+            />
+            {/* Eye highlight */}
+            <motion.ellipse
+              cx="123"
+              cy="83"
+              rx="1.5"
+              ry="1.5"
+              fill="#FFFFFF"
+              opacity={0.9}
+            />
+          </motion.g>
+
+          {/* Center glow effect - pulses when thinking */}
+          <motion.ellipse
+            cx="100"
+            cy="105"
+            rx="12"
+            ry="25"
+            fill="url(#pulse-glow)"
+            animate={{
+              opacity: isThinking || isTyping ? [0.3, 0.7, 0.3] : 0.4,
+              rx: isThinking ? [10, 14, 10] : 12,
+            }}
+            transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+          />
+
+          {/* Decorative corner dots */}
+          <motion.circle
+            cx="55"
+            cy="65"
+            r="3"
+            fill="#9B9FEF"
+            animate={{
+              opacity: isThinking ? [0.5, 1, 0.5] : 0.8,
+            }}
+            transition={{ duration: 1.5, repeat: isThinking ? Infinity : 0 }}
+          />
+          <motion.circle
+            cx="145"
+            cy="65"
+            r="3"
+            fill="#7C85ED"
+            animate={{
+              opacity: isThinking ? [0.5, 1, 0.5] : 0.8,
+            }}
+            transition={{ duration: 1.5, repeat: isThinking ? Infinity : 0, delay: 0.3 }}
+          />
+
+          {/* Bottom shadow */}
+          <ellipse
+            cx="100"
+            cy="160"
+            rx="45"
+            ry="6"
+            fill="#000000"
+            opacity="0.15"
           />
         </svg>
 
-        {/* Thinking dots animation */}
+        {/* Thinking/Typing indicator badge */}
         <AnimatePresence>
           {(isThinking || isTyping) && (
             <motion.div
@@ -146,39 +323,40 @@ export function AIAvatar({
               exit={{ opacity: 0, scale: 0.5 }}
               style={{
                 position: 'absolute',
-                bottom: -4,
-                right: -4,
+                bottom: -2 * scale,
+                right: -2 * scale,
                 background: '#10B981',
                 borderRadius: '50%',
-                width: size * 0.35,
-                height: size * 0.35,
+                width: size * 0.32,
+                height: size * 0.32,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 border: '2px solid white',
+                boxShadow: '0 2px 8px rgba(16, 185, 129, 0.4)',
               }}
             >
-              <ThinkingDots size={size * 0.2} />
+              <ThinkingDots size={size * 0.18} />
             </motion.div>
           )}
         </AnimatePresence>
 
-        {/* Sparkle effect when working */}
+        {/* Working mode sparkle ring */}
         {currentMood === 'working' && (
           <motion.div
             animate={{
               rotate: 360,
-              opacity: [0.5, 1, 0.5],
+              opacity: [0.4, 0.8, 0.4],
             }}
             transition={{
-              rotate: { duration: 3, repeat: Infinity, ease: 'linear' },
-              opacity: { duration: 1.5, repeat: Infinity },
+              rotate: { duration: 4, repeat: Infinity, ease: 'linear' },
+              opacity: { duration: 2, repeat: Infinity },
             }}
             style={{
               position: 'absolute',
-              inset: -3,
+              inset: -4,
               borderRadius: '50%',
-              border: '2px dashed rgba(255, 255, 255, 0.3)',
+              border: '2px dashed rgba(124, 133, 237, 0.5)',
             }}
           />
         )}
@@ -193,6 +371,8 @@ export function AIAvatar({
                 fontSize: variant === 'chat' ? '13px' : '14px',
                 fontWeight: 600,
                 color: '#7C85ED',
+                fontFamily: "var(--font-logo, 'Geist'), 'Space Grotesk', sans-serif",
+                letterSpacing: '-0.01em',
               }}
             >
               {AI_IDENTITY.name}
@@ -218,25 +398,25 @@ export function AIAvatar({
   );
 }
 
-// Typing indicator component
+// Typing indicator dots
 function ThinkingDots({ size = 8 }: { size?: number }) {
   return (
-    <div style={{ display: 'flex', gap: size * 0.3 }}>
+    <div style={{ display: 'flex', gap: size * 0.25 }}>
       {[0, 1, 2].map((i) => (
         <motion.div
           key={i}
           animate={{
-            y: [0, -size * 0.3, 0],
+            y: [0, -size * 0.25, 0],
             opacity: [0.5, 1, 0.5],
           }}
           transition={{
-            duration: 0.6,
+            duration: 0.5,
             repeat: Infinity,
-            delay: i * 0.15,
+            delay: i * 0.12,
           }}
           style={{
-            width: size * 0.2,
-            height: size * 0.2,
+            width: size * 0.18,
+            height: size * 0.18,
             borderRadius: '50%',
             background: 'white',
           }}
@@ -274,6 +454,7 @@ export function TypingIndicator({
             fontWeight: 600,
             color: colors.accent,
             marginBottom: '6px',
+            fontFamily: "var(--font-logo, 'Geist'), 'Space Grotesk', sans-serif",
           }}
         >
           {AI_IDENTITY.name}
@@ -328,7 +509,7 @@ export function AIChatHeader({
     return (
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
         <AIAvatar
-          size={24}
+          size={28}
           isThinking={isProcessing}
           mood={isProcessing ? 'thinking' : 'neutral'}
           variant="chat"
@@ -338,6 +519,7 @@ export function AIChatHeader({
             fontSize: '12px',
             fontWeight: 600,
             color: colors.accent,
+            fontFamily: "var(--font-logo, 'Geist'), 'Space Grotesk', sans-serif",
           }}
         >
           {AI_IDENTITY.name}

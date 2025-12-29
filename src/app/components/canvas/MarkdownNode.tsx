@@ -39,6 +39,10 @@ const colors = {
   info: '#58A6FF',
 };
 
+// Font stack for markdown content
+const fontStack = 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+const monoFontStack = 'ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace';
+
 // Simple markdown to HTML converter
 function parseMarkdown(text: string): string {
   let html = text;
@@ -47,9 +51,9 @@ function parseMarkdown(text: string): string {
   html = html.replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
   // Headers
-  html = html.replace(/^### (.+)$/gm, '<h3 style="font-size:14px;font-weight:600;margin:12px 0 8px;color:#E6EDF3">$1</h3>');
-  html = html.replace(/^## (.+)$/gm, '<h2 style="font-size:16px;font-weight:600;margin:14px 0 8px;color:#E6EDF3">$1</h2>');
-  html = html.replace(/^# (.+)$/gm, '<h1 style="font-size:18px;font-weight:700;margin:16px 0 10px;color:#E6EDF3">$1</h1>');
+  html = html.replace(/^### (.+)$/gm, `<h3 style="font-size:14px;font-weight:600;margin:12px 0 8px;color:#E6EDF3;font-family:${fontStack}">$1</h3>`);
+  html = html.replace(/^## (.+)$/gm, `<h2 style="font-size:16px;font-weight:600;margin:14px 0 8px;color:#E6EDF3;font-family:${fontStack}">$1</h2>`);
+  html = html.replace(/^# (.+)$/gm, `<h1 style="font-size:18px;font-weight:700;margin:16px 0 10px;color:#E6EDF3;font-family:${fontStack}">$1</h1>`);
 
   // Bold and italic
   html = html.replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>');
@@ -60,11 +64,11 @@ function parseMarkdown(text: string): string {
   // Code blocks
   html = html.replace(/```[\s\S]*?```/g, (match) => {
     const code = match.slice(3, -3).trim();
-    return `<pre style="background:#161B22;padding:12px;border-radius:6px;overflow-x:auto;font-family:monospace;font-size:12px;margin:8px 0"><code>${code}</code></pre>`;
+    return `<pre style="background:#161B22;padding:12px;border-radius:6px;overflow-x:auto;font-family:${monoFontStack};font-size:12px;margin:8px 0"><code>${code}</code></pre>`;
   });
 
   // Inline code
-  html = html.replace(/`([^`]+)`/g, '<code style="background:#30363D;padding:2px 6px;border-radius:4px;font-family:monospace;font-size:12px">$1</code>');
+  html = html.replace(/`([^`]+)`/g, `<code style="background:#30363D;padding:2px 6px;border-radius:4px;font-family:${monoFontStack};font-size:12px">$1</code>`);
 
   // Blockquotes
   html = html.replace(/^&gt; (.+)$/gm, '<blockquote style="border-left:3px solid #7C85ED;padding-left:12px;margin:8px 0;color:#8B949E">$1</blockquote>');
@@ -423,6 +427,7 @@ function MarkdownNode({ data, selected, id }: NodeProps) {
                   fontSize: '13px',
                   lineHeight: 1.6,
                   color: colors.textPrimary,
+                  fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
                 }}
                 dangerouslySetInnerHTML={{ __html: renderedHtml }}
               />
