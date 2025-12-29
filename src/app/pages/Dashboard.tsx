@@ -18,7 +18,6 @@ import {
   Brain,
   Layout,
   Layers,
-  GitBranch,
   Sparkles,
   PenTool,
   X,
@@ -989,24 +988,6 @@ export default function Dashboard() {
                 to="/templates"
                 dataTour="templates"
               />
-              <ActionCard
-                title="AI Processor"
-                description="Intelligent document analysis"
-                icon={Sparkles}
-                badge="AI"
-                linkText="Process"
-                to="/ai-processor"
-                dataTour="ai-processor"
-              />
-              <ActionCard
-                title="Git Sync"
-                description="Sync with GitHub or GitLab"
-                icon={GitBranch}
-                badge="Pro"
-                linkText="Configure"
-                to="/git-sync"
-                dataTour="git-sync"
-              />
             </div>
           </section>
 
@@ -1248,12 +1229,6 @@ export default function Dashboard() {
               description: 'Create mind maps and visual documentation plans. Perfect for brainstorming and organizing complex projects. (PRO feature)',
               position: 'bottom'
             },
-            {
-              target: '[data-tour="ai-processor"]',
-              title: 'AI Document Processor',
-              description: 'Analyze documents with AI. Get quality scores, find inconsistencies, and receive improvement suggestions.',
-              position: 'bottom'
-            }
           ]}
         />
       </Suspense>
