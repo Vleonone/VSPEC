@@ -122,6 +122,21 @@ export default function LoginPage() {
         localStorage.setItem('auth_method', 'email');
         const userId = getOrCreateUserId(); // Generate user ID for admin tracking
 
+        // Save user profile for Dashboard display
+        const user = data.user;
+        if (user) {
+          const username = user.user_metadata?.username ||
+                          user.user_metadata?.full_name ||
+                          user.email?.split('@')[0] ||
+                          'User';
+          localStorage.setItem('vspec_user_profile', JSON.stringify({
+            username,
+            email: user.email || email,
+            avatar: user.user_metadata?.avatar_url || null,
+            vid: userId.slice(0, 8).toUpperCase()
+          }));
+        }
+
         // Track login for admin analytics
         trackUserLogin(userId, { authMethod: 'email' });
 

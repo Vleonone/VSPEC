@@ -35,6 +35,23 @@ export default function AuthCallbackPage() {
           // Generate user ID for admin tracking
           const userId = getOrCreateUserId();
 
+          // Save user profile for Dashboard display
+          const user = data.session.user;
+          if (user) {
+            const metadata = user.user_metadata || {};
+            const username = metadata.full_name ||
+                            metadata.name ||
+                            metadata.preferred_username ||
+                            user.email?.split('@')[0] ||
+                            'User';
+            localStorage.setItem('vspec_user_profile', JSON.stringify({
+              username,
+              email: user.email || '',
+              avatar: metadata.avatar_url || metadata.picture || null,
+              vid: userId.slice(0, 8).toUpperCase()
+            }));
+          }
+
           // Track login for admin analytics
           trackUserLogin(userId, { authMethod: provider || 'oauth' });
 
