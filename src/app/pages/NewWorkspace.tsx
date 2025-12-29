@@ -850,40 +850,7 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
                   Template Marketplace
                 </Link>
                 <div style={{ height: '1px', background: colors.border, margin: '4px 0' }} />
-                <div style={{
-                  padding: '8px 14px',
-                  fontSize: '11px',
-                  color: colors.textSecondary,
-                  fontWeight: 600,
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.5px',
-                }}>
-                  Coming Soon
-                </div>
-                <div style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '10px',
-                  padding: '10px 14px',
-                  color: colors.textSecondary,
-                  fontSize: '13px',
-                  opacity: 0.6,
-                }}>
-                  <Mic size={16} />
-                  Brand Voice Customizer
-                </div>
-                <div style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '10px',
-                  padding: '10px 14px',
-                  color: colors.textSecondary,
-                  fontSize: '13px',
-                  opacity: 0.6,
-                }}>
-                  <Workflow size={16} />
-                  AI Workflow Builder
-                </div>
+                {/* Future features - hidden until implemented */}
               </div>
             )}
           </div>
