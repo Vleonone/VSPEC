@@ -65,11 +65,10 @@ jobs:
           echo "✅ Server is ready"
 
       - name: Performance audit
+        id: lighthouse
         uses: treosh/lighthouse-ci-action@v10
         with:
-          urls: |
-            http://localhost:5173
-          uploadArtifacts: true
+          urls: http://localhost:5173
           temporaryPublicStorage: true
           
       - name: Comment PR with results
