@@ -1,10 +1,10 @@
 /**
  * AdminRoute - Route protection component for admin pages
- * Uses simple password authentication
+ * Uses server-side password authentication
  */
 
 import { Navigate } from 'react-router-dom';
-import { isAdminAuthenticated } from '../pages/admin/AdminLogin';
+import { isAdminAuthenticated } from '../utils/adminAuth';
 
 interface AdminRouteProps {
   children: React.ReactNode;
