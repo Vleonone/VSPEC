@@ -155,8 +155,8 @@ export default function TemplateMarketplace() {
             onClick={() => setPriceFilter('free')}
             className="px-4 py-2 rounded-lg font-medium transition-all flex items-center gap-2"
             style={{
-              background: priceFilter === 'free' ? '#10B981' : 'rgba(16, 185, 129, 0.1)',
-              color: priceFilter === 'free' ? '#FFFFFF' : '#10B981',
+              background: priceFilter === 'free' ? '#6B7280' : 'rgba(107, 114, 128, 0.1)',
+              color: priceFilter === 'free' ? '#FFFFFF' : '#6B7280',
             }}
           >
             <span>🆓</span> Free ({freeCount})
@@ -270,7 +270,7 @@ export default function TemplateMarketplace() {
                     <div className="absolute top-3 left-3 z-10 flex gap-2">
                       {template.isFree ? (
                         <span className="px-2.5 py-1 text-xs font-bold rounded-full shadow-sm"
-                          style={{ background: '#10B981', color: '#FFFFFF' }}>
+                          style={{ background: '#6B7280', color: '#FFFFFF' }}>
                           FREE
                         </span>
                       ) : (
@@ -304,7 +304,7 @@ export default function TemplateMarketplace() {
                       }}
                     >
                       <div className="flex flex-col items-center gap-2">
-                        <FileText className="w-12 h-12" style={{ color: template.isFree ? '#10B981' : '#7C85ED' }} />
+                        <FileText className="w-12 h-12" style={{ color: template.isFree ? '#9CA3AF' : '#7C85ED' }} />
                         <span className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
                           Click to preview
                         </span>
@@ -352,8 +352,8 @@ export default function TemplateMarketplace() {
                           onClick={() => handleUseTemplate(template)}
                           className="flex-1 py-2.5 px-4 rounded-lg font-medium transition-all flex items-center justify-center gap-2"
                           style={{
-                            background: isInstalled ? 'rgba(16, 185, 129, 0.1)' : template.isFree ? 'var(--text-primary)' : '#7C85ED',
-                            color: isInstalled ? '#10B981' : '#FFFFFF',
+                            background: isInstalled ? 'rgba(124, 133, 237, 0.1)' : template.isFree ? 'var(--text-primary)' : '#7C85ED',
+                            color: isInstalled ? '#7C85ED' : '#FFFFFF',
                           }}
                         >
                           {isInstalled ? (

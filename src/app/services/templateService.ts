@@ -96,18 +96,18 @@ export function createDocumentFromTemplate(
 export function previewTemplateWithSampleData(template: Template): string {
   const sampleValues: Record<string, string> = {
     // Common
-    company_name: 'VSPEC 科技有限公司',
-    client_name: '示例客户公司',
-    date: new Date().toLocaleDateString('zh-CN'),
+    company_name: 'VSPEC Technologies Inc.',
+    client_name: 'Acme Corporation',
+    date: new Date().toLocaleDateString('en-US'),
     invoice_number: 'INV-2024-001',
 
     // Invoice related
-    company_address: '北京市海淀区中关村大街1号',
-    company_phone: '010-12345678',
+    company_address: '123 Innovation Drive, San Francisco, CA 94105',
+    company_phone: '+1 (555) 123-4567',
     company_email: 'contact@vspec.app',
-    tax_id: '91110108MA01XXXXX',
-    client_address: '上海市浦东新区张江高科技园区',
-    client_contact: '张经理',
+    tax_id: 'US-12-3456789',
+    client_address: '456 Enterprise Blvd, New York, NY 10001',
+    client_contact: 'John Smith',
     client_email: 'client@example.com',
     subtotal: '50,000.00',
     tax: '3,000.00',
@@ -115,24 +115,24 @@ export function previewTemplateWithSampleData(template: Template): string {
     total: '53,000.00',
 
     // Legal related
-    party_a_name: '甲方公司名称',
-    party_b_name: '乙方公司名称',
-    signing_date: new Date().toLocaleDateString('zh-CN'),
+    party_a_name: 'First Party Company',
+    party_b_name: 'Second Party Company',
+    signing_date: new Date().toLocaleDateString('en-US'),
     agreement_number: 'AGR-2024-001',
 
     // Service
-    service_description: '软件开发与技术咨询服务',
-    start_date: new Date().toLocaleDateString('zh-CN'),
-    end_date: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toLocaleDateString('zh-CN'),
+    service_description: 'Software Development and Technical Consulting Services',
+    start_date: new Date().toLocaleDateString('en-US'),
+    end_date: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toLocaleDateString('en-US'),
 
     // App/Privacy
     app_name: 'VSPEC',
-    last_updated: new Date().toLocaleDateString('zh-CN'),
+    last_updated: new Date().toLocaleDateString('en-US'),
     min_age: '14',
-    data_location: '中国大陆',
+    data_location: 'United States',
     contact_email: 'privacy@vspec.app',
-    contact_address: '北京市海淀区',
-    contact_phone: '400-XXX-XXXX',
+    contact_address: '123 Innovation Drive, San Francisco, CA 94105',
+    contact_phone: '+1 (800) 555-VSPEC',
   };
 
   return replaceVariables(template.content, sampleValues);

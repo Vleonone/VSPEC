@@ -34,9 +34,9 @@ export default function LandingPageNew() {
   const { scrollY, isAtTop } = useScrollPosition();
   const navigate = useNavigate();
 
-  // Animated word rotation
+  // Animated word rotation - More impactful keywords
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
-  const words = ['document', 'spec', 'guide', 'API doc'];
+  const words = ['spec', 'API', 'guide', 'PRD'];
   
   // Drawer state for Features section
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
