@@ -10,6 +10,7 @@ import {
   FileText,
   BarChart3,
   Settings,
+  Wrench,
   ArrowLeft
 } from 'lucide-react';
 import VspecLogo from '../VspecLogo';
@@ -27,6 +28,7 @@ const navItems: NavItem[] = [
   { path: '/admin/content', label: 'Content', icon: <FileText className="w-5 h-5" /> },
   { path: '/admin/analytics', label: 'Analytics', icon: <BarChart3 className="w-5 h-5" /> },
   { path: '/admin/system', label: 'System', icon: <Settings className="w-5 h-5" /> },
+  { path: '/admin/maintenance', label: 'Maintenance', icon: <Wrench className="w-5 h-5" /> },
 ];
 
 export function AdminSidebar() {

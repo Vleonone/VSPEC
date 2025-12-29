@@ -17,7 +17,10 @@
     "analyze": "vite-bundle-visualizer",
     "i18n:check": "npx ts-node scripts/i18n-check.ts",
     "i18n:check:fix": "npx ts-node scripts/i18n-check.ts --fix",
-    "i18n:report": "npx ts-node scripts/i18n-check.ts --report"
+    "i18n:report": "npx ts-node scripts/i18n-check.ts --report",
+    "health:check": "npx ts-node scripts/code-health-check.ts",
+    "health:report": "npx ts-node scripts/code-health-check.ts --report",
+    "health:fix": "npx ts-node scripts/code-health-check.ts --fix"
   },
   "dependencies": {
     "@emotion/react": "11.14.0",
