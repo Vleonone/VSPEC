@@ -34,6 +34,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { ProLockAnimation } from '../animations';
+import { AIAvatar, AI_IDENTITY, TypingIndicator, AIChatHeader } from '../AIAvatar';
 import { useAIStore } from '../../stores/aiStore';
 import { useResponsive } from '../../hooks/useResponsive';
 import { useSubscription } from '../../hooks/useSubscription';
@@ -400,9 +401,20 @@ export function AIPanel({ colors }: AIPanelProps) {
           justifyContent: 'space-between',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <Sparkles size={18} style={{ color: colors.accent }} />
-          <span style={{ fontWeight: 600, color: colors.text }}>AI Assistant</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <AIAvatar
+            size={32}
+            isThinking={isProcessing}
+            mood={isProcessing ? 'working' : 'neutral'}
+          />
+          <div style={{ display: 'flex', flexDirection: 'column' }}>
+            <span style={{ fontWeight: 600, fontSize: '14px', color: colors.text }}>
+              {AI_IDENTITY.name}
+            </span>
+            <span style={{ fontSize: '11px', color: isProcessing ? '#10B981' : colors.textSecondary }}>
+              {isProcessing ? 'Working...' : 'AI Assistant'}
+            </span>
+          </div>
         </div>
         {chatMessages.length > 0 && (
           <button
@@ -928,7 +940,7 @@ export function AIPanel({ colors }: AIPanelProps) {
                   borderRadius: '8px',
                   borderLeft: msg.role === 'user'
                     ? `3px solid ${colors.accent}`
-                    : 'none',
+                    : `3px solid ${colors.accent}40`,
                 }}
               >
                 <div style={{
@@ -937,13 +949,26 @@ export function AIPanel({ colors }: AIPanelProps) {
                   justifyContent: 'space-between',
                   marginBottom: '6px'
                 }}>
-                  <span style={{
-                    fontSize: '11px',
-                    fontWeight: 600,
-                    color: msg.role === 'user' ? colors.accent : colors.textSecondary
-                  }}>
-                    {msg.role === 'user' ? 'You' : 'AI'}
-                  </span>
+                  {msg.role === 'assistant' ? (
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      <AIAvatar size={20} mood="happy" variant="chat" />
+                      <span style={{
+                        fontSize: '11px',
+                        fontWeight: 600,
+                        color: colors.accent,
+                      }}>
+                        {AI_IDENTITY.name}
+                      </span>
+                    </div>
+                  ) : (
+                    <span style={{
+                      fontSize: '11px',
+                      fontWeight: 600,
+                      color: colors.accent,
+                    }}>
+                      You
+                    </span>
+                  )}
                   {msg.role === 'assistant' && (
                     <button
                       onClick={() => handleCopy(msg.content, msg.id)}
@@ -966,6 +991,10 @@ export function AIPanel({ colors }: AIPanelProps) {
                 </div>
               </div>
             ))}
+            {/* Typing indicator when AI is processing */}
+            {isProcessing && (
+              <TypingIndicator colors={colors} />
+            )}
             <div ref={chatEndRef} />
           </div>
         )}
