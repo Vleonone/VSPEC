@@ -242,95 +242,172 @@ export default function SettingsPage() {
   };
 
   useEffect(() => {
-    // Load user profile from localStorage
-    const authMethod = localStorage.getItem('auth_method');
+    const loadProfile = async () => {
+      const authMethod = localStorage.getItem('auth_method');
 
-    // FIRST: Check for saved profile data (from previous saves)
-    const savedProfile = localStorage.getItem('vspec_user_profile');
-    if (savedProfile) {
-      try {
-        const parsedProfile = JSON.parse(savedProfile);
-        setProfile(parsedProfile);
-        return; // Use saved profile, skip default loading
-      } catch {
-        // If parse fails, continue with default loading
+      // FIRST: Try to load from Supabase if authenticated
+      if (supabase) {
+        try {
+          const { data: { session } } = await supabase.auth.getSession();
+          if (session?.user) {
+            const metadata = session.user.user_metadata || {};
+            const displayName = metadata.display_name || metadata.full_name || metadata.name;
+
+            if (displayName) {
+              // User has saved profile in Supabase
+              const supabaseProfile: UserProfile = {
+                username: displayName,
+                email: session.user.email || '',
+                avatar: metadata.avatar_url || null,
+                createdAt: session.user.created_at || new Date().toISOString(),
+                userId: session.user.id
+              };
+              setProfile(supabaseProfile);
+              // Also sync to localStorage for offline access
+              localStorage.setItem('vspec_user_profile', JSON.stringify(supabaseProfile));
+
+              // Load notification settings
+              const notifSettings = localStorage.getItem('vspec_notifications');
+              if (notifSettings) {
+                try {
+                  setNotifications(JSON.parse(notifSettings));
+                } catch {
+                  // Use default notifications
+                }
+              }
+              return;
+            }
+          }
+        } catch (error) {
+          console.error('Error loading profile from Supabase:', error);
+          // Continue with localStorage fallback
+        }
       }
-    }
 
-    // FALLBACK: Load from VDID user or defaults
-    const vdidUser = getStoredVDIDUser();
+      // SECOND: Check for saved profile data in localStorage
+      const savedProfile = localStorage.getItem('vspec_user_profile');
+      if (savedProfile) {
+        try {
+          const parsedProfile = JSON.parse(savedProfile);
+          setProfile(parsedProfile);
 
-    if (vdidUser) {
-      // VDID user - show VID, no random user ID
-      setProfile({
-        username: vdidUser.display_name || vdidUser.username || vdidUser.name || 'VDID User',
-        email: vdidUser.email || '',
-        avatar: vdidUser.avatar || null,
-        createdAt: vdidUser.created_at || new Date().toISOString(),
-        vid: vdidUser.vid,  // VID-XXXX-XXXX-XXXX format
-        did: vdidUser.did || undefined  // did:vdid:base:xxxxx format
-        // No userId for VDID users
-      });
-    } else if (authMethod === 'email') {
-      // Non-VDID user - use random user ID
-      const userId = getOrCreateUserId();
-      setProfile({
-        username: 'User',
-        email: 'user@example.com',
-        avatar: null,
-        createdAt: new Date().toISOString(),
-        userId: userId
-      });
-    } else {
-      // No auth - use random user ID
-      const userId = getOrCreateUserId();
-      setProfile(prev => ({ ...prev, userId }));
-    }
-
-    // Load notification settings
-    const notifSettings = localStorage.getItem('vspec_notifications');
-    if (notifSettings) {
-      try {
-        setNotifications(JSON.parse(notifSettings));
-      } catch {
-        // Use default notifications
+          // Load notification settings
+          const notifSettings = localStorage.getItem('vspec_notifications');
+          if (notifSettings) {
+            try {
+              setNotifications(JSON.parse(notifSettings));
+            } catch {
+              // Use default notifications
+            }
+          }
+          return; // Use saved profile, skip default loading
+        } catch {
+          // If parse fails, continue with default loading
+        }
       }
-    }
+
+      // FALLBACK: Load from VDID user or defaults
+      const vdidUser = getStoredVDIDUser();
+
+      if (vdidUser) {
+        // VDID user - show VID, no random user ID
+        setProfile({
+          username: vdidUser.display_name || vdidUser.username || vdidUser.name || 'VDID User',
+          email: vdidUser.email || '',
+          avatar: vdidUser.avatar || null,
+          createdAt: vdidUser.created_at || new Date().toISOString(),
+          vid: vdidUser.vid,  // VID-XXXX-XXXX-XXXX format
+          did: vdidUser.did || undefined  // did:vdid:base:xxxxx format
+          // No userId for VDID users
+        });
+      } else if (authMethod === 'email') {
+        // Non-VDID user - use random user ID
+        const userId = getOrCreateUserId();
+        setProfile({
+          username: 'User',
+          email: 'user@example.com',
+          avatar: null,
+          createdAt: new Date().toISOString(),
+          userId: userId
+        });
+      } else {
+        // No auth - use random user ID
+        const userId = getOrCreateUserId();
+        setProfile(prev => ({ ...prev, userId }));
+      }
+
+      // Load notification settings
+      const notifSettings = localStorage.getItem('vspec_notifications');
+      if (notifSettings) {
+        try {
+          setNotifications(JSON.parse(notifSettings));
+        } catch {
+          // Use default notifications
+        }
+      }
+    };
+
+    loadProfile();
   }, []);
 
   const handleSave = async () => {
     setIsSaving(true);
 
-    // Simulate save operation
-    await new Promise(resolve => setTimeout(resolve, 800));
+    try {
+      // Save to Supabase if user is authenticated
+      if (supabase) {
+        const { data: { session } } = await supabase.auth.getSession();
+        if (session?.user) {
+          // Update user metadata in Supabase
+          const { error } = await supabase.auth.updateUser({
+            data: {
+              name: profile.username,
+              full_name: profile.username,
+              display_name: profile.username,
+              avatar_url: profile.avatar,
+            }
+          });
 
-    // Save to localStorage - both vspec_user_profile and vdid_user for consistency
-    localStorage.setItem('vspec_user_profile', JSON.stringify(profile));
-    localStorage.setItem('vspec_notifications', JSON.stringify(notifications));
-
-    // Also update vdid_user to ensure changes are reflected across the app
-    const vdidUser = localStorage.getItem('vdid_user');
-    if (vdidUser) {
-      try {
-        const userData = JSON.parse(vdidUser);
-        userData.display_name = profile.username;  // VDID uses display_name
-        userData.username = profile.username;
-        userData.name = profile.username;
-        userData.email = profile.email;
-        userData.avatar = profile.avatar;
-        localStorage.setItem('vdid_user', JSON.stringify(userData));
-      } catch {
-        // Ignore parse errors
+          if (error) {
+            console.error('Failed to save profile to Supabase:', error);
+            // Continue with localStorage save as fallback
+          }
+        }
       }
+
+      // Save to localStorage - both vspec_user_profile and vdid_user for consistency
+      localStorage.setItem('vspec_user_profile', JSON.stringify(profile));
+      localStorage.setItem('vspec_notifications', JSON.stringify(notifications));
+
+      // Also update vdid_user to ensure changes are reflected across the app
+      const vdidUser = localStorage.getItem('vdid_user');
+      if (vdidUser) {
+        try {
+          const userData = JSON.parse(vdidUser);
+          userData.display_name = profile.username;  // VDID uses display_name
+          userData.username = profile.username;
+          userData.name = profile.username;
+          userData.email = profile.email;
+          userData.avatar = profile.avatar;
+          localStorage.setItem('vdid_user', JSON.stringify(userData));
+        } catch {
+          // Ignore parse errors
+        }
+      }
+
+      // Show success toast
+      setShowToast('Settings saved successfully');
+      setTimeout(() => setShowToast(null), 3000);
+
+      setSaveSuccess(true);
+      setTimeout(() => setSaveSuccess(false), 2000);
+    } catch (error) {
+      console.error('Error saving profile:', error);
+      setShowToast('Failed to save settings');
+      setTimeout(() => setShowToast(null), 3000);
+    } finally {
+      setIsSaving(false);
     }
-
-    // Show success toast
-    setShowToast('Settings saved successfully');
-    setTimeout(() => setShowToast(null), 3000);
-
-    setIsSaving(false);
-    setSaveSuccess(true);
-    setTimeout(() => setSaveSuccess(false), 2000);
   };
 
   const handleLogout = () => {
