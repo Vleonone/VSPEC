@@ -117,45 +117,35 @@ ${content}`;
 };
 
 // ============================================
-// Model Configuration - Cost Optimization
+// Model Configuration - OpenAI Models
 // ============================================
 export const MODEL_CONFIG = {
   // Task routing - Use cheapest model that works
+  // Legacy names mapped to OpenAI: haiku -> fast, sonnet -> advanced
   routing: {
-    classification: 'haiku',      // Cheap: task classification
-    proofreading: 'haiku',        // Cheap: grammar/spelling
-    duplicateCheck: 'haiku',      // Cheap: similarity scoring
-    versionSelect: 'sonnet',      // Medium: needs reasoning
-    narrativeAnalysis: 'sonnet',  // Medium: coherence analysis
-    documentMerge: 'sonnet',      // Medium: complex synthesis
+    classification: 'haiku',      // Fast: task classification (gpt-4o-mini)
+    proofreading: 'haiku',        // Fast: grammar/spelling (gpt-4o-mini)
+    duplicateCheck: 'haiku',      // Fast: similarity scoring (gpt-4o-mini)
+    versionSelect: 'sonnet',      // Advanced: needs reasoning (gpt-4o)
+    narrativeAnalysis: 'sonnet',  // Advanced: coherence analysis (gpt-4o)
+    documentMerge: 'sonnet',      // Advanced: complex synthesis (gpt-4o)
   },
 
-  // Model endpoints
+  // Model endpoints - OpenAI
   models: {
+    // Fast model - cost efficient for simple tasks
     haiku: {
-      provider: 'anthropic',
-      model: 'claude-3-haiku-20240307',
+      provider: 'openai',
+      model: 'gpt-4o-mini',
       maxTokens: 1000,
       temperature: 0,  // Deterministic for consistency
     },
+    // Advanced model - for complex reasoning
     sonnet: {
-      provider: 'anthropic',
-      model: 'claude-sonnet-4-20250514',
+      provider: 'openai',
+      model: 'gpt-4o',
       maxTokens: 4000,
       temperature: 0.1,
-    },
-    // Alternatives
-    deepseek: {
-      provider: 'deepseek',
-      model: 'deepseek-chat',
-      maxTokens: 4000,
-      temperature: 0,
-    },
-    groqFree: {
-      provider: 'groq',
-      model: 'llama-3.1-70b-versatile',
-      maxTokens: 4000,
-      temperature: 0,
     },
   },
 };
