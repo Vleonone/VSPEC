@@ -50,6 +50,26 @@ export default function LandingPageNew() {
   // Check authentication state
   useEffect(() => {
     const checkAuth = () => {
+      // FIRST: Check saved profile (user's edited data from Settings)
+      const savedProfile = localStorage.getItem('vspec_user_profile');
+      if (savedProfile) {
+        try {
+          const profileData = JSON.parse(savedProfile);
+          setUser({
+            username: profileData.username,
+            name: profileData.username,
+            email: profileData.email || '',
+            avatar: profileData.avatar,
+            vid: profileData.vid
+          });
+          setIsLoggedIn(true);
+          return;
+        } catch {
+          // Continue to fallback
+        }
+      }
+
+      // SECOND: Check vdid_user
       const vdidUser = localStorage.getItem('vdid_user');
       const authMethod = localStorage.getItem('auth_method');
 
@@ -57,8 +77,8 @@ export default function LandingPageNew() {
         try {
           const userData = JSON.parse(vdidUser);
           setUser({
-            username: userData.username,
-            name: userData.name,
+            username: userData.display_name || userData.username,
+            name: userData.display_name || userData.name,
             email: userData.email || '',
             avatar: userData.avatar,
             vid: userData.vid  // VDID number

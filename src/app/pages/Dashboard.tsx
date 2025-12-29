@@ -307,12 +307,27 @@ export default function Dashboard() {
   // Load user info from localStorage
   useEffect(() => {
     try {
+      // FIRST: Check saved profile (user's edited data from Settings)
+      const savedProfile = localStorage.getItem('vspec_user_profile');
+      if (savedProfile) {
+        const parsed = JSON.parse(savedProfile);
+        setUserInfo({
+          name: parsed.username,
+          username: parsed.username,
+          email: parsed.email || '',
+          avatar: parsed.avatar,
+          vid: parsed.vid
+        });
+        return;
+      }
+
+      // SECOND: Check vdid_user
       const vdidUser = localStorage.getItem('vdid_user');
       if (vdidUser) {
         const parsed = JSON.parse(vdidUser);
         setUserInfo({
-          name: parsed.name,
-          username: parsed.username,
+          name: parsed.display_name || parsed.name,
+          username: parsed.display_name || parsed.username,
           email: parsed.email || '',
           avatar: parsed.avatar || parsed.picture,
           vid: parsed.vid  // VDID number
