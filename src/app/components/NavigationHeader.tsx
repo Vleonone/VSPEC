@@ -42,14 +42,34 @@ export function NavigationHeader({
   // Check authentication state
   useEffect(() => {
     const checkAuth = () => {
+      const savedProfile = localStorage.getItem('vspec_user_profile');
       const vdidUser = localStorage.getItem('vdid_user');
       const authMethod = localStorage.getItem('auth_method');
 
+      // FIRST: Check saved profile (user's edited data)
+      if (savedProfile) {
+        try {
+          const profileData = JSON.parse(savedProfile);
+          setUser({
+            username: profileData.username,
+            name: profileData.username,
+            email: profileData.email || '',
+            avatar: profileData.avatar,
+            vid: profileData.vid
+          });
+          setIsLoggedIn(true);
+          return;
+        } catch {
+          // Continue to fallback
+        }
+      }
+
+      // FALLBACK: Check vdid_user
       if (vdidUser) {
         try {
           const userData = JSON.parse(vdidUser);
           setUser({
-            username: userData.username,
+            username: userData.display_name || userData.username || userData.name,
             name: userData.name,
             email: userData.email || '',
             avatar: userData.avatar,
@@ -84,6 +104,8 @@ export function NavigationHeader({
     localStorage.removeItem('vdid_user');
     localStorage.removeItem('auth_method');
     localStorage.removeItem('vspec_subscription');
+    localStorage.removeItem('vspec_user_profile');
+    localStorage.removeItem('vspec_notifications');
     setIsLoggedIn(false);
     setUser(null);
     setShowUserMenu(false);
