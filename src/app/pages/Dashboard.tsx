@@ -354,17 +354,18 @@ export default function Dashboard() {
     }
   }, []);
 
-  // Calculate real stats from document store
+  // Calculate real stats from document store (excluding deleted documents)
   const stats = useMemo(() => {
-    const lockedDocs = documents.filter(d => d.isLocked);
-    const thisWeek = documents.filter(d => {
+    const activeDocs = documents.filter(d => !d.isDeleted);
+    const lockedDocs = activeDocs.filter(d => d.isLocked);
+    const thisWeek = activeDocs.filter(d => {
       const updatedAt = new Date(d.updatedAt);
       const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
       return updatedAt > weekAgo;
     });
 
     return [
-      { label: 'Total Documents', value: documents.length.toString(), icon: HardDrive },
+      { label: 'Total Documents', value: activeDocs.length.toString(), icon: HardDrive },
       { label: 'This Week', value: thisWeek.length.toString(), icon: TrendingUp },
       { label: 'Protected', value: lockedDocs.length.toString(), icon: ShieldCheck },
       { label: 'Folders', value: folders.length.toString(), icon: Brain }
@@ -374,7 +375,7 @@ export default function Dashboard() {
   // Generate real recent activity from documents with doc ID for navigation
   const recentActivity = useMemo(() => {
     return documents
-      .filter(d => d.updatedAt)
+      .filter(d => d.updatedAt && !d.isDeleted) // Filter out deleted documents
       .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())
       .slice(0, 5)
       .map(doc => ({
@@ -388,7 +389,7 @@ export default function Dashboard() {
   // Generate real notifications from recent document changes
   const notifications = useMemo(() => {
     return documents
-      .filter(d => d.updatedAt)
+      .filter(d => d.updatedAt && !d.isDeleted) // Filter out deleted documents
       .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())
       .slice(0, 3)
       .map(doc => ({
@@ -401,15 +402,17 @@ export default function Dashboard() {
       }));
   }, [documents]);
 
-  // Search results calculation
+  // Search results calculation (excluding deleted documents)
   const searchResults = useMemo(() => {
     if (!searchQuery.trim()) return [];
     const query = searchQuery.toLowerCase();
-    return documents.filter(doc =>
-      doc.title.toLowerCase().includes(query) ||
-      doc.content?.toLowerCase().includes(query) ||
-      doc.tags?.some(tag => tag.toLowerCase().includes(query))
-    ).slice(0, 8);
+    return documents
+      .filter(doc => !doc.isDeleted) // Filter out deleted documents
+      .filter(doc =>
+        doc.title.toLowerCase().includes(query) ||
+        doc.content?.toLowerCase().includes(query) ||
+        doc.tags?.some(tag => tag.toLowerCase().includes(query))
+      ).slice(0, 8);
   }, [searchQuery, documents]);
 
   // Handle logout with Supabase signOut
