@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import uploadImage from '../../assets/upload-parse.webp';
 
 interface UploadCloudOptimizedProps {
@@ -5,12 +6,14 @@ interface UploadCloudOptimizedProps {
   height?: string;
 }
 
-export default function UploadCloudOptimized({ 
-  width = '100%', 
-  height = '100%' 
+export default function UploadCloudOptimized({
+  width = '100%',
+  height = '100%'
 }: UploadCloudOptimizedProps) {
+  const [isLoaded, setIsLoaded] = useState(false);
+
   return (
-    <div 
+    <div
       style={{
         width,
         height,
@@ -23,15 +26,45 @@ export default function UploadCloudOptimized({
         overflow: 'hidden'
       }}
     >
-      <img 
+      {/* Placeholder while loading */}
+      {!isLoaded && (
+        <div style={{
+          position: 'absolute',
+          inset: 0,
+          background: 'linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center'
+        }}>
+          <div style={{
+            width: '40px',
+            height: '40px',
+            border: '3px solid #e0e0e0',
+            borderTopColor: '#7C85ED',
+            borderRadius: '50%',
+            animation: 'spin 1s linear infinite'
+          }} />
+        </div>
+      )}
+      <img
         src={uploadImage}
         alt="Upload and Parse illustration"
+        loading="lazy"
+        decoding="async"
+        onLoad={() => setIsLoaded(true)}
         style={{
           width: '100%',
           height: '100%',
-          objectFit: 'contain'
+          objectFit: 'contain',
+          opacity: isLoaded ? 1 : 0,
+          transition: 'opacity 0.3s ease'
         }}
       />
+      <style>{`
+        @keyframes spin {
+          to { transform: rotate(360deg); }
+        }
+      `}</style>
     </div>
   );
 }
