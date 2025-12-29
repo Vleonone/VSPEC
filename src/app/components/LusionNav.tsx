@@ -9,6 +9,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Menu, X, ArrowUpRight, LayoutDashboard, Settings, LogOut, FileText } from 'lucide-react';
 import VspecLogo from './VspecLogo';
 import { DefaultAvatar, getDisplayName, type UserForAvatar } from './DefaultAvatar';
+import LanguageSelector from './LanguageSelector';
 
 interface LusionNavProps {
   variant?: 'light' | 'dark' | 'transparent';
@@ -222,7 +223,12 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
           </motion.nav>
 
           {/* Right: Actions */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px', zIndex: 1001 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', zIndex: 1001 }}>
+            {/* Language Selector (desktop) */}
+            <div className="hidden md:block">
+              <LanguageSelector variant="compact" />
+            </div>
+
             {/* Contact (desktop) */}
             <a
               href="mailto:hello@vspec.io"
@@ -559,13 +565,27 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
                 )}
               </motion.div>
 
+              {/* Language Selector (Mobile) */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.45 }}
+                style={{
+                  marginTop: '32px',
+                  display: 'flex',
+                  justifyContent: 'center',
+                }}
+              >
+                <LanguageSelector variant="default" />
+              </motion.div>
+
               {/* Footer */}
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.5 }}
                 style={{
-                  marginTop: '60px',
+                  marginTop: '32px',
                   paddingTop: '24px',
                   borderTop: '1px solid #E5E7EB',
                   display: 'flex',

@@ -73,6 +73,7 @@ const AdminSubscriptions = lazy(() => import('./pages/admin/AdminSubscriptions')
 const AdminContent = lazy(() => import('./pages/admin/AdminContent'));
 const AdminAnalytics = lazy(() => import('./pages/admin/AdminAnalytics'));
 const AdminSystem = lazy(() => import('./pages/admin/AdminSystem'));
+const AdminMaintenance = lazy(() => import('./pages/admin/AdminMaintenance'));
 
 // Lazy load legal pages
 const TermsOfService = lazy(() => import('./pages/TermsOfService'));
@@ -178,6 +179,7 @@ export default function App() {
                   <Route path="content" element={<AdminContent />} />
                   <Route path="analytics" element={<AdminAnalytics />} />
                   <Route path="system" element={<AdminSystem />} />
+                  <Route path="maintenance" element={<AdminMaintenance />} />
                 </Route>
 
                 {/* 404 */}
