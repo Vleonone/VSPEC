@@ -1,5 +1,5 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { Suspense, lazy } from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { VspecRules } from './components/system/VspecRules';
 import OnboardingController from './components/onboarding/OnboardingController';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -13,7 +13,30 @@ import LoginPage from './pages/LoginPage';
 import SignupPage from './pages/SignupPage';
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
 import NotFound from './pages/NotFound';
-import AppEntry from './pages/AppEntry';
+import AppEntry, { isPWAStandalone } from './pages/AppEntry';
+
+// Smart route that redirects PWA standalone users to app entry
+function SmartLandingRoute() {
+  const [isStandalone, setIsStandalone] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    // Check if PWA standalone mode
+    setIsStandalone(isPWAStandalone());
+  }, []);
+
+  // Still checking
+  if (isStandalone === null) {
+    return null;
+  }
+
+  // PWA standalone mode - go directly to app entry (which handles auth)
+  if (isStandalone) {
+    return <Navigate to="/app" replace />;
+  }
+
+  // Normal browser - show landing page
+  return <LandingPageNew />;
+}
 
 // Auth callback pages
 const AuthCallbackPage = lazy(() => import('./pages/AuthCallbackPage'));
@@ -98,7 +121,7 @@ export default function App() {
                 <Route path="/app" element={<AppEntry />} />
 
                 {/* Critical path - no lazy loading */}
-                <Route path="/" element={<LandingPageNew />} />
+                <Route path="/" element={<SmartLandingRoute />} />
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/signup" element={<SignupPage />} />
                 <Route path="/forgot-password" element={<ForgotPasswordPage />} />
