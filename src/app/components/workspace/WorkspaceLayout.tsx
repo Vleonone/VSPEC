@@ -83,6 +83,14 @@ interface WorkspaceLayoutProps {
   statusBar?: React.ReactNode;
 }
 
+// User info type
+interface UserInfo {
+  username: string;
+  email: string;
+  avatar?: string | null;
+  vid?: string;
+}
+
 export default function WorkspaceLayout({
   leftSidebar,
   mainContent,
@@ -95,6 +103,39 @@ export default function WorkspaceLayout({
   const { isPro, tier } = useSubscription();
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
+  const [userInfo, setUserInfo] = useState<UserInfo>({ username: 'User', email: '' });
+
+  // Load user info from localStorage
+  useEffect(() => {
+    try {
+      // FIRST: Check saved profile (user's edited data from Settings)
+      const savedProfile = localStorage.getItem('vspec_user_profile');
+      if (savedProfile) {
+        const parsed = JSON.parse(savedProfile);
+        setUserInfo({
+          username: parsed.username || 'User',
+          email: parsed.email || '',
+          avatar: parsed.avatar,
+          vid: parsed.vid
+        });
+        return;
+      }
+
+      // SECOND: Check vdid_user
+      const vdidUser = localStorage.getItem('vdid_user');
+      if (vdidUser) {
+        const parsed = JSON.parse(vdidUser);
+        setUserInfo({
+          username: parsed.display_name || parsed.username || parsed.name || 'User',
+          email: parsed.email || '',
+          avatar: parsed.avatar || parsed.picture,
+          vid: parsed.vid
+        });
+      }
+    } catch {
+      // Silently handle parse errors
+    }
+  }, []);
 
   // Mobile view state
   const [mobileActiveView, setMobileActiveView] = useState<'docs' | 'ai' | 'search' | 'settings'>('docs');
@@ -752,23 +793,37 @@ export default function WorkspaceLayout({
               }}
             >
               <div style={{ position: 'relative' }}>
-                <div
-                  style={{
-                    width: '32px',
-                    height: '32px',
-                    borderRadius: '50%',
-                    background: isPro ? 'linear-gradient(135deg, #7C85ED, #A78BFA)' : colors.accent,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: '#FFF',
-                    fontSize: '14px',
-                    fontWeight: 600,
-                    border: isPro ? '2px solid #FFD700' : 'none',
-                  }}
-                >
-                  U
-                </div>
+                {userInfo.avatar ? (
+                  <img
+                    src={userInfo.avatar}
+                    alt={userInfo.username}
+                    style={{
+                      width: '32px',
+                      height: '32px',
+                      borderRadius: '50%',
+                      objectFit: 'cover',
+                      border: isPro ? '2px solid #FFD700' : 'none',
+                    }}
+                  />
+                ) : (
+                  <div
+                    style={{
+                      width: '32px',
+                      height: '32px',
+                      borderRadius: '50%',
+                      background: isPro ? 'linear-gradient(135deg, #7C85ED, #A78BFA)' : colors.accent,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      color: '#FFF',
+                      fontSize: '14px',
+                      fontWeight: 600,
+                      border: isPro ? '2px solid #FFD700' : 'none',
+                    }}
+                  >
+                    {userInfo.username.charAt(0).toUpperCase()}
+                  </div>
+                )}
                 {isPro && (
                   <span
                     style={{
@@ -828,25 +883,38 @@ export default function WorkspaceLayout({
                         alignItems: 'center',
                         gap: '10px',
                       }}>
-                        <div
-                          style={{
-                            width: '36px',
-                            height: '36px',
-                            borderRadius: '50%',
-                            background: isPro ? 'linear-gradient(135deg, #7C85ED, #A78BFA)' : colors.accent,
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            color: '#FFF',
-                            fontSize: '14px',
-                            fontWeight: 600,
-                          }}
-                        >
-                          U
-                        </div>
+                        {userInfo.avatar ? (
+                          <img
+                            src={userInfo.avatar}
+                            alt={userInfo.username}
+                            style={{
+                              width: '36px',
+                              height: '36px',
+                              borderRadius: '50%',
+                              objectFit: 'cover',
+                            }}
+                          />
+                        ) : (
+                          <div
+                            style={{
+                              width: '36px',
+                              height: '36px',
+                              borderRadius: '50%',
+                              background: isPro ? 'linear-gradient(135deg, #7C85ED, #A78BFA)' : colors.accent,
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              color: '#FFF',
+                              fontSize: '14px',
+                              fontWeight: 600,
+                            }}
+                          >
+                            {userInfo.username.charAt(0).toUpperCase()}
+                          </div>
+                        )}
                         <div>
                           <div style={{ fontWeight: 600, fontSize: '14px', color: colors.text }}>
-                            User
+                            {userInfo.username}
                           </div>
                           <div style={{ fontSize: '12px', color: colors.textSecondary }}>
                             {tier === 'demo' ? 'Demo Mode' : `${tier.charAt(0).toUpperCase() + tier.slice(1)} Plan`}
