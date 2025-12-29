@@ -131,15 +131,24 @@ const MULTI_DOC_PROMPTS = [
 ];
 
 export function AIPanel({ colors }: AIPanelProps) {
-  const {
-    isProcessing,
-    currentOperation,
-    chatHistory,
-    addMessage,
-    clearHistory,
-    setProcessing,
-    setCurrentOperation
-  } = useAIStore();
+  // Use direct selector for chatMessages to ensure reactivity
+  const chatMessages = useAIStore((state) => state.chatMessages);
+  const operationStatus = useAIStore((state) => state.operationStatus);
+  const currentOperation = useAIStore((state) => state.currentOperation);
+  const addMessage = useAIStore((state) => state.addMessage);
+  const clearHistory = useAIStore((state) => state.clearHistory);
+  const setProcessing = useAIStore((state) => state.setProcessing);
+  const setCurrentOperation = useAIStore((state) => state.setCurrentOperation);
+
+  // Compute chatHistory from chatMessages for rendering
+  const chatHistory = useMemo(() => chatMessages.map(msg => ({
+    id: msg.id,
+    role: msg.role as 'user' | 'assistant',
+    content: msg.content,
+    capability: msg.metadata?.capability,
+  })), [chatMessages]);
+
+  const isProcessing = operationStatus === 'processing';
 
   const { selectedDocIds, getSelectedDocuments, activeDocId, documents } = useDocumentStore();
 

@@ -279,13 +279,15 @@ export const useAIStore = create<AIState>()(
     },
 
     // Simplified accessors for AIPanel compatibility
+    // Note: isProcessing is a computed getter
     get isProcessing() {
       return get().operationStatus === 'processing';
     },
 
+    // chatHistory - computed from chatMessages for AIPanel compatibility
+    // Returns a simplified format for the chat UI
     get chatHistory() {
-      const state = get();
-      return state.chatMessages.map(msg => ({
+      return get().chatMessages.map(msg => ({
         id: msg.id,
         role: msg.role as 'user' | 'assistant',
         content: msg.content,
