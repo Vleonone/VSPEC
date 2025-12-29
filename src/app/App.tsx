@@ -145,8 +145,8 @@ export default function App() {
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/@:username" element={<UserPublicProfile />} />
 
-                {/* Tools */}
-                <Route path="/canvas" element={<CanvasPage />} />
+                {/* Tools - Protected */}
+                <Route path="/canvas" element={<ProtectedRoute><CanvasPage /></ProtectedRoute>} />
 
                 {/* Core Features */}
                 <Route path="/api-docs" element={<APIDocumentationSystem />} />

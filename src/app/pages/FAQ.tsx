@@ -384,7 +384,7 @@ export default function FAQ() {
       <footer className="border-t border-gray-200 bg-gray-50 mt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-            <span className="text-sm text-gray-500">© 2024 VSPEC. All rights reserved.</span>
+            <span className="text-sm text-gray-500">© 2025 VSPEC. All rights reserved.</span>
             <div className="flex items-center gap-6 text-sm text-gray-500">
               <Link to="/terms" className="hover:text-gray-900 transition-colors">Terms</Link>
               <Link to="/privacy" className="hover:text-gray-900 transition-colors">Privacy</Link>
