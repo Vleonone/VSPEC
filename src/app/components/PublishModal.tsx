@@ -42,6 +42,7 @@ interface PublishModalProps {
 
 export interface PublishOptions {
   slug: string;
+  urlScheme: 'docs' | 'page' | 'post';
   visibility: 'public' | 'unlisted' | 'private';
   tags: string[];
   coverImage?: string;
@@ -49,30 +50,37 @@ export interface PublishOptions {
   theme: 'default' | 'minimal' | 'docs' | 'blog';
 }
 
+// URL path schemes
+const URL_SCHEMES = [
+  { id: 'docs', prefix: '/docs/', desc: 'Documentation style', example: 'api-reference' },
+  { id: 'page', prefix: '/p/', desc: 'Page/article style', example: 'my-article' },
+  { id: 'post', prefix: '/post/', desc: 'Blog post style', example: 'welcome-post' },
+] as const;
+
 // Publish themes/styles
 const PUBLISH_THEMES = [
   {
     id: 'default',
-    name: '标准',
-    desc: '干净专业的阅读体验',
+    name: 'Standard',
+    desc: 'Clean, professional reading experience',
     preview: '📄',
   },
   {
     id: 'minimal',
-    name: '极简',
-    desc: '专注内容，无干扰',
+    name: 'Minimal',
+    desc: 'Focus on content, distraction-free',
     preview: '✨',
   },
   {
     id: 'docs',
-    name: '文档',
-    desc: '技术文档风格，含目录',
+    name: 'Docs',
+    desc: 'Technical documentation with TOC',
     preview: '📚',
   },
   {
     id: 'blog',
-    name: '博客',
-    desc: '适合文章和故事',
+    name: 'Blog',
+    desc: 'Perfect for articles and stories',
     preview: '📝',
   },
 ] as const;
@@ -102,6 +110,7 @@ export function PublishModal({
   };
 
   const [slug, setSlug] = useState(currentSlug || generateSlug(documentTitle));
+  const [urlScheme, setUrlScheme] = useState<'docs' | 'page' | 'post'>('docs');
   const [visibility, setVisibility] = useState<'public' | 'unlisted' | 'private'>('public');
   const [theme, setTheme] = useState<'default' | 'minimal' | 'docs' | 'blog'>('default');
   const [tagInput, setTagInput] = useState('');
@@ -114,8 +123,9 @@ export function PublishModal({
   // Computed URL
   const previewUrl = useMemo(() => {
     const baseUrl = window.location.origin;
-    return `${baseUrl}/d/${slug}`;
-  }, [slug]);
+    const scheme = URL_SCHEMES.find(s => s.id === urlScheme);
+    return `${baseUrl}${scheme?.prefix || '/docs/'}${slug}`;
+  }, [slug, urlScheme]);
 
   // Handle slug change
   const handleSlugChange = (value: string) => {
@@ -169,6 +179,7 @@ export function PublishModal({
     try {
       await onPublish({
         slug,
+        urlScheme,
         visibility,
         tags,
         description,
@@ -258,7 +269,7 @@ export function PublishModal({
             </div>
             <div>
               <h2 style={{ margin: 0, fontSize: '16px', fontWeight: 600, color: colors.text }}>
-                {isPublished ? '更新发布' : '发布文档'}
+                {isPublished ? 'Update Publication' : 'Publish Document'}
               </h2>
               <p style={{ margin: 0, fontSize: '12px', color: colors.textSecondary }}>
                 {documentTitle}
@@ -292,11 +303,52 @@ export function PublishModal({
             maxHeight: isMobile ? 'none' : 'calc(90vh - 180px)',
           }}
         >
+          {/* URL Path Type */}
+          <div style={{ marginBottom: '16px' }}>
+            <label style={labelStyle}>
+              <Link2 size={12} style={{ marginRight: '6px', verticalAlign: 'middle' }} />
+              URL Type
+            </label>
+            <div style={{ display: 'flex', gap: '8px' }}>
+              {URL_SCHEMES.map((scheme) => (
+                <button
+                  key={scheme.id}
+                  onClick={() => setUrlScheme(scheme.id as typeof urlScheme)}
+                  style={{
+                    flex: 1,
+                    padding: isCompact ? '10px 8px' : '10px 12px',
+                    background: urlScheme === scheme.id ? `${colors.accent}15` : colors.background,
+                    border: `1px solid ${urlScheme === scheme.id ? colors.accent : colors.border}`,
+                    borderRadius: '8px',
+                    cursor: 'pointer',
+                    textAlign: 'center',
+                    transition: 'all 0.15s ease',
+                  }}
+                >
+                  <div style={{
+                    fontSize: '12px',
+                    fontWeight: 600,
+                    color: urlScheme === scheme.id ? colors.accent : colors.text,
+                    fontFamily: 'monospace',
+                  }}>
+                    {scheme.prefix}
+                  </div>
+                  <div style={{
+                    fontSize: '10px',
+                    color: colors.textSecondary,
+                    marginTop: '2px',
+                  }}>
+                    {scheme.desc}
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+
           {/* URL Slug */}
           <div style={{ marginBottom: '20px' }}>
             <label style={labelStyle}>
-              <Link2 size={12} style={{ marginRight: '6px', verticalAlign: 'middle' }} />
-              URL 路径
+              Slug
             </label>
             <div
               style={{
@@ -313,13 +365,15 @@ export function PublishModal({
                 style={{
                   padding: '10px 12px',
                   fontSize: '12px',
-                  color: colors.textSecondary,
-                  background: colors.surface,
+                  color: colors.accent,
+                  background: `${colors.accent}10`,
                   borderRight: `1px solid ${colors.border}`,
                   whiteSpace: 'nowrap',
+                  fontFamily: 'monospace',
+                  fontWeight: 500,
                 }}
               >
-                /d/
+                {URL_SCHEMES.find(s => s.id === urlScheme)?.prefix || '/docs/'}
               </span>
               <input
                 type="text"
@@ -330,6 +384,7 @@ export function PublishModal({
                   ...inputStyle,
                   border: 'none',
                   borderRadius: 0,
+                  fontFamily: 'monospace',
                 }}
               />
               <button
@@ -343,12 +398,20 @@ export function PublishModal({
                   display: 'flex',
                   alignItems: 'center',
                 }}
-                title="复制链接"
+                title="Copy link"
               >
                 {copied ? <Check size={14} /> : <Copy size={14} />}
               </button>
             </div>
-            <p style={{ fontSize: '11px', color: colors.textSecondary, marginTop: '6px' }}>
+            <p style={{
+              fontSize: '11px',
+              color: colors.accent,
+              marginTop: '8px',
+              padding: '8px 10px',
+              background: `${colors.accent}08`,
+              borderRadius: '6px',
+              fontFamily: 'monospace',
+            }}>
               {previewUrl}
             </p>
           </div>
@@ -357,13 +420,13 @@ export function PublishModal({
           <div style={{ marginBottom: '20px' }}>
             <label style={labelStyle}>
               <Eye size={12} style={{ marginRight: '6px', verticalAlign: 'middle' }} />
-              可见性
+              Visibility
             </label>
             <div style={{ display: 'flex', gap: isCompact ? '6px' : '8px' }}>
               {[
-                { value: 'public', label: '公开', icon: Globe, desc: '所有人可见' },
-                { value: 'unlisted', label: '仅链接', icon: Link2, desc: '有链接可访问' },
-                { value: 'private', label: '私密', icon: Lock, desc: '仅自己可见' },
+                { value: 'public', label: 'Public', icon: Globe, desc: 'Visible to everyone' },
+                { value: 'unlisted', label: 'Unlisted', icon: Link2, desc: 'Anyone with link' },
+                { value: 'private', label: 'Private', icon: Lock, desc: 'Only you' },
               ].map((option) => (
                 <button
                   key={option.value}
@@ -408,7 +471,7 @@ export function PublishModal({
           <div style={{ marginBottom: '20px' }}>
             <label style={labelStyle}>
               <Image size={12} style={{ marginRight: '6px', verticalAlign: 'middle' }} />
-              发布风格
+              Publish Style
             </label>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px' }}>
               {PUBLISH_THEMES.map((t) => (
@@ -454,7 +517,7 @@ export function PublishModal({
           <div style={{ marginBottom: '20px' }}>
             <label style={labelStyle}>
               <Tag size={12} style={{ marginRight: '6px', verticalAlign: 'middle' }} />
-              标签 <span style={{ fontWeight: 400, color: colors.textSecondary }}>(最多5个)</span>
+              Tags <span style={{ fontWeight: 400, color: colors.textSecondary }}>(max 5)</span>
             </label>
             <div
               style={{
@@ -506,7 +569,7 @@ export function PublishModal({
                   onChange={(e) => setTagInput(e.target.value)}
                   onKeyDown={handleTagKeyPress}
                   onBlur={addTag}
-                  placeholder={tags.length === 0 ? '添加标签...' : ''}
+                  placeholder={tags.length === 0 ? 'Add tags...' : ''}
                   style={{
                     flex: 1,
                     minWidth: '80px',
@@ -526,12 +589,12 @@ export function PublishModal({
           <div style={{ marginBottom: '20px' }}>
             <label style={labelStyle}>
               <Sparkles size={12} style={{ marginRight: '6px', verticalAlign: 'middle' }} />
-              简介 <span style={{ fontWeight: 400, color: colors.textSecondary }}>(可选)</span>
+              Description <span style={{ fontWeight: 400, color: colors.textSecondary }}>(optional)</span>
             </label>
             <textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="简短描述这篇文档的内容..."
+              placeholder="Briefly describe this document..."
               maxLength={200}
               style={{
                 ...inputStyle,
@@ -574,7 +637,7 @@ export function PublishModal({
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <CheckCircle size={14} style={{ color: '#10B981' }} />
                 <span style={{ fontSize: '12px', color: '#10B981', fontWeight: 500 }}>
-                  已发布
+                  Published
                 </span>
               </div>
               <a
@@ -624,7 +687,7 @@ export function PublishModal({
               width: isMobile ? '100%' : 'auto',
             }}
           >
-            取消
+            Cancel
           </button>
           <button
             onClick={handlePublish}
@@ -649,12 +712,12 @@ export function PublishModal({
             {isPublishing ? (
               <>
                 <Loader2 size={14} style={{ animation: 'spin 1s linear infinite' }} />
-                发布中...
+                Publishing...
               </>
             ) : (
               <>
                 <Globe size={14} />
-                {isPublished ? '更新发布' : '立即发布'}
+                {isPublished ? 'Update' : 'Publish Now'}
               </>
             )}
           </button>

@@ -102,7 +102,7 @@ interface AIState {
   chatHistory: ChatMessage[];
   addMessage: (message: { role: 'user' | 'assistant'; content: string; capability?: AICapability }) => void;
   clearHistory: () => void;
-  setProcessing: (processing: boolean) => void;
+  setProcessing: (status: boolean | AIOperationStatus, operation?: AICapability | null) => void;
   setCurrentOperation: (operation: AICapability | null) => void;
 }
 
@@ -313,9 +313,17 @@ export const useAIStore = create<AIState>()(
       });
     },
 
-    setProcessing: (processing) => {
+    setProcessing: (status, operation = null) => {
       set((state) => {
-        state.operationStatus = processing ? 'processing' : 'idle';
+        // Handle both old (boolean) and new (string status, operation) signatures
+        if (typeof status === 'boolean') {
+          state.operationStatus = status ? 'processing' : 'idle';
+        } else {
+          state.operationStatus = status as AIOperationStatus;
+        }
+        if (operation !== undefined) {
+          state.currentOperation = operation;
+        }
       });
     },
 

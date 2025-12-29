@@ -18,13 +18,13 @@ import {
   Brain,
   Layout,
   Layers,
-  GitBranch,
   Sparkles,
   PenTool,
   X,
   ChevronDown
 } from 'lucide-react';
 import { useResponsive } from '../hooks/useResponsive';
+import { useTheme } from '../components/ThemeSwitcher';
 import VspecLogoWithWordmark from '../components/VspecLogoWithWordmark';
 import VspecLogo from '../components/VspecLogo';
 import { GlassButton } from '../components/ui/GlassButton';
@@ -49,22 +49,38 @@ const ComponentLoader = () => (
   </div>
 );
 
+// Theme-aware colors type
+interface ThemeColors {
+  background: string;
+  surface: string;
+  text: string;
+  textSecondary: string;
+  border: string;
+  accent: string;
+}
+
 // Memoized stat card component
-const StatCard = memo(({ stat, isMobile }: { stat: any; isMobile: boolean }) => {
+const StatCard = memo(({ stat, isMobile, colors, isDark }: { stat: any; isMobile: boolean; colors: ThemeColors; isDark: boolean }) => {
   const Icon = stat.icon;
+  const cardBg = isDark
+    ? `linear-gradient(160deg, ${colors.surface} 0%, #252525 50%, #202020 100%)`
+    : 'linear-gradient(160deg, #FFFFFF 0%, #FAFBFC 50%, #F5F7F9 100%)';
+  const shadowColor = isDark ? 'rgba(0, 0, 0, 0.3)' : 'rgba(0, 0, 0, 0.04)';
+  const highlightColor = isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(255, 255, 255, 0.9)';
+
   return (
     <div
       style={{
         padding: isMobile ? '16px' : '24px',
-        background: 'linear-gradient(160deg, #FFFFFF 0%, #FAFBFC 50%, #F5F7F9 100%)',
-        border: '1px solid rgba(0, 0, 0, 0.06)',
+        background: cardBg,
+        border: `1px solid ${colors.border}`,
         borderRadius: '20px',
         transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
         boxShadow: `
-          0 1px 2px rgba(0, 0, 0, 0.04),
-          0 4px 8px rgba(0, 0, 0, 0.04),
-          0 8px 16px rgba(0, 0, 0, 0.02),
-          inset 0 1px 0 rgba(255, 255, 255, 0.9),
+          0 1px 2px ${shadowColor},
+          0 4px 8px ${shadowColor},
+          0 8px 16px ${shadowColor},
+          inset 0 1px 0 ${highlightColor},
           inset 0 -1px 0 rgba(0, 0, 0, 0.02)
         `,
         position: 'relative' as const,
@@ -72,23 +88,9 @@ const StatCard = memo(({ stat, isMobile }: { stat: any; isMobile: boolean }) => 
       }}
       onMouseEnter={(e) => {
         e.currentTarget.style.transform = 'translateY(-3px)';
-        e.currentTarget.style.boxShadow = `
-          0 2px 4px rgba(0, 0, 0, 0.04),
-          0 8px 16px rgba(0, 0, 0, 0.06),
-          0 16px 32px rgba(0, 0, 0, 0.04),
-          inset 0 1px 0 rgba(255, 255, 255, 1),
-          inset 0 -1px 0 rgba(0, 0, 0, 0.02)
-        `;
       }}
       onMouseLeave={(e) => {
         e.currentTarget.style.transform = 'translateY(0)';
-        e.currentTarget.style.boxShadow = `
-          0 1px 2px rgba(0, 0, 0, 0.04),
-          0 4px 8px rgba(0, 0, 0, 0.04),
-          0 8px 16px rgba(0, 0, 0, 0.02),
-          inset 0 1px 0 rgba(255, 255, 255, 0.9),
-          inset 0 -1px 0 rgba(0, 0, 0, 0.02)
-        `;
       }}
     >
       {/* 3D depth layer */}
@@ -98,7 +100,9 @@ const StatCard = memo(({ stat, isMobile }: { stat: any; isMobile: boolean }) => 
         left: 0,
         right: 0,
         bottom: 0,
-        background: 'linear-gradient(180deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 40%)',
+        background: isDark
+          ? 'linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0) 40%)'
+          : 'linear-gradient(180deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 40%)',
         pointerEvents: 'none',
         borderRadius: '20px'
       }} />
@@ -106,13 +110,13 @@ const StatCard = memo(({ stat, isMobile }: { stat: any; isMobile: boolean }) => 
       <div className="flex items-center gap-2" style={{
         marginBottom: isMobile ? '8px' : '12px'
       }}>
-        <Icon className="w-5 h-5 text-gray-500" strokeWidth={1.8} />
+        <Icon className="w-5 h-5" style={{ color: colors.textSecondary }} strokeWidth={1.8} />
         <div
           style={{
             fontFamily: 'Inter, sans-serif',
             fontWeight: 500,
             fontSize: isMobile ? '10px' : '11px',
-            color: '#6B7280',
+            color: colors.textSecondary,
             textTransform: 'uppercase',
             letterSpacing: '0.05em'
           }}
@@ -125,7 +129,9 @@ const StatCard = memo(({ stat, isMobile }: { stat: any; isMobile: boolean }) => 
           fontFamily: 'Inter, sans-serif',
           fontWeight: 700,
           fontSize: isMobile ? '24px' : '28px',
-          background: 'linear-gradient(135deg, #1F2937 0%, #374151 100%)',
+          background: isDark
+            ? `linear-gradient(135deg, ${colors.text} 0%, ${colors.textSecondary} 100%)`
+            : 'linear-gradient(135deg, #1F2937 0%, #374151 100%)',
           WebkitBackgroundClip: 'text',
           WebkitTextFillColor: 'transparent',
           backgroundClip: 'text'
@@ -148,10 +154,19 @@ const ActionCard = memo(({
   linkText,
   to,
   dataTour,
-  dataOnboarding
+  dataOnboarding,
+  colors,
+  isDark
 }: any) => {
   const isPro = badge === 'Pro';
   const isAI = badge === 'AI';
+
+  const cardBg = isDark
+    ? `linear-gradient(160deg, ${colors?.surface || '#2A2A2A'} 0%, #252525 50%, #202020 100%)`
+    : 'linear-gradient(160deg, #FFFFFF 0%, #FAFBFC 50%, #F5F7F9 100%)';
+  const borderColor = colors?.border || 'rgba(0, 0, 0, 0.06)';
+  const shadowColor = isDark ? 'rgba(0, 0, 0, 0.3)' : 'rgba(0, 0, 0, 0.04)';
+  const highlightColor = isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(255, 255, 255, 0.9)';
 
   return (
     <Link to={to}>
@@ -160,35 +175,23 @@ const ActionCard = memo(({
         data-tour={dataTour}
         data-onboarding={dataOnboarding}
         style={{
-          background: 'linear-gradient(160deg, #FFFFFF 0%, #FAFBFC 50%, #F5F7F9 100%)',
-          border: '1px solid rgba(0, 0, 0, 0.06)',
+          background: cardBg,
+          border: `1px solid ${borderColor}`,
           boxShadow: `
-            0 1px 2px rgba(0, 0, 0, 0.04),
-            0 4px 8px rgba(0, 0, 0, 0.04),
-            0 8px 16px rgba(0, 0, 0, 0.02),
-            inset 0 1px 0 rgba(255, 255, 255, 0.9)
+            0 1px 2px ${shadowColor},
+            0 4px 8px ${shadowColor},
+            0 8px 16px ${shadowColor},
+            inset 0 1px 0 ${highlightColor}
           `,
           transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
         }}
         onMouseEnter={(e) => {
           e.currentTarget.style.transform = 'translateY(-4px)';
-          e.currentTarget.style.boxShadow = `
-            0 2px 4px rgba(0, 0, 0, 0.04),
-            0 8px 16px rgba(0, 0, 0, 0.06),
-            0 20px 40px rgba(124, 133, 237, 0.1),
-            inset 0 1px 0 rgba(255, 255, 255, 1)
-          `;
           e.currentTarget.style.borderColor = 'rgba(124, 133, 237, 0.3)';
         }}
         onMouseLeave={(e) => {
           e.currentTarget.style.transform = 'translateY(0)';
-          e.currentTarget.style.boxShadow = `
-            0 1px 2px rgba(0, 0, 0, 0.04),
-            0 4px 8px rgba(0, 0, 0, 0.04),
-            0 8px 16px rgba(0, 0, 0, 0.02),
-            inset 0 1px 0 rgba(255, 255, 255, 0.9)
-          `;
-          e.currentTarget.style.borderColor = 'rgba(0, 0, 0, 0.06)';
+          e.currentTarget.style.borderColor = borderColor;
         }}
       >
         {/* 3D depth layer */}
@@ -198,7 +201,9 @@ const ActionCard = memo(({
           left: 0,
           right: 0,
           bottom: 0,
-          background: 'linear-gradient(180deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0) 50%)',
+          background: isDark
+            ? 'linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0) 50%)'
+            : 'linear-gradient(180deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0) 50%)',
           pointerEvents: 'none',
           borderRadius: '16px'
         }} />
@@ -284,6 +289,8 @@ function formatRelativeTime(dateString: string): string {
 
 export default function Dashboard() {
   const { isMobile, isTablet } = useResponsive();
+  const { colors, effectiveTheme } = useTheme();
+  const isDark = effectiveTheme === 'soft-dark';
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(true);
 
@@ -347,17 +354,18 @@ export default function Dashboard() {
     }
   }, []);
 
-  // Calculate real stats from document store
+  // Calculate real stats from document store (excluding deleted documents)
   const stats = useMemo(() => {
-    const lockedDocs = documents.filter(d => d.isLocked);
-    const thisWeek = documents.filter(d => {
+    const activeDocs = documents.filter(d => !d.isDeleted);
+    const lockedDocs = activeDocs.filter(d => d.isLocked);
+    const thisWeek = activeDocs.filter(d => {
       const updatedAt = new Date(d.updatedAt);
       const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
       return updatedAt > weekAgo;
     });
 
     return [
-      { label: 'Total Documents', value: documents.length.toString(), icon: HardDrive },
+      { label: 'Total Documents', value: activeDocs.length.toString(), icon: HardDrive },
       { label: 'This Week', value: thisWeek.length.toString(), icon: TrendingUp },
       { label: 'Protected', value: lockedDocs.length.toString(), icon: ShieldCheck },
       { label: 'Folders', value: folders.length.toString(), icon: Brain }
@@ -367,7 +375,7 @@ export default function Dashboard() {
   // Generate real recent activity from documents with doc ID for navigation
   const recentActivity = useMemo(() => {
     return documents
-      .filter(d => d.updatedAt)
+      .filter(d => d.updatedAt && !d.isDeleted) // Filter out deleted documents
       .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())
       .slice(0, 5)
       .map(doc => ({
@@ -381,7 +389,7 @@ export default function Dashboard() {
   // Generate real notifications from recent document changes
   const notifications = useMemo(() => {
     return documents
-      .filter(d => d.updatedAt)
+      .filter(d => d.updatedAt && !d.isDeleted) // Filter out deleted documents
       .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())
       .slice(0, 3)
       .map(doc => ({
@@ -394,15 +402,17 @@ export default function Dashboard() {
       }));
   }, [documents]);
 
-  // Search results calculation
+  // Search results calculation (excluding deleted documents)
   const searchResults = useMemo(() => {
     if (!searchQuery.trim()) return [];
     const query = searchQuery.toLowerCase();
-    return documents.filter(doc =>
-      doc.title.toLowerCase().includes(query) ||
-      doc.content?.toLowerCase().includes(query) ||
-      doc.tags?.some(tag => tag.toLowerCase().includes(query))
-    ).slice(0, 8);
+    return documents
+      .filter(doc => !doc.isDeleted) // Filter out deleted documents
+      .filter(doc =>
+        doc.title.toLowerCase().includes(query) ||
+        doc.content?.toLowerCase().includes(query) ||
+        doc.tags?.some(tag => tag.toLowerCase().includes(query))
+      ).slice(0, 8);
   }, [searchQuery, documents]);
 
   // Handle logout with Supabase signOut
@@ -421,12 +431,13 @@ export default function Dashboard() {
   }, [navigate]);
 
   return (
-    <div 
+    <div
       className="min-h-screen"
-      style={{ 
+      style={{
         fontFamily: 'Inter, sans-serif',
         position: 'relative',
-        backgroundColor: '#FAFAFA'
+        backgroundColor: colors.background,
+        color: colors.text
       }}
     >
       {/* Dot pattern background */}
@@ -438,8 +449,8 @@ export default function Dashboard() {
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat',
-          opacity: 0.06,
-          filter: 'grayscale(100%) brightness(0)',
+          opacity: isDark ? 0.15 : 0.06,
+          filter: isDark ? 'grayscale(100%) brightness(1.5)' : 'grayscale(100%) brightness(0)',
           zIndex: 0,
           pointerEvents: 'none',
           maskImage: 'linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.7) 40%, rgba(0, 0, 0, 0.3) 70%, rgba(0, 0, 0, 0) 100%)',
@@ -961,6 +972,8 @@ export default function Dashboard() {
                 to="/documents"
                 dataTour="my-documents"
                 dataOnboarding="my-documents"
+                colors={colors}
+                isDark={isDark}
               />
               <ActionCard
                 title="Workspace"
@@ -970,6 +983,8 @@ export default function Dashboard() {
                 linkText="Open Workspace"
                 to="/workspace"
                 dataTour="editor"
+                colors={colors}
+                isDark={isDark}
               />
               <ActionCard
                 title="Canvas"
@@ -979,6 +994,8 @@ export default function Dashboard() {
                 linkText="Open Canvas"
                 to="/canvas"
                 dataTour="canvas"
+                colors={colors}
+                isDark={isDark}
               />
               <ActionCard
                 title="Templates"
@@ -988,24 +1005,8 @@ export default function Dashboard() {
                 linkText="Browse"
                 to="/templates"
                 dataTour="templates"
-              />
-              <ActionCard
-                title="AI Processor"
-                description="Intelligent document analysis"
-                icon={Sparkles}
-                badge="AI"
-                linkText="Process"
-                to="/ai-processor"
-                dataTour="ai-processor"
-              />
-              <ActionCard
-                title="Git Sync"
-                description="Sync with GitHub or GitLab"
-                icon={GitBranch}
-                badge="Pro"
-                linkText="Configure"
-                to="/git-sync"
-                dataTour="git-sync"
+                colors={colors}
+                isDark={isDark}
               />
             </div>
           </section>
@@ -1096,7 +1097,7 @@ export default function Dashboard() {
                 gap: isMobile ? '12px' : '16px'
               }}>
                 {stats.map((stat, index) => (
-                  <StatCard key={index} stat={stat} isMobile={isMobile} />
+                  <StatCard key={index} stat={stat} isMobile={isMobile} colors={colors} isDark={isDark} />
                 ))}
               </div>
             </div>
@@ -1248,12 +1249,6 @@ export default function Dashboard() {
               description: 'Create mind maps and visual documentation plans. Perfect for brainstorming and organizing complex projects. (PRO feature)',
               position: 'bottom'
             },
-            {
-              target: '[data-tour="ai-processor"]',
-              title: 'AI Document Processor',
-              description: 'Analyze documents with AI. Get quality scores, find inconsistencies, and receive improvement suggestions.',
-              position: 'bottom'
-            }
           ]}
         />
       </Suspense>
