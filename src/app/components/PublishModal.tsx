@@ -42,12 +42,20 @@ interface PublishModalProps {
 
 export interface PublishOptions {
   slug: string;
+  urlScheme: 'docs' | 'page' | 'post';
   visibility: 'public' | 'unlisted' | 'private';
   tags: string[];
   coverImage?: string;
   description?: string;
   theme: 'default' | 'minimal' | 'docs' | 'blog';
 }
+
+// URL path schemes
+const URL_SCHEMES = [
+  { id: 'docs', prefix: '/docs/', desc: 'Documentation style', example: 'api-reference' },
+  { id: 'page', prefix: '/p/', desc: 'Page/article style', example: 'my-article' },
+  { id: 'post', prefix: '/post/', desc: 'Blog post style', example: 'welcome-post' },
+] as const;
 
 // Publish themes/styles
 const PUBLISH_THEMES = [
@@ -102,6 +110,7 @@ export function PublishModal({
   };
 
   const [slug, setSlug] = useState(currentSlug || generateSlug(documentTitle));
+  const [urlScheme, setUrlScheme] = useState<'docs' | 'page' | 'post'>('docs');
   const [visibility, setVisibility] = useState<'public' | 'unlisted' | 'private'>('public');
   const [theme, setTheme] = useState<'default' | 'minimal' | 'docs' | 'blog'>('default');
   const [tagInput, setTagInput] = useState('');
@@ -114,8 +123,9 @@ export function PublishModal({
   // Computed URL
   const previewUrl = useMemo(() => {
     const baseUrl = window.location.origin;
-    return `${baseUrl}/d/${slug}`;
-  }, [slug]);
+    const scheme = URL_SCHEMES.find(s => s.id === urlScheme);
+    return `${baseUrl}${scheme?.prefix || '/docs/'}${slug}`;
+  }, [slug, urlScheme]);
 
   // Handle slug change
   const handleSlugChange = (value: string) => {
@@ -169,6 +179,7 @@ export function PublishModal({
     try {
       await onPublish({
         slug,
+        urlScheme,
         visibility,
         tags,
         description,
@@ -292,11 +303,52 @@ export function PublishModal({
             maxHeight: isMobile ? 'none' : 'calc(90vh - 180px)',
           }}
         >
+          {/* URL Path Type */}
+          <div style={{ marginBottom: '16px' }}>
+            <label style={labelStyle}>
+              <Link2 size={12} style={{ marginRight: '6px', verticalAlign: 'middle' }} />
+              URL Type
+            </label>
+            <div style={{ display: 'flex', gap: '8px' }}>
+              {URL_SCHEMES.map((scheme) => (
+                <button
+                  key={scheme.id}
+                  onClick={() => setUrlScheme(scheme.id as typeof urlScheme)}
+                  style={{
+                    flex: 1,
+                    padding: isCompact ? '10px 8px' : '10px 12px',
+                    background: urlScheme === scheme.id ? `${colors.accent}15` : colors.background,
+                    border: `1px solid ${urlScheme === scheme.id ? colors.accent : colors.border}`,
+                    borderRadius: '8px',
+                    cursor: 'pointer',
+                    textAlign: 'center',
+                    transition: 'all 0.15s ease',
+                  }}
+                >
+                  <div style={{
+                    fontSize: '12px',
+                    fontWeight: 600,
+                    color: urlScheme === scheme.id ? colors.accent : colors.text,
+                    fontFamily: 'monospace',
+                  }}>
+                    {scheme.prefix}
+                  </div>
+                  <div style={{
+                    fontSize: '10px',
+                    color: colors.textSecondary,
+                    marginTop: '2px',
+                  }}>
+                    {scheme.desc}
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+
           {/* URL Slug */}
           <div style={{ marginBottom: '20px' }}>
             <label style={labelStyle}>
-              <Link2 size={12} style={{ marginRight: '6px', verticalAlign: 'middle' }} />
-              URL Path
+              Slug
             </label>
             <div
               style={{
@@ -313,13 +365,15 @@ export function PublishModal({
                 style={{
                   padding: '10px 12px',
                   fontSize: '12px',
-                  color: colors.textSecondary,
-                  background: colors.surface,
+                  color: colors.accent,
+                  background: `${colors.accent}10`,
                   borderRight: `1px solid ${colors.border}`,
                   whiteSpace: 'nowrap',
+                  fontFamily: 'monospace',
+                  fontWeight: 500,
                 }}
               >
-                /d/
+                {URL_SCHEMES.find(s => s.id === urlScheme)?.prefix || '/docs/'}
               </span>
               <input
                 type="text"
@@ -330,6 +384,7 @@ export function PublishModal({
                   ...inputStyle,
                   border: 'none',
                   borderRadius: 0,
+                  fontFamily: 'monospace',
                 }}
               />
               <button
@@ -348,7 +403,15 @@ export function PublishModal({
                 {copied ? <Check size={14} /> : <Copy size={14} />}
               </button>
             </div>
-            <p style={{ fontSize: '11px', color: colors.textSecondary, marginTop: '6px' }}>
+            <p style={{
+              fontSize: '11px',
+              color: colors.accent,
+              marginTop: '8px',
+              padding: '8px 10px',
+              background: `${colors.accent}08`,
+              borderRadius: '6px',
+              fontFamily: 'monospace',
+            }}>
               {previewUrl}
             </p>
           </div>
