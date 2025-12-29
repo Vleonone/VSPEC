@@ -25,13 +25,13 @@ jobs:
         
       - name: Build project
         run: npm run build
-        
+
       - name: Analyze bundle size
         run: |
           echo "📦 Bundle Analysis"
           du -sh dist/
           du -sh dist/assets/*.js | head -10
-          
+
       - name: Check bundle size limits
         run: |
           BUNDLE_SIZE=$(du -sb dist/ | cut -f1)
@@ -43,7 +43,27 @@ jobs:
           else
             echo "✅ Bundle size $BUNDLE_SIZE is within limit"
           fi
-          
+
+      - name: Install serve for static hosting
+        run: npm install -g serve
+
+      - name: Start production server
+        run: serve -s dist -l 5173 &
+
+      - name: Wait for server to be ready
+        run: |
+          echo "Waiting for server to start..."
+          timeout=30
+          while ! curl -s http://localhost:5173 > /dev/null; do
+            sleep 1
+            timeout=$((timeout - 1))
+            if [ $timeout -le 0 ]; then
+              echo "❌ Server failed to start"
+              exit 1
+            fi
+          done
+          echo "✅ Server is ready"
+
       - name: Performance audit
         uses: treosh/lighthouse-ci-action@v10
         with:
