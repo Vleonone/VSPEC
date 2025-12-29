@@ -31,12 +31,9 @@ const Pricing = lazy(() => import('./pages/Pricing'));
 const Contact = lazy(() => import('./pages/Contact'));
 
 // Lazy load tools & features
-const AIDocumentProcessor = lazy(() => import('./components/AIDocumentProcessor'));
-const DocumentStructureGraph = lazy(() => import('./components/DocumentStructureGraph').then(m => ({ default: m.DocumentStructureGraph })));
 const PaymentIntegration = lazy(() => import('./components/PaymentIntegration'));
 const PaymentProviderSetup = lazy(() => import('./components/PaymentProviderSetup'));
 const APIDocumentationSystem = lazy(() => import('./components/APIDocumentationSystem'));
-const GitSyncPublish = lazy(() => import('./components/GitSyncPublish'));
 const TemplateMarketplace = lazy(() => import('./components/TemplateMarketplace'));
 const CharacterShowcase = lazy(() => import('./pages/CharacterShowcase'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage'));
@@ -123,14 +120,11 @@ export default function App() {
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/@:username" element={<UserPublicProfile />} />
 
-                {/* AI & Tools */}
-                <Route path="/ai-processor" element={<AIDocumentProcessor />} />
-                <Route path="/structure-graph" element={<DocumentStructureGraph />} />
+                {/* Tools */}
                 <Route path="/canvas" element={<CanvasPage />} />
 
                 {/* Core Features */}
                 <Route path="/api-docs" element={<APIDocumentationSystem />} />
-                <Route path="/git-sync" element={<GitSyncPublish />} />
                 <Route path="/templates" element={<TemplateMarketplace />} />
 
                 {/* Settings */}
