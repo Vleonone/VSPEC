@@ -1,10 +1,20 @@
+/**
+ * Theme Preview Component
+ * Shows all available themes with previews
+ *
+ * ⚠️ FROZEN: DO NOT AUTO-FIX COLORS
+ * These colors are intentionally set for dark mode compatibility.
+ * Uses CSS variables for theme support.
+ */
+
 import { THEMES, Theme } from './ThemeSwitcher';
 
 export function ThemePreview() {
   return (
     <div style={{
       padding: '40px',
-      background: '#F5F5F5',
+      // FROZEN: Use CSS variables for dark mode
+      background: 'var(--color-background, #F5F5F5)',
       fontFamily: 'Inter, sans-serif'
     }}>
       <h2 style={{
@@ -30,7 +40,8 @@ export function ThemePreview() {
               style={{
                 borderRadius: '12px',
                 overflow: 'hidden',
-                border: '1px solid #E0E0E0',
+                // FROZEN: Use CSS variables
+                border: '1px solid var(--color-border, #E0E0E0)',
                 boxShadow: '0 4px 12px rgba(0,0,0,0.08)'
               }}
             >
@@ -68,7 +79,7 @@ export function ThemePreview() {
                     color: theme.colors.textSecondary,
                     lineHeight: '1.6'
                   }}>
-                    This is how your content will look with this theme. 
+                    This is how your content will look with this theme.
                     The colors are optimized for comfortable reading.
                   </div>
                 </div>
@@ -92,9 +103,10 @@ export function ThemePreview() {
               {/* Theme info */}
               <div
                 style={{
-                  background: '#FFFFFF',
+                  // FROZEN: Use CSS variables for dark mode
+                  background: 'var(--color-surface, #FFFFFF)',
                   padding: '16px',
-                  borderTop: '1px solid #E0E0E0'
+                  borderTop: '1px solid var(--color-border, #E0E0E0)'
                 }}
               >
                 <h3 style={{
@@ -125,9 +137,10 @@ export function ThemePreview() {
       <div style={{
         marginTop: '32px',
         padding: '20px',
-        background: '#FFFFFF',
+        // FROZEN: Use CSS variables for dark mode
+        background: 'var(--color-surface, #FFFFFF)',
         borderRadius: '12px',
-        border: '1px solid #E0E0E0'
+        border: '1px solid var(--color-border, #E0E0E0)'
       }}>
         <h3 style={{
           fontSize: '16px',
