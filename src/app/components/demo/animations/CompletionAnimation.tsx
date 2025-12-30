@@ -190,7 +190,7 @@ export default function CompletionAnimation({
                   textAlign: 'center',
                 }}
               >
-                <div style={{ fontSize: '12px', fontWeight: 700, color: '#7C85ED' }}>1</div>
+                <div style={{ fontSize: '12px', fontWeight: 700, color: '#6C63FF' }}>1</div>
                 <div style={{ fontSize: '7px', color: '#6B7280' }}>Reorg</div>
               </motion.div>
             </div>
@@ -214,7 +214,7 @@ export default function CompletionAnimation({
               whileTap={{ scale: 0.98 }}
               style={{
                 padding: '8px',
-                background: '#7C85ED',
+                background: '#6C63FF',
                 borderRadius: '6px',
                 border: 'none',
                 display: 'flex',

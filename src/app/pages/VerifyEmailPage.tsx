@@ -189,7 +189,7 @@ export default function VerifyEmailPage() {
                 ease: 'easeInOut',
               }}
             >
-              <Mail size={32} style={{ color: '#7C85ED' }} />
+              <Mail size={32} style={{ color: '#6C63FF' }} />
             </motion.div>
             {/* Sparkle effects */}
             <motion.div
@@ -201,7 +201,7 @@ export default function VerifyEmailPage() {
                 right: '-4px',
               }}
             >
-              <Sparkles size={16} style={{ color: '#7C85ED' }} />
+              <Sparkles size={16} style={{ color: '#6C63FF' }} />
             </motion.div>
           </div>
 
@@ -234,7 +234,7 @@ export default function VerifyEmailPage() {
               style={{
                 fontSize: '16px',
                 fontWeight: 600,
-                color: '#7C85ED',
+                color: '#6C63FF',
                 textAlign: 'center',
                 marginBottom: '32px',
                 wordBreak: 'break-all',
@@ -333,7 +333,7 @@ export default function VerifyEmailPage() {
           Having trouble?{' '}
           <Link
             to="/contact"
-            style={{ color: '#7C85ED', textDecoration: 'none' }}
+            style={{ color: '#6C63FF', textDecoration: 'none' }}
           >
             Contact support
           </Link>

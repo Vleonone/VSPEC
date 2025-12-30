@@ -22,7 +22,7 @@ export function SocialProof() {
         {/* Stats Cards */}
         <div className="grid md:grid-cols-3 gap-6">
           <div className="p-6 bg-white rounded-xl border">
-            <Users className="w-8 h-8 text-[#7C85ED] mb-3" />
+            <Users className="w-8 h-8 text-[#6C63FF] mb-3" />
             <div className="text-3xl font-bold mb-1">10,000+</div>
             <div className="text-gray-600">Active Users</div>
           </div>
@@ -95,7 +95,7 @@ export function ScarcityTimer() {
   }, []);
 
   return (
-    <div className="p-6 bg-gradient-to-r from-[#7C85ED] to-[#6366D9] rounded-xl text-white">
+    <div className="p-6 bg-gradient-to-r from-[#6C63FF] to-[#6366D9] rounded-xl text-white">
       <div className="flex items-center gap-2 mb-3">
         <Clock className="w-5 h-5" />
         <span className="font-semibold">Limited Time Offer</span>
@@ -141,7 +141,7 @@ export function RiskReversal() {
 export function DemoTrigger() {
   return (
     <Link to="/ai-processor?demo=true">
-      <button className="group relative overflow-hidden px-8 py-4 bg-[#7C85ED] text-white rounded-xl font-semibold text-lg hover:bg-[#6B70E0] transition-all shadow-lg hover:shadow-xl">
+      <button className="group relative overflow-hidden px-8 py-4 bg-[#6C63FF] text-white rounded-xl font-semibold text-lg hover:bg-[#6B70E0] transition-all shadow-lg hover:shadow-xl">
         <span className="relative z-10 flex items-center gap-3">
           <Zap className="w-5 h-5" />
           Try AI Review Now (30s Demo)

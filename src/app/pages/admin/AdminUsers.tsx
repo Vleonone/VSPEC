@@ -132,7 +132,7 @@ export function AdminUsers() {
   const getAuthMethodIcon = (method: string) => {
     switch (method) {
       case 'vdid':
-        return <VDIDLogoIcon size={14} color="#7C85ED" />;
+        return <VDIDLogoIcon size={14} color="#6C63FF" />;
       case 'github':
         return <Github className="w-3.5 h-3.5" />;
       case 'google':
@@ -244,7 +244,7 @@ export function AdminUsers() {
                 placeholder="Search by name, email, VID, or User ID..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#7C85ED] focus:border-transparent"
+                className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#6C63FF] focus:border-transparent"
               />
             </div>
 
@@ -254,7 +254,7 @@ export function AdminUsers() {
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#7C85ED] focus:border-transparent"
+                className="px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#6C63FF] focus:border-transparent"
               >
                 <option value="all">All Status</option>
                 <option value="active">Active</option>
@@ -267,7 +267,7 @@ export function AdminUsers() {
             <select
               value={planFilter}
               onChange={(e) => setPlanFilter(e.target.value)}
-              className="px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#7C85ED] focus:border-transparent"
+              className="px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#6C63FF] focus:border-transparent"
             >
               <option value="all">All Plans</option>
               <option value="Free">Free</option>
@@ -279,7 +279,7 @@ export function AdminUsers() {
             <select
               value={authFilter}
               onChange={(e) => setAuthFilter(e.target.value)}
-              className="px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#7C85ED] focus:border-transparent"
+              className="px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#6C63FF] focus:border-transparent"
             >
               <option value="all">All Auth Methods</option>
               <option value="email">Email</option>
@@ -305,7 +305,7 @@ export function AdminUsers() {
         <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
           {isLoading ? (
             <div className="flex items-center justify-center py-20">
-              <Loader2 className="w-8 h-8 text-[#7C85ED] animate-spin" />
+              <Loader2 className="w-8 h-8 text-[#6C63FF] animate-spin" />
             </div>
           ) : filteredUsers.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-20 text-gray-500">
@@ -355,7 +355,7 @@ export function AdminUsers() {
                             className="w-10 h-10 rounded-full object-cover"
                           />
                         ) : (
-                          <div className="w-10 h-10 bg-[#7C85ED] rounded-full flex items-center justify-center">
+                          <div className="w-10 h-10 bg-[#6C63FF] rounded-full flex items-center justify-center">
                             <span className="text-white font-medium text-sm">
                               {user.name.split(' ').map(n => n[0]).join('').slice(0, 2)}
                             </span>
@@ -479,7 +479,7 @@ export function AdminUsers() {
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
-              <span className="px-3 py-1 bg-[#7C85ED] text-white rounded-lg text-sm font-medium">
+              <span className="px-3 py-1 bg-[#6C63FF] text-white rounded-lg text-sm font-medium">
                 1
               </span>
               <button
@@ -512,7 +512,7 @@ export function AdminUsers() {
                     className="w-16 h-16 rounded-full object-cover"
                   />
                 ) : (
-                  <div className="w-16 h-16 bg-[#7C85ED] rounded-full flex items-center justify-center">
+                  <div className="w-16 h-16 bg-[#6C63FF] rounded-full flex items-center justify-center">
                     <span className="text-white font-bold text-xl">
                       {selectedUser.name.split(' ').map(n => n[0]).join('').slice(0, 2)}
                     </span>

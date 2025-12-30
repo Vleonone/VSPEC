@@ -105,7 +105,7 @@ export default function PrivacyPolicy() {
                     className={`
                       w-full text-left px-3 py-2 rounded-lg text-sm transition-all
                       ${activeSection === section.id
-                        ? 'bg-[#7C85ED]/10 text-[#7C85ED] font-medium'
+                        ? 'bg-[#6C63FF]/10 text-[#6C63FF] font-medium'
                         : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
                       }
                     `}
@@ -125,7 +125,7 @@ export default function PrivacyPolicy() {
               animate={{ opacity: 1, y: 0 }}
               className="mb-12"
             >
-              <div className="flex items-center gap-3 text-[#7C85ED] mb-4">
+              <div className="flex items-center gap-3 text-[#6C63FF] mb-4">
                 <Shield className="w-6 h-6" />
                 <span className="text-sm font-medium">Privacy & Security</span>
               </div>
@@ -296,7 +296,7 @@ export default function PrivacyPolicy() {
                 </div>
 
                 <p className="text-gray-600 leading-relaxed mt-6">
-                  To exercise these rights, contact us at <a href="mailto:privacy@vspec.app" className="text-[#7C85ED] hover:underline">privacy@vspec.app</a>. We will respond within 30 days.
+                  To exercise these rights, contact us at <a href="mailto:privacy@vspec.app" className="text-[#6C63FF] hover:underline">privacy@vspec.app</a>. We will respond within 30 days.
                 </p>
               </section>
 
@@ -343,27 +343,27 @@ export default function PrivacyPolicy() {
                     <tr>
                       <td className="p-3 border border-gray-200">Supabase</td>
                       <td className="p-3 border border-gray-200">Database & Authentication</td>
-                      <td className="p-3 border border-gray-200"><a href="https://supabase.com/privacy" className="text-[#7C85ED] hover:underline">Link</a></td>
+                      <td className="p-3 border border-gray-200"><a href="https://supabase.com/privacy" className="text-[#6C63FF] hover:underline">Link</a></td>
                     </tr>
                     <tr>
                       <td className="p-3 border border-gray-200">Stripe</td>
                       <td className="p-3 border border-gray-200">Payment Processing</td>
-                      <td className="p-3 border border-gray-200"><a href="https://stripe.com/privacy" className="text-[#7C85ED] hover:underline">Link</a></td>
+                      <td className="p-3 border border-gray-200"><a href="https://stripe.com/privacy" className="text-[#6C63FF] hover:underline">Link</a></td>
                     </tr>
                     <tr>
                       <td className="p-3 border border-gray-200">Lemon Squeezy</td>
                       <td className="p-3 border border-gray-200">Payment Processing</td>
-                      <td className="p-3 border border-gray-200"><a href="https://lemonsqueezy.com/privacy" className="text-[#7C85ED] hover:underline">Link</a></td>
+                      <td className="p-3 border border-gray-200"><a href="https://lemonsqueezy.com/privacy" className="text-[#6C63FF] hover:underline">Link</a></td>
                     </tr>
                     <tr>
                       <td className="p-3 border border-gray-200">OpenAI</td>
                       <td className="p-3 border border-gray-200">AI Processing</td>
-                      <td className="p-3 border border-gray-200"><a href="https://openai.com/privacy" className="text-[#7C85ED] hover:underline">Link</a></td>
+                      <td className="p-3 border border-gray-200"><a href="https://openai.com/privacy" className="text-[#6C63FF] hover:underline">Link</a></td>
                     </tr>
                     <tr>
                       <td className="p-3 border border-gray-200">Vercel</td>
                       <td className="p-3 border border-gray-200">Hosting</td>
-                      <td className="p-3 border border-gray-200"><a href="https://vercel.com/legal/privacy-policy" className="text-[#7C85ED] hover:underline">Link</a></td>
+                      <td className="p-3 border border-gray-200"><a href="https://vercel.com/legal/privacy-policy" className="text-[#6C63FF] hover:underline">Link</a></td>
                     </tr>
                   </tbody>
                 </table>
@@ -411,16 +411,16 @@ export default function PrivacyPolicy() {
                 </p>
                 <div className="mt-4 p-6 bg-gray-50 rounded-xl space-y-3">
                   <div className="flex items-center gap-3">
-                    <Mail className="w-5 h-5 text-[#7C85ED]" />
+                    <Mail className="w-5 h-5 text-[#6C63FF]" />
                     <span className="text-gray-600">Privacy inquiries:</span>
-                    <a href="mailto:privacy@vspec.app" className="text-[#7C85ED] hover:underline">
+                    <a href="mailto:privacy@vspec.app" className="text-[#6C63FF] hover:underline">
                       privacy@vspec.app
                     </a>
                   </div>
                   <div className="flex items-center gap-3">
-                    <Globe className="w-5 h-5 text-[#7C85ED]" />
+                    <Globe className="w-5 h-5 text-[#6C63FF]" />
                     <span className="text-gray-600">General support:</span>
-                    <a href="mailto:support@vspec.app" className="text-[#7C85ED] hover:underline">
+                    <a href="mailto:support@vspec.app" className="text-[#6C63FF] hover:underline">
                       support@vspec.app
                     </a>
                   </div>
@@ -466,7 +466,7 @@ export default function PrivacyPolicy() {
               <Link to="/terms" className="hover:text-gray-900 transition-colors">
                 Terms
               </Link>
-              <Link to="/privacy" className="hover:text-gray-900 transition-colors font-medium text-[#7C85ED]">
+              <Link to="/privacy" className="hover:text-gray-900 transition-colors font-medium text-[#6C63FF]">
                 Privacy
               </Link>
               <Link to="/contact" className="hover:text-gray-900 transition-colors">
@@ -483,7 +483,7 @@ export default function PrivacyPolicy() {
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 p-3 bg-[#7C85ED] text-white rounded-full shadow-lg hover:bg-[#6B74DC] transition-colors z-50"
+          className="fixed bottom-8 right-8 p-3 bg-[#6C63FF] text-white rounded-full shadow-lg hover:bg-[#6B74DC] transition-colors z-50"
         >
           <ArrowUp className="w-5 h-5" />
         </motion.button>

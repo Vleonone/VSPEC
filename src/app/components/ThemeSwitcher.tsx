@@ -28,7 +28,7 @@ export const THEMES: Record<Theme, ThemeConfig> = {
       text: '#1A1A1A',
       textSecondary: '#6B7280',
       border: '#E5E7EB',
-      accent: '#7C85ED'
+      accent: '#6C63FF'
     }
   },
   sepia: {
@@ -54,7 +54,7 @@ export const THEMES: Record<Theme, ThemeConfig> = {
       text: '#E0E0E0',
       textSecondary: '#9CA3AF',
       border: '#3A3A3A',
-      accent: '#7C85ED'
+      accent: '#6C63FF'
     }
   },
   auto: {
@@ -67,7 +67,7 @@ export const THEMES: Record<Theme, ThemeConfig> = {
       text: '#1A1A1A',
       textSecondary: '#6B7280',
       border: '#E5E7EB',
-      accent: '#7C85ED'
+      accent: '#6C63FF'
     }
   }
 };

@@ -151,7 +151,7 @@ export default function OnboardingFlow({
           {/* Progress Bar */}
           <div className="h-1 bg-gray-100">
             <motion.div
-              className="h-full bg-[#7C85ED]"
+              className="h-full bg-[#6C63FF]"
               initial={{ width: 0 }}
               animate={{ width: `${progress}%` }}
               transition={{ duration: 0.3 }}
@@ -176,7 +176,7 @@ export default function OnboardingFlow({
                   className={`
                     w-2.5 h-2.5 rounded-full transition-all
                     ${index === currentStep
-                      ? 'bg-[#7C85ED] w-8'
+                      ? 'bg-[#6C63FF] w-8'
                       : completedSteps.has(index)
                         ? 'bg-green-500'
                         : 'bg-gray-200'
@@ -193,7 +193,7 @@ export default function OnboardingFlow({
               animate={{ opacity: 1, y: 0 }}
               className="flex justify-center mb-6"
             >
-              <div className="w-20 h-20 bg-[#7C85ED]/10 rounded-2xl flex items-center justify-center text-[#7C85ED]">
+              <div className="w-20 h-20 bg-[#6C63FF]/10 rounded-2xl flex items-center justify-center text-[#6C63FF]">
                 {step.icon}
               </div>
             </motion.div>
@@ -228,8 +228,8 @@ export default function OnboardingFlow({
                 <div className="space-y-3">
                   {step.tips.map((tip, index) => (
                     <div key={index} className="flex items-start gap-3">
-                      <div className="w-5 h-5 bg-[#7C85ED]/20 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
-                        <Check className="w-3 h-3 text-[#7C85ED]" />
+                      <div className="w-5 h-5 bg-[#6C63FF]/20 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <Check className="w-3 h-3 text-[#6C63FF]" />
                       </div>
                       <span className="text-sm text-gray-600">{tip}</span>
                     </div>
@@ -245,7 +245,7 @@ export default function OnboardingFlow({
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.3 }}
                 onClick={step.action.onClick}
-                className="w-full mb-4 py-3 px-4 border-2 border-dashed border-[#7C85ED] text-[#7C85ED] rounded-xl font-medium hover:bg-[#7C85ED]/5 transition-colors flex items-center justify-center gap-2"
+                className="w-full mb-4 py-3 px-4 border-2 border-dashed border-[#6C63FF] text-[#6C63FF] rounded-xl font-medium hover:bg-[#6C63FF]/5 transition-colors flex items-center justify-center gap-2"
               >
                 <Keyboard className="w-4 h-4" />
                 {step.action.label}
@@ -271,7 +271,7 @@ export default function OnboardingFlow({
 
               <button
                 onClick={handleNext}
-                className="flex items-center gap-2 px-6 py-2.5 bg-[#7C85ED] text-white rounded-lg font-medium hover:bg-[#6B74DC] transition-colors"
+                className="flex items-center gap-2 px-6 py-2.5 bg-[#6C63FF] text-white rounded-lg font-medium hover:bg-[#6B74DC] transition-colors"
               >
                 {isLastStep ? "Let's Go!" : 'Next'}
                 {!isLastStep && <ChevronRight className="w-4 h-4" />}

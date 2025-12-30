@@ -101,7 +101,7 @@ export function MobileBottomToolbar({
                   onFormatClick(btn.action);
                   setShowMoreMenu(false);
                 }}
-                className="flex flex-col items-center gap-1 p-3 rounded-lg transition-all hover:bg-[#7C85ED]/10"
+                className="flex flex-col items-center gap-1 p-3 rounded-lg transition-all hover:bg-[#6C63FF]/10"
                 style={{
                   background: 'var(--color-bg-subtle)'
                 }}
@@ -172,7 +172,7 @@ export function MobileBottomToolbar({
                 <button
                   key={btn.action}
                   onClick={() => onFormatClick(btn.action)}
-                  className="p-2 rounded-lg transition-all hover:bg-[#7C85ED]/10 active:scale-95"
+                  className="p-2 rounded-lg transition-all hover:bg-[#6C63FF]/10 active:scale-95"
                   style={{ background: 'var(--color-bg-subtle)' }}
                   aria-label={btn.label}
                 >
@@ -183,7 +183,7 @@ export function MobileBottomToolbar({
               {/* More button */}
               <button
                 onClick={() => setShowMoreMenu(!showMoreMenu)}
-                className="p-2 rounded-lg transition-all hover:bg-[#7C85ED]/10 active:scale-95"
+                className="p-2 rounded-lg transition-all hover:bg-[#6C63FF]/10 active:scale-95"
                 style={{ 
                   background: showMoreMenu ? 'var(--color-primary)' : 'var(--color-bg-subtle)',
                   color: showMoreMenu ? '#FFFFFF' : 'var(--color-text-primary)'

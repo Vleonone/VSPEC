@@ -221,10 +221,10 @@ export default function MockWorkspace({
                 fontSize: '10px',
                 fontWeight: 500,
                 color: '#1A1A1A',
-                borderBottom: '2px solid #7C85ED',
+                borderBottom: '2px solid #6C63FF',
               }}
             >
-              <FileText size={10} color="#7C85ED" />
+              <FileText size={10} color="#6C63FF" />
               API Specification.md
             </div>
           </div>
@@ -255,8 +255,8 @@ export default function MockWorkspace({
                 borderRadius: '4px',
               }}
             >
-              <Sparkles size={10} color="#7C85ED" />
-              <span style={{ fontSize: '9px', color: '#7C85ED', fontWeight: 500 }}>AI</span>
+              <Sparkles size={10} color="#6C63FF" />
+              <span style={{ fontSize: '9px', color: '#6C63FF', fontWeight: 500 }}>AI</span>
             </div>
           </div>
 
@@ -298,8 +298,8 @@ export default function MockWorkspace({
                 background: 'linear-gradient(135deg, rgba(124, 133, 237, 0.1) 0%, rgba(99, 102, 241, 0.05) 100%)',
               }}
             >
-              <Sparkles size={12} color="#7C85ED" />
-              <span style={{ fontSize: '10px', fontWeight: 600, color: '#7C85ED' }}>
+              <Sparkles size={12} color="#6C63FF" />
+              <span style={{ fontSize: '10px', fontWeight: 600, color: '#6C63FF' }}>
                 AI Assistant
               </span>
             </div>
@@ -381,13 +381,13 @@ function FileTreeItem({
         ) : (
           <>
             <div style={{ width: '10px' }} />
-            <FileText size={10} color={isActive ? '#7C85ED' : '#6B7280'} />
+            <FileText size={10} color={isActive ? '#6C63FF' : '#6B7280'} />
           </>
         )}
         <span
           style={{
             fontSize: '9px',
-            color: isActive ? '#7C85ED' : '#1A1A1A',
+            color: isActive ? '#6C63FF' : '#1A1A1A',
             fontWeight: isActive ? 500 : 400,
             flex: 1,
             overflow: 'hidden',

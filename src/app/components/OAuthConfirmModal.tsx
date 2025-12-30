@@ -171,7 +171,7 @@ export function OAuthConfirmModal({
                   marginBottom: '20px',
                 }}
               >
-                <Shield size={18} style={{ color: '#7C85ED', marginTop: '2px', flexShrink: 0 }} />
+                <Shield size={18} style={{ color: '#6C63FF', marginTop: '2px', flexShrink: 0 }} />
                 <div>
                   <p
                     style={{
@@ -226,7 +226,7 @@ export function OAuthConfirmModal({
                           width: '6px',
                           height: '6px',
                           borderRadius: '50%',
-                          background: '#7C85ED',
+                          background: '#6C63FF',
                         }}
                       />
                       <span style={{ fontSize: '13px', color: '#333333' }}>

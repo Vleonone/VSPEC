@@ -112,10 +112,10 @@ const session = await stripe.checkout.sessions.create({
           <div
             key={method.id}
             onClick={() => handlePayment(method.id)}
-            className="p-6 border rounded-xl cursor-pointer hover:border-[#7C85ED] transition-all"
+            className="p-6 border rounded-xl cursor-pointer hover:border-[#6C63FF] transition-all"
             style={{
               background: selectedMethod === method.id ? 'rgba(124, 133, 237, 0.05)' : 'white',
-              borderColor: selectedMethod === method.id ? '#7C85ED' : '#E5E7EB',
+              borderColor: selectedMethod === method.id ? '#6C63FF' : '#E5E7EB',
             }}
           >
             <div className="flex items-start justify-between mb-4">
@@ -136,7 +136,7 @@ const session = await stripe.checkout.sessions.create({
                   <span
                     className="text-xs px-2 py-1 rounded-full"
                     style={{
-                      background: method.type === 'crypto' ? '#7C85ED' : '#10B981',
+                      background: method.type === 'crypto' ? '#6C63FF' : '#10B981',
                       color: 'white',
                     }}
                   >
@@ -145,7 +145,7 @@ const session = await stripe.checkout.sessions.create({
                 </div>
               </div>
               {selectedMethod === method.id && (
-                <Check className="w-5 h-5 text-[#7C85ED]" />
+                <Check className="w-5 h-5 text-[#6C63FF]" />
               )}
             </div>
 
@@ -164,7 +164,7 @@ const session = await stripe.checkout.sessions.create({
               href={method.apiDocs}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#7C85ED] text-sm font-medium flex items-center gap-1 hover:underline"
+              className="text-[#6C63FF] text-sm font-medium flex items-center gap-1 hover:underline"
               onClick={e => e.stopPropagation()}
             >
               View API Docs

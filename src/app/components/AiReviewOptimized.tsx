@@ -40,7 +40,7 @@ export default function AiReviewOptimized({
             width: '40px',
             height: '40px',
             border: '3px solid #e0e0e0',
-            borderTopColor: '#7C85ED',
+            borderTopColor: '#6C63FF',
             borderRadius: '50%',
             animation: 'spin 1s linear infinite'
           }} />

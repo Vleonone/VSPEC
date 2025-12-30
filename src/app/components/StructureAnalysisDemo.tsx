@@ -56,7 +56,7 @@ export function StructureAnalysisDemo() {
     return (
       <div key={node.id}>
         <div className={`flex items-center gap-2 py-2 ${indentClass} group hover:bg-gray-50 rounded transition-colors cursor-pointer`}>
-          <div className={`${dotSize} rounded-full bg-gray-400 group-hover:bg-[#7C85ED] transition-colors`}></div>
+          <div className={`${dotSize} rounded-full bg-gray-400 group-hover:bg-[#6C63FF] transition-colors`}></div>
           <span 
             className={`${textSize} ${textColor} group-hover:text-gray-900 transition-colors`}
             style={{ fontFamily: 'Inter, sans-serif' }}

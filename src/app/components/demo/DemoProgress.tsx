@@ -98,11 +98,11 @@ export default function DemoProgress({
                   inset: 0,
                   borderRadius: '50%',
                   background: isCompleted
-                    ? '#7C85ED'
+                    ? '#6C63FF'
                     : isActive
                     ? 'transparent'
                     : 'rgba(0, 0, 0, 0.06)',
-                  border: isActive ? '2px solid #7C85ED' : 'none',
+                  border: isActive ? '2px solid #6C63FF' : 'none',
                   transition: 'all 0.3s ease',
                 }}
               />
@@ -131,7 +131,7 @@ export default function DemoProgress({
                     cy="16"
                     r="14"
                     fill="none"
-                    stroke="#7C85ED"
+                    stroke="#6C63FF"
                     strokeWidth="2"
                     strokeLinecap="round"
                     initial={{ pathLength: 0 }}
@@ -172,7 +172,7 @@ export default function DemoProgress({
                     zIndex: 1,
                     fontSize: '13px',
                     fontWeight: 600,
-                    color: isActive ? '#7C85ED' : isPending ? 'var(--text-muted)' : '#FFFFFF',
+                    color: isActive ? '#6C63FF' : isPending ? 'var(--text-muted)' : '#FFFFFF',
                   }}
                 >
                   {index + 1}
@@ -208,7 +208,7 @@ export default function DemoProgress({
                   width: '2px',
                   height: '20px',
                   background: isCompleted
-                    ? '#7C85ED'
+                    ? '#6C63FF'
                     : 'rgba(0, 0, 0, 0.1)',
                   transition: 'background 0.3s ease',
                   zIndex: 0,

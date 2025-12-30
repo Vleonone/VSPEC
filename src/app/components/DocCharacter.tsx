@@ -93,7 +93,7 @@ export default function DocCharacter({
             top: '40%',
             width: '30%',
             height: '8%',
-            background: '#7C85ED',
+            background: '#6C63FF',
             borderRadius: '20px',
             transformOrigin: 'right center',
             transform: armPos.left,
@@ -110,7 +110,7 @@ export default function DocCharacter({
               transform: 'translateY(-50%)',
               width: '16px',
               height: '16px',
-              background: '#7C85ED',
+              background: '#6C63FF',
               borderRadius: '50%',
               boxShadow: '0 2px 6px rgba(124, 133, 237, 0.4)',
             }}
@@ -127,7 +127,7 @@ export default function DocCharacter({
             top: '40%',
             width: '30%',
             height: '8%',
-            background: '#7C85ED',
+            background: '#6C63FF',
             borderRadius: '20px',
             transformOrigin: 'left center',
             transform: armPos.right,
@@ -144,7 +144,7 @@ export default function DocCharacter({
               transform: 'translateY(-50%)',
               width: '16px',
               height: '16px',
-              background: '#7C85ED',
+              background: '#6C63FF',
               borderRadius: '50%',
               boxShadow: '0 2px 6px rgba(124, 133, 237, 0.4)',
             }}
@@ -201,7 +201,7 @@ export default function DocCharacter({
             bottom: '5%',
             width: '8%',
             height: '25%',
-            background: '#7C85ED',
+            background: '#6C63FF',
             borderRadius: '10px',
             boxShadow: '0 2px 6px rgba(124, 133, 237, 0.3)',
           }}
@@ -215,7 +215,7 @@ export default function DocCharacter({
               transform: 'translateX(-50%)',
               width: '18px',
               height: '10px',
-              background: '#7C85ED',
+              background: '#6C63FF',
               borderRadius: '10px',
               boxShadow: '0 2px 4px rgba(124, 133, 237, 0.4)',
             }}
@@ -232,7 +232,7 @@ export default function DocCharacter({
             bottom: '5%',
             width: '8%',
             height: '25%',
-            background: '#7C85ED',
+            background: '#6C63FF',
             borderRadius: '10px',
             boxShadow: '0 2px 6px rgba(124, 133, 237, 0.3)',
           }}
@@ -246,7 +246,7 @@ export default function DocCharacter({
               transform: 'translateX(-50%)',
               width: '18px',
               height: '10px',
-              background: '#7C85ED',
+              background: '#6C63FF',
               borderRadius: '10px',
               boxShadow: '0 2px 4px rgba(124, 133, 237, 0.4)',
             }}

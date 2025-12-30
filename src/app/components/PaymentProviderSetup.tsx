@@ -58,7 +58,7 @@ export default function PaymentProviderSetup() {
           onClick={() => setActiveTab('lemon')}
           className={`pb-3 px-4 font-medium transition-all ${
             activeTab === 'lemon'
-              ? 'border-b-2 border-[#7C85ED] text-[#7C85ED]'
+              ? 'border-b-2 border-[#6C63FF] text-[#6C63FF]'
               : 'text-gray-600 hover:text-gray-900'
           }`}
         >
@@ -69,7 +69,7 @@ export default function PaymentProviderSetup() {
           onClick={() => setActiveTab('now')}
           className={`pb-3 px-4 font-medium transition-all ${
             activeTab === 'now'
-              ? 'border-b-2 border-[#7C85ED] text-[#7C85ED]'
+              ? 'border-b-2 border-[#6C63FF] text-[#6C63FF]'
               : 'text-gray-600 hover:text-gray-900'
           }`}
         >
@@ -105,7 +105,7 @@ export default function PaymentProviderSetup() {
             <h2 className="text-xl font-bold mb-4">Integration Steps</h2>
             <div className="space-y-4">
               <div className="flex gap-4">
-                <div className="w-8 h-8 bg-[#7C85ED] text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">
+                <div className="w-8 h-8 bg-[#6C63FF] text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">
                   1
                 </div>
                 <div>
@@ -122,7 +122,7 @@ export default function PaymentProviderSetup() {
               </div>
 
               <div className="flex gap-4">
-                <div className="w-8 h-8 bg-[#7C85ED] text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">
+                <div className="w-8 h-8 bg-[#6C63FF] text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">
                   2
                 </div>
                 <div className="flex-1">
@@ -138,7 +138,7 @@ export default function PaymentProviderSetup() {
               </div>
 
               <div className="flex gap-4">
-                <div className="w-8 h-8 bg-[#7C85ED] text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">
+                <div className="w-8 h-8 bg-[#6C63FF] text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">
                   3
                 </div>
                 <div className="flex-1">
@@ -153,7 +153,7 @@ export default function PaymentProviderSetup() {
               </div>
 
               <div className="flex gap-4">
-                <div className="w-8 h-8 bg-[#7C85ED] text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">
+                <div className="w-8 h-8 bg-[#6C63FF] text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">
                   4
                 </div>
                 <div className="flex-1">
@@ -204,7 +204,7 @@ window.location.href = checkout.data.attributes.url;`}
               </div>
 
               <div className="flex gap-4">
-                <div className="w-8 h-8 bg-[#7C85ED] text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">
+                <div className="w-8 h-8 bg-[#6C63FF] text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">
                   5
                 </div>
                 <div className="flex-1">
@@ -269,7 +269,7 @@ window.location.href = checkout.data.attributes.url;`}
             <h2 className="text-xl font-bold mb-4">Integration Steps</h2>
             <div className="space-y-4">
               <div className="flex gap-4">
-                <div className="w-8 h-8 bg-[#7C85ED] text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">
+                <div className="w-8 h-8 bg-[#6C63FF] text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">
                   1
                 </div>
                 <div>
@@ -286,7 +286,7 @@ window.location.href = checkout.data.attributes.url;`}
               </div>
 
               <div className="flex gap-4">
-                <div className="w-8 h-8 bg-[#7C85ED] text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">
+                <div className="w-8 h-8 bg-[#6C63FF] text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">
                   2
                 </div>
                 <div className="flex-1">
@@ -301,7 +301,7 @@ window.location.href = checkout.data.attributes.url;`}
               </div>
 
               <div className="flex gap-4">
-                <div className="w-8 h-8 bg-[#7C85ED] text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">
+                <div className="w-8 h-8 bg-[#6C63FF] text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">
                   3
                 </div>
                 <div className="flex-1">
@@ -334,7 +334,7 @@ window.location.href = payment.invoice_url;`}
               </div>
 
               <div className="flex gap-4">
-                <div className="w-8 h-8 bg-[#7C85ED] text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">
+                <div className="w-8 h-8 bg-[#6C63FF] text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">
                   4
                 </div>
                 <div className="flex-1">

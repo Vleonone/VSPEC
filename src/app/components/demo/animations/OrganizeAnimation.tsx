@@ -122,13 +122,13 @@ export default function OrganizeAnimation({
         {phase === 'complete' ? (
           <CheckCircle size={12} color="#10B981" />
         ) : (
-          <Layers size={12} color="#7C85ED" />
+          <Layers size={12} color="#6C63FF" />
         )}
         <span
           style={{
             fontSize: '9px',
             fontWeight: 600,
-            color: phase === 'complete' ? '#10B981' : '#7C85ED',
+            color: phase === 'complete' ? '#10B981' : '#6C63FF',
           }}
         >
           {phase === 'analyzing' && 'Analyzing...'}
@@ -192,7 +192,7 @@ export default function OrganizeAnimation({
                   width: '4px',
                   height: '4px',
                   borderRadius: '50%',
-                  background: phase === 'complete' ? '#10B981' : '#7C85ED',
+                  background: phase === 'complete' ? '#10B981' : '#6C63FF',
                 }}
               />
               <span style={{ fontSize: '8px', color: '#6B7280' }}>
@@ -203,7 +203,7 @@ export default function OrganizeAnimation({
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                 >
-                  <ArrowUpDown size={8} color="#7C85ED" />
+                  <ArrowUpDown size={8} color="#6C63FF" />
                 </motion.div>
               )}
             </motion.div>

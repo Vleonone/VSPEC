@@ -105,7 +105,7 @@ export function DocumentContextMenu({ x, y, items, onSelect, onClose }: Document
               fontFamily: 'Inter, sans-serif',
               fontSize: '14px',
               fontWeight: '500',
-              color: item.danger ? '#DC2626' : item.locked ? '#7C85ED' : '#374151',
+              color: item.danger ? '#DC2626' : item.locked ? '#6C63FF' : '#374151',
               transition: 'background 0.15s',
               textAlign: 'left'
             }}

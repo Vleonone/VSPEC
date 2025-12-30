@@ -67,7 +67,7 @@ export default function OnboardingHighlight({
         style={{
           position: 'absolute',
           pointerEvents: 'none',
-          border: '2px solid #7C85ED',
+          border: '2px solid #6C63FF',
           borderRadius: '12px',
           zIndex: 999
         }}
@@ -101,7 +101,7 @@ export default function OnboardingHighlight({
           <span style={{
             fontSize: '12px',
             fontWeight: 500,
-            color: '#7C85ED'
+            color: '#6C63FF'
           }}>
             Step {currentStep} of {totalSteps}
           </span>
@@ -175,7 +175,7 @@ export default function OnboardingHighlight({
                 padding: '8px 16px',
                 borderRadius: '8px',
                 border: 'none',
-                background: '#7C85ED',
+                background: '#6C63FF',
                 cursor: 'pointer',
                 fontSize: '14px',
                 fontWeight: 500,
@@ -191,7 +191,7 @@ export default function OnboardingHighlight({
                 e.currentTarget.style.transform = 'translateY(-1px)';
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.background = '#7C85ED';
+                e.currentTarget.style.background = '#6C63FF';
                 e.currentTarget.style.transform = 'translateY(0)';
               }}
             >

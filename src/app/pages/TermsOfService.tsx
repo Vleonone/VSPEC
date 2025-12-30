@@ -102,7 +102,7 @@ export default function TermsOfService() {
                     className={`
                       w-full text-left px-3 py-2 rounded-lg text-sm transition-all
                       ${activeSection === section.id
-                        ? 'bg-[#7C85ED]/10 text-[#7C85ED] font-medium'
+                        ? 'bg-[#6C63FF]/10 text-[#6C63FF] font-medium'
                         : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
                       }
                     `}
@@ -122,7 +122,7 @@ export default function TermsOfService() {
               animate={{ opacity: 1, y: 0 }}
               className="mb-12"
             >
-              <div className="flex items-center gap-3 text-[#7C85ED] mb-4">
+              <div className="flex items-center gap-3 text-[#6C63FF] mb-4">
                 <FileText className="w-6 h-6" />
                 <span className="text-sm font-medium">Legal Document</span>
               </div>
@@ -346,8 +346,8 @@ export default function TermsOfService() {
                 </p>
                 <div className="mt-4 p-6 bg-gray-50 rounded-xl">
                   <div className="flex items-center gap-3 mb-3">
-                    <Mail className="w-5 h-5 text-[#7C85ED]" />
-                    <a href="mailto:legal@vspec.app" className="text-[#7C85ED] hover:underline">
+                    <Mail className="w-5 h-5 text-[#6C63FF]" />
+                    <a href="mailto:legal@vspec.app" className="text-[#6C63FF] hover:underline">
                       legal@vspec.app
                     </a>
                   </div>
@@ -390,7 +390,7 @@ export default function TermsOfService() {
               <span className="text-sm text-gray-500">© 2025 VSPEC. All rights reserved.</span>
             </div>
             <div className="flex items-center gap-6 text-sm text-gray-500">
-              <Link to="/terms" className="hover:text-gray-900 transition-colors font-medium text-[#7C85ED]">
+              <Link to="/terms" className="hover:text-gray-900 transition-colors font-medium text-[#6C63FF]">
                 Terms
               </Link>
               <Link to="/privacy" className="hover:text-gray-900 transition-colors">
@@ -410,7 +410,7 @@ export default function TermsOfService() {
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 p-3 bg-[#7C85ED] text-white rounded-full shadow-lg hover:bg-[#6B74DC] transition-colors z-50"
+          className="fixed bottom-8 right-8 p-3 bg-[#6C63FF] text-white rounded-full shadow-lg hover:bg-[#6B74DC] transition-colors z-50"
         >
           <ArrowUp className="w-5 h-5" />
         </motion.button>

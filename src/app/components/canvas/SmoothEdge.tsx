@@ -17,7 +17,7 @@ const colors = {
   bgTertiary: '#21262D',
   borderPrimary: '#30363D',
   textPrimary: '#E6EDF3',
-  accent: '#7C85ED',
+  accent: '#6C63FF',
 };
 
 export default function SmoothEdge({

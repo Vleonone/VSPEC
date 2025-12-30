@@ -4,7 +4,7 @@
  * 
  * STYLE GUIDE:
  * - Flat, hand-drawn look with intentional imperfections
- * - Monochrome (black/white/gray) + ONE accent color (#7C85ED)
+ * - Monochrome (black/white/gray) + ONE accent color (#6C63FF)
  * - Simplified characters (1-3) with neutral expressions
  * - Calm, observational mood - NO playful emotions
  * - Minimalist composition with negative space
@@ -23,7 +23,7 @@ const colors = {
   gray: '#6B6B6B',
   lightGray: '#D4D4D4',
   white: '#FFFFFF',
-  accent: '#7C85ED' // Blue-Violet - ONLY accent color
+  accent: '#6C63FF' // Blue-Violet - ONLY accent color
 };
 
 /**

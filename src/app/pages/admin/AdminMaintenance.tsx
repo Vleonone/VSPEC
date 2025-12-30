@@ -120,7 +120,7 @@ export default function AdminMaintenance() {
               alignItems: 'center',
               gap: '8px',
               padding: '10px 20px',
-              background: '#7C85ED',
+              background: '#6C63FF',
               color: '#FFFFFF',
               border: 'none',
               borderRadius: '8px',
@@ -251,7 +251,7 @@ export default function AdminMaintenance() {
               alignItems: 'center',
               justifyContent: 'center',
             }}>
-              <Languages className="w-5 h-5" style={{ color: '#7C85ED' }} />
+              <Languages className="w-5 h-5" style={{ color: '#6C63FF' }} />
             </div>
             <div>
               <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#1A1A1A', margin: 0 }}>
@@ -513,7 +513,7 @@ function ActionButton({ icon: Icon, label, description, command }: {
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-        <Icon className="w-4 h-4" style={{ color: '#7C85ED' }} />
+        <Icon className="w-4 h-4" style={{ color: '#6C63FF' }} />
         <span style={{ fontSize: '14px', fontWeight: 600, color: '#1A1A1A' }}>{label}</span>
       </div>
       <p style={{ fontSize: '12px', color: '#6B7280', margin: '0 0 8px 0' }}>{description}</p>

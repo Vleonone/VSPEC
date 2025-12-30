@@ -257,7 +257,7 @@ export default function VDIDCallbackPage() {
               style={{
                 width: '100%',
                 padding: '12px',
-                background: '#7C85ED',
+                background: '#6C63FF',
                 color: '#FFFFFF',
                 fontSize: '15px',
                 fontWeight: 500,
@@ -270,7 +270,7 @@ export default function VDIDCallbackPage() {
                 e.currentTarget.style.background = '#6366D9';
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.background = '#7C85ED';
+                e.currentTarget.style.background = '#6C63FF';
               }}
             >
               Return to Login

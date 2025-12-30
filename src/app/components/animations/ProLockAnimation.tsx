@@ -423,10 +423,10 @@ export default function ProLockAnimation({
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
             >
-              <rect x="5" y="11" width="14" height="10" rx="2" fill="#7C85ED" />
+              <rect x="5" y="11" width="14" height="10" rx="2" fill="#6C63FF" />
               <path
                 d="M8 11V7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7V11"
-                stroke="#7C85ED"
+                stroke="#6C63FF"
                 strokeWidth="2"
                 strokeLinecap="round"
               />
@@ -482,7 +482,7 @@ export default function ProLockAnimation({
                   width: '80px',
                   height: '80px',
                   margin: '0 auto 24px',
-                  background: 'linear-gradient(135deg, #7C85ED, #A78BFA)',
+                  background: 'linear-gradient(135deg, #6C63FF, #A78BFA)',
                   borderRadius: '50%',
                   display: 'flex',
                   alignItems: 'center',
@@ -529,7 +529,7 @@ export default function ProLockAnimation({
                   lineHeight: 1.6,
                 }}
               >
-                <strong style={{ color: '#7C85ED' }}>{label}</strong> is a Pro feature.
+                <strong style={{ color: '#6C63FF' }}>{label}</strong> is a Pro feature.
                 Upgrade now to unlock unlimited AI power and more!
               </motion.p>
 
@@ -594,7 +594,7 @@ export default function ProLockAnimation({
                   style={{
                     flex: 1,
                     padding: '12px',
-                    background: 'linear-gradient(135deg, #7C85ED, #A78BFA)',
+                    background: 'linear-gradient(135deg, #6C63FF, #A78BFA)',
                     border: 'none',
                     borderRadius: '10px',
                     color: '#FFF',

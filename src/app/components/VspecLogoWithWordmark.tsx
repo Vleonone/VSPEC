@@ -34,7 +34,7 @@ export default function VspecLogoWithWordmark({ size = 64, disableClick = false 
         style={{
           fontSize: size < 40 ? '18px' : '22px',
           fontWeight: 700,
-          color: '#7C85ED',
+          color: '#6C63FF',
           letterSpacing: '-0.02em',
           fontFamily: 'Inter, system-ui, sans-serif'
         }}

@@ -160,7 +160,7 @@ export default function BrandVoiceCustomizer() {
                 style={{
                   padding: '16px',
                   borderRadius: '12px',
-                  border: `2px solid ${selectedVoice.id === voice.id ? '#7C85ED' : 'var(--color-border)'}`,
+                  border: `2px solid ${selectedVoice.id === voice.id ? '#6C63FF' : 'var(--color-border)'}`,
                   background: selectedVoice.id === voice.id ? 'rgba(124, 133, 237, 0.05)' : 'white',
                   cursor: 'pointer',
                   transition: 'all 0.2s ease',
@@ -176,7 +176,7 @@ export default function BrandVoiceCustomizer() {
                       width: '20px',
                       height: '20px',
                       borderRadius: '50%',
-                      background: '#7C85ED',
+                      background: '#6C63FF',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -259,7 +259,7 @@ export default function BrandVoiceCustomizer() {
                   transition={{ duration: 0.5 }}
                   style={{
                     height: '100%',
-                    background: 'linear-gradient(90deg, #7C85ED 0%, #9BA3EF 100%)',
+                    background: 'linear-gradient(90deg, #6C63FF 0%, #9BA3EF 100%)',
                   }}
                 />
               </div>

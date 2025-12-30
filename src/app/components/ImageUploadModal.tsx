@@ -170,7 +170,7 @@ export function ImageUploadModal({ isOpen, onClose, onInsert, isHeaderImage = fa
                 }}
                 className={`flex-1 py-3 px-4 rounded-xl border-2 transition-all ${
                   uploadMethod === 'url'
-                    ? 'border-[#7C85ED] bg-[#7C85ED]/5'
+                    ? 'border-[#6C63FF] bg-[#6C63FF]/5'
                     : 'border-gray-200 hover:border-gray-300'
                 }`}
               >
@@ -191,15 +191,15 @@ export function ImageUploadModal({ isOpen, onClose, onInsert, isHeaderImage = fa
                 }}
                 className={`flex-1 py-3 px-4 rounded-xl border-2 transition-all ${
                   uploadMethod === 'upload'
-                    ? 'border-[#7C85ED] bg-[#7C85ED]/5'
+                    ? 'border-[#6C63FF] bg-[#6C63FF]/5'
                     : 'border-gray-200 hover:border-gray-300'
                 }`}
               >
-                <Upload className="w-5 h-5 mx-auto mb-1 text-[#7C85ED]" />
+                <Upload className="w-5 h-5 mx-auto mb-1 text-[#6C63FF]" />
                 <p className="text-sm font-medium" style={{ fontFamily: 'Inter, sans-serif' }}>
                   Direct Upload
                 </p>
-                <p className="text-xs text-[#7C85ED] font-medium" style={{ fontFamily: 'Inter, sans-serif' }}>
+                <p className="text-xs text-[#6C63FF] font-medium" style={{ fontFamily: 'Inter, sans-serif' }}>
                   PRO • Upload files
                 </p>
               </button>
@@ -212,15 +212,15 @@ export function ImageUploadModal({ isOpen, onClose, onInsert, isHeaderImage = fa
                 }}
                 className={`flex-1 py-3 px-4 rounded-xl border-2 transition-all ${
                   uploadMethod === 'gallery'
-                    ? 'border-[#7C85ED] bg-[#7C85ED]/5'
+                    ? 'border-[#6C63FF] bg-[#6C63FF]/5'
                     : 'border-gray-200 hover:border-gray-300'
                 }`}
               >
-                <FolderOpen className="w-5 h-5 mx-auto mb-1 text-[#7C85ED]" />
+                <FolderOpen className="w-5 h-5 mx-auto mb-1 text-[#6C63FF]" />
                 <p className="text-sm font-medium" style={{ fontFamily: 'Inter, sans-serif' }}>
                   My Gallery
                 </p>
-                <p className="text-xs text-[#7C85ED] font-medium" style={{ fontFamily: 'Inter, sans-serif' }}>
+                <p className="text-xs text-[#6C63FF] font-medium" style={{ fontFamily: 'Inter, sans-serif' }}>
                   PRO • Your media
                 </p>
               </button>
@@ -252,7 +252,7 @@ export function ImageUploadModal({ isOpen, onClose, onInsert, isHeaderImage = fa
                     setError(null);
                   }}
                   placeholder="https://example.com/image.jpg"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#7C85ED]"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6C63FF]"
                   style={{ fontFamily: 'Inter, sans-serif' }}
                 />
               </div>
@@ -265,7 +265,7 @@ export function ImageUploadModal({ isOpen, onClose, onInsert, isHeaderImage = fa
                   value={altText}
                   onChange={(e) => setAltText(e.target.value)}
                   placeholder="e.g., Product screenshot showing dashboard"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#7C85ED]"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6C63FF]"
                   style={{ fontFamily: 'Inter, sans-serif' }}
                 />
                 <p className="text-xs text-gray-400 mt-1" style={{ fontFamily: 'Inter, sans-serif' }}>
@@ -275,7 +275,7 @@ export function ImageUploadModal({ isOpen, onClose, onInsert, isHeaderImage = fa
               <Button
                 onClick={handleUrlInsert}
                 disabled={!imageUrl}
-                className="w-full bg-[#7C85ED] hover:bg-[#6B74DC]"
+                className="w-full bg-[#6C63FF] hover:bg-[#6B74DC]"
               >
                 Insert Image
               </Button>
@@ -299,9 +299,9 @@ export function ImageUploadModal({ isOpen, onClose, onInsert, isHeaderImage = fa
                   />
                   <button
                     onClick={() => fileInputRef.current?.click()}
-                    className="w-full py-12 border-2 border-dashed border-gray-300 rounded-xl hover:border-[#7C85ED] hover:bg-[#7C85ED]/5 transition-all"
+                    className="w-full py-12 border-2 border-dashed border-gray-300 rounded-xl hover:border-[#6C63FF] hover:bg-[#6C63FF]/5 transition-all"
                   >
-                    <Upload className="w-12 h-12 mx-auto mb-3 text-[#7C85ED]" />
+                    <Upload className="w-12 h-12 mx-auto mb-3 text-[#6C63FF]" />
                     <p className="text-sm font-medium text-gray-700" style={{ fontFamily: 'Inter, sans-serif' }}>
                       Click to upload or drag and drop
                     </p>
@@ -320,7 +320,7 @@ export function ImageUploadModal({ isOpen, onClose, onInsert, isHeaderImage = fa
                       value={altText}
                       onChange={(e) => setAltText(e.target.value)}
                       placeholder="Describe the image for accessibility"
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#7C85ED]"
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#6C63FF]"
                       style={{ fontFamily: 'Inter, sans-serif' }}
                     />
                   </div>
@@ -328,8 +328,8 @@ export function ImageUploadModal({ isOpen, onClose, onInsert, isHeaderImage = fa
               ) : (
                 // PRO Upgrade Prompt
                 <div className="text-center py-8">
-                  <div className="w-16 h-16 mx-auto mb-4 bg-[#7C85ED]/10 rounded-2xl flex items-center justify-center">
-                    <Crown className="w-8 h-8 text-[#7C85ED]" />
+                  <div className="w-16 h-16 mx-auto mb-4 bg-[#6C63FF]/10 rounded-2xl flex items-center justify-center">
+                    <Crown className="w-8 h-8 text-[#6C63FF]" />
                   </div>
                   <h3 className="text-lg font-semibold text-gray-900 mb-2" style={{ fontFamily: 'Inter, sans-serif' }}>
                     Direct Upload is a PRO Feature
@@ -353,7 +353,7 @@ export function ImageUploadModal({ isOpen, onClose, onInsert, isHeaderImage = fa
                   </ul>
                   <Button
                     onClick={handleUpgradeToPro}
-                    className="bg-[#7C85ED] hover:bg-[#6B74DC]"
+                    className="bg-[#6C63FF] hover:bg-[#6B74DC]"
                   >
                     <Crown className="w-4 h-4 mr-2" />
                     Upgrade to PRO
@@ -370,7 +370,7 @@ export function ImageUploadModal({ isOpen, onClose, onInsert, isHeaderImage = fa
                 <div className="space-y-4">
                   <div className="grid grid-cols-3 gap-3 max-h-64 overflow-y-auto p-1">
                     {/* Gallery items would be loaded from user's media library */}
-                    <div className="aspect-square bg-gray-100 rounded-lg flex items-center justify-center border-2 border-dashed border-gray-300 hover:border-[#7C85ED] cursor-pointer transition-all">
+                    <div className="aspect-square bg-gray-100 rounded-lg flex items-center justify-center border-2 border-dashed border-gray-300 hover:border-[#6C63FF] cursor-pointer transition-all">
                       <div className="text-center">
                         <Upload className="w-6 h-6 mx-auto mb-1 text-gray-400" />
                         <p className="text-xs text-gray-500">Upload</p>
@@ -392,8 +392,8 @@ export function ImageUploadModal({ isOpen, onClose, onInsert, isHeaderImage = fa
               ) : (
                 // PRO Upgrade Prompt
                 <div className="text-center py-8">
-                  <div className="w-16 h-16 mx-auto mb-4 bg-[#7C85ED]/10 rounded-2xl flex items-center justify-center">
-                    <FolderOpen className="w-8 h-8 text-[#7C85ED]" />
+                  <div className="w-16 h-16 mx-auto mb-4 bg-[#6C63FF]/10 rounded-2xl flex items-center justify-center">
+                    <FolderOpen className="w-8 h-8 text-[#6C63FF]" />
                   </div>
                   <h3 className="text-lg font-semibold text-gray-900 mb-2" style={{ fontFamily: 'Inter, sans-serif' }}>
                     My Gallery is a PRO Feature
@@ -421,7 +421,7 @@ export function ImageUploadModal({ isOpen, onClose, onInsert, isHeaderImage = fa
                   </ul>
                   <Button
                     onClick={handleUpgradeToPro}
-                    className="bg-[#7C85ED] hover:bg-[#6B74DC]"
+                    className="bg-[#6C63FF] hover:bg-[#6B74DC]"
                   >
                     <Crown className="w-4 h-4 mr-2" />
                     Upgrade to PRO

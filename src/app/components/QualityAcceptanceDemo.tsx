@@ -114,7 +114,7 @@ export function QualityAcceptanceDemo() {
       </div>
 
       {/* Overall score card */}
-      <div className="mb-6 p-5 bg-gradient-to-br from-[#7C85ED]/5 to-white border border-[#7C85ED]/20 rounded-xl">
+      <div className="mb-6 p-5 bg-gradient-to-br from-[#6C63FF]/5 to-white border border-[#6C63FF]/20 rounded-xl">
         <div className="flex items-center justify-between mb-4">
           <div>
             <p className="text-sm text-gray-600 mb-1" style={{ fontFamily: 'Inter, sans-serif' }}>

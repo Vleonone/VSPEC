@@ -20,7 +20,7 @@ const colors = {
   borderSecondary: '#21262D',
   textPrimary: '#E6EDF3',
   textSecondary: '#8B949E',
-  accent: '#7C85ED',
+  accent: '#6C63FF',
 };
 
 export default function AnimatedEdge({

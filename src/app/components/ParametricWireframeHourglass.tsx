@@ -124,10 +124,10 @@ export default function ParametricWireframeHourglass({
 
         {/* Radial gradient for center energy glow */}
         <radialGradient id="center-energy" cx="50%" cy="50%">
-          <stop offset="0%" stopColor="#7C85ED" stopOpacity={glowIntensity * 0.4} />
-          <stop offset="30%" stopColor="#7C85ED" stopOpacity={glowIntensity * 0.2} />
-          <stop offset="60%" stopColor="#7C85ED" stopOpacity={glowIntensity * 0.05} />
-          <stop offset="100%" stopColor="#7C85ED" stopOpacity="0" />
+          <stop offset="0%" stopColor="#6C63FF" stopOpacity={glowIntensity * 0.4} />
+          <stop offset="30%" stopColor="#6C63FF" stopOpacity={glowIntensity * 0.2} />
+          <stop offset="60%" stopColor="#6C63FF" stopOpacity={glowIntensity * 0.05} />
+          <stop offset="100%" stopColor="#6C63FF" stopOpacity="0" />
         </radialGradient>
       </defs>
 
@@ -153,7 +153,7 @@ export default function ParametricWireframeHourglass({
               key={index}
               d={pathData}
               fill="none"
-              stroke="#7C85ED"
+              stroke="#6C63FF"
               strokeWidth={strokeWidth}
               strokeOpacity={opacity}
               strokeLinecap="round"
@@ -169,7 +169,7 @@ export default function ParametricWireframeHourglass({
         cx={width / 2}
         cy={height / 2}
         r={4}
-        fill="#7C85ED"
+        fill="#6C63FF"
         opacity={glowIntensity * 0.8}
         filter="url(#center-glow)"
       />

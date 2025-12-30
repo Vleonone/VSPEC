@@ -73,7 +73,7 @@ export default function DocumentUploadAnimation({
                 justifyContent: 'center',
               }}
             >
-              <Plus size={20} color="#7C85ED" />
+              <Plus size={20} color="#6C63FF" />
             </div>
             <p style={{ fontSize: '10px', color: '#9CA3AF', margin: 0 }}>
               No document open
@@ -95,7 +95,7 @@ export default function DocumentUploadAnimation({
               justifyContent: 'center',
               gap: '8px',
               background: 'rgba(124, 133, 237, 0.05)',
-              border: '2px dashed #7C85ED',
+              border: '2px dashed #6C63FF',
               borderRadius: '8px',
               margin: '-12px',
               padding: '12px',
@@ -108,7 +108,7 @@ export default function DocumentUploadAnimation({
                 width: '40px',
                 height: '40px',
                 borderRadius: '10px',
-                background: '#7C85ED',
+                background: '#6C63FF',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -116,7 +116,7 @@ export default function DocumentUploadAnimation({
             >
               <Upload size={20} color="#FFFFFF" />
             </motion.div>
-            <p style={{ fontSize: '10px', color: '#7C85ED', fontWeight: 500, margin: 0 }}>
+            <p style={{ fontSize: '10px', color: '#6C63FF', fontWeight: 500, margin: 0 }}>
               Drop to upload
             </p>
           </motion.div>
@@ -231,7 +231,7 @@ export default function DocumentUploadAnimation({
               zIndex: 10,
             }}
           >
-            <FileText size={20} color="#7C85ED" />
+            <FileText size={20} color="#6C63FF" />
             <div style={{ marginTop: '4px', width: '80%' }}>
               <div style={{ height: '3px', background: 'rgba(0,0,0,0.1)', borderRadius: '2px', marginBottom: '2px' }} />
               <div style={{ height: '3px', background: 'rgba(0,0,0,0.1)', borderRadius: '2px', width: '60%' }} />

@@ -151,7 +151,7 @@ export default function Changelog() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             <Link to="/" className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-[#7C85ED] rounded-lg flex items-center justify-center">
+              <div className="w-8 h-8 bg-[#6C63FF] rounded-lg flex items-center justify-center">
                 <span className="text-white font-bold text-sm">V</span>
               </div>
               <span className="font-semibold text-lg" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>
@@ -171,13 +171,13 @@ export default function Changelog() {
       </header>
 
       {/* Hero */}
-      <div className="bg-gradient-to-b from-[#7C85ED]/5 to-white py-16">
+      <div className="bg-gradient-to-b from-[#6C63FF]/5 to-white py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#7C85ED]/10 rounded-full text-[#7C85ED] text-sm font-medium mb-6">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#6C63FF]/10 rounded-full text-[#6C63FF] text-sm font-medium mb-6">
               <Rocket className="w-4 h-4" />
               Product Updates
             </div>
@@ -206,9 +206,9 @@ export default function Changelog() {
             <input
               type="email"
               placeholder="Enter your email"
-              className="px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#7C85ED]"
+              className="px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#6C63FF]"
             />
-            <button className="px-4 py-2 bg-[#7C85ED] text-white rounded-lg text-sm font-medium hover:bg-[#6B74DC] transition-colors">
+            <button className="px-4 py-2 bg-[#6C63FF] text-white rounded-lg text-sm font-medium hover:bg-[#6B74DC] transition-colors">
               Subscribe
             </button>
           </div>
@@ -229,7 +229,7 @@ export default function Changelog() {
                 className="relative"
               >
                 {/* Timeline dot */}
-                <div className="absolute left-4 top-2 w-5 h-5 bg-white border-2 border-[#7C85ED] rounded-full hidden sm:block" />
+                <div className="absolute left-4 top-2 w-5 h-5 bg-white border-2 border-[#6C63FF] rounded-full hidden sm:block" />
 
                 <div className="sm:ml-16">
                   {/* Header */}
@@ -282,7 +282,7 @@ export default function Changelog() {
           </p>
           <Link
             to="/docs"
-            className="inline-flex items-center gap-2 text-[#7C85ED] font-medium hover:underline"
+            className="inline-flex items-center gap-2 text-[#6C63FF] font-medium hover:underline"
           >
             View our roadmap
             <ArrowRight className="w-4 h-4" />
@@ -298,7 +298,7 @@ export default function Changelog() {
             <div className="flex items-center gap-6 text-sm text-gray-500">
               <Link to="/terms" className="hover:text-gray-900 transition-colors">Terms</Link>
               <Link to="/privacy" className="hover:text-gray-900 transition-colors">Privacy</Link>
-              <Link to="/changelog" className="hover:text-gray-900 transition-colors font-medium text-[#7C85ED]">Changelog</Link>
+              <Link to="/changelog" className="hover:text-gray-900 transition-colors font-medium text-[#6C63FF]">Changelog</Link>
             </div>
           </div>
         </div>

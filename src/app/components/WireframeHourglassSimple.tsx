@@ -89,9 +89,9 @@ export default function WireframeHourglassSimple({
         </filter>
 
         <radialGradient id={`simple-energy-${size}`} cx="50%" cy="50%">
-          <stop offset="0%" stopColor="#7C85ED" stopOpacity="0.3" />
-          <stop offset="50%" stopColor="#7C85ED" stopOpacity="0.1" />
-          <stop offset="100%" stopColor="#7C85ED" stopOpacity="0" />
+          <stop offset="0%" stopColor="#6C63FF" stopOpacity="0.3" />
+          <stop offset="50%" stopColor="#6C63FF" stopOpacity="0.1" />
+          <stop offset="100%" stopColor="#6C63FF" stopOpacity="0" />
         </radialGradient>
       </defs>
 
@@ -112,7 +112,7 @@ export default function WireframeHourglassSimple({
             key={index}
             d={pathData}
             fill="none"
-            stroke="#7C85ED"
+            stroke="#6C63FF"
             strokeWidth={0.5}
             strokeOpacity={0.4}
             strokeLinecap="round"
@@ -127,7 +127,7 @@ export default function WireframeHourglassSimple({
         cx={size / 2}
         cy={size / 2}
         r={2}
-        fill="#7C85ED"
+        fill="#6C63FF"
         opacity={0.6}
       />
 

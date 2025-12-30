@@ -27,12 +27,12 @@ export default function VspecLogo({ size = 64, variant = 'default', showWordmark
 
   const colors = {
     default: {
-      primary: '#7C85ED',     // VSPEC Blue-Violet
+      primary: '#6C63FF',     // VSPEC Blue-Violet
       secondary: '#4A4A4A',   // Gray accent
       dark1: '#2A2A2A',
       dark2: '#1F1F1F',
       dark3: '#151515',
-      accent: '#7C85ED'       // Use primary for accents
+      accent: '#6C63FF'       // Use primary for accents
     },
     white: {
       primary: '#FFFFFF',
@@ -43,12 +43,12 @@ export default function VspecLogo({ size = 64, variant = 'default', showWordmark
       accent: '#FFFFFF'
     },
     color: {
-      primary: '#7C85ED',     // VSPEC Blue-Violet
+      primary: '#6C63FF',     // VSPEC Blue-Violet
       secondary: '#6B6B6B',   // Gray only
-      dark1: '#7C85ED',
+      dark1: '#6C63FF',
       dark2: '#6366D9',
       dark3: '#5558C9',
-      accent: '#7C85ED'
+      accent: '#6C63FF'
     },
     monochrome: {
       primary: '#1A1A1A',
@@ -60,12 +60,12 @@ export default function VspecLogo({ size = 64, variant = 'default', showWordmark
     },
     accent: {
       // New variant: Full accent color (VSPEC purple)
-      primary: '#7C85ED',
+      primary: '#6C63FF',
       secondary: '#9B9FEF',
-      dark1: '#7C85ED',
+      dark1: '#6C63FF',
       dark2: '#6B70E0',
       dark3: '#5A5FD3',
-      accent: '#7C85ED'
+      accent: '#6C63FF'
     },
     'gray-accent': {
       // Gray exterior with accent interior
@@ -74,7 +74,7 @@ export default function VspecLogo({ size = 64, variant = 'default', showWordmark
       dark1: '#C8C8C8',
       dark2: '#BEBEBE',
       dark3: '#B0B0B0',
-      accent: '#7C85ED'       // Keep accent color for center square
+      accent: '#6C63FF'       // Keep accent color for center square
     }
   };
 
@@ -110,9 +110,9 @@ export default function VspecLogo({ size = 64, variant = 'default', showWordmark
 
         {/* Pulsing glow gradient for center square */}
         <radialGradient id={`pulse-glow-${variant}`} cx="50%" cy="50%">
-          <stop offset="0%" style={{ stopColor: '#7C85ED', stopOpacity: 0.8 }} />
+          <stop offset="0%" style={{ stopColor: '#6C63FF', stopOpacity: 0.8 }} />
           <stop offset="50%" style={{ stopColor: '#9B9FEF', stopOpacity: 0.4 }} />
-          <stop offset="100%" style={{ stopColor: '#7C85ED', stopOpacity: 0 }} />
+          <stop offset="100%" style={{ stopColor: '#6C63FF', stopOpacity: 0 }} />
         </radialGradient>
 
         {/* Glow effect */}
@@ -231,7 +231,7 @@ export default function VspecLogo({ size = 64, variant = 'default', showWordmark
         cy="105"
         rx="15"
         ry="30"
-        fill="#7C85ED"
+        fill="#6C63FF"
         filter={`url(#pulse-filter-${variant})`}
         opacity="0.3"
       >

@@ -65,7 +65,7 @@ export default function TeamCollaborationOptimized({
               width: '40px',
               height: '40px',
               border: '3px solid #E5E7EB',
-              borderTopColor: '#7C85ED',
+              borderTopColor: '#6C63FF',
               borderRadius: '50%',
               animation: 'spin 0.8s linear infinite',
             }}

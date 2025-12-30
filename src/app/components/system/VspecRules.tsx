@@ -32,7 +32,7 @@ export const VSPEC_DESIGN_RULES = {
   // ═══════════════════════════════════════════════════════════════════
   COLOR_SYSTEM: {
     accent: {
-      primary: '#7C85ED',       // Blue-purple - Only accent color
+      primary: '#6C63FF',       // Blue-purple - Only accent color
       hover: '#6366D9',         // Hover dark
       light: '#EDEFFD',         // Light background
       usage: 'Active states, AI analysis, fixes, key actions only',
@@ -220,7 +220,7 @@ export const VSPEC_DESIGN_RULES = {
   INTERACTION: {
     button: {
       primary: {
-        background: '#7C85ED',
+        background: '#6C63FF',
         color: '#FFFFFF',
         hover: '#6366D9'
       },
@@ -228,12 +228,12 @@ export const VSPEC_DESIGN_RULES = {
         background: '#FFFFFF',
         border: '1px solid #E0E0E0',
         color: 'var(--text-primary)',
-        hover_border: '#7C85ED'
+        hover_border: '#6C63FF'
       },
       tertiary: {
         background: 'transparent',
         color: 'var(--text-secondary)',
-        hover: '#7C85ED'
+        hover: '#6C63FF'
       }
     },
     hover: {
@@ -418,7 +418,7 @@ export function VspecRules({ children, enableDevMode = true }: VspecRulesProps) 
             }}
           />
           <span style={{ 
-            color: '#7C85ED', 
+            color: '#6C63FF', 
             fontWeight: '700',
             letterSpacing: '0.02em'
           }}>

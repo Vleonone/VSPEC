@@ -43,7 +43,7 @@ export function IngestionHeatmap({ data }: IngestionHeatmapProps) {
         '#9CA3AF', // gray-400 - Medium-low activity
         '#B8BCEF', // Blue-violet 20% - Medium activity
         '#9BA1EE', // Blue-violet 50% - Medium-high activity
-        '#7C85ED'  // Blue-Violet 100% - High activity
+        '#6C63FF'  // Blue-Violet 100% - High activity
       ];
 
       // Generate pixel grid
@@ -71,7 +71,7 @@ export function IngestionHeatmap({ data }: IngestionHeatmapProps) {
           // High activity area glow effect
           if (count > 60) {
             ctx.shadowBlur = 4;
-            ctx.shadowColor = '#7C85ED';
+            ctx.shadowColor = '#6C63FF';
             ctx.fillRect(x, y, cellSize, cellSize);
             ctx.shadowBlur = 0;
           }

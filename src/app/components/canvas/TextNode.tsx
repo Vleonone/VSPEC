@@ -16,7 +16,7 @@ const colors = {
   borderPrimary: '#30363D',
   textPrimary: '#E6EDF3',
   textSecondary: '#8B949E',
-  accent: '#7C85ED',
+  accent: '#6C63FF',
 };
 
 interface TextNodeData {

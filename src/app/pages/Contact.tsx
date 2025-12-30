@@ -157,7 +157,7 @@ export default function Contact() {
                     justifyContent: 'center',
                     flexShrink: 0,
                   }}>
-                    <item.icon size={24} color="#7C85ED" strokeWidth={1.5} />
+                    <item.icon size={24} color="#6C63FF" strokeWidth={1.5} />
                   </div>
                   <div>
                     <h3 style={{
@@ -203,7 +203,7 @@ export default function Contact() {
                   display: 'flex',
                   alignItems: 'center',
                   gap: '10px',
-                  color: '#7C85ED',
+                  color: '#6C63FF',
                   textDecoration: 'none',
                   fontFamily: 'var(--font-sans)',
                   fontSize: '15px',
@@ -266,7 +266,7 @@ export default function Contact() {
                     padding: '14px 32px',
                     borderRadius: '10px',
                     border: 'none',
-                    background: '#7C85ED',
+                    background: '#6C63FF',
                     color: 'white',
                     fontFamily: 'var(--font-sans)',
                     fontWeight: 600,
@@ -320,7 +320,7 @@ export default function Contact() {
                         required
                         placeholder="John Smith"
                         style={inputStyle}
-                        onFocus={(e) => e.currentTarget.style.borderColor = '#7C85ED'}
+                        onFocus={(e) => e.currentTarget.style.borderColor = '#6C63FF'}
                         onBlur={(e) => e.currentTarget.style.borderColor = '#E5E7EB'}
                       />
                     </div>
@@ -334,7 +334,7 @@ export default function Contact() {
                         required
                         placeholder="john@company.com"
                         style={inputStyle}
-                        onFocus={(e) => e.currentTarget.style.borderColor = '#7C85ED'}
+                        onFocus={(e) => e.currentTarget.style.borderColor = '#6C63FF'}
                         onBlur={(e) => e.currentTarget.style.borderColor = '#E5E7EB'}
                       />
                     </div>
@@ -356,7 +356,7 @@ export default function Contact() {
                         required
                         placeholder="Acme Inc"
                         style={inputStyle}
-                        onFocus={(e) => e.currentTarget.style.borderColor = '#7C85ED'}
+                        onFocus={(e) => e.currentTarget.style.borderColor = '#6C63FF'}
                         onBlur={(e) => e.currentTarget.style.borderColor = '#E5E7EB'}
                       />
                     </div>
@@ -369,7 +369,7 @@ export default function Contact() {
                         onChange={handleInputChange}
                         placeholder="Product Manager"
                         style={inputStyle}
-                        onFocus={(e) => e.currentTarget.style.borderColor = '#7C85ED'}
+                        onFocus={(e) => e.currentTarget.style.borderColor = '#6C63FF'}
                         onBlur={(e) => e.currentTarget.style.borderColor = '#E5E7EB'}
                       />
                     </div>
@@ -391,7 +391,7 @@ export default function Contact() {
                         backgroundRepeat: 'no-repeat',
                         backgroundPosition: 'right 16px center',
                       }}
-                      onFocus={(e) => e.currentTarget.style.borderColor = '#7C85ED'}
+                      onFocus={(e) => e.currentTarget.style.borderColor = '#6C63FF'}
                       onBlur={(e) => e.currentTarget.style.borderColor = '#E5E7EB'}
                     >
                       {teamSizeOptions.map(opt => (
@@ -414,7 +414,7 @@ export default function Contact() {
                         resize: 'vertical',
                         minHeight: '120px',
                       }}
-                      onFocus={(e) => e.currentTarget.style.borderColor = '#7C85ED'}
+                      onFocus={(e) => e.currentTarget.style.borderColor = '#6C63FF'}
                       onBlur={(e) => e.currentTarget.style.borderColor = '#E5E7EB'}
                     />
                   </div>
@@ -430,7 +430,7 @@ export default function Contact() {
                       border: 'none',
                       background: isSubmitting 
                         ? '#9CA3AF'
-                        : 'linear-gradient(135deg, #7C85ED 0%, #6366F1 100%)',
+                        : 'linear-gradient(135deg, #6C63FF 0%, #6366F1 100%)',
                       color: 'white',
                       fontFamily: 'var(--font-sans)',
                       fontWeight: 700,

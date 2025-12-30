@@ -97,7 +97,7 @@ export default function AuthCallbackPage() {
             <div className="mb-6 inline-flex items-center justify-center w-16 h-16 rounded-full" style={{
               background: 'rgba(124, 133, 237, 0.1)'
             }}>
-              <Loader2 className="w-8 h-8 animate-spin" style={{ color: '#7C85ED' }} />
+              <Loader2 className="w-8 h-8 animate-spin" style={{ color: '#6C63FF' }} />
             </div>
             <h1 style={{
               fontSize: '24px',
@@ -166,7 +166,7 @@ export default function AuthCallbackPage() {
               onClick={() => navigate('/login')}
               className="inline-flex items-center justify-center px-6 py-3 rounded-lg transition-colors"
               style={{
-                background: '#7C85ED',
+                background: '#6C63FF',
                 color: '#FFFFFF',
                 fontSize: '15px',
                 fontWeight: 500

@@ -134,7 +134,7 @@ export default function SnakeGameAnimation() {
               borderRadius: '8px',
               padding: '16px',
               boxShadow: '0 4px 16px rgba(124, 133, 237, 0.2)',
-              border: '2px solid #7C85ED',
+              border: '2px solid #6C63FF',
               animation: 'float 3s ease-in-out infinite',
               animationDelay: `${doc.id * 0.5}s`,
             }}
@@ -142,7 +142,7 @@ export default function SnakeGameAnimation() {
             <FileText
               size={32}
               style={{
-                color: '#7C85ED',
+                color: '#6C63FF',
                 filter: 'drop-shadow(0 2px 4px rgba(124, 133, 237, 0.3))',
               }}
             />
@@ -184,13 +184,13 @@ export default function SnakeGameAnimation() {
                 borderRadius: '6px',
                 padding: '12px',
                 boxShadow: '0 4px 12px rgba(124, 133, 237, 0.3)',
-                border: '2px solid #7C85ED',
+                border: '2px solid #6C63FF',
               }}
             >
               <FileText
                 size={24}
                 style={{
-                  color: '#7C85ED',
+                  color: '#6C63FF',
                 }}
               />
             </div>

@@ -58,7 +58,7 @@ export default function VDIDPromoBanner({ onDismiss }: VDIDPromoBannerProps) {
       style={{
         position: 'relative',
         width: '100%',
-        background: '#7C85ED', // VSPEC purple
+        background: '#6C63FF', // VSPEC purple
         color: '#FFFFFF',
         padding: '12px 20px',
         display: 'flex',

@@ -79,7 +79,7 @@ export function AdminDashboard() {
           subtitle="Welcome back! Here's what's happening with VSPEC."
         />
         <div className="flex items-center justify-center py-20">
-          <Loader2 className="w-8 h-8 text-[#7C85ED] animate-spin" />
+          <Loader2 className="w-8 h-8 text-[#6C63FF] animate-spin" />
         </div>
       </>
     );
@@ -156,7 +156,7 @@ export function AdminDashboard() {
               <p className="text-xs text-gray-500">Google</p>
             </div>
             <div className="bg-indigo-50 rounded-xl p-4 text-center">
-              <VDIDLogoIcon size={24} color="#7C85ED" />
+              <VDIDLogoIcon size={24} color="#6C63FF" />
               <p className="text-2xl font-bold text-gray-900 mt-2">{stats?.vdidUsers || 0}</p>
               <p className="text-xs text-gray-500">VDID</p>
             </div>
@@ -176,7 +176,7 @@ export function AdminDashboard() {
               <h2 className="font-semibold text-gray-900">Recent Users</h2>
               <Link
                 to="/admin/users"
-                className="text-sm text-[#7C85ED] hover:underline flex items-center gap-1"
+                className="text-sm text-[#6C63FF] hover:underline flex items-center gap-1"
               >
                 View all
                 <ArrowRight className="w-4 h-4" />
@@ -198,7 +198,7 @@ export function AdminDashboard() {
                         className="w-10 h-10 rounded-full object-cover"
                       />
                     ) : (
-                      <div className="w-10 h-10 bg-[#7C85ED] rounded-full flex items-center justify-center">
+                      <div className="w-10 h-10 bg-[#6C63FF] rounded-full flex items-center justify-center">
                         <span className="text-white font-medium text-sm">
                           {user.name.split(' ').map(n => n[0]).join('').slice(0, 2)}
                         </span>
@@ -236,7 +236,7 @@ export function AdminDashboard() {
               <h2 className="font-semibold text-gray-900">User Distribution</h2>
               <Link
                 to="/admin/analytics"
-                className="text-sm text-[#7C85ED] hover:underline flex items-center gap-1"
+                className="text-sm text-[#6C63FF] hover:underline flex items-center gap-1"
               >
                 View details
                 <ArrowRight className="w-4 h-4" />
@@ -261,7 +261,7 @@ export function AdminDashboard() {
                           </div>
                           <div className="w-full bg-gray-100 rounded-full h-1.5">
                             <div
-                              className="bg-[#7C85ED] h-1.5 rounded-full"
+                              className="bg-[#6C63FF] h-1.5 rounded-full"
                               style={{ width: `${geo.percentage}%` }}
                             />
                           </div>
@@ -301,7 +301,7 @@ export function AdminDashboard() {
             <h2 className="font-semibold text-gray-900">System Health</h2>
             <Link
               to="/admin/system"
-              className="text-sm text-[#7C85ED] hover:underline flex items-center gap-1"
+              className="text-sm text-[#6C63FF] hover:underline flex items-center gap-1"
             >
               View details
               <ArrowRight className="w-4 h-4" />
@@ -343,7 +343,7 @@ export function AdminDashboard() {
               to="/admin/users"
               className="p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors text-center"
             >
-              <Users className="w-6 h-6 text-[#7C85ED] mx-auto mb-2" />
+              <Users className="w-6 h-6 text-[#6C63FF] mx-auto mb-2" />
               <span className="text-sm font-medium text-gray-900">Manage Users</span>
             </Link>
             <Link

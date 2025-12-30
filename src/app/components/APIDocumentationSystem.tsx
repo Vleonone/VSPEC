@@ -232,7 +232,7 @@ curl -X ${endpoint.method} 'https://api.vspec.app${endpoint.path}' \\
                     onClick={() => setSelectedEndpoint(endpoint)}
                     className={`p-3 rounded-lg cursor-pointer transition-all ${
                       selectedEndpoint === endpoint
-                        ? 'bg-[#7C85ED] text-white'
+                        ? 'bg-[#6C63FF] text-white'
                         : 'hover:bg-gray-50 border'
                     }`}
                   >
@@ -343,7 +343,7 @@ curl -X ${endpoint.method} 'https://api.vspec.app${endpoint.path}' \\
                 <button
                   onClick={handleTest}
                   disabled={isTesting}
-                  className="w-full py-3 px-6 bg-[#7C85ED] text-white rounded-lg font-medium hover:bg-[#6B70E0] disabled:opacity-50 transition-colors flex items-center justify-center gap-2"
+                  className="w-full py-3 px-6 bg-[#6C63FF] text-white rounded-lg font-medium hover:bg-[#6B70E0] disabled:opacity-50 transition-colors flex items-center justify-center gap-2"
                 >
                   {isTesting ? (
                     <>

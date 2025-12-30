@@ -247,7 +247,7 @@ export default function LoginPage() {
                   width: '6px',
                   height: '6px',
                   borderRadius: '50%',
-                  background: '#7C85ED',
+                  background: '#6C63FF',
                   marginTop: '8px',
                   flexShrink: 0
                 }} />
@@ -496,7 +496,7 @@ export default function LoginPage() {
                       className="hover:opacity-80 transition-opacity"
                       style={{
                         fontSize: '13px',
-                        color: '#7C85ED'
+                        color: '#6C63FF'
                       }}
                     >
                       {t.auth.forgotPassword}
@@ -542,8 +542,8 @@ export default function LoginPage() {
                   }}
                   onMouseEnter={(e) => {
                     if (!isLoading) {
-                      e.currentTarget.style.borderColor = '#7C85ED';
-                      e.currentTarget.style.color = '#7C85ED';
+                      e.currentTarget.style.borderColor = '#6C63FF';
+                      e.currentTarget.style.color = '#6C63FF';
                     }
                   }}
                   onMouseLeave={(e) => {
@@ -573,7 +573,7 @@ export default function LoginPage() {
                 to="/signup"
                 className="hover:opacity-80 transition-opacity"
                 style={{
-                  color: '#7C85ED',
+                  color: '#6C63FF',
                   fontWeight: 500
                 }}
               >
@@ -586,11 +586,11 @@ export default function LoginPage() {
               color: '#999999'
             }}>
               {t.auth.termsAgree}{' '}
-              <Link to="/terms" className="hover:opacity-80 transition-opacity" style={{ color: '#7C85ED' }}>
+              <Link to="/terms" className="hover:opacity-80 transition-opacity" style={{ color: '#6C63FF' }}>
                 {t.footer.terms}
               </Link>
               {' '}{t.auth.and}{' '}
-              <Link to="/privacy" className="hover:opacity-80 transition-opacity" style={{ color: '#7C85ED' }}>
+              <Link to="/privacy" className="hover:opacity-80 transition-opacity" style={{ color: '#6C63FF' }}>
                 {t.footer.privacy}
               </Link>
             </p>

@@ -42,7 +42,7 @@ import {
 
 // Enhanced node component with edit/delete actions
 const StructureDocumentNode = ({ data, selected, id }: { data: any; selected?: boolean; id: string }) => {
-  const color = data.color || '#7C85ED';
+  const color = data.color || '#6C63FF';
   const [isHovered, setIsHovered] = useState(false);
 
   return (
@@ -237,7 +237,7 @@ const defaultColors = {
   borderPrimary: '#30363D',
   textPrimary: '#E6EDF3',
   textSecondary: '#8B949E',
-  accent: '#7C85ED',
+  accent: '#6C63FF',
   success: '#3FB950',
   warning: '#D29922',
   info: '#58A6FF',

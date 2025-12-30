@@ -167,7 +167,7 @@ export function NavigationHeader({
               style={{
                 fontSize: '20px',
                 fontWeight: 700,
-                color: variant === 'dark' ? '#FFFFFF' : '#7C85ED',
+                color: variant === 'dark' ? '#FFFFFF' : '#6C63FF',
                 letterSpacing: '-0.02em'
               }}
             >
@@ -190,7 +190,7 @@ export function NavigationHeader({
                   style={{
                     fontSize: '12px',
                     fontWeight: 600,
-                    color: '#7C85ED'
+                    color: '#6C63FF'
                   }}
                 >
                   {pageTitle}
@@ -238,7 +238,7 @@ export function NavigationHeader({
                 className="flex items-center gap-2 px-4 py-2 rounded-lg transition-colors"
                 style={{
                   background: 'rgba(124, 133, 237, 0.08)',
-                  color: '#7C85ED',
+                  color: '#6C63FF',
                   fontSize: '14px',
                   fontWeight: 500
                 }}
@@ -268,7 +268,7 @@ export function NavigationHeader({
                     user={user}
                     size={32}
                     showBorder={!!user?.avatar}
-                    borderColor="#7C85ED"
+                    borderColor="#6C63FF"
                   />
                 </button>
 
@@ -402,7 +402,7 @@ export function NavigationHeader({
                 to="/signup"
                 className="px-4 py-2 rounded-lg transition-all"
                 style={{
-                  background: '#7C85ED',
+                  background: '#6C63FF',
                   color: '#FFFFFF',
                   fontSize: '14px',
                   fontWeight: 600,
@@ -414,7 +414,7 @@ export function NavigationHeader({
                   e.currentTarget.style.transform = 'translateY(-1px)';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.background = '#7C85ED';
+                  e.currentTarget.style.background = '#6C63FF';
                   e.currentTarget.style.transform = 'translateY(0)';
                 }}
               >
@@ -467,7 +467,7 @@ export function NavigationHeader({
             <span style={{
               fontSize: '20px',
               fontWeight: 700,
-              color: '#7C85ED',
+              color: '#6C63FF',
               letterSpacing: '-0.02em',
               fontFamily: 'Inter, system-ui, sans-serif'
             }}>
@@ -508,7 +508,7 @@ export function NavigationHeader({
                       fontFamily: 'var(--font-sans)',
                       fontWeight: 600,
                       fontSize: '16px',
-                      background: '#7C85ED',
+                      background: '#6C63FF',
                       color: '#FFFFFF',
                       border: 'none',
                       borderRadius: '100px',
@@ -581,7 +581,7 @@ export function NavigationHeader({
                       fontFamily: 'var(--font-sans)',
                       fontWeight: 600,
                       fontSize: '16px',
-                      background: '#7C85ED',
+                      background: '#6C63FF',
                       color: '#FFFFFF',
                       border: 'none',
                       borderRadius: '100px',

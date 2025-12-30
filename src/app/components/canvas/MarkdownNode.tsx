@@ -33,7 +33,7 @@ const colors = {
   textPrimary: '#E6EDF3',
   textSecondary: '#8B949E',
   textMuted: '#6E7681',
-  accent: '#7C85ED',
+  accent: '#6C63FF',
   success: '#3FB950',
   warning: '#D29922',
   info: '#58A6FF',
@@ -71,7 +71,7 @@ function parseMarkdown(text: string): string {
   html = html.replace(/`([^`]+)`/g, `<code style="background:#30363D;padding:2px 6px;border-radius:4px;font-family:${monoFontStack};font-size:12px">$1</code>`);
 
   // Blockquotes
-  html = html.replace(/^&gt; (.+)$/gm, '<blockquote style="border-left:3px solid #7C85ED;padding-left:12px;margin:8px 0;color:#8B949E">$1</blockquote>');
+  html = html.replace(/^&gt; (.+)$/gm, '<blockquote style="border-left:3px solid #6C63FF;padding-left:12px;margin:8px 0;color:#8B949E">$1</blockquote>');
 
   // Horizontal rule
   html = html.replace(/^---$/gm, '<hr style="border:none;border-top:1px solid #30363D;margin:16px 0"/>');
@@ -83,8 +83,8 @@ function parseMarkdown(text: string): string {
   html = html.replace(/^\d+\. (.+)$/gm, '<li style="margin:4px 0;padding-left:4px">$1</li>');
 
   // Checkboxes
-  html = html.replace(/\[ \] (.+)/g, '<div style="display:flex;align-items:center;gap:8px;margin:4px 0"><input type="checkbox" disabled style="accent-color:#7C85ED"/><span>$1</span></div>');
-  html = html.replace(/\[x\] (.+)/gi, '<div style="display:flex;align-items:center;gap:8px;margin:4px 0"><input type="checkbox" checked disabled style="accent-color:#7C85ED"/><span style="text-decoration:line-through;opacity:0.7">$1</span></div>');
+  html = html.replace(/\[ \] (.+)/g, '<div style="display:flex;align-items:center;gap:8px;margin:4px 0"><input type="checkbox" disabled style="accent-color:#6C63FF"/><span>$1</span></div>');
+  html = html.replace(/\[x\] (.+)/gi, '<div style="display:flex;align-items:center;gap:8px;margin:4px 0"><input type="checkbox" checked disabled style="accent-color:#6C63FF"/><span style="text-decoration:line-through;opacity:0.7">$1</span></div>');
 
   // Links
   html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener" style="color:#58A6FF;text-decoration:none">$1</a>');

@@ -64,7 +64,7 @@ export function AdminSidebar() {
             className={() =>
               `flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
                 isActive(item.path)
-                  ? 'bg-[#7C85ED] text-white'
+                  ? 'bg-[#6C63FF] text-white'
                   : 'text-gray-400 hover:bg-gray-800 hover:text-white'
               }`
             }

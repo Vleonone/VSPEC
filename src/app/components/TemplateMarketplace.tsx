@@ -165,8 +165,8 @@ export default function TemplateMarketplace() {
             onClick={() => setPriceFilter('paid')}
             className="px-4 py-2 rounded-lg font-medium transition-all flex items-center gap-2"
             style={{
-              background: priceFilter === 'paid' ? '#7C85ED' : 'rgba(124, 133, 237, 0.1)',
-              color: priceFilter === 'paid' ? '#FFFFFF' : '#7C85ED',
+              background: priceFilter === 'paid' ? '#6C63FF' : 'rgba(124, 133, 237, 0.1)',
+              color: priceFilter === 'paid' ? '#FFFFFF' : '#6C63FF',
             }}
           >
             <span>⭐</span> Premium ({paidCount})
@@ -211,7 +211,7 @@ export default function TemplateMarketplace() {
                 onClick={() => setSelectedCategory(cat.id)}
                 className="px-4 py-2 rounded-full font-medium transition-all whitespace-nowrap flex items-center gap-2"
                 style={{
-                  background: isActive ? '#7C85ED' : 'rgba(0,0,0,0.04)',
+                  background: isActive ? '#6C63FF' : 'rgba(0,0,0,0.04)',
                   color: isActive ? '#FFFFFF' : 'var(--text-primary)',
                 }}
               >
@@ -243,7 +243,7 @@ export default function TemplateMarketplace() {
                 setPriceFilter('all');
               }}
               className="px-4 py-2 rounded-lg text-sm font-medium transition-colors"
-              style={{ background: '#7C85ED', color: '#FFFFFF' }}
+              style={{ background: '#6C63FF', color: '#FFFFFF' }}
             >
               Clear Filters
             </button>
@@ -263,7 +263,7 @@ export default function TemplateMarketplace() {
                     className="rounded-xl overflow-hidden transition-shadow hover:shadow-lg relative"
                     style={{
                       background: '#FFFFFF',
-                      border: template.isFeatured ? '2px solid #7C85ED' : '1px solid rgba(0,0,0,0.06)',
+                      border: template.isFeatured ? '2px solid #6C63FF' : '1px solid rgba(0,0,0,0.06)',
                     }}
                   >
                     {/* Badge Area */}
@@ -275,7 +275,7 @@ export default function TemplateMarketplace() {
                         </span>
                       ) : (
                         <span className="px-2.5 py-1 text-xs font-bold rounded-full shadow-sm"
-                          style={{ background: 'linear-gradient(135deg, #7C85ED 0%, #6366F1 100%)', color: '#FFFFFF' }}>
+                          style={{ background: 'linear-gradient(135deg, #6C63FF 0%, #6366F1 100%)', color: '#FFFFFF' }}>
                           ${template.price}
                         </span>
                       )}
@@ -304,7 +304,7 @@ export default function TemplateMarketplace() {
                       }}
                     >
                       <div className="flex flex-col items-center gap-2">
-                        <FileText className="w-12 h-12" style={{ color: template.isFree ? '#9CA3AF' : '#7C85ED' }} />
+                        <FileText className="w-12 h-12" style={{ color: template.isFree ? '#9CA3AF' : '#6C63FF' }} />
                         <span className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
                           Click to preview
                         </span>
@@ -352,8 +352,8 @@ export default function TemplateMarketplace() {
                           onClick={() => handleUseTemplate(template)}
                           className="flex-1 py-2.5 px-4 rounded-lg font-medium transition-all flex items-center justify-center gap-2"
                           style={{
-                            background: isInstalled ? 'rgba(124, 133, 237, 0.1)' : template.isFree ? 'var(--text-primary)' : '#7C85ED',
-                            color: isInstalled ? '#7C85ED' : '#FFFFFF',
+                            background: isInstalled ? 'rgba(124, 133, 237, 0.1)' : template.isFree ? 'var(--text-primary)' : '#6C63FF',
+                            color: isInstalled ? '#6C63FF' : '#FFFFFF',
                           }}
                         >
                           {isInstalled ? (
@@ -387,7 +387,7 @@ export default function TemplateMarketplace() {
 
         {/* Become a Contributor */}
         <div className="mt-12 p-8 rounded-2xl text-center text-white"
-          style={{ background: 'linear-gradient(135deg, #7C85ED 0%, #6366F1 100%)' }}>
+          style={{ background: 'linear-gradient(135deg, #6C63FF 0%, #6366F1 100%)' }}>
           <Sparkles className="w-12 h-12 mx-auto mb-4 opacity-90" />
           <h3 className="text-2xl font-bold mb-3">Become a Template Contributor</h3>
           <p className="mb-6 opacity-90 max-w-lg mx-auto">
@@ -395,7 +395,7 @@ export default function TemplateMarketplace() {
             Help others while building passive income.
           </p>
           <button className="px-6 py-3 rounded-lg font-medium transition-colors"
-            style={{ background: '#FFFFFF', color: '#7C85ED' }}>
+            style={{ background: '#FFFFFF', color: '#6C63FF' }}>
             Submit Your Template
           </button>
         </div>
@@ -477,7 +477,7 @@ export default function TemplateMarketplace() {
                       handleUseTemplate(previewTemplate);
                     }}
                     className="px-6 py-2 rounded-lg font-medium text-white flex items-center gap-2"
-                    style={{ background: '#7C85ED' }}
+                    style={{ background: '#6C63FF' }}
                   >
                     <Plus className="w-4 h-4" />
                     Use This Template
@@ -542,7 +542,7 @@ export default function TemplateMarketplace() {
                   <button
                     onClick={handleCreateDocument}
                     className="flex-1 px-4 py-3 rounded-xl font-medium text-white transition-colors flex items-center justify-center gap-2"
-                    style={{ background: '#7C85ED' }}
+                    style={{ background: '#6C63FF' }}
                   >
                     <FileText className="w-4 h-4" />
                     Create Document

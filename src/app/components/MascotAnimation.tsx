@@ -82,10 +82,10 @@ export default function MascotAnimation({
           }}
         >
           <svg width="40" height="50" viewBox="0 0 40 50" fill="none">
-            <rect x="2" y="2" width="36" height="46" rx="4" fill="white" stroke="#7C85ED" strokeWidth="2"/>
-            <line x1="10" y1="15" x2="30" y2="15" stroke="#7C85ED" strokeWidth="2" opacity="0.5"/>
-            <line x1="10" y1="23" x2="25" y2="23" stroke="#7C85ED" strokeWidth="2" opacity="0.5"/>
-            <line x1="10" y1="31" x2="28" y2="31" stroke="#7C85ED" strokeWidth="2" opacity="0.5"/>
+            <rect x="2" y="2" width="36" height="46" rx="4" fill="white" stroke="#6C63FF" strokeWidth="2"/>
+            <line x1="10" y1="15" x2="30" y2="15" stroke="#6C63FF" strokeWidth="2" opacity="0.5"/>
+            <line x1="10" y1="23" x2="25" y2="23" stroke="#6C63FF" strokeWidth="2" opacity="0.5"/>
+            <line x1="10" y1="31" x2="28" y2="31" stroke="#6C63FF" strokeWidth="2" opacity="0.5"/>
           </svg>
         </div>
       ))}

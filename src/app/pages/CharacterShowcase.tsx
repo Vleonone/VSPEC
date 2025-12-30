@@ -33,7 +33,7 @@ export default function CharacterShowcase() {
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 p-8">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold mb-3 bg-gradient-to-r from-[#7C85ED] to-[#6366D9] bg-clip-text text-transparent">
+          <h1 className="text-4xl font-bold mb-3 bg-gradient-to-r from-[#6C63FF] to-[#6366D9] bg-clip-text text-transparent">
             VSPEC Character System
           </h1>
           <p className="text-gray-600 text-lg">Logo Morphing Character · 2.5D Glass Effect Design</p>
@@ -44,7 +44,7 @@ export default function CharacterShowcase() {
           <div className="flex flex-col items-center gap-8">
             <div className="relative">
               {/* Background Decoration */}
-              <div className="absolute inset-0 bg-gradient-to-br from-[#7C85ED]/10 to-[#6366D9]/10 rounded-3xl blur-3xl -z-10 scale-150" />
+              <div className="absolute inset-0 bg-gradient-to-br from-[#6C63FF]/10 to-[#6366D9]/10 rounded-3xl blur-3xl -z-10 scale-150" />
               
               <DocCharacter 
                 size={200} 
@@ -66,7 +66,7 @@ export default function CharacterShowcase() {
 
             <button
               onClick={handleReplay}
-              className="px-6 py-3 bg-gradient-to-r from-[#7C85ED] to-[#6366D9] text-white rounded-full font-medium hover:shadow-lg hover:-translate-y-0.5 transition-all"
+              className="px-6 py-3 bg-gradient-to-r from-[#6C63FF] to-[#6366D9] text-white rounded-full font-medium hover:shadow-lg hover:-translate-y-0.5 transition-all"
             >
               🔄 Replay Morphing Animation
             </button>
@@ -83,7 +83,7 @@ export default function CharacterShowcase() {
                 onClick={() => setSelectedEmotion(emotion.id as any)}
                 className={`p-4 rounded-xl border-2 transition-all ${
                   selectedEmotion === emotion.id
-                    ? 'border-[#7C85ED] bg-[#7C85ED]/5 shadow-md'
+                    ? 'border-[#6C63FF] bg-[#6C63FF]/5 shadow-md'
                     : 'border-gray-200 hover:border-gray-300 hover:bg-gray-50'
                 }`}
               >
@@ -136,16 +136,16 @@ export default function CharacterShowcase() {
           <h3 className="text-xl font-bold mb-6">Design Specifications</h3>
           <div className="grid md:grid-cols-2 gap-6">
             <div>
-              <h4 className="font-semibold mb-3 text-[#7C85ED]">Visual Features</h4>
+              <h4 className="font-semibold mb-3 text-[#6C63FF]">Visual Features</h4>
               <ul className="space-y-2 text-sm">
                 <li>✓ 2.5D Glass Effect (backdrop-filter blur)</li>
                 <li>✓ Gradients + Glow Effects</li>
-                <li>✓ Brand Color #7C85ED Primary</li>
+                <li>✓ Brand Color #6C63FF Primary</li>
                 <li>✓ Soft Shadows + White Highlight Border</li>
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold mb-3 text-[#7C85ED]">Animation Technology</h4>
+              <h4 className="font-semibold mb-3 text-[#6C63FF]">Animation Technology</h4>
               <ul className="space-y-2 text-sm">
                 <li>✓ Logo → Character Morphing (0.8s)</li>
                 <li>✓ Cubic Bezier Elastic Curves</li>

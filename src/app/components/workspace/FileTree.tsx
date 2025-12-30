@@ -54,7 +54,7 @@ interface FileTreeProps {
 
 // System folder icons and colors (names are translated in component)
 const SYSTEM_FOLDER_CONFIG = [
-  { id: 'ai-generated', icon: Sparkles, color: '#7C85ED' },
+  { id: 'ai-generated', icon: Sparkles, color: '#6C63FF' },
   { id: 'recent', icon: Clock, color: '#F59E0B' },
   { id: 'favorites', icon: Star, color: '#EF4444' },
   { id: 'trash', icon: Trash2, color: '#6B7280' },
@@ -65,7 +65,7 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
 
   // Create system folders with translated names
   const SYSTEM_FOLDERS = useMemo(() => [
-    { id: 'ai-generated', name: t.workspace.sidebar.aiGenerated, icon: Sparkles, color: '#7C85ED' },
+    { id: 'ai-generated', name: t.workspace.sidebar.aiGenerated, icon: Sparkles, color: '#6C63FF' },
     { id: 'recent', name: t.workspace.sidebar.recent, icon: Clock, color: '#F59E0B' },
     { id: 'favorites', name: t.workspace.sidebar.favorites, icon: Star, color: '#EF4444' },
     { id: 'trash', name: t.workspace.sidebar.trash, icon: Trash2, color: '#6B7280' },
@@ -809,7 +809,7 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
           )}
 
           {/* File icon */}
-          <File size={14} color={doc.isAIGenerated ? '#7C85ED' : colors.textSecondary} />
+          <File size={14} color={doc.isAIGenerated ? '#6C63FF' : colors.textSecondary} />
 
           {/* File name */}
           {isRenaming ? (
@@ -871,7 +871,7 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
 
           {/* AI badge */}
           {doc.isAIGenerated && (
-            <Sparkles size={12} color="#7C85ED" style={{ flexShrink: 0 }} />
+            <Sparkles size={12} color="#6C63FF" style={{ flexShrink: 0 }} />
           )}
 
           {/* Favorite badge */}

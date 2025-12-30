@@ -188,7 +188,7 @@ export default function KeyboardShortcuts({ isOpen, onClose }: KeyboardShortcuts
                 placeholder="Search shortcuts..."
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#7C85ED]"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#6C63FF]"
                 style={{
                   background: 'var(--color-background, #F3F4F6)',
                   color: 'var(--text-primary)',

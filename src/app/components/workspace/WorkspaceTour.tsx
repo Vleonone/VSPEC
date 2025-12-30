@@ -302,7 +302,7 @@ export default function WorkspaceTour({ isOpen, onClose, onComplete }: Workspace
               left: highlightRect.left - 4,
               width: highlightRect.width + 8,
               height: highlightRect.height + 8,
-              border: '2px solid #7C85ED',
+              border: '2px solid #6C63FF',
               borderRadius: '8px',
               boxShadow: '0 0 0 9999px rgba(0, 0, 0, 0.75), 0 0 20px rgba(124, 133, 237, 0.5)',
               pointerEvents: 'none',
@@ -383,7 +383,7 @@ export default function WorkspaceTour({ isOpen, onClose, onComplete }: Workspace
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: '#7C85ED',
+                color: '#6C63FF',
               }}>
                 {step.icon}
               </div>

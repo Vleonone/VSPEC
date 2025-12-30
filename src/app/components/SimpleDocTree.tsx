@@ -131,12 +131,12 @@ function SimpleDocItem({
           flex items-center gap-1 px-2 py-1.5 rounded-md cursor-pointer
           transition-all duration-200 group relative
           ${isActive 
-            ? 'bg-[#7C85ED] text-white' 
+            ? 'bg-[#6C63FF] text-white' 
             : isDarkBg 
               ? 'text-gray-300 hover:bg-white/10' 
               : 'text-gray-700 hover:bg-gray-100'
           }
-          ${isDragOver ? 'ring-2 ring-[#7C85ED] ring-opacity-50' : ''}
+          ${isDragOver ? 'ring-2 ring-[#6C63FF] ring-opacity-50' : ''}
         `}
         style={{
           paddingLeft: `${level * 16 + 8}px`,
@@ -407,7 +407,7 @@ export function SimpleDocTree({ items: initialItems, activeDoc, onSelect, isDark
         // Visual feedback - briefly highlight the item
         const el = document.getElementById(`doc-item-${item.id}`);
         if (el) {
-          el.style.outline = '2px solid #7C85ED';
+          el.style.outline = '2px solid #6C63FF';
           setTimeout(() => el.style.outline = 'none', 500);
         }
         break;
