@@ -172,11 +172,12 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen py-12" style={{
+    <div className="min-h-screen py-8 sm:py-12" style={{
       background: '#FAFAFA',
       color: 'var(--text-primary)',
-      paddingLeft: 'clamp(24px, 5vw, 48px)',
-      paddingRight: 'clamp(24px, 5vw, 48px)'
+      paddingLeft: 'clamp(16px, 4vw, 48px)',
+      paddingRight: 'clamp(16px, 4vw, 48px)',
+      overflowX: 'hidden',
     }}>
       <div style={{
         maxWidth: '1400px',
@@ -218,7 +219,7 @@ export default function LoginPage() {
 
             {/* Title - Neutral, no "Welcome" */}
             <h1 style={{
-              fontSize: '48px',
+              fontSize: 'clamp(32px, 6vw, 48px)',
               fontWeight: 700,
               lineHeight: '1.1',
               marginBottom: '24px',
@@ -330,7 +331,7 @@ export default function LoginPage() {
             </div>
 
             {/* OAuth - Matte Gray Glass */}
-            <div 
+            <div
               className="relative overflow-hidden"
               style={{
                 background: 'rgba(255, 255, 255, 0.7)',
@@ -338,7 +339,7 @@ export default function LoginPage() {
                 WebkitBackdropFilter: 'blur(12px)',
                 border: '1px solid rgba(229, 229, 229, 0.6)',
                 borderRadius: '16px',
-                padding: '24px',
+                padding: 'clamp(16px, 4vw, 24px)',
                 marginBottom: '24px',
                 boxShadow: '0 4px 16px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.8)'
               }}
@@ -431,7 +432,7 @@ export default function LoginPage() {
             </div>
 
             {/* Email/Password Form - Matte Gray Glass */}
-            <div 
+            <div
               className="relative overflow-hidden"
               style={{
                 background: 'rgba(255, 255, 255, 0.7)',
@@ -439,7 +440,7 @@ export default function LoginPage() {
                 WebkitBackdropFilter: 'blur(12px)',
                 border: '1px solid rgba(229, 229, 229, 0.6)',
                 borderRadius: '16px',
-                padding: '24px',
+                padding: 'clamp(16px, 4vw, 24px)',
                 boxShadow: '0 4px 16px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.8)'
               }}
             >

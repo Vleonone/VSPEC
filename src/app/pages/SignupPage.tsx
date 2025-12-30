@@ -174,11 +174,13 @@ export default function SignupPage() {
   };
 
   return (
-    <div 
-      className="min-h-screen px-8 py-20 relative overflow-hidden" 
+    <div
+      className="min-h-screen py-12 sm:py-20 relative overflow-hidden"
       style={{
         fontFamily: 'Inter, sans-serif',
-        background: '#FAFAFA'
+        background: '#FAFAFA',
+        paddingLeft: 'clamp(16px, 4vw, 32px)',
+        paddingRight: 'clamp(16px, 4vw, 32px)',
       }}
     >
       {/* Background Blobs */}
@@ -200,9 +202,9 @@ export default function SignupPage() {
       </div>
 
       <div className="max-w-[1280px] mx-auto relative z-10">
-        <div className="grid lg:grid-cols-2 gap-24 items-start">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-start">
           {/* Left: Value Proposition */}
-          <div className="pt-12">
+          <div className="pt-4 lg:pt-12">
             <div className="inline-flex items-center gap-4 mb-16 group transition-all duration-200">
               <div className="transition-transform group-hover:scale-105 duration-200">
                 <VspecLogo size={56} variant="accent" />
@@ -221,7 +223,7 @@ export default function SignupPage() {
             <h1
               className="mb-8"
               style={{
-                fontSize: '56px',
+                fontSize: 'clamp(32px, 7vw, 56px)',
                 fontWeight: 700,
                 lineHeight: 1.1,
                 letterSpacing: '-0.02em',
@@ -334,8 +336,8 @@ export default function SignupPage() {
             </div>
 
             {/* OAuth */}
-            <div 
-              className="p-8 rounded-2xl mb-10"
+            <div
+              className="p-5 sm:p-8 rounded-2xl mb-10"
               style={{
                 background: '#FFFFFF',
                 border: '1px solid #E0E0E0',
@@ -432,8 +434,8 @@ export default function SignupPage() {
             </div>
 
             {/* DID Authentication - NEW ⭐ */}
-            <div 
-              className="p-8 rounded-2xl mb-10"
+            <div
+              className="p-5 sm:p-8 rounded-2xl mb-10"
               style={{
                 background: 'linear-gradient(135deg, rgba(124, 133, 237, 0.08) 0%, rgba(124, 133, 237, 0.03) 100%)',
                 border: '2px solid rgba(124, 133, 237, 0.3)',
@@ -521,8 +523,8 @@ export default function SignupPage() {
             </div>
 
             {/* Email Signup Form */}
-            <div 
-              className="p-8 rounded-2xl"
+            <div
+              className="p-5 sm:p-8 rounded-2xl"
               style={{
                 background: '#FFFFFF',
                 border: '1px solid #E0E0E0',
