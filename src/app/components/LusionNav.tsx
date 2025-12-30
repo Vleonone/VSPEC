@@ -190,19 +190,16 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
             </span>
           </Link>
 
-          {/* Center: Desktop Nav Links (hidden when scrolled) */}
+          {/* Center: Desktop Nav Links (hidden when scrolled, visible on lg+) */}
           <motion.nav
             initial={{ opacity: 0 }}
             animate={{ opacity: isScrolled ? 0 : 1, pointerEvents: isScrolled ? 'none' : 'auto' }}
             transition={{ duration: 0.2 }}
-            className="hidden lg:flex"
+            className="hidden lg:flex items-center gap-8"
             style={{
               position: 'absolute',
               left: '50%',
               transform: 'translateX(-50%)',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '32px',
             }}
           >
             {navLinks.map((link) => (
