@@ -266,6 +266,28 @@ export interface TranslationKeys {
       };
     };
   };
+  // Workspace/Editor page
+  workspace: {
+    untitledDocument: string;
+    save: string;
+    saving: string;
+    saved: string;
+    unsaved: string;
+    publish: string;
+    publishing: string;
+    published: string;
+    newDocument: string;
+    fromTemplate: string;
+    saveDocument: string;
+    exportDocument: string;
+    publishDocument: string;
+    structureView: string;
+    keyboardShortcuts: string;
+    incorrectPassword: string;
+    documentPublished: string;
+    documentSavedLocally: string;
+    publishFailed: string;
+  };
   // Landing page sections
   landing: {
     whyVspec: {
@@ -463,6 +485,27 @@ const translations: Record<LocaleCode, TranslationKeys> = {
         createAccount: 'Create Account',
       },
       haveAccount: 'Have an account?',
+    },
+    workspace: {
+      untitledDocument: 'Untitled Document',
+      save: 'Save',
+      saving: 'Saving...',
+      saved: 'Saved',
+      unsaved: 'Save*',
+      publish: 'Publish',
+      publishing: 'Publishing...',
+      published: 'Published!',
+      newDocument: 'New Document',
+      fromTemplate: 'From Template',
+      saveDocument: 'Save Document',
+      exportDocument: 'Export Document',
+      publishDocument: 'Publish Document',
+      structureView: 'Structure View',
+      keyboardShortcuts: 'Keyboard Shortcuts',
+      incorrectPassword: 'Incorrect password. Please try again.',
+      documentPublished: 'Document published successfully!',
+      documentSavedLocally: 'Document saved locally. Log in to publish to the cloud.',
+      publishFailed: 'Publish failed',
     },
     dashboard: {
       header: {
@@ -750,6 +793,27 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       },
       haveAccount: '¿Ya tienes una cuenta?',
     },
+    workspace: {
+      untitledDocument: 'Documento sin título',
+      save: 'Guardar',
+      saving: 'Guardando...',
+      saved: 'Guardado',
+      unsaved: 'Guardar*',
+      publish: 'Publicar',
+      publishing: 'Publicando...',
+      published: '¡Publicado!',
+      newDocument: 'Nuevo Documento',
+      fromTemplate: 'Desde Plantilla',
+      saveDocument: 'Guardar Documento',
+      exportDocument: 'Exportar Documento',
+      publishDocument: 'Publicar Documento',
+      structureView: 'Vista de Estructura',
+      keyboardShortcuts: 'Atajos de Teclado',
+      incorrectPassword: 'Contraseña incorrecta. Por favor, inténtalo de nuevo.',
+      documentPublished: '¡Documento publicado exitosamente!',
+      documentSavedLocally: 'Documento guardado localmente. Inicia sesión para publicar en la nube.',
+      publishFailed: 'Error al publicar',
+    },
     dashboard: {
       header: {
         tagline: 'Sistema Operativo de Conocimiento Corporativo',
@@ -1035,6 +1099,27 @@ const translations: Record<LocaleCode, TranslationKeys> = {
         createAccount: 'สร้างบัญชี',
       },
       haveAccount: 'มีบัญชีอยู่แล้ว?',
+    },
+    workspace: {
+      untitledDocument: 'เอกสารไม่มีชื่อ',
+      save: 'บันทึก',
+      saving: 'กำลังบันทึก...',
+      saved: 'บันทึกแล้ว',
+      unsaved: 'บันทึก*',
+      publish: 'เผยแพร่',
+      publishing: 'กำลังเผยแพร่...',
+      published: 'เผยแพร่แล้ว!',
+      newDocument: 'เอกสารใหม่',
+      fromTemplate: 'จากเทมเพลต',
+      saveDocument: 'บันทึกเอกสาร',
+      exportDocument: 'ส่งออกเอกสาร',
+      publishDocument: 'เผยแพร่เอกสาร',
+      structureView: 'มุมมองโครงสร้าง',
+      keyboardShortcuts: 'แป้นพิมพ์ลัด',
+      incorrectPassword: 'รหัสผ่านไม่ถูกต้อง กรุณาลองอีกครั้ง',
+      documentPublished: 'เผยแพร่เอกสารสำเร็จ!',
+      documentSavedLocally: 'บันทึกเอกสารในเครื่องแล้ว เข้าสู่ระบบเพื่อเผยแพร่บนคลาวด์',
+      publishFailed: 'การเผยแพร่ล้มเหลว',
     },
     dashboard: {
       header: {
@@ -1322,6 +1407,27 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       },
       haveAccount: '已有账户？',
     },
+    workspace: {
+      untitledDocument: '无标题文档',
+      save: '保存',
+      saving: '保存中...',
+      saved: '已保存',
+      unsaved: '保存*',
+      publish: '发布',
+      publishing: '发布中...',
+      published: '已发布！',
+      newDocument: '新建文档',
+      fromTemplate: '从模板创建',
+      saveDocument: '保存文档',
+      exportDocument: '导出文档',
+      publishDocument: '发布文档',
+      structureView: '结构视图',
+      keyboardShortcuts: '键盘快捷键',
+      incorrectPassword: '密码错误，请重试。',
+      documentPublished: '文档发布成功！',
+      documentSavedLocally: '文档已保存到本地。登录后可发布到云端。',
+      publishFailed: '发布失败',
+    },
     dashboard: {
       header: {
         tagline: '企业知识操作系统',
@@ -1608,6 +1714,27 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       },
       haveAccount: 'アカウントをお持ちですか？',
     },
+    workspace: {
+      untitledDocument: '無題のドキュメント',
+      save: '保存',
+      saving: '保存中...',
+      saved: '保存済み',
+      unsaved: '保存*',
+      publish: '公開',
+      publishing: '公開中...',
+      published: '公開完了！',
+      newDocument: '新規ドキュメント',
+      fromTemplate: 'テンプレートから',
+      saveDocument: 'ドキュメントを保存',
+      exportDocument: 'ドキュメントをエクスポート',
+      publishDocument: 'ドキュメントを公開',
+      structureView: '構造ビュー',
+      keyboardShortcuts: 'キーボードショートカット',
+      incorrectPassword: 'パスワードが違います。もう一度お試しください。',
+      documentPublished: 'ドキュメントが正常に公開されました！',
+      documentSavedLocally: 'ドキュメントがローカルに保存されました。クラウドに公開するにはログインしてください。',
+      publishFailed: '公開に失敗しました',
+    },
     dashboard: {
       header: {
         tagline: '企業ナレッジOS',
@@ -1893,6 +2020,27 @@ const translations: Record<LocaleCode, TranslationKeys> = {
         createAccount: '계정 만들기',
       },
       haveAccount: '이미 계정이 있으신가요?',
+    },
+    workspace: {
+      untitledDocument: '제목 없는 문서',
+      save: '저장',
+      saving: '저장 중...',
+      saved: '저장됨',
+      unsaved: '저장*',
+      publish: '게시',
+      publishing: '게시 중...',
+      published: '게시됨!',
+      newDocument: '새 문서',
+      fromTemplate: '템플릿에서',
+      saveDocument: '문서 저장',
+      exportDocument: '문서 내보내기',
+      publishDocument: '문서 게시',
+      structureView: '구조 보기',
+      keyboardShortcuts: '키보드 단축키',
+      incorrectPassword: '비밀번호가 올바르지 않습니다. 다시 시도하세요.',
+      documentPublished: '문서가 성공적으로 게시되었습니다!',
+      documentSavedLocally: '문서가 로컬에 저장되었습니다. 클라우드에 게시하려면 로그인하세요.',
+      publishFailed: '게시 실패',
     },
     dashboard: {
       header: {
