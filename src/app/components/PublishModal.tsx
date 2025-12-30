@@ -28,6 +28,7 @@ import {
   FileText,
 } from 'lucide-react';
 import { useResponsive } from '../hooks/useResponsive';
+import { useTranslation } from '../stores/i18nStore';
 
 interface PublishModalProps {
   isOpen: boolean;
@@ -67,39 +68,11 @@ export interface PublishOptions {
   password?: string;           // Password for protected access
 }
 
-// URL path schemes
-const URL_SCHEMES = [
-  { id: 'docs', prefix: '/docs/', desc: 'Documentation style', example: 'api-reference' },
-  { id: 'page', prefix: '/p/', desc: 'Page/article style', example: 'my-article' },
-  { id: 'post', prefix: '/post/', desc: 'Blog post style', example: 'welcome-post' },
-] as const;
-
-// Publish themes/styles
-const PUBLISH_THEMES = [
-  {
-    id: 'default',
-    name: 'Standard',
-    desc: 'Clean, professional reading experience',
-    preview: '📄',
-  },
-  {
-    id: 'minimal',
-    name: 'Minimal',
-    desc: 'Focus on content, distraction-free',
-    preview: '✨',
-  },
-  {
-    id: 'docs',
-    name: 'Docs',
-    desc: 'Technical documentation with TOC',
-    preview: '📚',
-  },
-  {
-    id: 'blog',
-    name: 'Blog',
-    desc: 'Perfect for articles and stories',
-    preview: '📝',
-  },
+// URL path schemes (base config, descriptions added with i18n)
+const URL_SCHEMES_BASE = [
+  { id: 'docs', prefix: '/docs/', example: 'api-reference' },
+  { id: 'page', prefix: '/p/', example: 'my-article' },
+  { id: 'post', prefix: '/post/', example: 'welcome-post' },
 ] as const;
 
 export function PublishModal({
@@ -115,6 +88,24 @@ export function PublishModal({
   // Responsive
   const { isMobile, isTablet } = useResponsive();
   const isCompact = isMobile || isTablet;
+
+  // i18n
+  const { t } = useTranslation();
+
+  // Create localized URL_SCHEMES
+  const URL_SCHEMES = useMemo(() => [
+    { id: 'docs', prefix: '/docs/', desc: t.workspace.publishModal.docStyle, example: 'api-reference' },
+    { id: 'page', prefix: '/p/', desc: t.workspace.publishModal.pageStyle, example: 'my-article' },
+    { id: 'post', prefix: '/post/', desc: t.workspace.publishModal.postStyle, example: 'welcome-post' },
+  ] as const, [t]);
+
+  // Create localized PUBLISH_THEMES
+  const PUBLISH_THEMES = useMemo(() => [
+    { id: 'default', name: t.workspace.publishModal.standardTheme, desc: t.workspace.publishModal.standardThemeDesc, preview: '📄' },
+    { id: 'minimal', name: t.workspace.publishModal.minimalTheme, desc: t.workspace.publishModal.minimalThemeDesc, preview: '✨' },
+    { id: 'docs', name: t.workspace.publishModal.docsTheme, desc: t.workspace.publishModal.docsThemeDesc, preview: '📚' },
+    { id: 'blog', name: t.workspace.publishModal.blogTheme, desc: t.workspace.publishModal.blogThemeDesc, preview: '📝' },
+  ] as const, [t]);
 
   // Generate initial slug from title
   const generateSlug = (title: string) => {
@@ -312,7 +303,7 @@ export function PublishModal({
             </div>
             <div>
               <h2 style={{ margin: 0, fontSize: '16px', fontWeight: 600, color: colors.text }}>
-                {isPublished ? 'Update Publication' : 'Publish Document'}
+                {isPublished ? t.workspace.publishModal.updateTitle : t.workspace.publishModal.title}
               </h2>
               <p style={{ margin: 0, fontSize: '12px', color: colors.textSecondary }}>
                 {documentTitle}
@@ -350,7 +341,7 @@ export function PublishModal({
           <div style={{ marginBottom: '16px' }}>
             <label style={labelStyle}>
               <Link2 size={12} style={{ marginRight: '6px', verticalAlign: 'middle' }} />
-              URL Type
+              {t.workspace.publishModal.urlType}
             </label>
             <div style={{ display: 'flex', gap: '8px' }}>
               {URL_SCHEMES.map((scheme) => (
@@ -391,7 +382,7 @@ export function PublishModal({
           {/* URL Slug */}
           <div style={{ marginBottom: '20px' }}>
             <label style={labelStyle}>
-              Slug
+              {t.workspace.publishModal.slug}
             </label>
             <div
               style={{
@@ -463,13 +454,13 @@ export function PublishModal({
           <div style={{ marginBottom: '20px' }}>
             <label style={labelStyle}>
               <Eye size={12} style={{ marginRight: '6px', verticalAlign: 'middle' }} />
-              Visibility
+              {t.workspace.publishModal.visibility}
             </label>
             <div style={{ display: 'flex', gap: isCompact ? '6px' : '8px' }}>
               {[
-                { value: 'public', label: 'Public', icon: Globe, desc: 'Visible to everyone' },
-                { value: 'unlisted', label: 'Unlisted', icon: Link2, desc: 'Anyone with link' },
-                { value: 'private', label: 'Private', icon: Lock, desc: 'Only you' },
+                { value: 'public', label: t.workspace.publishModal.public, icon: Globe, desc: t.workspace.publishModal.publicDesc },
+                { value: 'unlisted', label: t.workspace.publishModal.unlisted, icon: Link2, desc: t.workspace.publishModal.unlistedDesc },
+                { value: 'private', label: t.workspace.publishModal.private, icon: Lock, desc: t.workspace.publishModal.privateDesc },
               ].map((option) => (
                 <button
                   key={option.value}
@@ -514,17 +505,17 @@ export function PublishModal({
           <div style={{ marginBottom: '20px' }}>
             <label style={labelStyle}>
               <Image size={12} style={{ marginRight: '6px', verticalAlign: 'middle' }} />
-              Publish Style
+              {t.workspace.publishModal.publishStyle}
             </label>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px' }}>
-              {PUBLISH_THEMES.map((t) => (
+              {PUBLISH_THEMES.map((themeOption) => (
                 <button
-                  key={t.id}
-                  onClick={() => setTheme(t.id)}
+                  key={themeOption.id}
+                  onClick={() => setTheme(themeOption.id)}
                   style={{
                     padding: '14px 12px',
-                    background: theme === t.id ? `${colors.accent}15` : colors.background,
-                    border: `1px solid ${theme === t.id ? colors.accent : colors.border}`,
+                    background: theme === themeOption.id ? `${colors.accent}15` : colors.background,
+                    border: `1px solid ${theme === themeOption.id ? colors.accent : colors.border}`,
                     borderRadius: '10px',
                     cursor: 'pointer',
                     textAlign: 'left',
@@ -534,21 +525,21 @@ export function PublishModal({
                     gap: '10px',
                   }}
                 >
-                  <span style={{ fontSize: '20px' }}>{t.preview}</span>
+                  <span style={{ fontSize: '20px' }}>{themeOption.preview}</span>
                   <div>
                     <div style={{
                       fontSize: '13px',
                       fontWeight: 600,
-                      color: theme === t.id ? colors.accent : colors.text,
+                      color: theme === themeOption.id ? colors.accent : colors.text,
                     }}>
-                      {t.name}
+                      {themeOption.name}
                     </div>
                     <div style={{
                       fontSize: '11px',
                       color: colors.textSecondary,
                       marginTop: '2px',
                     }}>
-                      {t.desc}
+                      {themeOption.desc}
                     </div>
                   </div>
                 </button>
@@ -560,7 +551,7 @@ export function PublishModal({
           <div style={{ marginBottom: '20px' }}>
             <label style={labelStyle}>
               <Tag size={12} style={{ marginRight: '6px', verticalAlign: 'middle' }} />
-              Tags <span style={{ fontWeight: 400, color: colors.textSecondary }}>(max 5)</span>
+              {t.workspace.publishModal.tags} <span style={{ fontWeight: 400, color: colors.textSecondary }}>({t.workspace.publishModal.tagsMax})</span>
             </label>
             <div
               style={{
@@ -612,7 +603,7 @@ export function PublishModal({
                   onChange={(e) => setTagInput(e.target.value)}
                   onKeyDown={handleTagKeyPress}
                   onBlur={addTag}
-                  placeholder={tags.length === 0 ? 'Add tags...' : ''}
+                  placeholder={tags.length === 0 ? t.workspace.publishModal.addTags : ''}
                   style={{
                     flex: 1,
                     minWidth: '80px',
@@ -632,12 +623,12 @@ export function PublishModal({
           <div style={{ marginBottom: '20px' }}>
             <label style={labelStyle}>
               <Sparkles size={12} style={{ marginRight: '6px', verticalAlign: 'middle' }} />
-              Description <span style={{ fontWeight: 400, color: colors.textSecondary }}>(optional)</span>
+              {t.workspace.publishModal.description} <span style={{ fontWeight: 400, color: colors.textSecondary }}>({t.workspace.publishModal.optional})</span>
             </label>
             <textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="Briefly describe this document..."
+              placeholder={t.workspace.publishModal.brieflyDescribe}
               maxLength={200}
               style={{
                 ...inputStyle,
@@ -670,9 +661,9 @@ export function PublishModal({
             >
               <span style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', fontWeight: 500 }}>
                 <Search size={14} color={colors.accent} />
-                SEO Settings
+                {t.workspace.publishModal.seoSettings}
                 <span style={{ fontSize: '11px', color: colors.textSecondary, fontWeight: 400 }}>
-                  (optional)
+                  ({t.workspace.publishModal.optional})
                 </span>
               </span>
               {showSeoSettings ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
@@ -689,7 +680,7 @@ export function PublishModal({
                 {/* Meta Title */}
                 <div style={{ marginBottom: '14px' }}>
                   <label style={{ ...labelStyle, fontSize: '11px' }}>
-                    Meta Title
+                    {t.workspace.publishModal.metaTitle}
                   </label>
                   <input
                     type="text"
@@ -700,19 +691,19 @@ export function PublishModal({
                     style={inputStyle}
                   />
                   <p style={{ fontSize: '10px', color: colors.textSecondary, marginTop: '4px' }}>
-                    {seoMetaTitle.length}/60 · Custom title for search results
+                    {seoMetaTitle.length}/60 · {t.workspace.publishModal.customTitleForSearch}
                   </p>
                 </div>
 
                 {/* Meta Description */}
                 <div style={{ marginBottom: '14px' }}>
                   <label style={{ ...labelStyle, fontSize: '11px' }}>
-                    Meta Description
+                    {t.workspace.publishModal.metaDescription}
                   </label>
                   <textarea
                     value={seoMetaDescription}
                     onChange={(e) => setSeoMetaDescription(e.target.value)}
-                    placeholder="A brief summary for search engines..."
+                    placeholder={t.workspace.publishModal.brieflyDescribe}
                     maxLength={160}
                     style={{
                       ...inputStyle,
@@ -722,7 +713,7 @@ export function PublishModal({
                     }}
                   />
                   <p style={{ fontSize: '10px', color: colors.textSecondary, marginTop: '4px' }}>
-                    {seoMetaDescription.length}/160 · Shown in search results
+                    {seoMetaDescription.length}/160 · {t.workspace.publishModal.summaryForSearchEngines}
                   </p>
                 </div>
 
@@ -730,7 +721,7 @@ export function PublishModal({
                 <div style={{ marginBottom: '14px' }}>
                   <label style={{ ...labelStyle, fontSize: '11px' }}>
                     <Share2 size={11} style={{ marginRight: '4px' }} />
-                    Social Share Image (Open Graph)
+                    {t.workspace.publishModal.socialShareImage}
                   </label>
                   <input
                     type="url"
@@ -740,7 +731,7 @@ export function PublishModal({
                     style={inputStyle}
                   />
                   <p style={{ fontSize: '10px', color: colors.textSecondary, marginTop: '4px' }}>
-                    Recommended: 1200×630px · Shown when shared on social media
+                    {t.workspace.publishModal.recommended} · {t.workspace.publishModal.shownWhenShared}
                   </p>
                 </div>
 
@@ -763,10 +754,10 @@ export function PublishModal({
                   />
                   <div>
                     <div style={{ fontSize: '12px', fontWeight: 500, color: colors.text }}>
-                      Hide from search engines
+                      {t.workspace.publishModal.hideFromSearch}
                     </div>
                     <div style={{ fontSize: '10px', color: colors.textSecondary }}>
-                      Add noindex meta tag to prevent indexing
+                      {t.workspace.publishModal.addNoindex}
                     </div>
                   </div>
                 </label>
@@ -793,7 +784,7 @@ export function PublishModal({
             >
               <span style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', fontWeight: 500 }}>
                 <Shield size={14} color={password ? colors.accent : colors.textSecondary} />
-                Password Protection
+                {t.workspace.publishModal.passwordProtection}
                 {password && (
                   <span style={{
                     fontSize: '10px',
@@ -802,7 +793,7 @@ export function PublishModal({
                     color: '#FFF',
                     borderRadius: '4px',
                   }}>
-                    Enabled
+                    {t.workspace.publishModal.enabled}
                   </span>
                 )}
               </span>
@@ -818,21 +809,21 @@ export function PublishModal({
                 borderRadius: '0 0 8px 8px',
               }}>
                 <p style={{ fontSize: '11px', color: colors.textSecondary, marginBottom: '12px' }}>
-                  Require a password to view this published document.
+                  {t.workspace.publishModal.requirePassword}
                 </p>
 
                 {/* Password Input */}
                 <div style={{ marginBottom: '12px' }}>
                   <label style={{ ...labelStyle, fontSize: '11px' }}>
                     <Key size={11} style={{ marginRight: '4px' }} />
-                    Password
+                    {t.workspace.publishModal.password}
                   </label>
                   <div style={{ position: 'relative' }}>
                     <input
                       type={showPassword ? 'text' : 'password'}
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      placeholder="Enter password"
+                      placeholder={t.workspace.publishModal.enterPassword}
                       style={{ ...inputStyle, paddingRight: '40px' }}
                     />
                     <button
@@ -858,13 +849,13 @@ export function PublishModal({
                 {/* Confirm Password Input */}
                 <div>
                   <label style={{ ...labelStyle, fontSize: '11px' }}>
-                    Confirm Password
+                    {t.workspace.publishModal.confirmPassword}
                   </label>
                   <input
                     type={showPassword ? 'text' : 'password'}
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
-                    placeholder="Confirm password"
+                    placeholder={t.workspace.publishModal.confirmPassword}
                     style={{
                       ...inputStyle,
                       borderColor: confirmPassword && password !== confirmPassword ? '#EF4444' : colors.border,
@@ -872,7 +863,7 @@ export function PublishModal({
                   />
                   {confirmPassword && password !== confirmPassword && (
                     <p style={{ fontSize: '11px', color: '#EF4444', marginTop: '4px' }}>
-                      Passwords do not match
+                      {t.workspace.publishModal.passwordsDoNotMatch}
                     </p>
                   )}
                 </div>
@@ -896,7 +887,7 @@ export function PublishModal({
                       width: '100%',
                     }}
                   >
-                    Remove Password Protection
+                    {t.workspace.publishModal.removePasswordProtection}
                   </button>
                 )}
               </div>
@@ -932,7 +923,7 @@ export function PublishModal({
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <CheckCircle size={14} style={{ color: '#10B981' }} />
                 <span style={{ fontSize: '12px', color: '#10B981', fontWeight: 500 }}>
-                  Published
+                  {t.workspace.publishModal.published}
                 </span>
               </div>
               <a
@@ -982,7 +973,7 @@ export function PublishModal({
               width: isMobile ? '100%' : 'auto',
             }}
           >
-            Cancel
+            {t.workspace.publishModal.cancel}
           </button>
           <button
             onClick={handlePublish}
@@ -1007,12 +998,12 @@ export function PublishModal({
             {isPublishing ? (
               <>
                 <Loader2 size={14} style={{ animation: 'spin 1s linear infinite' }} />
-                Publishing...
+                {t.workspace.publishModal.publishing}
               </>
             ) : (
               <>
                 <Globe size={14} />
-                {isPublished ? 'Update' : 'Publish Now'}
+                {isPublished ? t.workspace.publishModal.update : t.workspace.publishModal.publishNow}
               </>
             )}
           </button>

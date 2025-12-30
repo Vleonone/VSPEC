@@ -1491,7 +1491,7 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
               if (doc?.isDeleted) {
                 return (
                   <>
-                    <ContextMenuItem icon={RotateCcw} label="Restore" colors={colors} onClick={() => {
+                    <ContextMenuItem icon={RotateCcw} label={t.workspace.contextMenu.restore} colors={colors} onClick={() => {
                       // Restore document from trash
                       if (doc) {
                         const { updateDocument } = useDocumentStore.getState();
@@ -1500,7 +1500,7 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
                       closeContextMenu();
                     }} />
                     <div style={{ height: '1px', background: colors.border, margin: '4px 0' }} />
-                    <ContextMenuItem icon={Trash2} label="Delete Permanently" colors={colors} onClick={() => {
+                    <ContextMenuItem icon={Trash2} label={t.workspace.contextMenu.deletePermanently} colors={colors} onClick={() => {
                       // Permanently delete document
                       const { permanentDeleteDocument } = useDocumentStore.getState();
                       if (permanentDeleteDocument) {
@@ -1515,13 +1515,13 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
               // Normal document context menu
               return (
                 <>
-                  <ContextMenuItem icon={Edit3} label="Rename" colors={colors} onClick={() => {
+                  <ContextMenuItem icon={Edit3} label={t.workspace.contextMenu.rename} colors={colors} onClick={() => {
                     setRenamingId(contextMenu.id);
                     if (doc) setRenameValue(doc.title);
                     closeContextMenu();
                   }} />
-                  <ContextMenuItem icon={FilePlus} label="Create Sub-document" colors={colors} onClick={() => {
-                    const newId = createSubDocument(contextMenu.id, 'New Sub-document');
+                  <ContextMenuItem icon={FilePlus} label={t.workspace.contextMenu.createSubDocument} colors={colors} onClick={() => {
+                    const newId = createSubDocument(contextMenu.id, t.workspace.contextMenu.newDocument);
                     setExpandedDocs(prev => new Set([...prev, contextMenu.id]));
                     setActiveDocument(newId);
                     const newDoc = documents.find(d => d.id === newId);
@@ -1529,24 +1529,24 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
                     closeContextMenu();
                   }} />
                   <div style={{ height: '1px', background: colors.border, margin: '4px 0' }} />
-                  <ContextMenuItem icon={Copy} label="Copy" colors={colors} onClick={() => {
+                  <ContextMenuItem icon={Copy} label={t.workspace.contextMenu.copy} colors={colors} onClick={() => {
                     handleCopyDocument(contextMenu.id);
                     closeContextMenu();
                   }} />
-                  <ContextMenuItem icon={Move} label="Move to..." colors={colors} onClick={() => {
+                  <ContextMenuItem icon={Move} label={t.workspace.contextMenu.moveTo} colors={colors} onClick={() => {
                     openMoveModal(contextMenu.id);
                     closeContextMenu();
                   }} />
                   <ContextMenuItem
                     icon={Star}
-                    label={doc?.isFavorite ? "Remove from Favorites" : "Add to Favorites"}
+                    label={doc?.isFavorite ? t.workspace.contextMenu.removeFromFavorites : t.workspace.contextMenu.addToFavorites}
                     colors={colors}
                     onClick={() => {
                       handleToggleFavorite(contextMenu.id);
                       closeContextMenu();
                     }}
                   />
-                  <ContextMenuItem icon={Tag} label="Add Tags" colors={colors} onClick={() => {
+                  <ContextMenuItem icon={Tag} label={t.workspace.contextMenu.addTags} colors={colors} onClick={() => {
                     openTagsModal(contextMenu.id);
                     closeContextMenu();
                   }} />
@@ -1555,7 +1555,7 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
                     <>
                       <ContextMenuItem
                         icon={Unlock}
-                        label="Unlock (Session)"
+                        label={t.workspace.contextMenu.unlockSession}
                         colors={colors}
                         onClick={() => {
                           openLockModal(contextMenu.id, 'unlock');
@@ -1564,7 +1564,7 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
                       />
                       <ContextMenuItem
                         icon={Lock}
-                        label="Remove Lock"
+                        label={t.workspace.contextMenu.removeLock}
                         colors={colors}
                         onClick={() => {
                           openLockModal(contextMenu.id, 'remove');
@@ -1575,7 +1575,7 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
                   ) : (
                     <ContextMenuItem
                       icon={Lock}
-                      label="Lock with Password"
+                      label={t.workspace.contextMenu.lockWithPassword}
                       colors={colors}
                       onClick={() => {
                         openLockModal(contextMenu.id, 'lock');
@@ -1584,7 +1584,7 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
                     />
                   )}
                   <div style={{ height: '1px', background: colors.border, margin: '4px 0' }} />
-                  <ContextMenuItem icon={Trash2} label="Delete" colors={colors} onClick={() => {
+                  <ContextMenuItem icon={Trash2} label={t.workspace.contextMenu.delete} colors={colors} onClick={() => {
                     handleDeleteDocument(contextMenu.id);
                     closeContextMenu();
                   }} danger />
@@ -1593,7 +1593,7 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
             })()}
             {contextMenu.type === 'folder' && (
               <>
-                <ContextMenuItem icon={Edit3} label="Rename" colors={colors} onClick={() => {
+                <ContextMenuItem icon={Edit3} label={t.workspace.contextMenu.rename} colors={colors} onClick={() => {
                   const folder = folders.find(f => f.id === contextMenu.id);
                   if (folder) {
                     setRenamingFolderId(contextMenu.id);
@@ -1601,12 +1601,12 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
                   }
                   closeContextMenu();
                 }} />
-                <ContextMenuItem icon={FilePlus} label="New Document" colors={colors} onClick={() => {
+                <ContextMenuItem icon={FilePlus} label={t.workspace.contextMenu.newDocument} colors={colors} onClick={() => {
                   handleCreateDocument(contextMenu.id);
                   closeContextMenu();
                 }} />
                 <div style={{ height: '1px', background: colors.border, margin: '4px 0' }} />
-                <ContextMenuItem icon={Trash2} label="Delete Folder" colors={colors} onClick={() => {
+                <ContextMenuItem icon={Trash2} label={t.workspace.contextMenu.deleteFolder} colors={colors} onClick={() => {
                   handleDeleteFolder(contextMenu.id);
                   closeContextMenu();
                 }} danger />
@@ -1652,8 +1652,8 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
               gap: '8px'
             }}>
               <Lock size={20} color={colors.accent} />
-              {lockModal.mode === 'lock' ? 'Lock Document' :
-               lockModal.mode === 'unlock' ? 'Unlock Document' : 'Remove Lock'}
+              {lockModal.mode === 'lock' ? t.workspace.contextMenu.lockDocument :
+               lockModal.mode === 'unlock' ? t.workspace.contextMenu.unlockDocument : t.workspace.contextMenu.removeDocLock}
             </h3>
             <p style={{
               margin: '0 0 16px 0',
@@ -1661,8 +1661,8 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
               color: colors.textSecondary
             }}>
               {lockModal.mode === 'lock'
-                ? `Set a password to protect "${lockModal.docTitle}"`
-                : `Enter password to ${lockModal.mode === 'unlock' ? 'view' : 'remove lock from'} "${lockModal.docTitle}"`
+                ? `${t.workspace.publishModal.setPasswordFor} "${lockModal.docTitle}"`
+                : `${lockModal.mode === 'unlock' ? t.workspace.publishModal.enterPasswordFor : t.workspace.publishModal.removePasswordFor} "${lockModal.docTitle}"`
               }
             </p>
 
@@ -1687,7 +1687,7 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
                 color: colors.textSecondary,
                 marginBottom: '4px'
               }}>
-                Password
+                {t.workspace.publishModal.password}
               </label>
               <input
                 type="password"
@@ -1695,7 +1695,7 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
                 onChange={(e) => setLockPassword(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleLockSubmit()}
                 autoFocus
-                placeholder="Enter password"
+                placeholder={t.workspace.publishModal.enterPassword}
                 style={{
                   width: '100%',
                   padding: '10px 12px',
@@ -1719,14 +1719,14 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
                   color: colors.textSecondary,
                   marginBottom: '4px'
                 }}>
-                  Confirm Password
+                  {t.workspace.publishModal.confirmPassword}
                 </label>
                 <input
                   type="password"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleLockSubmit()}
-                  placeholder="Confirm password"
+                  placeholder={t.workspace.publishModal.confirmPassword}
                   style={{
                     width: '100%',
                     padding: '10px 12px',
@@ -1755,7 +1755,7 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
                   fontSize: '13px'
                 }}
               >
-                Cancel
+                {t.workspace.publishModal.cancel}
               </button>
               <button
                 onClick={handleLockSubmit}
@@ -1770,8 +1770,8 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
                   fontWeight: 500
                 }}
               >
-                {lockModal.mode === 'lock' ? 'Lock' :
-                 lockModal.mode === 'unlock' ? 'Unlock' : 'Remove Lock'}
+                {lockModal.mode === 'lock' ? t.workspace.contextMenu.lockDocument :
+                 lockModal.mode === 'unlock' ? t.workspace.contextMenu.unlockDocument : t.workspace.contextMenu.removeDocLock}
               </button>
             </div>
           </div>
@@ -1815,14 +1815,14 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
               gap: '8px'
             }}>
               <Move size={20} color={colors.accent} />
-              Move Document
+              {t.workspace.contextMenu.moveDocument}
             </h3>
             <p style={{
               margin: '0 0 16px 0',
               fontSize: '13px',
               color: colors.textSecondary
             }}>
-              Select a folder for "{moveModal.docTitle}"
+              {t.workspace.contextMenu.selectFolder} "{moveModal.docTitle}"
             </p>
 
             <div style={{
@@ -1846,7 +1846,7 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
                 }}
               >
                 <Folder size={16} color={colors.textSecondary} />
-                <span style={{ fontSize: '13px', color: colors.text }}>Root (No folder)</span>
+                <span style={{ fontSize: '13px', color: colors.text }}>{t.workspace.contextMenu.rootNoFolder}</span>
                 {selectedFolderId === null && (
                   <Check size={16} color={colors.accent} style={{ marginLeft: 'auto' }} />
                 )}
@@ -1889,7 +1889,7 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
                   fontSize: '13px'
                 }}
               >
-                Cancel
+                {t.workspace.publishModal.cancel}
               </button>
               <button
                 onClick={handleMoveSubmit}
@@ -1904,7 +1904,7 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
                   fontWeight: 500
                 }}
               >
-                Move
+                {t.workspace.contextMenu.move}
               </button>
             </div>
           </div>
@@ -1947,14 +1947,14 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
               gap: '8px'
             }}>
               <Tag size={20} color={colors.accent} />
-              Manage Tags
+              {t.workspace.contextMenu.manageTags}
             </h3>
             <p style={{
               margin: '0 0 16px 0',
               fontSize: '13px',
               color: colors.textSecondary
             }}>
-              Add or remove tags for "{tagsModal.docTitle}"
+              {t.workspace.contextMenu.addRemoveTags} "{tagsModal.docTitle}"
             </p>
 
             {/* Current tags */}
@@ -1967,7 +1967,7 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
             }}>
               {tagsModal.currentTags.length === 0 ? (
                 <span style={{ fontSize: '12px', color: colors.textSecondary, fontStyle: 'italic' }}>
-                  No tags added
+                  {t.workspace.contextMenu.noTagsAdded}
                 </span>
               ) : (
                 tagsModal.currentTags.map(tag => (
@@ -2020,7 +2020,7 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
                     handleAddTag();
                   }
                 }}
-                placeholder="Enter tag name..."
+                placeholder={t.workspace.contextMenu.enterTagName}
                 style={{
                   flex: 1,
                   padding: '8px 12px',
@@ -2045,7 +2045,7 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
                   fontSize: '13px'
                 }}
               >
-                Add
+                {t.workspace.contextMenu.add}
               </button>
             </div>
 
@@ -2094,7 +2094,7 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
               }}
             >
               <Sparkles size={14} />
-              AI Auto-Tag
+              {t.workspace.contextMenu.aiAutoTag}
             </button>
 
             <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end' }}>
@@ -2110,7 +2110,7 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
                   fontSize: '13px'
                 }}
               >
-                Cancel
+                {t.workspace.publishModal.cancel}
               </button>
               <button
                 onClick={handleSaveTags}
@@ -2125,7 +2125,7 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
                   fontWeight: 500
                 }}
               >
-                Save Tags
+                {t.workspace.contextMenu.saveTags}
               </button>
             </div>
           </div>
@@ -2169,14 +2169,14 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
               gap: '8px'
             }}>
               <Trash2 size={20} />
-              Confirm Batch Delete
+              {t.workspace.contextMenu.confirmBatchDelete}
             </h3>
             <p style={{
               margin: '0 0 16px 0',
               fontSize: '13px',
               color: colors.textSecondary
             }}>
-              Are you sure you want to delete <strong style={{ color: colors.text }}>{batchDeleteModal.docIds.length}</strong> document{batchDeleteModal.docIds.length > 1 ? 's' : ''}? This action can be undone from the Trash folder.
+              {t.workspace.contextMenu.batchDeleteDesc}
             </p>
 
             {/* Document list preview */}
@@ -2226,7 +2226,7 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
                   fontSize: '14px'
                 }}
               >
-                Cancel
+                {t.workspace.publishModal.cancel}
               </button>
               <button
                 onClick={handleBatchDeleteConfirm}
@@ -2245,7 +2245,7 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
                 }}
               >
                 <Trash2 size={14} />
-                Delete {batchDeleteModal.docIds.length} Document{batchDeleteModal.docIds.length > 1 ? 's' : ''}
+                {t.workspace.contextMenu.deleteDocuments}
               </button>
             </div>
           </div>
