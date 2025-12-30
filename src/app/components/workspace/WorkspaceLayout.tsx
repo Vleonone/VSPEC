@@ -288,9 +288,9 @@ export default function WorkspaceLayout({
   if (isMobile) {
     return (
       <div
+        className="full-height"
         style={{
-          minHeight: '100vh',
-          minHeight: '100dvh', // Use dynamic viewport height
+          minHeight: '100vh', // Fallback for browsers not supporting dvh
           background: colors.bg,
           display: 'flex',
           flexDirection: 'column',
@@ -299,15 +299,15 @@ export default function WorkspaceLayout({
         {/* Mobile Header - with safe area support */}
         <header
           style={{
-            height: 'calc(56px + env(safe-area-inset-top, 0px))',
+            minHeight: '56px',
             paddingTop: 'env(safe-area-inset-top, 0px)',
+            paddingLeft: '16px',
+            paddingRight: '16px',
             background: colors.surface,
             borderBottom: `1px solid ${colors.border}`,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            padding: '0 16px',
-            paddingTop: 'env(safe-area-inset-top, 0px)',
             position: 'sticky',
             top: 0,
             zIndex: 50,

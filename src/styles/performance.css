@@ -20,10 +20,10 @@ html {
 
 /* ========== 移动端视口高度修复 (100vh 问题) ========== */
 /* 使用 dvh (dynamic viewport height) 解决 iOS Safari 地址栏问题 */
+/* 只定义 CSS 变量，不强制应用到全局元素，避免与现有布局冲突 */
 :root {
   --vh: 1vh;
   --app-height: 100vh;
-  --app-height-dvh: 100dvh;
 }
 
 @supports (height: 100dvh) {
@@ -39,15 +39,9 @@ html {
   }
 }
 
-/* 确保 body 和 root 使用正确的高度 */
-html, body {
+/* 使用 .full-height 类来应用动态视口高度 */
+.full-height {
   min-height: var(--app-height);
-  min-height: 100dvh;
-}
-
-#root {
-  min-height: var(--app-height);
-  min-height: 100dvh;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -83,23 +77,17 @@ input, textarea, select {
 }
 
 /* ========== 移动端最小触摸目标 ========== */
+/* 注意：只对明确标记的元素应用最小尺寸，避免破坏布局 */
 @media (max-width: 768px) {
-  button, a[role="button"], input[type="button"], input[type="submit"] {
+  /* 使用 class 来标记需要最小触摸目标的元素 */
+  .touch-target {
     min-height: 44px;
     min-width: 44px;
   }
 
   /* 移动端性能优化 - 减少卡顿 */
-  * {
-    /* 禁用不必要的动画效果 */
-    -webkit-overflow-scrolling: touch;
-  }
-
-  /* 优化滚动容器 */
   .scroll-container,
-  [style*="overflow: auto"],
-  [style*="overflow-y: auto"],
-  [style*="overflow-x: auto"] {
+  [data-scroll-container] {
     -webkit-overflow-scrolling: touch;
     overscroll-behavior: contain;
   }
