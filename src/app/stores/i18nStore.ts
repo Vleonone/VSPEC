@@ -291,6 +291,10 @@ export interface TranslationKeys {
     edit: string;
     preview: string;
     export: string;
+    // Toolbar items
+    aiTools: string;
+    team: string;
+    templateMarketplace: string;
     // Keyboard shortcuts
     shortcuts: {
       commandPalette: string;
@@ -529,6 +533,9 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       edit: 'Edit',
       preview: 'Preview',
       export: 'Export',
+      aiTools: 'AI Tools',
+      team: 'Team',
+      templateMarketplace: 'Template Marketplace',
       shortcuts: {
         commandPalette: 'Command palette',
         exportMenu: 'Export menu',
@@ -854,6 +861,9 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       edit: 'Editar',
       preview: 'Vista previa',
       export: 'Exportar',
+      aiTools: 'Herramientas IA',
+      team: 'Equipo',
+      templateMarketplace: 'Mercado de Plantillas',
       shortcuts: {
         commandPalette: 'Paleta de comandos',
         exportMenu: 'Menú de exportación',
@@ -1179,6 +1189,9 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       edit: 'แก้ไข',
       preview: 'ดูตัวอย่าง',
       export: 'ส่งออก',
+      aiTools: 'เครื่องมือ AI',
+      team: 'ทีม',
+      templateMarketplace: 'ตลาดเทมเพลต',
       shortcuts: {
         commandPalette: 'พาเลทคำสั่ง',
         exportMenu: 'เมนูส่งออก',
@@ -1504,6 +1517,9 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       edit: '编辑',
       preview: '预览',
       export: '导出',
+      aiTools: 'AI 工具',
+      team: '团队',
+      templateMarketplace: '模板市场',
       shortcuts: {
         commandPalette: '命令面板',
         exportMenu: '导出菜单',
@@ -1829,6 +1845,9 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       edit: '編集',
       preview: 'プレビュー',
       export: 'エクスポート',
+      aiTools: 'AIツール',
+      team: 'チーム',
+      templateMarketplace: 'テンプレートマーケット',
       shortcuts: {
         commandPalette: 'コマンドパレット',
         exportMenu: 'エクスポートメニュー',
@@ -2154,6 +2173,9 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       edit: '편집',
       preview: '미리보기',
       export: '내보내기',
+      aiTools: 'AI 도구',
+      team: '팀',
+      templateMarketplace: '템플릿 마켓',
       shortcuts: {
         commandPalette: '명령 팔레트',
         exportMenu: '내보내기 메뉴',

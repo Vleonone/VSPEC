@@ -788,7 +788,7 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
                 }}
               >
                 <Sparkles size={14} />
-                AI Tools
+                {t.workspace.aiTools}
               </button>
 
             {showAIToolsMenu && (
@@ -821,7 +821,7 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
                   onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
                 >
                   <FileSearch size={16} color={colors.accent} />
-                  Template Marketplace
+                  {t.workspace.templateMarketplace}
                 </Link>
               </div>
             )}
@@ -1018,7 +1018,7 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
               }}
             >
               <Users size={14} />
-              Team
+              {t.workspace.team}
             </Link>
           )}
 
