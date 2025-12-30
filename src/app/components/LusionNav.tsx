@@ -302,11 +302,8 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="lg:hidden"
+              className="lg:hidden flex items-center justify-center"
               style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
                 width: '44px',
                 height: '44px',
                 background: 'transparent',
