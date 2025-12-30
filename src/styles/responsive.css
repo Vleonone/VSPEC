@@ -458,19 +458,36 @@
    MOBILE MENU ISOLATION
    =============================================== */
 
+/* 改进的 body scroll lock - 不使用 position: fixed 避免 iOS 问题 */
 .mobile-menu-open {
   overflow: hidden !important;
-  position: fixed !important;
-  width: 100% !important;
-  height: 100% !important;
+  touch-action: none !important;
+  overscroll-behavior: none !important;
+  /* 避免使用 position: fixed，因为它会导致 iOS Safari 视口问题 */
+}
+
+/* iOS Safari 特殊处理 */
+@supports (-webkit-touch-callout: none) {
+  .mobile-menu-open {
+    position: fixed !important;
+    width: 100% !important;
+    height: 100% !important;
+    height: 100dvh !important;
+  }
 }
 
 .mobile-menu-backdrop {
   z-index: 9998 !important;
+  /* 确保完全覆盖 */
+  position: fixed !important;
+  inset: 0 !important;
 }
 
 .mobile-menu-panel {
   z-index: 9999 !important;
+  /* 使用 dvh 确保正确高度 */
+  max-height: 100vh;
+  max-height: 100dvh;
 }
 
 /* ===============================================

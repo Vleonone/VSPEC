@@ -41,16 +41,24 @@
     
     <!-- PWA Manifest -->
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#7C85ED" />
+    <meta name="theme-color" content="#7C85ED" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0D1117" media="(prefers-color-scheme: dark)" />
+
+    <!-- iOS PWA Configuration -->
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="VSPEC" />
-    
+
+    <!-- iOS Splash Screens - using SVG with fallback colors -->
+    <link rel="apple-touch-startup-image" href="/apple-touch-icon.png" />
+
     <!-- Additional PWA Meta -->
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="application-name" content="VSPEC" />
     <meta name="msapplication-TileColor" content="#7C85ED" />
     <meta name="msapplication-config" content="/browserconfig.xml" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="HandheldFriendly" content="true" />
     
     <!-- Preconnect for Performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
