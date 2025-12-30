@@ -602,17 +602,14 @@ export default function LoginPage() {
 
             {/* Links */}
             <nav className="flex flex-wrap items-center justify-center gap-6">
-              <Link to="/about" className="text-sm text-gray-500 hover:text-gray-900 transition-colors">
-                About
-              </Link>
               <Link to="/docs" className="text-sm text-gray-500 hover:text-gray-900 transition-colors">
                 Documentation
               </Link>
               <Link to="/pricing" className="text-sm text-gray-500 hover:text-gray-900 transition-colors">
                 Pricing
               </Link>
-              <Link to="/blog" className="text-sm text-gray-500 hover:text-gray-900 transition-colors">
-                Blog
+              <Link to="/templates" className="text-sm text-gray-500 hover:text-gray-900 transition-colors">
+                Templates
               </Link>
               <Link to="/contact" className="text-sm text-gray-500 hover:text-gray-900 transition-colors">
                 Contact
@@ -626,9 +623,6 @@ export default function LoginPage() {
               </Link>
               <Link to="/privacy" className="text-xs text-gray-400 hover:text-gray-600 transition-colors">
                 Privacy Policy
-              </Link>
-              <Link to="/cookies" className="text-xs text-gray-400 hover:text-gray-600 transition-colors">
-                Cookie Policy
               </Link>
             </div>
           </div>

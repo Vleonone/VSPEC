@@ -104,6 +104,16 @@ export default function LandingPageNew() {
     return () => window.removeEventListener('storage', checkAuth);
   }, []);
 
+  // PWA auto-redirect: if logged in and in standalone mode, go to dashboard
+  useEffect(() => {
+    const isPWA = window.matchMedia('(display-mode: standalone)').matches ||
+                  (window.navigator as any).standalone === true;
+
+    if (isPWA && isLoggedIn) {
+      navigate('/dashboard', { replace: true });
+    }
+  }, [isLoggedIn, navigate]);
+
   const handleLogout = () => {
     localStorage.removeItem('vdid_user');
     localStorage.removeItem('auth_method');
