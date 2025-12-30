@@ -287,6 +287,26 @@ export interface TranslationKeys {
     documentPublished: string;
     documentSavedLocally: string;
     publishFailed: string;
+    // Editor mode buttons
+    edit: string;
+    preview: string;
+    export: string;
+    // Keyboard shortcuts
+    shortcuts: {
+      commandPalette: string;
+      exportMenu: string;
+      showShortcuts: string;
+      closeModal: string;
+      editorSection: string;
+      copy: string;
+      paste: string;
+      cut: string;
+      undo: string;
+      redo: string;
+      bold: string;
+      italic: string;
+      underline: string;
+    };
   };
   // Landing page sections
   landing: {
@@ -506,6 +526,24 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       documentPublished: 'Document published successfully!',
       documentSavedLocally: 'Document saved locally. Log in to publish to the cloud.',
       publishFailed: 'Publish failed',
+      edit: 'Edit',
+      preview: 'Preview',
+      export: 'Export',
+      shortcuts: {
+        commandPalette: 'Command palette',
+        exportMenu: 'Export menu',
+        showShortcuts: 'Show shortcuts',
+        closeModal: 'Close modal',
+        editorSection: 'Editor',
+        copy: 'Copy',
+        paste: 'Paste',
+        cut: 'Cut',
+        undo: 'Undo',
+        redo: 'Redo',
+        bold: 'Bold',
+        italic: 'Italic',
+        underline: 'Underline',
+      },
     },
     dashboard: {
       header: {
@@ -813,6 +851,24 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       documentPublished: '¡Documento publicado exitosamente!',
       documentSavedLocally: 'Documento guardado localmente. Inicia sesión para publicar en la nube.',
       publishFailed: 'Error al publicar',
+      edit: 'Editar',
+      preview: 'Vista previa',
+      export: 'Exportar',
+      shortcuts: {
+        commandPalette: 'Paleta de comandos',
+        exportMenu: 'Menú de exportación',
+        showShortcuts: 'Mostrar atajos',
+        closeModal: 'Cerrar modal',
+        editorSection: 'Editor',
+        copy: 'Copiar',
+        paste: 'Pegar',
+        cut: 'Cortar',
+        undo: 'Deshacer',
+        redo: 'Rehacer',
+        bold: 'Negrita',
+        italic: 'Cursiva',
+        underline: 'Subrayado',
+      },
     },
     dashboard: {
       header: {
@@ -1120,6 +1176,24 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       documentPublished: 'เผยแพร่เอกสารสำเร็จ!',
       documentSavedLocally: 'บันทึกเอกสารในเครื่องแล้ว เข้าสู่ระบบเพื่อเผยแพร่บนคลาวด์',
       publishFailed: 'การเผยแพร่ล้มเหลว',
+      edit: 'แก้ไข',
+      preview: 'ดูตัวอย่าง',
+      export: 'ส่งออก',
+      shortcuts: {
+        commandPalette: 'พาเลทคำสั่ง',
+        exportMenu: 'เมนูส่งออก',
+        showShortcuts: 'แสดงปุ่มลัด',
+        closeModal: 'ปิดหน้าต่าง',
+        editorSection: 'โปรแกรมแก้ไข',
+        copy: 'คัดลอก',
+        paste: 'วาง',
+        cut: 'ตัด',
+        undo: 'เลิกทำ',
+        redo: 'ทำซ้ำ',
+        bold: 'ตัวหนา',
+        italic: 'ตัวเอียง',
+        underline: 'ขีดเส้นใต้',
+      },
     },
     dashboard: {
       header: {
@@ -1427,6 +1501,24 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       documentPublished: '文档发布成功！',
       documentSavedLocally: '文档已保存到本地。登录后可发布到云端。',
       publishFailed: '发布失败',
+      edit: '编辑',
+      preview: '预览',
+      export: '导出',
+      shortcuts: {
+        commandPalette: '命令面板',
+        exportMenu: '导出菜单',
+        showShortcuts: '显示快捷键',
+        closeModal: '关闭窗口',
+        editorSection: '编辑器',
+        copy: '复制',
+        paste: '粘贴',
+        cut: '剪切',
+        undo: '撤销',
+        redo: '重做',
+        bold: '粗体',
+        italic: '斜体',
+        underline: '下划线',
+      },
     },
     dashboard: {
       header: {
@@ -1734,6 +1826,24 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       documentPublished: 'ドキュメントが正常に公開されました！',
       documentSavedLocally: 'ドキュメントがローカルに保存されました。クラウドに公開するにはログインしてください。',
       publishFailed: '公開に失敗しました',
+      edit: '編集',
+      preview: 'プレビュー',
+      export: 'エクスポート',
+      shortcuts: {
+        commandPalette: 'コマンドパレット',
+        exportMenu: 'エクスポートメニュー',
+        showShortcuts: 'ショートカットを表示',
+        closeModal: 'モーダルを閉じる',
+        editorSection: 'エディタ',
+        copy: 'コピー',
+        paste: '貼り付け',
+        cut: '切り取り',
+        undo: '元に戻す',
+        redo: 'やり直し',
+        bold: '太字',
+        italic: '斜体',
+        underline: '下線',
+      },
     },
     dashboard: {
       header: {
@@ -2041,6 +2151,24 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       documentPublished: '문서가 성공적으로 게시되었습니다!',
       documentSavedLocally: '문서가 로컬에 저장되었습니다. 클라우드에 게시하려면 로그인하세요.',
       publishFailed: '게시 실패',
+      edit: '편집',
+      preview: '미리보기',
+      export: '내보내기',
+      shortcuts: {
+        commandPalette: '명령 팔레트',
+        exportMenu: '내보내기 메뉴',
+        showShortcuts: '단축키 표시',
+        closeModal: '모달 닫기',
+        editorSection: '편집기',
+        copy: '복사',
+        paste: '붙여넣기',
+        cut: '잘라내기',
+        undo: '실행 취소',
+        redo: '다시 실행',
+        bold: '굵게',
+        italic: '기울임꼴',
+        underline: '밑줄',
+      },
     },
     dashboard: {
       header: {
