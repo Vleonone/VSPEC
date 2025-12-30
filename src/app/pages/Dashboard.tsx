@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { useResponsive } from '../hooks/useResponsive';
 import { useTheme } from '../components/ThemeSwitcher';
+import { useTranslation } from '../stores/i18nStore';
 import VspecLogoWithWordmark from '../components/VspecLogoWithWordmark';
 import VspecLogo from '../components/VspecLogo';
 import { GlassButton } from '../components/ui/GlassButton';
@@ -291,6 +292,7 @@ function formatRelativeTime(dateString: string): string {
 export default function Dashboard() {
   const { isMobile, isTablet } = useResponsive();
   const { colors, effectiveTheme } = useTheme();
+  const { t } = useTranslation();
   const isDark = effectiveTheme === 'soft-dark';
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(true);
@@ -366,12 +368,12 @@ export default function Dashboard() {
     });
 
     return [
-      { label: 'Total Documents', value: activeDocs.length.toString(), icon: HardDrive },
-      { label: 'This Week', value: thisWeek.length.toString(), icon: TrendingUp },
-      { label: 'Protected', value: lockedDocs.length.toString(), icon: ShieldCheck },
-      { label: 'Folders', value: folders.length.toString(), icon: Brain }
+      { label: t.dashboard.stats.totalDocuments, value: activeDocs.length.toString(), icon: HardDrive },
+      { label: t.dashboard.stats.thisWeek, value: thisWeek.length.toString(), icon: TrendingUp },
+      { label: t.dashboard.stats.protected, value: lockedDocs.length.toString(), icon: ShieldCheck },
+      { label: t.dashboard.stats.folders, value: folders.length.toString(), icon: Brain }
     ];
-  }, [documents, folders]);
+  }, [documents, folders, t]);
 
   // Generate real recent activity from documents with doc ID for navigation
   const recentActivity = useMemo(() => {
@@ -381,11 +383,11 @@ export default function Dashboard() {
       .slice(0, 5)
       .map(doc => ({
         id: doc.id,
-        action: doc.createdAt === doc.updatedAt ? 'Document created' : 'Document updated',
+        action: doc.createdAt === doc.updatedAt ? t.dashboard.activity.documentCreated : t.dashboard.activity.documentUpdated,
         doc: doc.title,
         time: formatRelativeTime(doc.updatedAt)
       }));
-  }, [documents]);
+  }, [documents, t]);
 
   // Generate real notifications from recent document changes
   const notifications = useMemo(() => {
@@ -512,7 +514,7 @@ export default function Dashboard() {
                       className="text-xs"
                       style={{ fontFamily: 'Inter, sans-serif', fontWeight: 500, color: 'var(--text-secondary, #4A4A4A)' }}
                     >
-                      Corporate Knowledge OS
+                      {t.dashboard.header.tagline}
                     </p>
                   </div>
                 )}
@@ -527,18 +529,18 @@ export default function Dashboard() {
                   icon={Search}
                   variant="secondary"
                   size={isMobile ? 'sm' : 'md'}
-                  title="Search"
+                  title={t.dashboard.header.search}
                   onClick={() => setShowSearch(!showSearch)}
                 />
                 <GlassButton
                   icon={Bell}
                   variant="secondary"
                   size={isMobile ? 'sm' : 'md'}
-                  title="Notifications"
+                  title={t.dashboard.header.notifications}
                   onClick={() => setShowNotifications(!showNotifications)}
                 />
                 <Link to="/settings">
-                  <GlassButton icon={Settings} variant="secondary" size={isMobile ? 'sm' : 'md'} title="Settings" />
+                  <GlassButton icon={Settings} variant="secondary" size={isMobile ? 'sm' : 'md'} title={t.dashboard.header.settings} />
                 </Link>
 
                 {/* User Avatar with Dropdown */}
@@ -573,7 +575,7 @@ export default function Dashboard() {
                             color: '#7C85ED',
                             fontFamily: 'Inter, sans-serif'
                           }}>
-                            ● Online
+                            ● {t.dashboard.userMenu.online}
                           </p>
                         </div>
                         <ChevronDown
@@ -631,7 +633,7 @@ export default function Dashboard() {
                               color: '#7C85ED',
                               fontFamily: 'Inter, sans-serif'
                             }}>
-                              Online
+                              {t.dashboard.userMenu.online}
                             </span>
                           </div>
                         </div>
@@ -649,7 +651,7 @@ export default function Dashboard() {
                               color: '#374151',
                               fontFamily: 'Inter, sans-serif'
                             }}>
-                              Settings
+                              {t.nav.settings}
                             </span>
                           </Link>
                           <Link
@@ -663,7 +665,7 @@ export default function Dashboard() {
                               color: '#374151',
                               fontFamily: 'Inter, sans-serif'
                             }}>
-                              My Documents
+                              {t.dashboard.userMenu.myDocuments}
                             </span>
                           </Link>
                         </div>
@@ -680,7 +682,7 @@ export default function Dashboard() {
                               color: '#EF4444',
                               fontFamily: 'Inter, sans-serif'
                             }}>
-                              Sign Out
+                              {t.dashboard.userMenu.signOut}
                             </span>
                           </button>
                         </div>
@@ -719,7 +721,7 @@ export default function Dashboard() {
                   <Search className="w-5 h-5 text-gray-400" />
                   <input
                     type="text"
-                    placeholder="Search documents, templates, settings..."
+                    placeholder={t.dashboard.search.placeholder}
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="flex-1 text-sm text-gray-900 placeholder-gray-400 outline-none bg-transparent"
@@ -737,7 +739,7 @@ export default function Dashboard() {
                   <div className="mt-3 pt-3 border-t border-gray-100">
                     {searchResults.length > 0 ? (
                       <div className="space-y-1">
-                        <p className="text-xs text-gray-400 mb-2">{searchResults.length} result{searchResults.length > 1 ? 's' : ''}</p>
+                        <p className="text-xs text-gray-400 mb-2">{searchResults.length} {searchResults.length > 1 ? t.dashboard.search.results : t.dashboard.search.result}</p>
                         {searchResults.map(doc => (
                           <Link
                             key={doc.id}
@@ -756,7 +758,7 @@ export default function Dashboard() {
                         ))}
                       </div>
                     ) : (
-                      <p className="text-sm text-gray-500">No results for "{searchQuery}"</p>
+                      <p className="text-sm text-gray-500">{t.dashboard.search.noResults} "{searchQuery}"</p>
                     )}
                   </div>
                 )}
@@ -776,13 +778,13 @@ export default function Dashboard() {
               >
                 <div className="flex items-center justify-between mb-3">
                   <h4 className="text-sm font-semibold text-gray-900" style={{ fontFamily: 'Inter, sans-serif' }}>
-                    Notifications
+                    {t.dashboard.notifications.title}
                   </h4>
                   <button
                     onClick={() => setShowNotifications(false)}
                     className="text-xs text-gray-500 hover:text-gray-700"
                   >
-                    Close
+                    {t.dashboard.notifications.close}
                   </button>
                 </div>
                 <div className="space-y-2">
@@ -802,7 +804,7 @@ export default function Dashboard() {
                       </Link>
                     ))
                   ) : (
-                    <p className="text-sm text-gray-500 text-center py-4">No recent notifications</p>
+                    <p className="text-sm text-gray-500 text-center py-4">{t.dashboard.notifications.noNotifications}</p>
                   )}
                 </div>
               </div>
@@ -885,9 +887,9 @@ export default function Dashboard() {
                     marginTop: isMobile ? '20px' : '32px',
                     marginBottom: isMobile ? '20px' : '32px'
                   }}>
-                    <h2 
+                    <h2
                       className="transform group-hover:translate-x-2 transition-transform duration-700"
-                      style={{ 
+                      style={{
                         fontFamily: 'Inter, sans-serif',
                         fontWeight: 800,
                         fontSize: isMobile ? '32px' : isTablet ? '48px' : '60px',
@@ -896,13 +898,13 @@ export default function Dashboard() {
                         marginBottom: isMobile ? '12px' : '20px'
                       }}
                     >
-                      <span style={{ color: 'var(--text-primary)' }}>Create{' '}</span>
-                      <span className="transition-all duration-500" style={{ color: '#7C85ED' }}>Document</span>
+                      <span style={{ color: 'var(--text-primary)' }}>{t.dashboard.hero.create}{' '}</span>
+                      <span className="transition-all duration-500" style={{ color: '#7C85ED' }}>{t.dashboard.hero.document}</span>
                     </h2>
-                    <p 
+                    <p
                       className="transform group-hover:translate-x-2 transition-transform duration-700 delay-75"
-                      style={{ 
-                        fontFamily: 'Inter, sans-serif', 
+                      style={{
+                        fontFamily: 'Inter, sans-serif',
                         fontWeight: 400,
                         fontSize: isMobile ? '14px' : isTablet ? '16px' : '20px',
                         color: 'var(--text-muted)',
@@ -910,25 +912,25 @@ export default function Dashboard() {
                         maxWidth: isMobile ? '100%' : '512px'
                       }}
                     >
-                      Start a new document with AI-powered assistance, templates, and real-time collaboration
+                      {t.dashboard.hero.description}
                     </p>
                   </div>
 
-                  <div 
+                  <div
                     className="flex items-center transition-all duration-500 group-hover:gap-5"
-                    style={{ 
+                    style={{
                       color: '#7C85ED',
                       gap: isMobile ? '8px' : '12px'
                     }}
                   >
-                    <span 
-                      style={{ 
-                        fontFamily: 'Inter, sans-serif', 
+                    <span
+                      style={{
+                        fontFamily: 'Inter, sans-serif',
                         fontWeight: 600,
                         fontSize: isMobile ? '16px' : '18px'
                       }}
                     >
-                      Start Writing
+                      {t.dashboard.hero.startWriting}
                     </span>
                     <ArrowRight style={{
                       width: isMobile ? '20px' : '24px',
@@ -956,20 +958,20 @@ export default function Dashboard() {
                     backgroundClip: 'text'
                   }}
                 >
-                  Workspace
+                  {t.dashboard.workspace.title}
                 </h2>
               </div>
               <p className="text-sm text-gray-500" style={{ fontFamily: 'Inter, sans-serif' }}>
-                Your tools and documents
+                {t.dashboard.workspace.subtitle}
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               <ActionCard
-                title="My Documents"
-                description="Browse and manage your document library"
+                title={t.dashboard.workspace.myDocuments.title}
+                description={t.dashboard.workspace.myDocuments.description}
                 icon={FolderOpen}
                 badge=""
-                linkText="Browse"
+                linkText={t.dashboard.workspace.myDocuments.linkText}
                 to="/documents"
                 dataTour="my-documents"
                 dataOnboarding="my-documents"
@@ -977,33 +979,33 @@ export default function Dashboard() {
                 isDark={isDark}
               />
               <ActionCard
-                title="Workspace"
-                description="Write with AI-powered assistance"
+                title={t.dashboard.workspace.editor.title}
+                description={t.dashboard.workspace.editor.description}
                 icon={PenTool}
                 badge=""
-                linkText="Open Workspace"
+                linkText={t.dashboard.workspace.editor.linkText}
                 to="/workspace"
                 dataTour="editor"
                 colors={colors}
                 isDark={isDark}
               />
               <ActionCard
-                title="Canvas"
-                description="Visual mind mapping workspace"
+                title={t.dashboard.workspace.canvas.title}
+                description={t.dashboard.workspace.canvas.description}
                 icon={Layout}
                 badge="Pro"
-                linkText="Open Canvas"
+                linkText={t.dashboard.workspace.canvas.linkText}
                 to="/canvas"
                 dataTour="canvas"
                 colors={colors}
                 isDark={isDark}
               />
               <ActionCard
-                title="Templates"
-                description="100+ professional templates"
+                title={t.dashboard.workspace.templates.title}
+                description={t.dashboard.workspace.templates.description}
                 icon={Layers}
                 badge=""
-                linkText="Browse"
+                linkText={t.dashboard.workspace.templates.linkText}
                 to="/templates"
                 dataTour="templates"
                 colors={colors}
@@ -1048,7 +1050,7 @@ export default function Dashboard() {
                     className="text-sm font-semibold text-gray-900"
                     style={{ fontFamily: 'Inter, sans-serif', fontWeight: 600 }}
                   >
-                    Recent Activity
+                    {t.dashboard.activity.title}
                   </h3>
                 </div>
                 <div className="space-y-3">
@@ -1085,7 +1087,7 @@ export default function Dashboard() {
                   className="mt-4 text-xs text-gray-600 hover:text-gray-900 font-medium flex items-center gap-1 transition-colors cursor-pointer"
                   style={{ fontFamily: 'Inter, sans-serif' }}
                 >
-                  View all documents
+                  {t.dashboard.activity.viewAll}
                   <ArrowRight className="w-3 h-3" strokeWidth={2} />
                 </Link>
               </div>
@@ -1127,7 +1129,7 @@ export default function Dashboard() {
                     backgroundClip: 'text'
                   }}
                 >
-                  AI Tools Preview
+                  {t.dashboard.aiTools.title}
                 </h2>
               </div>
               <p
@@ -1138,7 +1140,7 @@ export default function Dashboard() {
                   color: '#6B7280'
                 }}
               >
-                Preview of AI-powered document analysis features
+                {t.dashboard.aiTools.subtitle}
               </p>
             </div>
 
@@ -1222,32 +1224,32 @@ export default function Dashboard() {
           steps={[
             {
               target: '[data-tour="create-document"]',
-              title: 'Create New Document',
-              description: 'Click here to start a new document. You can write with AI assistance, use templates, or start from scratch.',
+              title: t.dashboard.tour.createDocument.title,
+              description: t.dashboard.tour.createDocument.description,
               position: 'bottom'
             },
             {
               target: '[data-tour="my-documents"]',
-              title: 'My Documents',
-              description: 'Access all your saved documents here. You can search, filter, organize into folders, and manage your library.',
+              title: t.dashboard.tour.myDocuments.title,
+              description: t.dashboard.tour.myDocuments.description,
               position: 'bottom'
             },
             {
               target: '[data-tour="editor"]',
-              title: 'AI Editor',
-              description: 'Open the AI-powered editor. Get real-time suggestions, grammar fixes, and intelligent writing assistance.',
+              title: t.dashboard.tour.editor.title,
+              description: t.dashboard.tour.editor.description,
               position: 'bottom'
             },
             {
               target: '[data-tour="templates"]',
-              title: 'Templates Library',
-              description: 'Browse 100+ professional templates for PRDs, API docs, legal documents, and more. Save time with ready-made formats.',
+              title: t.dashboard.tour.templates.title,
+              description: t.dashboard.tour.templates.description,
               position: 'bottom'
             },
             {
               target: '[data-tour="canvas"]',
-              title: 'Visual Canvas',
-              description: 'Create mind maps and visual documentation plans. Perfect for brainstorming and organizing complex projects. (PRO feature)',
+              title: t.dashboard.tour.canvas.title,
+              description: t.dashboard.tour.canvas.description,
               position: 'bottom'
             },
           ]}
