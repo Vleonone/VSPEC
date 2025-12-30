@@ -111,9 +111,11 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
     navigate('/');
   }, [navigate]);
 
-  const isDark = variant === 'dark' || (variant === 'transparent' && !isScrolled);
-  const textColor = isDark ? 'var(--color-text-inverse, #FFFFFF)' : 'var(--color-text-primary)';
-  const mutedColor = isDark ? 'rgba(255,255,255,0.6)' : 'var(--color-text-secondary)';
+  // Logo: white initially, accent when scrolled
+  // Text: always dark for readability
+  const logoVariant = (variant === 'transparent' && !isScrolled && !isMenuOpen) ? 'white' : 'accent';
+  const textColor = 'var(--color-text-primary)';
+  const mutedColor = 'var(--color-text-secondary)';
 
   const navLinks = [
     { label: t.nav.features, href: '/#features' },
@@ -133,18 +135,24 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
 
   return (
     <>
-      {/* Main Navigation */}
+      {/* Main Navigation - Fixed at top */}
       <motion.header
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         style={{
-          position: 'relative',
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
           width: '100%',
-          zIndex: 100,
+          zIndex: 1000,
           padding: '0 24px',
           paddingTop: 'env(safe-area-inset-top, 0px)',
-          background: 'transparent',
+          background: isScrolled ? 'rgba(248, 249, 250, 0.95)' : 'transparent',
+          backdropFilter: isScrolled ? 'blur(12px)' : 'none',
+          boxShadow: isScrolled ? '0 2px 20px rgba(0, 0, 0, 0.08)' : 'none',
+          transition: 'background 0.3s ease, backdrop-filter 0.3s ease, box-shadow 0.3s ease',
         }}
       >
         <div
@@ -175,14 +183,14 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
             >
               <VspecLogo
                 size={36}
-                variant={isDark && !isMenuOpen ? 'white' : 'accent'}
+                variant={logoVariant}
                 disableClick
               />
             </motion.div>
             <span style={{
               fontSize: '18px',
               fontWeight: 700,
-              color: isMenuOpen ? 'var(--color-primary)' : (isDark ? '#FFFFFF' : 'var(--color-primary)'),
+              color: 'var(--color-text-primary)',
               letterSpacing: '-0.02em',
               transition: 'color 0.3s ease',
               fontFamily: 'var(--font-display)',
