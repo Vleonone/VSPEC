@@ -191,10 +191,10 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
             </span>
           </Link>
 
-          {/* Center: Desktop Nav Links (hidden when scrolled, visible on lg+) */}
+          {/* Center: Desktop Nav Links (visible on lg+) */}
           <motion.nav
             initial={{ opacity: 0 }}
-            animate={{ opacity: isScrolled ? 0 : 1, pointerEvents: isScrolled ? 'none' : 'auto' }}
+            animate={{ opacity: 1 }}
             transition={{ duration: 0.2 }}
             className="hidden lg:flex items-center gap-8"
             style={{
@@ -228,23 +228,6 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
             <div className="hidden md:block">
               <LanguageSelector variant="compact" />
             </div>
-
-            {/* Contact (desktop) */}
-            <a
-              href="mailto:hello@vspec.io"
-              className="hidden lg:block"
-              style={{
-                fontSize: '13px',
-                fontWeight: 500,
-                color: mutedColor,
-                textDecoration: 'none',
-                transition: 'color 0.2s ease',
-              }}
-              onMouseEnter={(e) => e.currentTarget.style.color = textColor}
-              onMouseLeave={(e) => e.currentTarget.style.color = mutedColor}
-            >
-              hello@vspec.io
-            </a>
 
             {/* CTA Button (desktop) - Neumorphism Style */}
             {!isLoggedIn && (
