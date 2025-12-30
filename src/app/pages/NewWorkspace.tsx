@@ -20,6 +20,7 @@ import { useWorkspaceStore } from '../stores/workspaceStore';
 import { useResponsive } from '../hooks/useResponsive';
 import useSubscription from '../hooks/useSubscription';
 import { supabase } from '../../lib/supabase';
+import { logger } from '../../lib/logger';
 import {
   FileText,
   X,
@@ -459,7 +460,7 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
           }, { onConflict: 'id' });
 
         if (error) {
-          console.warn('Cloud save failed:', error.message);
+          logger.warn('Cloud save failed:', error.message);
           setPublishToast({
             message: `Document saved locally. Cloud sync failed: ${error.message}`,
             type: 'error'
@@ -491,7 +492,7 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
         setPublishToast(null);
       }, 3000);
     } catch (error) {
-      console.error('Publish error:', error);
+      logger.error('Publish error:', error);
       setPublishToast({
         message: `Publish failed: ${error instanceof Error ? error.message : 'Unknown error'}`,
         type: 'error'
@@ -1390,11 +1391,11 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
                     // Validate file type and size
                     const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
                     if (!allowedTypes.includes(file.type)) {
-                      console.error('Unsupported image format');
+                      logger.warn('Unsupported image format');
                       return URL.createObjectURL(file); // Fallback
                     }
                     if (file.size > 5 * 1024 * 1024) {
-                      console.error('Image size exceeds 5MB limit');
+                      logger.warn('Image size exceeds 5MB limit');
                       return URL.createObjectURL(file); // Fallback
                     }
 
@@ -1413,7 +1414,7 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
                         });
 
                       if (error) {
-                        console.warn('Cloud upload failed, using local URL:', error.message);
+                        logger.warn('Cloud upload failed, using local URL:', error.message);
                         return URL.createObjectURL(file);
                       }
 
@@ -1424,7 +1425,7 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
 
                       return publicUrl;
                     } catch (error) {
-                      console.error('Image upload error:', error);
+                      logger.error('Image upload error:', error);
                       return URL.createObjectURL(file); // Fallback to local
                     }
                   }}

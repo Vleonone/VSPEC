@@ -25,6 +25,7 @@ import {
 import { Link } from 'react-router-dom';
 import { getUserStats, getAdminUsers, getGeoStats, getDeviceStats, type UserStats, type AdminUser, type GeoStats, type DeviceStats } from '../../../lib/admin-api';
 import VDIDLogoIcon from '../../components/VDIDLogoIcon';
+import { logger } from '../../../lib/logger';
 
 export function AdminDashboard() {
   const [stats, setStats] = useState<UserStats | null>(null);
@@ -51,7 +52,7 @@ export function AdminDashboard() {
       setGeoStats(geoData);
       setDeviceStats(deviceData);
     } catch (error) {
-      console.error('Failed to load dashboard data:', error);
+      logger.error('Failed to load dashboard data:', error);
     } finally {
       setIsLoading(false);
     }

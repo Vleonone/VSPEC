@@ -10,6 +10,7 @@ import { Mail, CheckCircle, RefreshCw, ArrowLeft, Sparkles } from 'lucide-react'
 import VspecLogo from '../components/VspecLogo';
 import { Button } from '../components/ui/button';
 import { supabase } from '../../lib/supabase';
+import { logger } from '../../lib/logger';
 
 export default function VerifyEmailPage() {
   const navigate = useNavigate();
@@ -65,7 +66,7 @@ export default function VerifyEmailPage() {
       setCountdown(60); // 60 second cooldown
       setTimeout(() => setResendSuccess(false), 3000);
     } catch (err) {
-      console.error('Failed to resend email:', err);
+      logger.error('Failed to resend email:', err);
     } finally {
       setIsResending(false);
     }
