@@ -70,15 +70,7 @@
       ]
     }
   ],
-  "screenshots": [
-    {
-      "src": "/og-image.png",
-      "sizes": "1200x630",
-      "type": "image/png",
-      "form_factor": "wide",
-      "label": "VSPEC Dashboard"
-    }
-  ],
+  "screenshots": [],
   "display_override": ["window-controls-overlay", "standalone", "browser"],
   "edge_side_panel": {
     "preferred_width": 400
