@@ -3,6 +3,8 @@
  *
  * Triggered by Cmd+/ or from help menu
  * Shows all available keyboard shortcuts organized by category
+ *
+ * ⚠️ FROZEN: Keep shortcuts in sync with actual functionality
  */
 
 import { useState, useEffect } from 'react';
@@ -13,9 +15,7 @@ import {
   Search,
   FileText,
   Edit3,
-  Sparkles,
   Globe,
-  Settings,
   HelpCircle,
 } from 'lucide-react';
 
@@ -43,7 +43,7 @@ const SHORTCUT_CATEGORIES: ShortcutCategory[] = [
       { keys: ['⌘', 'K'], description: 'Open Command Palette' },
       { keys: ['⌘', '/'], description: 'Show Keyboard Shortcuts' },
       { keys: ['⌘', ','], description: 'Open Settings' },
-      { keys: ['⌘', 'Q'], description: 'Quit / Close' },
+      { keys: ['Esc'], description: 'Close Modal / Cancel' },
     ],
   },
   {
@@ -51,9 +51,9 @@ const SHORTCUT_CATEGORIES: ShortcutCategory[] = [
     icon: <Search className="w-4 h-4" />,
     shortcuts: [
       { keys: ['⌘', 'P'], description: 'Quick Open File' },
-      { keys: ['⌘', 'G'], description: 'Go to Line' },
       { keys: ['⌘', 'F'], description: 'Find in Document' },
-      { keys: ['⌘', '⇧', 'F'], description: 'Find in All Files' },
+      { keys: ['⌘', 'G'], description: 'Find Next' },
+      { keys: ['⌘', '⇧', 'G'], description: 'Find Previous' },
     ],
   },
   {
@@ -62,7 +62,6 @@ const SHORTCUT_CATEGORIES: ShortcutCategory[] = [
     shortcuts: [
       { keys: ['⌘', 'N'], description: 'New Document' },
       { keys: ['⌘', 'S'], description: 'Save' },
-      { keys: ['⌘', '⇧', 'S'], description: 'Save As' },
       { keys: ['⌘', 'W'], description: 'Close Document' },
       { keys: ['⌘', 'O'], description: 'Open Document' },
     ],
@@ -78,7 +77,6 @@ const SHORTCUT_CATEGORIES: ShortcutCategory[] = [
       { keys: ['⌘', 'V'], description: 'Paste' },
       { keys: ['⌘', 'A'], description: 'Select All' },
       { keys: ['⌘', 'D'], description: 'Duplicate Line' },
-      { keys: ['⌘', '↵'], description: 'Insert Line Below' },
     ],
   },
   {
@@ -89,18 +87,7 @@ const SHORTCUT_CATEGORIES: ShortcutCategory[] = [
       { keys: ['⌘', 'I'], description: 'Italic' },
       { keys: ['⌘', 'U'], description: 'Underline' },
       { keys: ['⌘', '`'], description: 'Inline Code' },
-      { keys: ['⌘', '⇧', 'K'], description: 'Insert Link' },
-    ],
-  },
-  {
-    name: 'AI Features',
-    icon: <Sparkles className="w-4 h-4" />,
-    shortcuts: [
-      { keys: ['⌘', '⇧', 'A'], description: 'AI Analyze' },
-      { keys: ['⌘', '⇧', 'F'], description: 'AI Fix All (PRO)' },
-      { keys: ['⌘', '⇧', 'G'], description: 'AI Generate' },
-      { keys: ['⌘', '⇧', 'E'], description: 'AI Explain Selection' },
-      { keys: ['⌘', '⇧', 'T'], description: 'AI Translate' },
+      { keys: ['⌘', 'K'], description: 'Insert Link' },
     ],
   },
   {
@@ -108,20 +95,10 @@ const SHORTCUT_CATEGORIES: ShortcutCategory[] = [
     icon: <Globe className="w-4 h-4" />,
     shortcuts: [
       { keys: ['⌘', '\\'], description: 'Toggle Sidebar' },
-      { keys: ['⌘', '⇧', 'P'], description: 'Toggle Preview' },
-      { keys: ['⌘', '⇧', 'G'], description: 'Toggle Graph View' },
+      { keys: ['⌘', 'E'], description: 'Toggle Preview' },
       { keys: ['⌘', '+'], description: 'Zoom In' },
       { keys: ['⌘', '-'], description: 'Zoom Out' },
       { keys: ['⌘', '0'], description: 'Reset Zoom' },
-    ],
-  },
-  {
-    name: 'Publishing',
-    icon: <Globe className="w-4 h-4" />,
-    shortcuts: [
-      { keys: ['⌘', '⇧', 'P'], description: 'Publish Document' },
-      { keys: ['⌘', '⇧', 'E'], description: 'Export PDF' },
-      { keys: ['⌘', '⇧', 'C'], description: 'Copy Public Link' },
     ],
   },
 ];
@@ -182,20 +159,22 @@ export default function KeyboardShortcuts({ isOpen, onClose }: KeyboardShortcuts
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl overflow-hidden max-h-[80vh] flex flex-col"
+          className="relative w-full max-w-2xl max-h-[80vh] flex flex-col overflow-hidden rounded-2xl shadow-2xl"
+          style={{ background: 'var(--color-surface, #FFFFFF)' }}
         >
           {/* Header */}
-          <div className="p-6 border-b border-gray-200">
+          <div className="p-6" style={{ borderBottom: '1px solid var(--color-border, #E5E7EB)' }}>
             <div className="flex items-center justify-between mb-4">
               <h2
-                className="text-xl font-bold text-gray-900"
-                style={{ fontFamily: 'Space Grotesk, sans-serif' }}
+                className="text-xl font-bold"
+                style={{ fontFamily: 'Space Grotesk, sans-serif', color: 'var(--text-primary)' }}
               >
                 Keyboard Shortcuts
               </h2>
               <button
                 onClick={onClose}
-                className="p-2 text-gray-400 hover:text-gray-600 transition-colors"
+                className="p-2 transition-colors"
+                style={{ color: 'var(--text-muted)' }}
               >
                 <X className="w-5 h-5" />
               </button>
@@ -203,13 +182,18 @@ export default function KeyboardShortcuts({ isOpen, onClose }: KeyboardShortcuts
 
             {/* Search */}
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: 'var(--text-muted)' }} />
               <input
                 type="text"
                 placeholder="Search shortcuts..."
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 bg-gray-100 border-0 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#7C85ED]"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#7C85ED]"
+                style={{
+                  background: 'var(--color-background, #F3F4F6)',
+                  color: 'var(--text-primary)',
+                  border: 'none'
+                }}
                 autoFocus
               />
             </div>
@@ -218,15 +202,15 @@ export default function KeyboardShortcuts({ isOpen, onClose }: KeyboardShortcuts
           {/* Shortcuts List */}
           <div className="flex-1 overflow-y-auto p-6">
             {filteredCategories.length === 0 ? (
-              <div className="text-center py-12 text-gray-500">
-                <HelpCircle className="w-12 h-12 mx-auto mb-4 text-gray-300" />
+              <div className="text-center py-12" style={{ color: 'var(--text-muted)' }}>
+                <HelpCircle className="w-12 h-12 mx-auto mb-4" style={{ color: 'var(--text-muted)', opacity: 0.5 }} />
                 <p>No shortcuts found for "{searchQuery}"</p>
               </div>
             ) : (
               <div className="space-y-8">
                 {filteredCategories.map(category => (
                   <div key={category.name}>
-                    <div className="flex items-center gap-2 mb-3 text-gray-500">
+                    <div className="flex items-center gap-2 mb-3" style={{ color: 'var(--text-muted)' }}>
                       {category.icon}
                       <h3 className="text-sm font-semibold uppercase tracking-wider">
                         {category.name}
@@ -236,14 +220,22 @@ export default function KeyboardShortcuts({ isOpen, onClose }: KeyboardShortcuts
                       {category.shortcuts.map((shortcut, index) => (
                         <div
                           key={index}
-                          className="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-gray-50 transition-colors"
+                          className="flex items-center justify-between py-2 px-3 rounded-lg transition-colors"
+                          style={{ background: 'transparent' }}
+                          onMouseEnter={(e) => e.currentTarget.style.background = 'var(--color-background, #F9FAFB)'}
+                          onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
                         >
-                          <span className="text-gray-700">{shortcut.description}</span>
+                          <span style={{ color: 'var(--text-secondary)' }}>{shortcut.description}</span>
                           <div className="flex items-center gap-1">
                             {shortcut.keys.map((key, keyIndex) => (
                               <kbd
                                 key={keyIndex}
-                                className="min-w-[28px] h-7 px-2 bg-gray-100 border border-gray-200 rounded-md text-sm font-medium text-gray-700 flex items-center justify-center shadow-sm"
+                                className="min-w-[28px] h-7 px-2 rounded-md text-sm font-medium flex items-center justify-center shadow-sm"
+                                style={{
+                                  background: 'var(--color-background, #F3F4F6)',
+                                  border: '1px solid var(--color-border, #E5E7EB)',
+                                  color: 'var(--text-secondary)'
+                                }}
                               >
                                 {key}
                               </kbd>
@@ -259,11 +251,20 @@ export default function KeyboardShortcuts({ isOpen, onClose }: KeyboardShortcuts
           </div>
 
           {/* Footer */}
-          <div className="p-4 border-t border-gray-200 bg-gray-50">
-            <div className="flex items-center justify-between text-sm text-gray-500">
-              <span>Press <kbd className="px-1.5 py-0.5 bg-white border rounded text-xs">Esc</kbd> to close</span>
+          <div className="p-4" style={{
+            borderTop: '1px solid var(--color-border, #E5E7EB)',
+            background: 'var(--color-background, #F9FAFB)'
+          }}>
+            <div className="flex items-center justify-between text-sm" style={{ color: 'var(--text-muted)' }}>
+              <span>Press <kbd className="px-1.5 py-0.5 rounded text-xs" style={{
+                background: 'var(--color-surface, #FFFFFF)',
+                border: '1px solid var(--color-border, #E5E7EB)'
+              }}>Esc</kbd> to close</span>
               <span>
-                <kbd className="px-1.5 py-0.5 bg-white border rounded text-xs">⌘</kbd> = Cmd/Ctrl
+                <kbd className="px-1.5 py-0.5 rounded text-xs" style={{
+                  background: 'var(--color-surface, #FFFFFF)',
+                  border: '1px solid var(--color-border, #E5E7EB)'
+                }}>⌘</kbd> = Cmd/Ctrl
               </span>
             </div>
           </div>
