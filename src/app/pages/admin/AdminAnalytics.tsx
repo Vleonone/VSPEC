@@ -19,6 +19,7 @@ import {
   Smartphone
 } from 'lucide-react';
 import { getUserStats, getUserActivity, getGeoStats, getDeviceStats, type UserStats, type UserActivity, type GeoStats, type DeviceStats } from '../../../lib/admin-api';
+import { logger } from '../../../lib/logger';
 
 export function AdminAnalytics() {
   const [stats, setStats] = useState<UserStats | null>(null);
@@ -45,7 +46,7 @@ export function AdminAnalytics() {
       setGeoStats(geoData);
       setDeviceStats(deviceData);
     } catch (error) {
-      console.error('Failed to load analytics:', error);
+      logger.error('Failed to load analytics:', error);
     } finally {
       setIsLoading(false);
     }

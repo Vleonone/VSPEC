@@ -28,6 +28,7 @@ import {
   UserCheck
 } from 'lucide-react';
 import { getAdminUsers, suspendUser, unsuspendUser, type AdminUser } from '../../../lib/admin-api';
+import { logger } from '../../../lib/logger';
 import VDIDLogoIcon from '../../components/VDIDLogoIcon';
 
 export function AdminUsers() {
@@ -52,7 +53,7 @@ export function AdminUsers() {
       const data = await getAdminUsers();
       setUsers(data);
     } catch (error) {
-      console.error('Failed to load users:', error);
+      logger.error('Failed to load users:', error);
     } finally {
       setIsLoading(false);
     }

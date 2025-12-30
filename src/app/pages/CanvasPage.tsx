@@ -1040,7 +1040,7 @@ export default function CanvasPage() {
       a.click();
     } catch (error) {
       // Fallback: create a simple canvas export
-      console.log('PNG export requires html-to-image package');
+      logger.debug('PNG export requires html-to-image package');
       alert('PNG export: Install html-to-image package for this feature');
     }
     setShowExportMenu(false);
@@ -1062,7 +1062,7 @@ export default function CanvasPage() {
       a.download = `${canvasName}.svg`;
       a.click();
     } catch (error) {
-      console.log('SVG export requires html-to-image package');
+      logger.debug('SVG export requires html-to-image package');
       alert('SVG export: Install html-to-image package for this feature');
     }
     setShowExportMenu(false);

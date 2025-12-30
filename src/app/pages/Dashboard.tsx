@@ -31,6 +31,7 @@ import { GlassButton } from '../components/ui/GlassButton';
 import { ScannerBar } from '../components/ScannerBar';
 import { SectionEmptyStateIllustrated } from '../components/EmptyStateWithIllustration';
 import { DefaultAvatar, getDisplayName, type UserForAvatar } from '../components/DefaultAvatar';
+import { logger } from '../../lib/logger';
 
 // Background pattern as inline SVG data URL
 const backgroundDots = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"%3E%3Cpattern id="dots" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse"%3E%3Ccircle cx="20" cy="20" r="2" fill="%237C85ED" opacity="0.15"/%3E%3C/pattern%3E%3Crect fill="url(%23dots)" width="400" height="400"/%3E%3C/svg%3E';
@@ -421,7 +422,7 @@ export default function Dashboard() {
     try {
       await supabase.auth.signOut();
     } catch (error) {
-      console.error('Supabase signOut error:', error);
+      logger.error('Supabase signOut error:', error);
     }
     localStorage.removeItem('auth_method');
     localStorage.removeItem('vdid_user');
