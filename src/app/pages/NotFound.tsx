@@ -6,9 +6,11 @@ import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { Home, ArrowLeft, Search } from 'lucide-react';
 import { useResponsive } from '../hooks/useResponsive';
+import { useTranslation } from '../stores/i18nStore';
 
 export default function NotFound() {
   const { isMobile } = useResponsive();
+  const { t } = useTranslation();
 
   return (
     <div
@@ -109,7 +111,7 @@ export default function NotFound() {
               lineHeight: 1.2,
             }}
           >
-            Page Not Found
+            {t.notFound.title}
           </h2>
           <p
             style={{
@@ -120,7 +122,7 @@ export default function NotFound() {
               marginBottom: '8px',
             }}
           >
-            Sorry, the page you're looking for doesn't exist.
+            {t.notFound.subtitle}
           </p>
           <p
             style={{
@@ -130,7 +132,7 @@ export default function NotFound() {
               lineHeight: 1.6,
             }}
           >
-            It might have been moved or deleted.
+            {t.notFound.description}
           </p>
         </motion.div>
 
@@ -177,7 +179,7 @@ export default function NotFound() {
               }}
             >
               <Home size={20} />
-              Go Home
+              {t.common.goHome}
             </button>
           </Link>
 
@@ -212,7 +214,7 @@ export default function NotFound() {
             }}
           >
             <ArrowLeft size={20} />
-            Go Back
+            {t.common.goBack}
           </button>
         </motion.div>
 
@@ -235,7 +237,7 @@ export default function NotFound() {
               marginBottom: '16px',
             }}
           >
-            Looking for something? Try these:
+            {t.notFound.helpText}
           </p>
           <div
             style={{
@@ -247,9 +249,9 @@ export default function NotFound() {
             }}
           >
             {[
-              { label: 'Dashboard', path: '/dashboard' },
-              { label: 'Workspace', path: '/workspace' },
-              { label: 'Documentation', path: '/docs' },
+              { label: t.nav.dashboard, path: '/dashboard' },
+              { label: t.nav.workspace, path: '/workspace' },
+              { label: t.footer.documentation, path: '/docs' },
             ].map((link) => (
               <Link
                 key={link.path}

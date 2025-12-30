@@ -123,12 +123,12 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
   ];
 
   const menuLinks = [
-    { label: t.nav.features, href: '/#features', desc: 'AI-powered document creation' },
-    { label: t.nav.pricing, href: '/pricing', desc: 'Simple, transparent pricing' },
-    { label: t.nav.docs, href: '/docs', desc: 'Learn how to use VSPEC' },
-    { label: t.nav.templates, href: '/templates', desc: 'Start with pre-built templates' },
-    { label: t.nav.canvas, href: '/canvas', desc: 'Visual document builder' },
-    { label: 'API', href: '/docs/api', desc: 'Developer documentation' },
+    { label: t.nav.features, href: '/#features', desc: t.nav.descriptions.features },
+    { label: t.nav.pricing, href: '/pricing', desc: t.nav.descriptions.pricing },
+    { label: t.nav.docs, href: '/docs', desc: t.nav.descriptions.docs },
+    { label: t.nav.templates, href: '/templates', desc: t.nav.descriptions.templates },
+    { label: t.nav.canvas, href: '/canvas', desc: t.nav.descriptions.canvas },
+    { label: 'API', href: '/docs/api', desc: t.nav.descriptions.api },
   ];
 
   return (

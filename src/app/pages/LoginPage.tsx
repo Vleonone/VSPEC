@@ -12,9 +12,12 @@ import { supabase } from '../../lib/supabase';
 import { getOrCreateUserId } from '../../lib/user-id';
 import { trackUserLogin } from '../../lib/admin-api';
 import OAuthConfirmModal from '../components/OAuthConfirmModal';
+import { useTranslation } from '../stores/i18nStore';
+import LanguageSelector from '../components/LanguageSelector';
 
 export default function LoginPage() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [vdidAuthSuccess, setVdidAuthSuccess] = useState<VDIDAuthResult | null>(null);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -190,7 +193,7 @@ export default function LoginPage() {
           }}
         >
           <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1 duration-200" />
-          <span>Back</span>
+          <span>{t.common.back}</span>
         </Link>
 
         <div className="grid gap-12 items-center" style={{
@@ -222,7 +225,7 @@ export default function LoginPage() {
               letterSpacing: '-0.02em',
               color: 'var(--text-primary)'
             }}>
-              Sign in
+              {t.auth.signInTitle}
             </h1>
 
             {/* Description - Factual */}
@@ -234,7 +237,7 @@ export default function LoginPage() {
               marginBottom: '48px',
               maxWidth: '480px'
             }}>
-              Access your documentation workspace and continue your work.
+              {t.auth.signInDesc}
             </p>
 
             {/* Features - Neutral facts */}
@@ -253,7 +256,7 @@ export default function LoginPage() {
                   color: 'var(--text-muted)',
                   lineHeight: '1.6'
                 }}>
-                  End-to-end encryption
+                  {t.auth.endToEndEncryption}
                 </p>
               </div>
               <div className="flex items-start gap-3">
@@ -270,9 +273,14 @@ export default function LoginPage() {
                   color: 'var(--text-muted)',
                   lineHeight: '1.6'
                 }}>
-                  Cross-device synchronization
+                  {t.auth.crossDeviceSync}
                 </p>
               </div>
+            </div>
+
+            {/* Language Selector */}
+            <div style={{ marginTop: '24px' }}>
+              <LanguageSelector variant="minimal" />
             </div>
           </div>
 
@@ -302,7 +310,7 @@ export default function LoginPage() {
                 >
                   <Shield className="w-4 h-4" style={{ color: '#10B981' }} />
                   <span style={{ fontSize: '14px', color: '#059669' }}>
-                    Connected! Redirecting...
+                    {t.auth.connected} {t.auth.redirecting}
                   </span>
                 </div>
               )}
@@ -317,7 +325,7 @@ export default function LoginPage() {
                   color: 'var(--text-muted)'
                 }}
               >
-                or continue with
+                {t.auth.orContinueWith}
               </span>
             </div>
 
@@ -418,7 +426,7 @@ export default function LoginPage() {
                   color: 'var(--text-muted)'
                 }}
               >
-                or use email
+                {t.auth.orUseEmail}
               </span>
             </div>
 
@@ -455,7 +463,7 @@ export default function LoginPage() {
                     fontWeight: 500,
                     color: 'var(--text-primary)'
                   }}>
-                    Email
+                    {t.auth.email}
                   </Label>
                   <Input
                     id="email"
@@ -481,7 +489,7 @@ export default function LoginPage() {
                       fontWeight: 500,
                       color: 'var(--text-primary)'
                     }}>
-                      Password
+                      {t.auth.password}
                     </Label>
                     <Link
                       to="/forgot-password"
@@ -491,7 +499,7 @@ export default function LoginPage() {
                         color: '#7C85ED'
                       }}
                     >
-                      Forgot password
+                      {t.auth.forgotPassword}
                     </Link>
                   </div>
                   <Input
@@ -546,10 +554,10 @@ export default function LoginPage() {
                   {isLoading ? (
                     <>
                       <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                      Signing in...
+                      {t.auth.signingIn}
                     </>
                   ) : (
-                    'Sign In'
+                    t.auth.signIn
                   )}
                 </Button>
               </form>
@@ -560,16 +568,16 @@ export default function LoginPage() {
               fontSize: '14px',
               color: 'var(--text-muted)'
             }}>
-              No account?{' '}
+              {t.auth.noAccount}{' '}
               <Link
                 to="/signup"
                 className="hover:opacity-80 transition-opacity"
-                style={{ 
+                style={{
                   color: '#7C85ED',
                   fontWeight: 500
                 }}
               >
-                Create account
+                {t.auth.createAccount}
               </Link>
             </p>
 
@@ -577,13 +585,13 @@ export default function LoginPage() {
               fontSize: '12px',
               color: '#999999'
             }}>
-              By signing in, you agree to our{' '}
+              {t.auth.termsAgree}{' '}
               <Link to="/terms" className="hover:opacity-80 transition-opacity" style={{ color: '#7C85ED' }}>
-                Terms
+                {t.footer.terms}
               </Link>
-              {' '}and{' '}
+              {' '}{t.auth.and}{' '}
               <Link to="/privacy" className="hover:opacity-80 transition-opacity" style={{ color: '#7C85ED' }}>
-                Privacy Policy
+                {t.footer.privacy}
               </Link>
             </p>
           </div>
@@ -596,33 +604,33 @@ export default function LoginPage() {
             <div className="flex items-center gap-3">
               <VspecLogo size={24} variant="color" disableClick />
               <span style={{ fontSize: '13px', color: '#999999' }}>
-                © {new Date().getFullYear()} VSPEC. All rights reserved.
+                {t.footer.copyright}
               </span>
             </div>
 
             {/* Links */}
             <nav className="flex flex-wrap items-center justify-center gap-6">
               <Link to="/docs" className="text-sm text-gray-500 hover:text-gray-900 transition-colors">
-                Documentation
+                {t.footer.documentation}
               </Link>
               <Link to="/pricing" className="text-sm text-gray-500 hover:text-gray-900 transition-colors">
-                Pricing
+                {t.nav.pricing}
               </Link>
               <Link to="/templates" className="text-sm text-gray-500 hover:text-gray-900 transition-colors">
-                Templates
+                {t.nav.templates}
               </Link>
               <Link to="/contact" className="text-sm text-gray-500 hover:text-gray-900 transition-colors">
-                Contact
+                {t.footer.contact}
               </Link>
             </nav>
 
             {/* Legal Links */}
             <div className="flex items-center gap-4">
               <Link to="/terms" className="text-xs text-gray-400 hover:text-gray-600 transition-colors">
-                Terms of Service
+                {t.footer.terms}
               </Link>
               <Link to="/privacy" className="text-xs text-gray-400 hover:text-gray-600 transition-colors">
-                Privacy Policy
+                {t.footer.privacy}
               </Link>
             </div>
           </div>
