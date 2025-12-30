@@ -14,9 +14,12 @@ import { supabase } from '../../lib/supabase';
 import { getOrCreateUserId } from '../../lib/user-id';
 import { trackUserLogin } from '../../lib/admin-api';
 import OAuthConfirmModal from '../components/OAuthConfirmModal';
+import { useTranslation } from '../stores/i18nStore';
+import LanguageSelector from '../components/LanguageSelector';
 
 export default function SignupPage() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [vdidAuthSuccess, setVdidAuthSuccess] = useState<VDIDAuthResult | null>(null);
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
@@ -181,18 +184,19 @@ export default function SignupPage() {
       {/* Background Blobs */}
       <SignupBackgroundBlob />
 
-      {/* Back Navigation */}
-      <div className="max-w-[1280px] mx-auto mb-8 relative z-10">
-        <Link 
-          to="/" 
+      {/* Back Navigation and Language Selector */}
+      <div className="max-w-[1280px] mx-auto mb-8 relative z-10 flex justify-between items-center">
+        <Link
+          to="/"
           className="inline-flex items-center gap-2 hover:opacity-70 transition-opacity group"
           style={{ color: 'var(--text-muted)' }}
         >
           <ArrowLeft className="w-5 h-5 transform group-hover:-translate-x-1 transition-transform" strokeWidth={2} />
           <span style={{ fontFamily: 'Inter, sans-serif', fontWeight: 500, fontSize: '15px' }}>
-            Back to Home
+            {t.common.back}
           </span>
         </Link>
+        <LanguageSelector variant="compact" />
       </div>
 
       <div className="max-w-[1280px] mx-auto relative z-10">
@@ -214,7 +218,7 @@ export default function SignupPage() {
             </div>
 
             {/* Title - No gradient */}
-            <h1 
+            <h1
               className="mb-8"
               style={{
                 fontSize: '56px',
@@ -225,7 +229,7 @@ export default function SignupPage() {
                 color: 'var(--text-primary)'
               }}
             >
-              Create account
+              {t.signup.title}
             </h1>
 
             {/* Description */}
@@ -238,16 +242,16 @@ export default function SignupPage() {
               maxWidth: '520px',
               fontFamily: 'Inter, sans-serif'
             }}>
-              AI-driven documentation platform for specification writing and quality assurance.
+              {t.signup.description}
             </p>
 
             {/* Features - Neutral language */}
             <div className="space-y-5 mb-12">
               {[
-                'AI-powered quality checks',
-                'Real-time collaboration',
-                'Version control',
-                'Advanced search'
+                t.signup.features.aiChecks,
+                t.signup.features.collaboration,
+                t.signup.features.versionControl,
+                t.signup.features.search
               ].map((benefit) => (
                 <div key={benefit} className="flex items-start gap-4">
                   <div style={{
@@ -290,7 +294,7 @@ export default function SignupPage() {
                 lineHeight: 1.6,
                 fontFamily: 'Inter, sans-serif'
               }}>
-                14-day trial period • No payment required • Cancel anytime
+                {t.signup.trialInfo}
               </p>
             </div>
 
@@ -325,7 +329,7 @@ export default function SignupPage() {
                   fontWeight: 500
                 }}
               >
-                or create account
+                {t.signup.orCreateAccount}
               </span>
             </div>
 
@@ -345,7 +349,7 @@ export default function SignupPage() {
                 color: 'var(--text-primary)',
                 fontFamily: 'Inter, sans-serif'
               }}>
-                Sign up with
+                {t.signup.signUpWith}
               </h3>
               <p style={{
                 fontSize: '14px',
@@ -354,7 +358,7 @@ export default function SignupPage() {
                 fontFamily: 'Inter, sans-serif',
                 fontWeight: 400
               }}>
-                Use existing account for quick setup
+                {t.signup.useExistingAccount}
               </p>
               <div className="space-y-4">
                 <Button
@@ -381,7 +385,7 @@ export default function SignupPage() {
                   ) : (
                     <Github className="w-5 h-5 mr-3" />
                   )}
-                  <span>{oauthLoading === 'github' ? 'Connecting...' : 'Continue with GitHub'}</span>
+                  <span>{oauthLoading === 'github' ? t.signup.connecting : t.signup.continueWithGithub}</span>
                 </Button>
                 <Button
                   variant="outline"
@@ -412,7 +416,7 @@ export default function SignupPage() {
                       <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
                     </svg>
                   )}
-                  <span>{oauthLoading === 'google' ? 'Connecting...' : 'Continue with Google'}</span>
+                  <span>{oauthLoading === 'google' ? t.signup.connecting : t.signup.continueWithGoogle}</span>
                 </Button>
               </div>
 
@@ -445,7 +449,7 @@ export default function SignupPage() {
                       color: 'var(--text-primary)',
                       fontFamily: 'Inter, sans-serif'
                     }}>
-                      Decentralized Identity (DID)
+                      {t.signup.did.title}
                     </h3>
                     <div
                       style={{
@@ -459,7 +463,7 @@ export default function SignupPage() {
                         letterSpacing: '0.02em'
                       }}
                     >
-                      1 MONTH PRO FREE
+                      {t.signup.did.promo}
                     </div>
                   </div>
                   <p style={{
@@ -469,7 +473,7 @@ export default function SignupPage() {
                     fontWeight: 400,
                     lineHeight: '1.5'
                   }}>
-                    Secure, private authentication with your Web3 wallet
+                    {t.signup.did.description}
                   </p>
                 </div>
               </div>
@@ -502,14 +506,14 @@ export default function SignupPage() {
                       color: '#065F46',
                       marginBottom: '2px'
                     }}>
-                      DID Authentication Successful
+                      {t.signup.did.success}
                     </p>
                     <p style={{
                       fontFamily: 'Inter, sans-serif',
                       fontSize: '12px',
                       color: '#059669'
                     }}>
-                      1 month PRO subscription activated • Redirecting...
+                      {t.signup.did.activated}
                     </p>
                   </div>
                 </div>
@@ -539,7 +543,7 @@ export default function SignupPage() {
                         display: 'block'
                       }}
                     >
-                      First name
+                      {t.signup.form.firstName}
                     </Label>
                     <Input
                       id="firstName"
@@ -572,7 +576,7 @@ export default function SignupPage() {
                         display: 'block'
                       }}
                     >
-                      Last name
+                      {t.signup.form.lastName}
                     </Label>
                     <Input
                       id="lastName"
@@ -607,7 +611,7 @@ export default function SignupPage() {
                       display: 'block'
                     }}
                   >
-                    Work email
+                    {t.signup.form.workEmail}
                   </Label>
                   <Input
                     id="email"
@@ -641,12 +645,12 @@ export default function SignupPage() {
                       display: 'block'
                     }}
                   >
-                    Password
+                    {t.signup.form.password}
                   </Label>
                   <Input
                     id="password"
                     type="password"
-                    placeholder="At least 8 characters"
+                    placeholder={t.signup.form.passwordPlaceholder}
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
@@ -668,7 +672,7 @@ export default function SignupPage() {
                     marginTop: '6px',
                     fontFamily: 'Inter, sans-serif'
                   }}>
-                    Minimum 8 characters with letters and numbers
+                    {t.signup.form.passwordHint}
                   </p>
                 </div>
 
@@ -708,10 +712,10 @@ export default function SignupPage() {
                   {isLoading ? (
                     <>
                       <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                      Creating account...
+                      {t.signup.form.creatingAccount}
                     </>
                   ) : (
-                    'Create Account'
+                    t.signup.form.createAccount
                   )}
                 </Button>
               </form>
@@ -723,17 +727,17 @@ export default function SignupPage() {
               color: 'var(--text-muted)',
               fontFamily: 'Inter, sans-serif'
             }}>
-              Have an account?{' '}
+              {t.signup.haveAccount}{' '}
               <Link
                 to="/login"
                 className="hover:opacity-80 transition-opacity"
-                style={{ 
+                style={{
                   color: '#7C85ED',
                   fontWeight: 500,
                   textDecoration: 'none'
                 }}
               >
-                Sign in
+                {t.auth.signIn}
               </Link>
             </p>
 
@@ -743,27 +747,27 @@ export default function SignupPage() {
               lineHeight: 1.6,
               fontFamily: 'Inter, sans-serif'
             }}>
-              By creating an account, you agree to our{' '}
-              <Link 
-                to="/terms" 
-                className="hover:opacity-80 transition-opacity" 
-                style={{ 
+              {t.auth.termsAgree}{' '}
+              <Link
+                to="/terms"
+                className="hover:opacity-80 transition-opacity"
+                style={{
                   color: '#7C85ED',
                   textDecoration: 'none'
                 }}
               >
-                Terms of Service
+                {t.footer.terms}
               </Link>
-              {' '}and{' '}
-              <Link 
-                to="/privacy" 
-                className="hover:opacity-80 transition-opacity" 
-                style={{ 
+              {' '}{t.auth.and}{' '}
+              <Link
+                to="/privacy"
+                className="hover:opacity-80 transition-opacity"
+                style={{
                   color: '#7C85ED',
                   textDecoration: 'none'
                 }}
               >
-                Privacy Policy
+                {t.footer.privacy}
               </Link>
             </p>
           </div>
