@@ -335,7 +335,7 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
         </div>
       </motion.header>
 
-      {/* Full-screen Menu Overlay */}
+      {/* Full-screen Menu Overlay - Mobile/Tablet only */}
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div
@@ -343,6 +343,7 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
+            className="lg:hidden"
             style={{
               position: 'fixed',
               inset: 0,
