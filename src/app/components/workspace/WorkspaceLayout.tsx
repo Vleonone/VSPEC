@@ -29,7 +29,7 @@ import {
 } from 'lucide-react';
 import { useWorkspaceStore } from '../../stores/workspaceStore';
 import { useDocumentStore } from '../../stores/documentStore';
-import { useResponsive } from '../../hooks/useResponsive';
+import { useResponsive, useScrollLock } from '../../hooks/useResponsive';
 import { useSubscription } from '../../hooks/useSubscription';
 import VspecLogoWithWordmark from '../VspecLogoWithWordmark';
 import { CommandPalette } from '../CommandPalette';
@@ -140,6 +140,9 @@ export default function WorkspaceLayout({
   // Mobile view state
   const [mobileActiveView, setMobileActiveView] = useState<'docs' | 'ai' | 'search' | 'settings'>('docs');
 
+  // Mobile scroll lock when drawer is open
+  useScrollLock(isMobile && (leftSidebarOpen || rightSidebarOpen));
+
   // Notifications - empty by default, will be populated by real notifications system
   // TODO: Connect to real notification store/service when implemented
   const notifications: { id: string; type: string; title: string; message: string; time: string }[] = [];
@@ -172,7 +175,7 @@ export default function WorkspaceLayout({
   // Get current theme colors
   const colors = THEME_COLORS[effectiveTheme];
 
-  // Resize handlers
+  // Resize handlers - with touch support
   const leftResizeRef = useRef<HTMLDivElement>(null);
   const rightResizeRef = useRef<HTMLDivElement>(null);
   const isResizing = useRef<'left' | 'right' | null>(null);
@@ -180,6 +183,12 @@ export default function WorkspaceLayout({
   const handleMouseDown = useCallback((side: 'left' | 'right') => {
     isResizing.current = side;
     document.body.style.cursor = 'col-resize';
+    document.body.style.userSelect = 'none';
+  }, []);
+
+  // Touch start handler for mobile resize
+  const handleTouchStart = useCallback((side: 'left' | 'right') => {
+    isResizing.current = side;
     document.body.style.userSelect = 'none';
   }, []);
 
@@ -196,20 +205,55 @@ export default function WorkspaceLayout({
     [setLeftSidebarWidth, setRightSidebarWidth]
   );
 
+  // Touch move handler for mobile resize
+  const handleTouchMove = useCallback(
+    (e: TouchEvent) => {
+      if (!isResizing.current) return;
+
+      const touch = e.touches[0];
+      if (!touch) return;
+
+      // Prevent scroll while resizing
+      e.preventDefault();
+
+      if (isResizing.current === 'left') {
+        setLeftSidebarWidth(touch.clientX);
+      } else {
+        setRightSidebarWidth(window.innerWidth - touch.clientX);
+      }
+    },
+    [setLeftSidebarWidth, setRightSidebarWidth]
+  );
+
   const handleMouseUp = useCallback(() => {
     isResizing.current = null;
     document.body.style.cursor = '';
     document.body.style.userSelect = '';
   }, []);
 
+  // Touch end handler
+  const handleTouchEnd = useCallback(() => {
+    isResizing.current = null;
+    document.body.style.userSelect = '';
+  }, []);
+
   useEffect(() => {
+    // Mouse events
     document.addEventListener('mousemove', handleMouseMove);
     document.addEventListener('mouseup', handleMouseUp);
+    // Touch events with passive: false to allow preventDefault
+    document.addEventListener('touchmove', handleTouchMove, { passive: false });
+    document.addEventListener('touchend', handleTouchEnd);
+    document.addEventListener('touchcancel', handleTouchEnd);
+
     return () => {
       document.removeEventListener('mousemove', handleMouseMove);
       document.removeEventListener('mouseup', handleMouseUp);
+      document.removeEventListener('touchmove', handleTouchMove);
+      document.removeEventListener('touchend', handleTouchEnd);
+      document.removeEventListener('touchcancel', handleTouchEnd);
     };
-  }, [handleMouseMove, handleMouseUp]);
+  }, [handleMouseMove, handleMouseUp, handleTouchMove, handleTouchEnd]);
 
   // Keyboard shortcuts
   useEffect(() => {
@@ -246,21 +290,24 @@ export default function WorkspaceLayout({
       <div
         style={{
           minHeight: '100vh',
+          minHeight: '100dvh', // Use dynamic viewport height
           background: colors.bg,
           display: 'flex',
           flexDirection: 'column',
         }}
       >
-        {/* Mobile Header */}
+        {/* Mobile Header - with safe area support */}
         <header
           style={{
-            height: '56px',
+            height: 'calc(56px + env(safe-area-inset-top, 0px))',
+            paddingTop: 'env(safe-area-inset-top, 0px)',
             background: colors.surface,
             borderBottom: `1px solid ${colors.border}`,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             padding: '0 16px',
+            paddingTop: 'env(safe-area-inset-top, 0px)',
             position: 'sticky',
             top: 0,
             zIndex: 50,
@@ -307,8 +354,14 @@ export default function WorkspaceLayout({
           </button>
         </header>
 
-        {/* Mobile Content */}
-        <main style={{ flex: 1, overflow: 'auto' }}>{mainContent}</main>
+        {/* Mobile Content - with proper padding for safe areas and fixed tab bar */}
+        <main style={{
+          flex: 1,
+          overflow: 'auto',
+          paddingBottom: 'calc(60px + env(safe-area-inset-bottom, 0px))', // Account for fixed tab bar
+          WebkitOverflowScrolling: 'touch', // Smooth scrolling on iOS
+          overscrollBehavior: 'contain', // Prevent scroll chaining
+        }}>{mainContent}</main>
 
         {/* Mobile Bottom Tab Bar */}
         <MobileTabBar
@@ -336,29 +389,36 @@ export default function WorkspaceLayout({
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }} // Faster animation
                 onClick={toggleLeftSidebar}
                 style={{
                   position: 'fixed',
                   inset: 0,
                   background: 'rgba(0, 0, 0, 0.5)',
                   zIndex: 60,
+                  WebkitBackdropFilter: 'blur(4px)',
+                  backdropFilter: 'blur(4px)',
                 }}
               />
               <motion.div
                 initial={{ x: '-100%' }}
                 animate={{ x: 0 }}
                 exit={{ x: '-100%' }}
-                transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+                transition={{ type: 'tween', duration: 0.25, ease: 'easeOut' }} // Use tween for better mobile performance
                 style={{
                   position: 'fixed',
                   top: 0,
                   left: 0,
-                  bottom: 0,
-                  width: '280px',
+                  bottom: 'calc(60px + env(safe-area-inset-bottom, 0px))', // Account for tab bar
+                  width: '85vw',
+                  maxWidth: '320px',
                   background: colors.sidebar,
                   borderRight: `1px solid ${colors.border}`,
                   zIndex: 70,
                   overflow: 'auto',
+                  paddingTop: 'env(safe-area-inset-top, 0px)',
+                  paddingLeft: 'env(safe-area-inset-left, 0px)',
+                  WebkitOverflowScrolling: 'touch',
                 }}
               >
                 {leftSidebar}
@@ -375,31 +435,38 @@ export default function WorkspaceLayout({
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }} // Faster animation
                 onClick={toggleRightSidebar}
                 style={{
                   position: 'fixed',
                   inset: 0,
                   background: 'rgba(0, 0, 0, 0.5)',
                   zIndex: 60,
+                  WebkitBackdropFilter: 'blur(4px)',
+                  backdropFilter: 'blur(4px)',
                 }}
               />
               <motion.div
                 initial={{ x: '100%' }}
                 animate={{ x: 0 }}
                 exit={{ x: '100%' }}
-                transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+                transition={{ type: 'tween', duration: 0.25, ease: 'easeOut' }} // Use tween for better mobile performance
                 style={{
                   position: 'fixed',
                   top: 0,
                   right: 0,
-                  bottom: 'calc(60px + env(safe-area-inset-bottom))',
-                  width: '320px',
+                  bottom: 'calc(60px + env(safe-area-inset-bottom, 0px))',
+                  width: '90vw',
+                  maxWidth: '360px',
                   background: colors.sidebar,
                   borderLeft: `1px solid ${colors.border}`,
                   zIndex: 70,
                   overflow: 'auto',
                   display: 'flex',
                   flexDirection: 'column',
+                  paddingTop: 'env(safe-area-inset-top, 0px)',
+                  paddingRight: 'env(safe-area-inset-right, 0px)',
+                  WebkitOverflowScrolling: 'touch',
                 }}
               >
                 {rightPanel}
@@ -1070,18 +1137,20 @@ export default function WorkspaceLayout({
             >
               <div style={{ flex: 1, overflow: 'auto' }}>{leftSidebar}</div>
 
-              {/* Resize Handle */}
+              {/* Resize Handle - with touch support */}
               <div
                 ref={leftResizeRef}
                 onMouseDown={() => handleMouseDown('left')}
+                onTouchStart={() => handleTouchStart('left')}
                 style={{
                   position: 'absolute',
                   top: 0,
                   right: 0,
                   bottom: 0,
-                  width: '4px',
+                  width: '8px', // Wider for easier touch
                   cursor: 'col-resize',
                   background: 'transparent',
+                  touchAction: 'none', // Prevent scroll interference
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.background = colors.accent;
@@ -1127,18 +1196,20 @@ export default function WorkspaceLayout({
                 flexShrink: 0,
               }}
             >
-              {/* Resize Handle */}
+              {/* Resize Handle - with touch support */}
               <div
                 ref={rightResizeRef}
                 onMouseDown={() => handleMouseDown('right')}
+                onTouchStart={() => handleTouchStart('right')}
                 style={{
                   position: 'absolute',
                   top: 0,
                   left: 0,
                   bottom: 0,
-                  width: '4px',
+                  width: '8px', // Wider for easier touch
                   cursor: 'col-resize',
                   background: 'transparent',
+                  touchAction: 'none', // Prevent scroll interference
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.background = colors.accent;
@@ -1208,13 +1279,22 @@ function MobileTabBar({ colors, onDocsClick, onAIClick, onSearchClick, activeVie
   return (
     <nav
       style={{
-        height: '60px',
+        height: 'calc(60px + env(safe-area-inset-bottom, 0px))',
+        minHeight: '60px',
         background: colors.surface,
         borderTop: `1px solid ${colors.border}`,
         display: 'flex',
-        alignItems: 'center',
+        alignItems: 'flex-start', // Align to top so icons don't shift with safe area
         justifyContent: 'space-around',
-        paddingBottom: 'env(safe-area-inset-bottom)',
+        paddingTop: '8px',
+        paddingBottom: 'env(safe-area-inset-bottom, 0px)',
+        paddingLeft: 'env(safe-area-inset-left, 0px)',
+        paddingRight: 'env(safe-area-inset-right, 0px)',
+        position: 'fixed',
+        bottom: 0,
+        left: 0,
+        right: 0,
+        zIndex: 50,
       }}
     >
       {tabs.map((tab) => {
@@ -1224,19 +1304,27 @@ function MobileTabBar({ colors, onDocsClick, onAIClick, onSearchClick, activeVie
           <button
             key={tab.id}
             onClick={tab.onClick}
+            aria-label={tab.label}
+            aria-current={isActive ? 'page' : undefined}
             style={{
               flex: 1,
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
-              gap: '4px',
-              padding: '8px',
-              background: 'transparent',
+              justifyContent: 'center',
+              gap: '2px',
+              padding: '8px 4px',
+              minHeight: '44px', // iOS HIG minimum touch target
+              background: isActive ? colors.accentBg : 'transparent',
               border: 'none',
+              borderRadius: '8px',
+              margin: '0 4px',
               color: isActive ? colors.accent : colors.textMuted,
               fontSize: '10px',
               cursor: 'pointer',
               WebkitTapHighlightColor: 'transparent',
+              touchAction: 'manipulation', // Faster touch response
+              transition: 'background 0.15s ease, color 0.15s ease',
             }}
           >
             <Icon size={22} strokeWidth={isActive ? 2.5 : 2} />

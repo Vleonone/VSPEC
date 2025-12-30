@@ -18,6 +18,38 @@ html {
   text-size-adjust: 100%;
 }
 
+/* ========== 移动端视口高度修复 (100vh 问题) ========== */
+/* 使用 dvh (dynamic viewport height) 解决 iOS Safari 地址栏问题 */
+:root {
+  --vh: 1vh;
+  --app-height: 100vh;
+  --app-height-dvh: 100dvh;
+}
+
+@supports (height: 100dvh) {
+  :root {
+    --app-height: 100dvh;
+  }
+}
+
+@supports (height: 100svh) {
+  :root {
+    --app-height-small: 100svh;
+    --app-height-large: 100lvh;
+  }
+}
+
+/* 确保 body 和 root 使用正确的高度 */
+html, body {
+  min-height: var(--app-height);
+  min-height: 100dvh;
+}
+
+#root {
+  min-height: var(--app-height);
+  min-height: 100dvh;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -55,6 +87,21 @@ input, textarea, select {
   button, a[role="button"], input[type="button"], input[type="submit"] {
     min-height: 44px;
     min-width: 44px;
+  }
+
+  /* 移动端性能优化 - 减少卡顿 */
+  * {
+    /* 禁用不必要的动画效果 */
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* 优化滚动容器 */
+  .scroll-container,
+  [style*="overflow: auto"],
+  [style*="overflow-y: auto"],
+  [style*="overflow-x: auto"] {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
   }
 }
 
