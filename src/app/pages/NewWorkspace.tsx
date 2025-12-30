@@ -20,6 +20,7 @@ import { useWorkspaceStore } from '../stores/workspaceStore';
 import { useResponsive } from '../hooks/useResponsive';
 import useSubscription from '../hooks/useSubscription';
 import { useTranslation } from '../stores/i18nStore';
+import LanguageSelector from '../components/LanguageSelector';
 import { supabase } from '../../lib/supabase';
 import { logger } from '../../lib/logger';
 import {
@@ -1021,6 +1022,9 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
               {t.workspace.team}
             </Link>
           )}
+
+          {/* Language selector */}
+          {!isCompact && <LanguageSelector variant="compact" />}
 
           {/* Theme selector dropdown - simplified on mobile */}
           <div style={{ position: 'relative', marginRight: '4px' }}>
