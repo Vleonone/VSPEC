@@ -400,6 +400,36 @@
   color: var(--color-text-secondary);
 }
 
+/* Prose dark mode overrides - for workspace preview */
+.prose-dark,
+.prose-dark * {
+  color: inherit !important;
+}
+
+.prose-dark h1,
+.prose-dark h2,
+.prose-dark h3,
+.prose-dark h4,
+.prose-dark h5,
+.prose-dark h6 {
+  color: inherit !important;
+}
+
+.prose-dark p,
+.prose-dark li,
+.prose-dark span {
+  color: inherit !important;
+}
+
+.prose-dark a {
+  color: var(--color-primary) !important;
+}
+
+.prose-dark code {
+  color: #E6EDF3 !important;
+  background: rgba(110, 118, 129, 0.4) !important;
+}
+
 /* ============================================
    UTILITY CLASSES
    ============================================ */
