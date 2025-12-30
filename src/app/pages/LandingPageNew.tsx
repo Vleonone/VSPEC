@@ -172,31 +172,8 @@ export default function LandingPageNew() {
       <section className="relative" style={{
         paddingTop: isMobile ? '100px' : '120px', // Account for fixed nav
         paddingBottom: isMobile ? '60px' : '80px',
-        overflow: 'hidden' 
+        overflow: 'hidden'
       }}>
-        {/* Spline 3D Background */}
-        <div style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
-          zIndex: 0,
-          pointerEvents: 'none'
-        }}>
-          <iframe 
-            title="VSPEC 3D Background Animation"
-            src='https://my.spline.design/draganddroplandingpage-CJnvY2Rd6Ph6C8Q35cC4G4F4/' 
-            frameBorder='0' 
-            width='100%' 
-            height='100%'
-            style={{
-              border: 'none',
-              opacity: 0.4
-            }}
-          />
-        </div>
-
         {/* VSPEC Brand Gradient Background */}
         <VspecGradientBackground variant="hero" showGrid={true} />
 

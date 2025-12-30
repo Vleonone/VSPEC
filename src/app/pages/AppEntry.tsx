@@ -1,12 +1,11 @@
 /**
- * AppEntry - PWA splash screen with minimal logo animation
- * Redirects based on auth status after loading
- * For PWA standalone mode: skips landing page, goes directly to login/dashboard
+ * AppEntry - PWA entry point
+ * PWA standalone mode: immediate redirect without splash animation
+ * Browser mode: brief splash then redirect
  */
 
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import VspecLogo from '../components/VspecLogo';
 
 // Check if running as PWA standalone (installed app)
 export function isPWAStandalone(): boolean {
@@ -27,7 +26,7 @@ export function isPWAStandalone(): boolean {
 
 export default function AppEntry() {
   const navigate = useNavigate();
-  const [showSplash, setShowSplash] = useState(true);
+  const [showSplash, setShowSplash] = useState(false);
 
   useEffect(() => {
     const checkAuthAndRedirect = () => {
@@ -40,9 +39,18 @@ export default function AppEntry() {
         localStorage.setItem('vspec_pwa_mode', 'standalone');
       }
 
-      // Brief splash then redirect
-      const splashDuration = isStandalone ? 400 : 600;
+      // PWA mode: skip animation, redirect immediately
+      if (isStandalone) {
+        if (vdidUser || authMethod) {
+          navigate('/dashboard', { replace: true });
+        } else {
+          navigate('/login', { replace: true });
+        }
+        return;
+      }
 
+      // Non-PWA: show brief splash
+      setShowSplash(true);
       setTimeout(() => {
         setShowSplash(false);
         if (vdidUser || authMethod) {
@@ -50,12 +58,18 @@ export default function AppEntry() {
         } else {
           navigate('/login', { replace: true });
         }
-      }, splashDuration);
+      }, 600);
     };
 
     checkAuthAndRedirect();
   }, [navigate]);
 
+  // PWA mode: render nothing (immediate redirect)
+  if (!showSplash) {
+    return null;
+  }
+
+  // Non-PWA mode: simple loading screen
   return (
     <div
       style={{
@@ -64,37 +78,25 @@ export default function AppEntry() {
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        background: 'linear-gradient(180deg, #0A0A0A 0%, #0F0F12 50%, #0A0A0A 100%)',
+        background: 'var(--color-bg-base, #E0E5EC)',
         paddingTop: 'env(safe-area-inset-top)',
         paddingBottom: 'env(safe-area-inset-bottom)',
       }}
     >
-      <div className="logo-pulse">
-        <VspecLogo size={120} variant="accent" />
-      </div>
-
-      {/* App name below logo for native feel */}
+      {/* Simple loading spinner */}
       <div
         style={{
-          marginTop: '24px',
-          fontSize: '18px',
-          fontWeight: 700,
-          color: '#7C85ED',
-          letterSpacing: '0.1em',
-          opacity: showSplash ? 1 : 0,
-          transition: 'opacity 0.3s ease',
+          width: '40px',
+          height: '40px',
+          border: '3px solid #E5E7EB',
+          borderTopColor: '#7C85ED',
+          borderRadius: '50%',
+          animation: 'spin 0.8s linear infinite',
         }}
-      >
-        VSPEC
-      </div>
-
+      />
       <style>{`
-        .logo-pulse {
-          animation: logoPulse 1.5s ease-in-out infinite;
-        }
-        @keyframes logoPulse {
-          0%, 100% { opacity: 0.9; transform: scale(1); }
-          50% { opacity: 1; transform: scale(1.05); }
+        @keyframes spin {
+          to { transform: rotate(360deg); }
         }
       `}</style>
     </div>
