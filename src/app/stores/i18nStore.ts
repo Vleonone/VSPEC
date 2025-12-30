@@ -595,10 +595,14 @@ export const useI18nStore = create<I18nState>()(
     }),
     {
       name: 'vspec-i18n',
-      onRehydrate: (state) => {
-        // Ensure translations are loaded on rehydrate
+      partialize: (state) => ({ locale: state.locale }), // Only persist locale, not translations
+      onRehydrateStorage: () => (state) => {
+        // After rehydration, update translations based on persisted locale
         if (state) {
-          state.t = translations[state.locale];
+          const savedLocale = state.locale;
+          state.t = translations[savedLocale];
+          // Update HTML lang attribute
+          document.documentElement.lang = savedLocale === 'zh-CN' ? 'zh' : savedLocale;
         }
       },
     }

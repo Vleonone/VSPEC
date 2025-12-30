@@ -10,6 +10,7 @@ import { Menu, X, ArrowUpRight, LayoutDashboard, Settings, LogOut, FileText } fr
 import VspecLogo from './VspecLogo';
 import { DefaultAvatar, getDisplayName, type UserForAvatar } from './DefaultAvatar';
 import LanguageSelector from './LanguageSelector';
+import { useTranslation } from '../stores/i18nStore';
 
 interface LusionNavProps {
   variant?: 'light' | 'dark' | 'transparent';
@@ -18,6 +19,7 @@ interface LusionNavProps {
 export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
   const navigate = useNavigate();
   const location = useLocation();
+  const { t } = useTranslation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -114,18 +116,18 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
   const mutedColor = isDark ? 'rgba(255,255,255,0.6)' : '#6B7280';
 
   const navLinks = [
-    { label: 'Features', href: '/#features' },
-    { label: 'Pricing', href: '/pricing' },
-    { label: 'Docs', href: '/docs' },
-    { label: 'Templates', href: '/templates' },
+    { label: t.nav.features, href: '/#features' },
+    { label: t.nav.pricing, href: '/pricing' },
+    { label: t.nav.docs, href: '/docs' },
+    { label: t.nav.templates, href: '/templates' },
   ];
 
   const menuLinks = [
-    { label: 'Features', href: '/#features', desc: 'AI-powered document creation' },
-    { label: 'Pricing', href: '/pricing', desc: 'Simple, transparent pricing' },
-    { label: 'Documentation', href: '/docs', desc: 'Learn how to use VSPEC' },
-    { label: 'Templates', href: '/templates', desc: 'Start with pre-built templates' },
-    { label: 'Canvas', href: '/canvas', desc: 'Visual document builder' },
+    { label: t.nav.features, href: '/#features', desc: 'AI-powered document creation' },
+    { label: t.nav.pricing, href: '/pricing', desc: 'Simple, transparent pricing' },
+    { label: t.nav.docs, href: '/docs', desc: 'Learn how to use VSPEC' },
+    { label: t.nav.templates, href: '/templates', desc: 'Start with pre-built templates' },
+    { label: t.nav.canvas, href: '/canvas', desc: 'Visual document builder' },
     { label: 'API', href: '/docs/api', desc: 'Developer documentation' },
   ];
 
@@ -273,7 +275,7 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
                   e.currentTarget.style.transform = 'translateY(0)';
                 }}
               >
-                Get Started
+                {t.hero.cta.start}
                 <ArrowUpRight size={14} />
               </Link>
             )}
@@ -450,7 +452,7 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
                         }}
                       >
                         <LayoutDashboard size={18} />
-                        Dashboard
+                        {t.nav.dashboard}
                       </Link>
                       <Link
                         to="/workspace"
@@ -495,7 +497,7 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
                         }}
                       >
                         <Settings size={16} />
-                        Settings
+                        {t.nav.settings}
                       </Link>
                       <button
                         onClick={handleLogout}
@@ -516,7 +518,7 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
                         }}
                       >
                         <LogOut size={16} />
-                        Log Out
+                        {t.nav.logout}
                       </button>
                     </div>
                   </div>
@@ -539,7 +541,7 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
                         fontWeight: 600,
                       }}
                     >
-                      Get Started Free
+                      {t.nav.signup}
                       <ArrowUpRight size={18} />
                     </Link>
                     <Link
@@ -559,7 +561,7 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
                         fontWeight: 600,
                       }}
                     >
-                      Sign In
+                      {t.nav.login}
                     </Link>
                   </div>
                 )}
@@ -594,7 +596,7 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
                 }}
               >
                 <span style={{ fontSize: '13px', color: '#9CA3AF' }}>
-                  2025 VSPEC. All rights reserved.
+                  {t.footer.copyright}
                 </span>
                 <a
                   href="mailto:hello@vspec.io"
