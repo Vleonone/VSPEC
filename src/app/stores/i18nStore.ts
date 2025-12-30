@@ -295,6 +295,28 @@ export interface TranslationKeys {
     aiTools: string;
     team: string;
     templateMarketplace: string;
+    // Sidebar/FileTree
+    sidebar: {
+      searchDocuments: string;
+      newDocument: string;
+      aiGenerated: string;
+      aiGeneratedDesc: string;
+      recent: string;
+      recentDesc: string;
+      favorites: string;
+      favoritesDesc: string;
+      trash: string;
+      trashDesc: string;
+      manualOrder: string;
+      newestFirst: string;
+      oldestFirst: string;
+      byName: string;
+      dragToReorder: string;
+      recentlyUpdated: string;
+      aToZ: string;
+      earliestUpdated: string;
+      dragFilesHere: string;
+    };
     // Keyboard shortcuts
     shortcuts: {
       commandPalette: string;
@@ -536,6 +558,27 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       aiTools: 'AI Tools',
       team: 'Team',
       templateMarketplace: 'Template Marketplace',
+      sidebar: {
+        searchDocuments: 'Search documents...',
+        newDocument: 'New',
+        aiGenerated: 'AI Generated',
+        aiGeneratedDesc: 'Use AI tools to generate content',
+        recent: 'Recent',
+        recentDesc: 'Recently edited docs appear here',
+        favorites: 'Favorites',
+        favoritesDesc: 'Right-click document → Add to Favorites',
+        trash: 'Trash',
+        trashDesc: 'Deleted docs can be restored',
+        manualOrder: 'Manual Order',
+        newestFirst: 'Newest First',
+        oldestFirst: 'Oldest First',
+        byName: 'By Name',
+        dragToReorder: 'Drag to reorder',
+        recentlyUpdated: 'Recently updated',
+        aToZ: 'A to Z',
+        earliestUpdated: 'Earliest updated',
+        dragFilesHere: 'Drag files here or create new',
+      },
       shortcuts: {
         commandPalette: 'Command palette',
         exportMenu: 'Export menu',
@@ -864,6 +907,27 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       aiTools: 'Herramientas IA',
       team: 'Equipo',
       templateMarketplace: 'Mercado de Plantillas',
+      sidebar: {
+        searchDocuments: 'Buscar documentos...',
+        newDocument: 'Nuevo',
+        aiGenerated: 'Generado por IA',
+        aiGeneratedDesc: 'Usa herramientas IA para generar contenido',
+        recent: 'Recientes',
+        recentDesc: 'Documentos editados recientemente',
+        favorites: 'Favoritos',
+        favoritesDesc: 'Clic derecho en documento → Agregar a Favoritos',
+        trash: 'Papelera',
+        trashDesc: 'Los documentos eliminados pueden restaurarse',
+        manualOrder: 'Orden Manual',
+        newestFirst: 'Más Recientes',
+        oldestFirst: 'Más Antiguos',
+        byName: 'Por Nombre',
+        dragToReorder: 'Arrastra para reordenar',
+        recentlyUpdated: 'Actualizados recientemente',
+        aToZ: 'A a Z',
+        earliestUpdated: 'Actualizado más antiguo',
+        dragFilesHere: 'Arrastra archivos aquí o crea nuevos',
+      },
       shortcuts: {
         commandPalette: 'Paleta de comandos',
         exportMenu: 'Menú de exportación',
@@ -1192,6 +1256,27 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       aiTools: 'เครื่องมือ AI',
       team: 'ทีม',
       templateMarketplace: 'ตลาดเทมเพลต',
+      sidebar: {
+        searchDocuments: 'ค้นหาเอกสาร...',
+        newDocument: 'ใหม่',
+        aiGenerated: 'สร้างโดย AI',
+        aiGeneratedDesc: 'ใช้เครื่องมือ AI สร้างเนื้อหา',
+        recent: 'ล่าสุด',
+        recentDesc: 'เอกสารที่แก้ไขล่าสุดจะปรากฏที่นี่',
+        favorites: 'รายการโปรด',
+        favoritesDesc: 'คลิกขวาเอกสาร → เพิ่มในรายการโปรด',
+        trash: 'ถังขยะ',
+        trashDesc: 'เอกสารที่ลบสามารถกู้คืนได้',
+        manualOrder: 'เรียงลำดับเอง',
+        newestFirst: 'ใหม่สุดก่อน',
+        oldestFirst: 'เก่าสุดก่อน',
+        byName: 'ตามชื่อ',
+        dragToReorder: 'ลากเพื่อจัดเรียงใหม่',
+        recentlyUpdated: 'อัปเดตล่าสุด',
+        aToZ: 'ก ถึง ฮ',
+        earliestUpdated: 'อัปเดตเก่าสุด',
+        dragFilesHere: 'ลากไฟล์มาที่นี่หรือสร้างใหม่',
+      },
       shortcuts: {
         commandPalette: 'พาเลทคำสั่ง',
         exportMenu: 'เมนูส่งออก',
@@ -1520,6 +1605,27 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       aiTools: 'AI 工具',
       team: '团队',
       templateMarketplace: '模板市场',
+      sidebar: {
+        searchDocuments: '搜索文档...',
+        newDocument: '新建',
+        aiGenerated: 'AI 生成',
+        aiGeneratedDesc: '使用 AI 工具生成内容',
+        recent: '最近',
+        recentDesc: '最近编辑的文档显示在此处',
+        favorites: '收藏',
+        favoritesDesc: '右键文档 → 添加到收藏',
+        trash: '回收站',
+        trashDesc: '已删除的文档可以恢复',
+        manualOrder: '手动排序',
+        newestFirst: '最新优先',
+        oldestFirst: '最早优先',
+        byName: '按名称',
+        dragToReorder: '拖动重新排序',
+        recentlyUpdated: '最近更新',
+        aToZ: 'A 到 Z',
+        earliestUpdated: '最早更新',
+        dragFilesHere: '拖放文件到此处或新建',
+      },
       shortcuts: {
         commandPalette: '命令面板',
         exportMenu: '导出菜单',
@@ -1848,6 +1954,27 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       aiTools: 'AIツール',
       team: 'チーム',
       templateMarketplace: 'テンプレートマーケット',
+      sidebar: {
+        searchDocuments: 'ドキュメントを検索...',
+        newDocument: '新規',
+        aiGenerated: 'AI生成',
+        aiGeneratedDesc: 'AIツールでコンテンツを生成',
+        recent: '最近',
+        recentDesc: '最近編集したドキュメントがここに表示',
+        favorites: 'お気に入り',
+        favoritesDesc: 'ドキュメントを右クリック → お気に入りに追加',
+        trash: 'ゴミ箱',
+        trashDesc: '削除したドキュメントは復元可能',
+        manualOrder: '手動並べ替え',
+        newestFirst: '新しい順',
+        oldestFirst: '古い順',
+        byName: '名前順',
+        dragToReorder: 'ドラッグして並べ替え',
+        recentlyUpdated: '最近更新',
+        aToZ: 'あ から ん',
+        earliestUpdated: '古い更新順',
+        dragFilesHere: 'ここにファイルをドラッグまたは新規作成',
+      },
       shortcuts: {
         commandPalette: 'コマンドパレット',
         exportMenu: 'エクスポートメニュー',
@@ -2176,6 +2303,27 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       aiTools: 'AI 도구',
       team: '팀',
       templateMarketplace: '템플릿 마켓',
+      sidebar: {
+        searchDocuments: '문서 검색...',
+        newDocument: '새로 만들기',
+        aiGenerated: 'AI 생성',
+        aiGeneratedDesc: 'AI 도구로 콘텐츠 생성',
+        recent: '최근',
+        recentDesc: '최근 편집한 문서가 여기에 표시됩니다',
+        favorites: '즐겨찾기',
+        favoritesDesc: '문서 우클릭 → 즐겨찾기에 추가',
+        trash: '휴지통',
+        trashDesc: '삭제된 문서는 복원할 수 있습니다',
+        manualOrder: '수동 정렬',
+        newestFirst: '최신순',
+        oldestFirst: '오래된순',
+        byName: '이름순',
+        dragToReorder: '드래그하여 재정렬',
+        recentlyUpdated: '최근 업데이트',
+        aToZ: '가 부터 하',
+        earliestUpdated: '오래된 업데이트',
+        dragFilesHere: '여기에 파일을 끌어다 놓거나 새로 만들기',
+      },
       shortcuts: {
         commandPalette: '명령 팔레트',
         exportMenu: '내보내기 메뉴',

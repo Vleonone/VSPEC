@@ -37,6 +37,7 @@ import {
 import { useDocumentStore } from '../../stores/documentStore';
 import type { Document, Folder as FolderType } from '../../types/document';
 import { useWorkspaceStore } from '../../stores/workspaceStore';
+import { useTranslation } from '../../stores/i18nStore';
 import { logger } from '../../../lib/logger';
 
 interface FileTreeProps {
@@ -51,15 +52,24 @@ interface FileTreeProps {
   onFileSelect?: (docId: string) => void;
 }
 
-// Fixed system categories
-const SYSTEM_FOLDERS = [
-  { id: 'ai-generated', name: 'AI Generated', icon: Sparkles, color: '#7C85ED' },
-  { id: 'recent', name: 'Recent', icon: Clock, color: '#F59E0B' },
-  { id: 'favorites', name: 'Favorites', icon: Star, color: '#EF4444' },
-  { id: 'trash', name: 'Trash', icon: Trash2, color: '#6B7280' },
-];
+// System folder icons and colors (names are translated in component)
+const SYSTEM_FOLDER_CONFIG = [
+  { id: 'ai-generated', icon: Sparkles, color: '#7C85ED' },
+  { id: 'recent', icon: Clock, color: '#F59E0B' },
+  { id: 'favorites', icon: Star, color: '#EF4444' },
+  { id: 'trash', icon: Trash2, color: '#6B7280' },
+] as const;
 
 export function FileTree({ colors, onFileSelect }: FileTreeProps) {
+  const { t } = useTranslation();
+
+  // Create system folders with translated names
+  const SYSTEM_FOLDERS = useMemo(() => [
+    { id: 'ai-generated', name: t.workspace.sidebar.aiGenerated, icon: Sparkles, color: '#7C85ED' },
+    { id: 'recent', name: t.workspace.sidebar.recent, icon: Clock, color: '#F59E0B' },
+    { id: 'favorites', name: t.workspace.sidebar.favorites, icon: Star, color: '#EF4444' },
+    { id: 'trash', name: t.workspace.sidebar.trash, icon: Trash2, color: '#6B7280' },
+  ], [t]);
   const {
     documents,
     folders,
@@ -899,11 +909,11 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
     // Always show system folders with helpful hints
     const getEmptyHint = (folderId: string) => {
       switch (folderId) {
-        case 'ai-generated': return 'Use AI tools to generate content';
-        case 'favorites': return '⭐ Right-click document → Add to Favorites';
-        case 'recent': return 'Recently edited docs appear here';
-        case 'trash': return 'Deleted docs can be restored';
-        default: return 'Drag files here or create new';
+        case 'ai-generated': return t.workspace.sidebar.aiGeneratedDesc;
+        case 'favorites': return `⭐ ${t.workspace.sidebar.favoritesDesc}`;
+        case 'recent': return t.workspace.sidebar.recentDesc;
+        case 'trash': return t.workspace.sidebar.trashDesc;
+        default: return t.workspace.sidebar.dragFilesHere;
       }
     };
 
@@ -1055,7 +1065,7 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
           <Search size={14} color={colors.textSecondary} />
           <input
             type="text"
-            placeholder="Search documents..."
+            placeholder={t.workspace.sidebar.searchDocuments}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             style={{
@@ -1184,9 +1194,9 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
             >
               <SortAsc size={14} color={colors.textSecondary} />
               <span style={{ flex: 1, textAlign: 'left' }}>
-                {sortMode === 'manual' ? 'Manual Order' :
-                 sortMode === 'name' ? 'By Name' :
-                 sortMode === 'date-new' ? 'Newest First' : 'Oldest First'}
+                {sortMode === 'manual' ? t.workspace.sidebar.manualOrder :
+                 sortMode === 'name' ? t.workspace.sidebar.byName :
+                 sortMode === 'date-new' ? t.workspace.sidebar.newestFirst : t.workspace.sidebar.oldestFirst}
               </span>
               <ChevronDown size={14} color={colors.textSecondary} />
             </button>
@@ -1216,10 +1226,10 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
                   overflow: 'hidden'
                 }}>
                   {[
-                    { value: 'manual', label: 'Manual Order', desc: 'Drag to reorder' },
-                    { value: 'name', label: 'By Name', desc: 'A to Z' },
-                    { value: 'date-new', label: 'Newest First', desc: 'Recently updated' },
-                    { value: 'date-old', label: 'Oldest First', desc: 'Earliest updated' }
+                    { value: 'manual', label: t.workspace.sidebar.manualOrder, desc: t.workspace.sidebar.dragToReorder },
+                    { value: 'name', label: t.workspace.sidebar.byName, desc: t.workspace.sidebar.aToZ },
+                    { value: 'date-new', label: t.workspace.sidebar.newestFirst, desc: t.workspace.sidebar.recentlyUpdated },
+                    { value: 'date-old', label: t.workspace.sidebar.oldestFirst, desc: t.workspace.sidebar.earliestUpdated }
                   ].map((option) => (
                     <button
                       key={option.value}
