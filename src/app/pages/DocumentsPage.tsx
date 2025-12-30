@@ -1,14 +1,14 @@
 /**
  * DocumentsPage - Document Library & Management
+ * Uses main documentStore for persistent storage
  */
 
-import { useState, useEffect } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
 import {
   ArrowLeft,
   Search,
-  Filter,
   FolderOpen,
   FileText,
   Plus,
@@ -22,27 +22,27 @@ import {
   List,
   SortAsc,
   SortDesc,
-  Tag
 } from 'lucide-react';
 import VspecLogo from '../components/VspecLogo';
-
-interface Document {
-  id: string;
-  title: string;
-  description: string;
-  updatedAt: string;
-  createdAt: string;
-  category: string;
-  isStarred: boolean;
-  tags: string[];
-}
+import { useDocumentStore, type Document } from '../stores/documentStore';
+import { useTranslation } from '../stores/i18nStore';
+import LanguageSelector from '../components/LanguageSelector';
 
 type ViewMode = 'grid' | 'list';
 type SortBy = 'updated' | 'created' | 'title';
 
 export default function DocumentsPage() {
   const navigate = useNavigate();
-  const [documents, setDocuments] = useState<Document[]>([]);
+  const { t } = useTranslation();
+
+  // Use main document store
+  const documents = useDocumentStore((state) => state.documents);
+  const deleteDocument = useDocumentStore((state) => state.deleteDocument);
+  const duplicateDocumentAction = useDocumentStore((state) => state.duplicateDocument);
+  const updateDocument = useDocumentStore((state) => state.updateDocument);
+  const initializeDefaultDocuments = useDocumentStore((state) => state.initializeDefaultDocuments);
+
+  // Local UI state
   const [searchQuery, setSearchQuery] = useState('');
   const [viewMode, setViewMode] = useState<ViewMode>('grid');
   const [sortBy, setSortBy] = useState<SortBy>('updated');
@@ -51,93 +51,22 @@ export default function DocumentsPage() {
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [showToast, setShowToast] = useState<string | null>(null);
 
+  // Initialize default documents on first load
   useEffect(() => {
-    // Load documents from localStorage or use default data
-    const storedDocs = localStorage.getItem('vspec_documents');
-    if (storedDocs) {
-      try {
-        setDocuments(JSON.parse(storedDocs));
-      } catch {
-        setDocuments(getDefaultDocuments());
-      }
-    } else {
-      setDocuments(getDefaultDocuments());
-    }
-  }, []);
+    initializeDefaultDocuments();
+  }, [initializeDefaultDocuments]);
 
-  const getDefaultDocuments = (): Document[] => [
-    {
-      id: '1',
-      title: 'API Documentation v2.0',
-      description: 'REST API endpoints and authentication guide',
-      updatedAt: new Date(Date.now() - 1000 * 60 * 30).toISOString(),
-      createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 7).toISOString(),
-      category: 'api',
-      isStarred: true,
-      tags: ['API', 'REST', 'v2']
-    },
-    {
-      id: '2',
-      title: 'Product Requirements Document',
-      description: 'Q1 2025 feature roadmap and specifications',
-      updatedAt: new Date(Date.now() - 1000 * 60 * 60 * 2).toISOString(),
-      createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 14).toISOString(),
-      category: 'product',
-      isStarred: true,
-      tags: ['PRD', 'Roadmap', 'Q1']
-    },
-    {
-      id: '3',
-      title: 'User Onboarding Flow',
-      description: 'Step-by-step user onboarding documentation',
-      updatedAt: new Date(Date.now() - 1000 * 60 * 60 * 5).toISOString(),
-      createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 3).toISOString(),
-      category: 'product',
-      isStarred: false,
-      tags: ['UX', 'Onboarding']
-    },
-    {
-      id: '4',
-      title: 'Database Schema Design',
-      description: 'PostgreSQL database architecture and relationships',
-      updatedAt: new Date(Date.now() - 1000 * 60 * 60 * 24).toISOString(),
-      createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 21).toISOString(),
-      category: 'technical',
-      isStarred: false,
-      tags: ['Database', 'PostgreSQL', 'Schema']
-    },
-    {
-      id: '5',
-      title: 'Security Policy',
-      description: 'Information security and data handling policies',
-      updatedAt: new Date(Date.now() - 1000 * 60 * 60 * 48).toISOString(),
-      createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 30).toISOString(),
-      category: 'legal',
-      isStarred: false,
-      tags: ['Security', 'Policy', 'Compliance']
-    },
-    {
-      id: '6',
-      title: 'Release Notes v1.5',
-      description: 'Changelog and release documentation',
-      updatedAt: new Date(Date.now() - 1000 * 60 * 60 * 72).toISOString(),
-      createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 5).toISOString(),
-      category: 'technical',
-      isStarred: false,
-      tags: ['Release', 'Changelog']
-    }
-  ];
-
-  const categories = [
-    { id: 'all', name: 'All Documents' },
+  const categories = useMemo(() => [
+    { id: 'all', name: t.workspace.documentsPage.allDocuments },
     { id: 'api', name: 'API & SDK' },
     { id: 'product', name: 'Product' },
     { id: 'technical', name: 'Technical' },
-    { id: 'legal', name: 'Legal' }
-  ];
+    { id: 'legal', name: 'Legal' },
+    { id: 'other', name: 'Other' }
+  ], [t]);
 
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
+  const formatDate = (timestamp: number) => {
+    const date = new Date(timestamp);
     const now = new Date();
     const diffMs = now.getTime() - date.getTime();
     const diffMins = Math.floor(diffMs / (1000 * 60));
@@ -150,23 +79,43 @@ export default function DocumentsPage() {
     return date.toLocaleDateString();
   };
 
-  const filteredDocuments = documents
-    .filter(doc => {
-      const matchesSearch = searchQuery === '' ||
-        doc.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        doc.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        doc.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()));
-      const matchesCategory = selectedCategory === 'all' || doc.category === selectedCategory;
-      return matchesSearch && matchesCategory;
-    })
-    .sort((a, b) => {
+  // Get excerpt from content for description
+  const getExcerpt = (content: string, maxLength: number = 100): string => {
+    if (!content) return '';
+    // Strip markdown/HTML and get plain text
+    const plainText = content.replace(/[#*_`\[\]]/g, '').trim();
+    if (plainText.length <= maxLength) return plainText;
+    return plainText.substring(0, maxLength).trim() + '...';
+  };
+
+  const filteredDocuments = useMemo(() => {
+    // Filter out deleted documents first
+    let docs = documents.filter(doc => !doc.isDeleted);
+
+    // Search filter
+    if (searchQuery) {
+      const query = searchQuery.toLowerCase();
+      docs = docs.filter(doc =>
+        doc.title.toLowerCase().includes(query) ||
+        doc.content.toLowerCase().includes(query) ||
+        doc.tags.some(tag => tag.toLowerCase().includes(query))
+      );
+    }
+
+    // Category filter
+    if (selectedCategory !== 'all') {
+      docs = docs.filter(doc => doc.category === selectedCategory);
+    }
+
+    // Sort
+    docs = [...docs].sort((a, b) => {
       let comparison = 0;
       switch (sortBy) {
         case 'updated':
-          comparison = new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime();
+          comparison = b.updatedAt - a.updatedAt;
           break;
         case 'created':
-          comparison = new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+          comparison = b.createdAt - a.createdAt;
           break;
         case 'title':
           comparison = a.title.localeCompare(b.title);
@@ -175,34 +124,28 @@ export default function DocumentsPage() {
       return sortAsc ? -comparison : comparison;
     });
 
+    return docs;
+  }, [documents, searchQuery, selectedCategory, sortBy, sortAsc]);
+
   const toggleStar = (docId: string) => {
-    setDocuments(docs =>
-      docs.map(doc =>
-        doc.id === docId ? { ...doc, isStarred: !doc.isStarred } : doc
-      )
-    );
+    const doc = documents.find(d => d.id === docId);
+    if (doc) {
+      updateDocument(docId, { isFavorite: !doc.isFavorite });
+    }
   };
 
-  const deleteDocument = (docId: string) => {
-    setDocuments(docs => docs.filter(doc => doc.id !== docId));
+  const handleDelete = (docId: string) => {
+    deleteDocument(docId);
     setActiveMenu(null);
   };
 
-  const duplicateDocument = (doc: Document) => {
-    const newDoc: Document = {
-      ...doc,
-      id: Date.now().toString(),
-      title: `${doc.title} (Copy)`,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      isStarred: false
-    };
-    setDocuments(docs => [newDoc, ...docs]);
+  const handleDuplicate = (doc: Document) => {
+    duplicateDocumentAction(doc.id);
     setActiveMenu(null);
   };
 
   const handleShare = () => {
-    setShowToast('Sharing coming soon');
+    setShowToast(t.workspace.documentsPage.sharingComingSoon);
     setActiveMenu(null);
     setTimeout(() => setShowToast(null), 3000);
   };
@@ -227,11 +170,14 @@ export default function DocumentsPage() {
             <div className="w-px h-6 bg-gray-200" />
             <div className="flex items-center gap-2">
               <FolderOpen className="w-5 h-5" style={{ color: '#7C85ED' }} />
-              <h1 style={{ fontSize: '18px', fontWeight: '600', color: '#1F2937' }}>My Documents</h1>
+              <h1 style={{ fontSize: '18px', fontWeight: '600', color: '#1F2937' }}>
+                {t.workspace.documentsPage.title}
+              </h1>
             </div>
           </div>
           {/* Right: Actions */}
           <div className="flex items-center gap-3">
+            <LanguageSelector variant="compact" />
             <button
               onClick={() => navigate('/workspace')}
               className="flex items-center gap-2"
@@ -247,7 +193,7 @@ export default function DocumentsPage() {
               }}
             >
               <Plus className="w-4 h-4" />
-              New Document
+              {t.workspace.documentsPage.newDocument}
             </button>
           </div>
         </div>
@@ -261,7 +207,7 @@ export default function DocumentsPage() {
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5" style={{ color: '#9CA3AF' }} />
             <input
               type="text"
-              placeholder="Search documents..."
+              placeholder={t.workspace.documentsPage.searchPlaceholder}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               style={{
@@ -288,9 +234,9 @@ export default function DocumentsPage() {
                 cursor: 'pointer'
               }}
             >
-              <option value="updated">Last Updated</option>
-              <option value="created">Date Created</option>
-              <option value="title">Title</option>
+              <option value="updated">{t.workspace.documentsPage.lastUpdated}</option>
+              <option value="created">{t.workspace.documentsPage.dateCreated}</option>
+              <option value="title">{t.workspace.documentsPage.sortByTitle}</option>
             </select>
             <button
               onClick={() => setSortAsc(!sortAsc)}
@@ -375,10 +321,10 @@ export default function DocumentsPage() {
           >
             <FileText className="w-12 h-12 mx-auto mb-4" style={{ color: '#D1D5DB' }} />
             <h3 style={{ fontSize: '16px', fontWeight: '600', color: '#1F2937', marginBottom: '8px' }}>
-              No documents found
+              {t.workspace.documentsPage.noDocuments}
             </h3>
             <p style={{ fontSize: '14px', color: '#6B7280', marginBottom: '16px' }}>
-              {searchQuery ? 'Try a different search term' : 'Create your first document to get started'}
+              {searchQuery ? t.workspace.documentsPage.tryDifferentSearch : t.workspace.documentsPage.createFirst}
             </p>
             <button
               onClick={() => navigate('/workspace')}
@@ -393,7 +339,7 @@ export default function DocumentsPage() {
                 cursor: 'pointer'
               }}
             >
-              Create Document
+              {t.workspace.documentsPage.newDocument}
             </button>
           </div>
         ) : viewMode === 'grid' ? (
@@ -445,8 +391,8 @@ export default function DocumentsPage() {
                         <Star
                           className="w-5 h-5"
                           style={{
-                            color: doc.isStarred ? '#F59E0B' : '#D1D5DB',
-                            fill: doc.isStarred ? '#F59E0B' : 'none'
+                            color: doc.isFavorite ? '#F59E0B' : '#D1D5DB',
+                            fill: doc.isFavorite ? '#F59E0B' : 'none'
                           }}
                         />
                       </button>
@@ -472,7 +418,7 @@ export default function DocumentsPage() {
                       WebkitLineClamp: 2,
                       WebkitBoxOrient: 'vertical'
                     }}>
-                      {doc.description}
+                      {getExcerpt(doc.content)}
                     </p>
                     <div className="flex items-center gap-2 flex-wrap mb-3">
                       {doc.tags.slice(0, 2).map(tag => (
@@ -526,12 +472,12 @@ export default function DocumentsPage() {
                     }}
                   >
                     <button
-                      onClick={() => duplicateDocument(doc)}
+                      onClick={() => handleDuplicate(doc)}
                       className="w-full flex items-center gap-2 px-4 py-2 hover:bg-gray-50"
                       style={{ border: 'none', background: 'transparent', cursor: 'pointer', textAlign: 'left' }}
                     >
                       <Copy className="w-4 h-4" style={{ color: '#6B7280' }} />
-                      <span style={{ fontSize: '14px', color: '#374151' }}>Duplicate</span>
+                      <span style={{ fontSize: '14px', color: '#374151' }}>{t.workspace.documentsPage.duplicate}</span>
                     </button>
                     <button
                       onClick={handleShare}
@@ -539,16 +485,16 @@ export default function DocumentsPage() {
                       style={{ border: 'none', background: 'transparent', cursor: 'pointer', textAlign: 'left' }}
                     >
                       <Share2 className="w-4 h-4" style={{ color: '#6B7280' }} />
-                      <span style={{ fontSize: '14px', color: '#374151' }}>Share</span>
+                      <span style={{ fontSize: '14px', color: '#374151' }}>{t.workspace.documentsPage.share}</span>
                     </button>
                     <hr style={{ margin: '4px 0', border: 'none', borderTop: '1px solid #E5E7EB' }} />
                     <button
-                      onClick={() => deleteDocument(doc.id)}
+                      onClick={() => handleDelete(doc.id)}
                       className="w-full flex items-center gap-2 px-4 py-2 hover:bg-red-50"
                       style={{ border: 'none', background: 'transparent', cursor: 'pointer', textAlign: 'left' }}
                     >
                       <Trash2 className="w-4 h-4" style={{ color: '#DC2626' }} />
-                      <span style={{ fontSize: '14px', color: '#DC2626' }}>Delete</span>
+                      <span style={{ fontSize: '14px', color: '#DC2626' }}>{t.workspace.documentsPage.delete}</span>
                     </button>
                   </div>
                 )}
@@ -593,7 +539,7 @@ export default function DocumentsPage() {
                       {doc.title}
                     </h3>
                     <p style={{ fontSize: '13px', color: '#6B7280', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                      {doc.description}
+                      {getExcerpt(doc.content, 80)}
                     </p>
                   </div>
                   <div className="flex items-center gap-4">
@@ -611,8 +557,8 @@ export default function DocumentsPage() {
                       <Star
                         className="w-4 h-4"
                         style={{
-                          color: doc.isStarred ? '#F59E0B' : '#D1D5DB',
-                          fill: doc.isStarred ? '#F59E0B' : 'none'
+                          color: doc.isFavorite ? '#F59E0B' : '#D1D5DB',
+                          fill: doc.isFavorite ? '#F59E0B' : 'none'
                         }}
                       />
                     </button>
