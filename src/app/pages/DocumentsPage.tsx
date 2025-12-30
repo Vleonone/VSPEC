@@ -351,9 +351,9 @@ export default function DocumentsPage() {
                 animate={{ opacity: 1, y: 0 }}
                 className="relative group"
                 style={{
-                  background: '#fff',
-                  borderRadius: '12px',
-                  border: '1px solid #E5E7EB',
+                  background: '#FFFFFF',
+                  borderRadius: '16px',
+                  boxShadow: '0 8px 32px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04)',
                   overflow: 'hidden'
                 }}
               >
@@ -364,17 +364,13 @@ export default function DocumentsPage() {
                   <div className="p-5">
                     <div className="flex items-start justify-between mb-3">
                       <div
+                        className="icon-3d"
                         style={{
-                          width: '40px',
-                          height: '40px',
-                          borderRadius: '10px',
-                          background: 'rgba(124, 133, 237, 0.1)',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center'
+                          width: '48px',
+                          height: '48px',
                         }}
                       >
-                        <FileText className="w-5 h-5" style={{ color: '#7C85ED' }} />
+                        <FileText className="w-5 h-5" />
                       </div>
                       <button
                         onClick={(e) => {

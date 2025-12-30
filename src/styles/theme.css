@@ -184,8 +184,8 @@
 
 /* Neumorphism Card Variants */
 .card-neu {
-  background: var(--color-surface);
-  box-shadow: var(--shadow-neu);
+  background: var(--color-surface-card);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
   border-radius: var(--radius-2xl);
   border: none;
   transition: transform var(--duration-slow) var(--ease-out),
@@ -194,7 +194,39 @@
 
 .card-neu:hover {
   transform: translateY(-2px);
-  box-shadow: var(--shadow-neu-hover);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12), 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* 3D Icon Container - For card icons */
+.icon-3d {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #FFFFFF 0%, #F0F4FF 100%);
+  box-shadow:
+    0 8px 24px rgba(124, 133, 237, 0.2),
+    0 4px 8px rgba(0, 0, 0, 0.06),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.04),
+    inset 0 2px 6px rgba(255, 255, 255, 0.8);
+  transition: transform var(--duration-slow) var(--ease-out),
+              box-shadow var(--duration-slow) var(--ease-out);
+}
+
+.icon-3d:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    0 12px 32px rgba(124, 133, 237, 0.25),
+    0 6px 12px rgba(0, 0, 0, 0.08),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.04),
+    inset 0 2px 6px rgba(255, 255, 255, 0.8);
+}
+
+.icon-3d svg {
+  color: var(--color-primary);
+  filter: drop-shadow(0 2px 4px rgba(124, 133, 237, 0.3));
 }
 
 /* Neumorphism Button Variants */
@@ -425,8 +457,8 @@
 
 /* Why Vspec Cards */
 .why-vspec-card {
-  background: var(--color-surface);
-  box-shadow: var(--shadow-neu);
+  background: var(--color-surface-card);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
   border-radius: var(--radius-xl);
   border: none;
   position: relative;
@@ -437,7 +469,7 @@
 
 .why-vspec-card:hover {
   transform: translateY(-4px);
-  box-shadow: var(--shadow-neu-hover);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12), 0 4px 16px rgba(0, 0, 0, 0.08);
 }
 
 .why-vspec-card-accent {
@@ -474,8 +506,8 @@
 
 /* Pricing Cards */
 .pricing-card-neu {
-  background: var(--color-surface);
-  box-shadow: var(--shadow-neu);
+  background: var(--color-surface-card);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
   border-radius: var(--radius-2xl);
   border: none;
   padding: 2.5rem 2rem;
@@ -485,7 +517,7 @@
 
 .pricing-card-neu:hover {
   transform: translateY(-4px);
-  box-shadow: var(--shadow-neu-hover);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12), 0 4px 16px rgba(0, 0, 0, 0.08);
 }
 
 .pricing-card-neu.highlighted {
@@ -501,8 +533,8 @@
 
 /* Use Cases Cards */
 .use-case-card-neu {
-  background: var(--color-surface);
-  box-shadow: var(--shadow-neu);
+  background: var(--color-surface-card);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
   border-radius: var(--radius-2xl);
   border: none;
   padding: 2rem;
@@ -512,7 +544,7 @@
 
 .use-case-card-neu:hover {
   transform: translateY(-4px) scale(1.02);
-  box-shadow: var(--shadow-neu-hover);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12), 0 4px 16px rgba(0, 0, 0, 0.08);
 }
 
 /* Footer Neumorphism */

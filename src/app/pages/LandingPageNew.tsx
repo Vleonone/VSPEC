@@ -545,9 +545,9 @@ export default function LandingPageNew() {
               >
                 {/* Subtle gradient accent on top */}
                 <div className="why-vspec-card-accent" />
-                {/* Icon - Direct display without container */}
-                <div style={{ marginBottom: '20px' }}>
-                  <item.icon style={{ width: '32px', height: '32px', color: 'var(--text-accent)', strokeWidth: 1.5 }} />
+                {/* Icon - 3D style container */}
+                <div className="icon-3d" style={{ marginBottom: '20px' }}>
+                  <item.icon style={{ width: '28px', height: '28px', strokeWidth: 1.5 }} />
                 </div>
                 <h3 style={{
                   fontFamily: 'var(--font-sans)',
