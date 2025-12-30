@@ -302,11 +302,8 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="lg:hidden"
+              className="lg:hidden flex items-center justify-center"
               style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
                 width: '44px',
                 height: '44px',
                 background: 'transparent',
@@ -335,7 +332,7 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
         </div>
       </motion.header>
 
-      {/* Full-screen Menu Overlay */}
+      {/* Full-screen Menu Overlay - Mobile/Tablet only */}
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div
@@ -343,6 +340,7 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
+            className="lg:hidden"
             style={{
               position: 'fixed',
               inset: 0,
