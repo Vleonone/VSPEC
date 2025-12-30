@@ -287,6 +287,52 @@ export interface TranslationKeys {
     documentPublished: string;
     documentSavedLocally: string;
     publishFailed: string;
+    // Editor mode buttons
+    edit: string;
+    preview: string;
+    export: string;
+    // Toolbar items
+    aiTools: string;
+    team: string;
+    templateMarketplace: string;
+    // Sidebar/FileTree
+    sidebar: {
+      searchDocuments: string;
+      newDocument: string;
+      aiGenerated: string;
+      aiGeneratedDesc: string;
+      recent: string;
+      recentDesc: string;
+      favorites: string;
+      favoritesDesc: string;
+      trash: string;
+      trashDesc: string;
+      manualOrder: string;
+      newestFirst: string;
+      oldestFirst: string;
+      byName: string;
+      dragToReorder: string;
+      recentlyUpdated: string;
+      aToZ: string;
+      earliestUpdated: string;
+      dragFilesHere: string;
+    };
+    // Keyboard shortcuts
+    shortcuts: {
+      commandPalette: string;
+      exportMenu: string;
+      showShortcuts: string;
+      closeModal: string;
+      editorSection: string;
+      copy: string;
+      paste: string;
+      cut: string;
+      undo: string;
+      redo: string;
+      bold: string;
+      italic: string;
+      underline: string;
+    };
   };
   // Landing page sections
   landing: {
@@ -506,6 +552,48 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       documentPublished: 'Document published successfully!',
       documentSavedLocally: 'Document saved locally. Log in to publish to the cloud.',
       publishFailed: 'Publish failed',
+      edit: 'Edit',
+      preview: 'Preview',
+      export: 'Export',
+      aiTools: 'AI Tools',
+      team: 'Team',
+      templateMarketplace: 'Template Marketplace',
+      sidebar: {
+        searchDocuments: 'Search documents...',
+        newDocument: 'New',
+        aiGenerated: 'AI Generated',
+        aiGeneratedDesc: 'Use AI tools to generate content',
+        recent: 'Recent',
+        recentDesc: 'Recently edited docs appear here',
+        favorites: 'Favorites',
+        favoritesDesc: 'Right-click document → Add to Favorites',
+        trash: 'Trash',
+        trashDesc: 'Deleted docs can be restored',
+        manualOrder: 'Manual Order',
+        newestFirst: 'Newest First',
+        oldestFirst: 'Oldest First',
+        byName: 'By Name',
+        dragToReorder: 'Drag to reorder',
+        recentlyUpdated: 'Recently updated',
+        aToZ: 'A to Z',
+        earliestUpdated: 'Earliest updated',
+        dragFilesHere: 'Drag files here or create new',
+      },
+      shortcuts: {
+        commandPalette: 'Command palette',
+        exportMenu: 'Export menu',
+        showShortcuts: 'Show shortcuts',
+        closeModal: 'Close modal',
+        editorSection: 'Editor',
+        copy: 'Copy',
+        paste: 'Paste',
+        cut: 'Cut',
+        undo: 'Undo',
+        redo: 'Redo',
+        bold: 'Bold',
+        italic: 'Italic',
+        underline: 'Underline',
+      },
     },
     dashboard: {
       header: {
@@ -813,6 +901,48 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       documentPublished: '¡Documento publicado exitosamente!',
       documentSavedLocally: 'Documento guardado localmente. Inicia sesión para publicar en la nube.',
       publishFailed: 'Error al publicar',
+      edit: 'Editar',
+      preview: 'Vista previa',
+      export: 'Exportar',
+      aiTools: 'Herramientas IA',
+      team: 'Equipo',
+      templateMarketplace: 'Mercado de Plantillas',
+      sidebar: {
+        searchDocuments: 'Buscar documentos...',
+        newDocument: 'Nuevo',
+        aiGenerated: 'Generado por IA',
+        aiGeneratedDesc: 'Usa herramientas IA para generar contenido',
+        recent: 'Recientes',
+        recentDesc: 'Documentos editados recientemente',
+        favorites: 'Favoritos',
+        favoritesDesc: 'Clic derecho en documento → Agregar a Favoritos',
+        trash: 'Papelera',
+        trashDesc: 'Los documentos eliminados pueden restaurarse',
+        manualOrder: 'Orden Manual',
+        newestFirst: 'Más Recientes',
+        oldestFirst: 'Más Antiguos',
+        byName: 'Por Nombre',
+        dragToReorder: 'Arrastra para reordenar',
+        recentlyUpdated: 'Actualizados recientemente',
+        aToZ: 'A a Z',
+        earliestUpdated: 'Actualizado más antiguo',
+        dragFilesHere: 'Arrastra archivos aquí o crea nuevos',
+      },
+      shortcuts: {
+        commandPalette: 'Paleta de comandos',
+        exportMenu: 'Menú de exportación',
+        showShortcuts: 'Mostrar atajos',
+        closeModal: 'Cerrar modal',
+        editorSection: 'Editor',
+        copy: 'Copiar',
+        paste: 'Pegar',
+        cut: 'Cortar',
+        undo: 'Deshacer',
+        redo: 'Rehacer',
+        bold: 'Negrita',
+        italic: 'Cursiva',
+        underline: 'Subrayado',
+      },
     },
     dashboard: {
       header: {
@@ -1120,6 +1250,48 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       documentPublished: 'เผยแพร่เอกสารสำเร็จ!',
       documentSavedLocally: 'บันทึกเอกสารในเครื่องแล้ว เข้าสู่ระบบเพื่อเผยแพร่บนคลาวด์',
       publishFailed: 'การเผยแพร่ล้มเหลว',
+      edit: 'แก้ไข',
+      preview: 'ดูตัวอย่าง',
+      export: 'ส่งออก',
+      aiTools: 'เครื่องมือ AI',
+      team: 'ทีม',
+      templateMarketplace: 'ตลาดเทมเพลต',
+      sidebar: {
+        searchDocuments: 'ค้นหาเอกสาร...',
+        newDocument: 'ใหม่',
+        aiGenerated: 'สร้างโดย AI',
+        aiGeneratedDesc: 'ใช้เครื่องมือ AI สร้างเนื้อหา',
+        recent: 'ล่าสุด',
+        recentDesc: 'เอกสารที่แก้ไขล่าสุดจะปรากฏที่นี่',
+        favorites: 'รายการโปรด',
+        favoritesDesc: 'คลิกขวาเอกสาร → เพิ่มในรายการโปรด',
+        trash: 'ถังขยะ',
+        trashDesc: 'เอกสารที่ลบสามารถกู้คืนได้',
+        manualOrder: 'เรียงลำดับเอง',
+        newestFirst: 'ใหม่สุดก่อน',
+        oldestFirst: 'เก่าสุดก่อน',
+        byName: 'ตามชื่อ',
+        dragToReorder: 'ลากเพื่อจัดเรียงใหม่',
+        recentlyUpdated: 'อัปเดตล่าสุด',
+        aToZ: 'ก ถึง ฮ',
+        earliestUpdated: 'อัปเดตเก่าสุด',
+        dragFilesHere: 'ลากไฟล์มาที่นี่หรือสร้างใหม่',
+      },
+      shortcuts: {
+        commandPalette: 'พาเลทคำสั่ง',
+        exportMenu: 'เมนูส่งออก',
+        showShortcuts: 'แสดงปุ่มลัด',
+        closeModal: 'ปิดหน้าต่าง',
+        editorSection: 'โปรแกรมแก้ไข',
+        copy: 'คัดลอก',
+        paste: 'วาง',
+        cut: 'ตัด',
+        undo: 'เลิกทำ',
+        redo: 'ทำซ้ำ',
+        bold: 'ตัวหนา',
+        italic: 'ตัวเอียง',
+        underline: 'ขีดเส้นใต้',
+      },
     },
     dashboard: {
       header: {
@@ -1427,6 +1599,48 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       documentPublished: '文档发布成功！',
       documentSavedLocally: '文档已保存到本地。登录后可发布到云端。',
       publishFailed: '发布失败',
+      edit: '编辑',
+      preview: '预览',
+      export: '导出',
+      aiTools: 'AI 工具',
+      team: '团队',
+      templateMarketplace: '模板市场',
+      sidebar: {
+        searchDocuments: '搜索文档...',
+        newDocument: '新建',
+        aiGenerated: 'AI 生成',
+        aiGeneratedDesc: '使用 AI 工具生成内容',
+        recent: '最近',
+        recentDesc: '最近编辑的文档显示在此处',
+        favorites: '收藏',
+        favoritesDesc: '右键文档 → 添加到收藏',
+        trash: '回收站',
+        trashDesc: '已删除的文档可以恢复',
+        manualOrder: '手动排序',
+        newestFirst: '最新优先',
+        oldestFirst: '最早优先',
+        byName: '按名称',
+        dragToReorder: '拖动重新排序',
+        recentlyUpdated: '最近更新',
+        aToZ: 'A 到 Z',
+        earliestUpdated: '最早更新',
+        dragFilesHere: '拖放文件到此处或新建',
+      },
+      shortcuts: {
+        commandPalette: '命令面板',
+        exportMenu: '导出菜单',
+        showShortcuts: '显示快捷键',
+        closeModal: '关闭窗口',
+        editorSection: '编辑器',
+        copy: '复制',
+        paste: '粘贴',
+        cut: '剪切',
+        undo: '撤销',
+        redo: '重做',
+        bold: '粗体',
+        italic: '斜体',
+        underline: '下划线',
+      },
     },
     dashboard: {
       header: {
@@ -1734,6 +1948,48 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       documentPublished: 'ドキュメントが正常に公開されました！',
       documentSavedLocally: 'ドキュメントがローカルに保存されました。クラウドに公開するにはログインしてください。',
       publishFailed: '公開に失敗しました',
+      edit: '編集',
+      preview: 'プレビュー',
+      export: 'エクスポート',
+      aiTools: 'AIツール',
+      team: 'チーム',
+      templateMarketplace: 'テンプレートマーケット',
+      sidebar: {
+        searchDocuments: 'ドキュメントを検索...',
+        newDocument: '新規',
+        aiGenerated: 'AI生成',
+        aiGeneratedDesc: 'AIツールでコンテンツを生成',
+        recent: '最近',
+        recentDesc: '最近編集したドキュメントがここに表示',
+        favorites: 'お気に入り',
+        favoritesDesc: 'ドキュメントを右クリック → お気に入りに追加',
+        trash: 'ゴミ箱',
+        trashDesc: '削除したドキュメントは復元可能',
+        manualOrder: '手動並べ替え',
+        newestFirst: '新しい順',
+        oldestFirst: '古い順',
+        byName: '名前順',
+        dragToReorder: 'ドラッグして並べ替え',
+        recentlyUpdated: '最近更新',
+        aToZ: 'あ から ん',
+        earliestUpdated: '古い更新順',
+        dragFilesHere: 'ここにファイルをドラッグまたは新規作成',
+      },
+      shortcuts: {
+        commandPalette: 'コマンドパレット',
+        exportMenu: 'エクスポートメニュー',
+        showShortcuts: 'ショートカットを表示',
+        closeModal: 'モーダルを閉じる',
+        editorSection: 'エディタ',
+        copy: 'コピー',
+        paste: '貼り付け',
+        cut: '切り取り',
+        undo: '元に戻す',
+        redo: 'やり直し',
+        bold: '太字',
+        italic: '斜体',
+        underline: '下線',
+      },
     },
     dashboard: {
       header: {
@@ -2041,6 +2297,48 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       documentPublished: '문서가 성공적으로 게시되었습니다!',
       documentSavedLocally: '문서가 로컬에 저장되었습니다. 클라우드에 게시하려면 로그인하세요.',
       publishFailed: '게시 실패',
+      edit: '편집',
+      preview: '미리보기',
+      export: '내보내기',
+      aiTools: 'AI 도구',
+      team: '팀',
+      templateMarketplace: '템플릿 마켓',
+      sidebar: {
+        searchDocuments: '문서 검색...',
+        newDocument: '새로 만들기',
+        aiGenerated: 'AI 생성',
+        aiGeneratedDesc: 'AI 도구로 콘텐츠 생성',
+        recent: '최근',
+        recentDesc: '최근 편집한 문서가 여기에 표시됩니다',
+        favorites: '즐겨찾기',
+        favoritesDesc: '문서 우클릭 → 즐겨찾기에 추가',
+        trash: '휴지통',
+        trashDesc: '삭제된 문서는 복원할 수 있습니다',
+        manualOrder: '수동 정렬',
+        newestFirst: '최신순',
+        oldestFirst: '오래된순',
+        byName: '이름순',
+        dragToReorder: '드래그하여 재정렬',
+        recentlyUpdated: '최근 업데이트',
+        aToZ: '가 부터 하',
+        earliestUpdated: '오래된 업데이트',
+        dragFilesHere: '여기에 파일을 끌어다 놓거나 새로 만들기',
+      },
+      shortcuts: {
+        commandPalette: '명령 팔레트',
+        exportMenu: '내보내기 메뉴',
+        showShortcuts: '단축키 표시',
+        closeModal: '모달 닫기',
+        editorSection: '편집기',
+        copy: '복사',
+        paste: '붙여넣기',
+        cut: '잘라내기',
+        undo: '실행 취소',
+        redo: '다시 실행',
+        bold: '굵게',
+        italic: '기울임꼴',
+        underline: '밑줄',
+      },
     },
     dashboard: {
       header: {

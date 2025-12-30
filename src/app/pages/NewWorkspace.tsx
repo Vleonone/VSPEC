@@ -20,6 +20,7 @@ import { useWorkspaceStore } from '../stores/workspaceStore';
 import { useResponsive } from '../hooks/useResponsive';
 import useSubscription from '../hooks/useSubscription';
 import { useTranslation } from '../stores/i18nStore';
+import LanguageSelector from '../components/LanguageSelector';
 import { supabase } from '../../lib/supabase';
 import { logger } from '../../lib/logger';
 import {
@@ -735,7 +736,7 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
                 }}
               >
                 <FileStack size={14} />
-                Templates
+                {t.nav.templates}
               </Link>
 
               <Link
@@ -763,7 +764,7 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
                 }}
               >
                 <Layout size={14} />
-                Canvas
+                {t.nav.canvas}
               </Link>
             </div>
           )}
@@ -788,7 +789,7 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
                 }}
               >
                 <Sparkles size={14} />
-                AI Tools
+                {t.workspace.aiTools}
               </button>
 
             {showAIToolsMenu && (
@@ -821,7 +822,7 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
                   onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
                 >
                   <FileSearch size={16} color={colors.accent} />
-                  Template Marketplace
+                  {t.workspace.templateMarketplace}
                 </Link>
               </div>
             )}
@@ -849,7 +850,7 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
               }}
             >
               <Edit3 size={14} />
-              {!isCompact && 'Edit'}
+              {!isCompact && t.workspace.edit}
             </button>
             <button
               onClick={() => setEditorMode('preview')}
@@ -870,7 +871,7 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
               }}
             >
               <Eye size={14} />
-              {!isCompact && 'Preview'}
+              {!isCompact && t.workspace.preview}
             </button>
           </div>
 
@@ -895,7 +896,7 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
               }}
             >
               <Download size={14} />
-              {!isCompact && 'Export'}
+              {!isCompact && t.workspace.export}
               {!isCompact && (
                 <ChevronDown size={12} style={{
                   transform: showExportMenu ? 'rotate(180deg)' : 'rotate(0deg)',
@@ -1018,9 +1019,12 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
               }}
             >
               <Users size={14} />
-              Team
+              {t.workspace.team}
             </Link>
           )}
+
+          {/* Language selector */}
+          {!isCompact && <LanguageSelector variant="compact" />}
 
           {/* Theme selector dropdown - simplified on mobile */}
           <div style={{ position: 'relative', marginRight: '4px' }}>
@@ -1574,7 +1578,7 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
         isOpen={showPublishModal}
         onClose={() => setShowPublishModal(false)}
         onPublish={confirmPublish}
-        documentTitle={activeDoc?.title || 'Untitled'}
+        documentTitle={activeDoc?.title || t.workspace.untitledDocument}
         currentSlug={publishedSlug || undefined}
         isPublished={publishStatus === 'published'}
         publishedUrl={publishedSlug ? `${window.location.origin}/d/${publishedSlug}` : undefined}
@@ -1615,28 +1619,28 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
             onClick={(e) => e.stopPropagation()}
           >
             <h3 style={{ margin: '0 0 16px', fontSize: '18px', fontWeight: 600, color: colors.text }}>
-              Keyboard Shortcuts
+              {t.workspace.keyboardShortcuts}
             </h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               {[
-                { keys: '⌘/Ctrl + K', action: 'Command palette' },
-                { keys: '⌘/Ctrl + S', action: 'Save document' },
-                { keys: '⌘/Ctrl + N', action: 'New document' },
-                { keys: '⌘/Ctrl + Shift + T', action: 'From template' },
-                { keys: '⌘/Ctrl + E', action: 'Export menu' },
-                { keys: '⌘/Ctrl + P', action: 'Publish' },
-                { keys: '⌘/Ctrl + G', action: 'Structure view' },
-                { keys: '⌘/Ctrl + /', action: 'Show shortcuts' },
-                { keys: 'Escape', action: 'Close modal' },
-                { keys: '─── Editor ───', action: '' },
-                { keys: '⌘/Ctrl + C', action: 'Copy' },
-                { keys: '⌘/Ctrl + V', action: 'Paste' },
-                { keys: '⌘/Ctrl + X', action: 'Cut' },
-                { keys: '⌘/Ctrl + Z', action: 'Undo' },
-                { keys: '⌘/Ctrl + Shift + Z', action: 'Redo' },
-                { keys: '⌘/Ctrl + B', action: 'Bold' },
-                { keys: '⌘/Ctrl + I', action: 'Italic' },
-                { keys: '⌘/Ctrl + U', action: 'Underline' },
+                { keys: '⌘/Ctrl + K', action: t.workspace.shortcuts.commandPalette },
+                { keys: '⌘/Ctrl + S', action: t.workspace.saveDocument },
+                { keys: '⌘/Ctrl + N', action: t.workspace.newDocument },
+                { keys: '⌘/Ctrl + Shift + T', action: t.workspace.fromTemplate },
+                { keys: '⌘/Ctrl + E', action: t.workspace.shortcuts.exportMenu },
+                { keys: '⌘/Ctrl + P', action: t.workspace.publish },
+                { keys: '⌘/Ctrl + G', action: t.workspace.structureView },
+                { keys: '⌘/Ctrl + /', action: t.workspace.shortcuts.showShortcuts },
+                { keys: 'Escape', action: t.workspace.shortcuts.closeModal },
+                { keys: `─── ${t.workspace.shortcuts.editorSection} ───`, action: '' },
+                { keys: '⌘/Ctrl + C', action: t.workspace.shortcuts.copy },
+                { keys: '⌘/Ctrl + V', action: t.workspace.shortcuts.paste },
+                { keys: '⌘/Ctrl + X', action: t.workspace.shortcuts.cut },
+                { keys: '⌘/Ctrl + Z', action: t.workspace.shortcuts.undo },
+                { keys: '⌘/Ctrl + Shift + Z', action: t.workspace.shortcuts.redo },
+                { keys: '⌘/Ctrl + B', action: t.workspace.shortcuts.bold },
+                { keys: '⌘/Ctrl + I', action: t.workspace.shortcuts.italic },
+                { keys: '⌘/Ctrl + U', action: t.workspace.shortcuts.underline },
               ].map(({ keys, action }) => (
                 action === '' ? (
                   <div key={keys} style={{ padding: '12px 0 4px', fontSize: '11px', fontWeight: 600, color: colors.textMuted || colors.textSecondary, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
@@ -1749,7 +1753,7 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
                 { icon: Download, label: t.workspace.exportDocument, shortcut: '⌘E', action: () => { setShowExportMenu(true); setShowCommandPalette(false); } },
                 { icon: Globe, label: t.workspace.publishDocument, shortcut: '⌘P', action: () => { if (activeDoc) setShowPublishModal(true); setShowCommandPalette(false); } },
                 { icon: GitBranch, label: t.workspace.structureView, shortcut: '⌘G', action: () => { setShowStructureView(!showStructureView); setShowCommandPalette(false); } },
-                { icon: Sparkles, label: 'AI Tools', action: () => { setShowAIToolsMenu(true); setShowCommandPalette(false); } },
+                { icon: Sparkles, label: t.dashboard.aiTools.title, action: () => { setShowAIToolsMenu(true); setShowCommandPalette(false); } },
                 { icon: Keyboard, label: t.workspace.keyboardShortcuts, shortcut: '⌘/', action: () => { setShowKeyboardHelp(true); setShowCommandPalette(false); } },
                 { icon: Settings, label: t.nav.settings, action: () => { window.location.href = '/settings'; } },
                 { icon: Home, label: t.nav.dashboard, action: () => { window.location.href = '/dashboard'; } },
