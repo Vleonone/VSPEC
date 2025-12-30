@@ -243,22 +243,7 @@ textarea {
   --sal: env(safe-area-inset-left, 0px);
   --sar: env(safe-area-inset-right, 0px);
 
-  /* Z-index hierarchy system */
-  --z-base: 0;
-  --z-content: 10;
-  --z-elevated: 20;
-  --z-dropdown: 50;
-  --z-sticky: 100;
-  --z-fixed: 200;
-  --z-modal-backdrop: 500;
-  --z-modal: 510;
-  --z-popover: 600;
-  --z-tooltip: 700;
-  --z-notification: 800;
-  --z-overlay: 9000;
-  --z-tour: 9500;
-  --z-mobile-menu: 9900;
-  --z-max: 99999;
+  /* Note: Z-index hierarchy is defined in variables.css as single source of truth */
 
   /* Responsive container widths */
   --container-sm: min(100%, 640px);

@@ -302,13 +302,15 @@ export default function InteractiveDemoPanel() {
           style={{
             display: 'flex',
             flexDirection: isMobile ? 'column' : 'row',
-            gap: isMobile ? '32px' : '48px',
+            gap: isMobile ? '16px' : '48px',
             alignItems: 'stretch',
             background: '#FFFFFF',
-            borderRadius: '24px',
-            padding: isMobile ? '24px' : '40px',
+            borderRadius: isMobile ? '16px' : '24px',
+            padding: isMobile ? '16px' : '40px',
             boxShadow: '0 4px 24px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04)',
             border: '1px solid rgba(0, 0, 0, 0.06)',
+            maxWidth: '100%',
+            overflow: 'hidden',
           }}
         >
           {/* Mobile Progress Dots */}
@@ -526,10 +528,10 @@ export default function InteractiveDemoPanel() {
           <div
             style={{
               flex: 1,
-              minHeight: isMobile ? '320px' : '400px',
-              maxHeight: isMobile ? '400px' : 'none',
+              minHeight: isMobile ? '260px' : '400px',
+              maxHeight: isMobile ? '320px' : 'none',
               background: 'linear-gradient(135deg, #FAFAFA 0%, #F5F5F7 100%)',
-              borderRadius: '16px',
+              borderRadius: isMobile ? '12px' : '16px',
               overflow: 'hidden',
               position: 'relative',
               border: '1px solid rgba(0, 0, 0, 0.04)',
@@ -621,7 +623,7 @@ export default function InteractiveDemoPanel() {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    padding: '24px',
+                    padding: isMobile ? '8px' : '24px',
                   }}
                 >
                   {renderAnimation()}

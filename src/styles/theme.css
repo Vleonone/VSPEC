@@ -1,662 +1,345 @@
+/**
+ * VSPEC Theme - Neumorphism Design System v3.0
+ *
+ * This file provides Tailwind theme integration and base styles.
+ * Core design tokens are defined in variables.css
+ */
+
 @custom-variant dark (&:is(.dark *));
 
-:root {
-  --font-size: 15px;
-  
-  /* VSPEC Font System */
-  /* Primary Font - Space Grotesk (标题、品牌、强调) */
-  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  
-  /* Secondary Font - Inter (正文、说明、UI) */
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  
-  /* Monospace Font - 代码、技术内容 */
-  --font-mono: 'JetBrains Mono', ui-monospace, 'Courier New', monospace;
-  
-  /* ========== DUAL-THEME SEMANTIC TEXT TOKENS (NON-NEGOTIABLE) ========== */
-  /* ALL text MUST use these tokens. Hard-coded colors FORBIDDEN. */
-  /* 
-   * ⚠️ CRITICAL RULE: NO OPACITY ON TEXT
-   * 
-   * FORBIDDEN:
-   *   ❌ opacity: 0.8 on text elements
-   *   ❌ color: rgba(0, 0, 0, 0.7)
-   *   ❌ className="opacity-70" on text
-   * 
-   * REQUIRED:
-   *   ✅ Use semantic tokens: var(--text-primary), var(--text-secondary), var(--text-muted)
-   *   ✅ Use font-weight for hierarchy (700, 600, 500, 400)
-   *   ✅ Use font-size for emphasis
-   * 
-   * Build will FAIL on violations. See /TEXT_VISIBILITY_RULES.md
-   */
-  --text-primary: #1A1A1A;         /* Primary text - WCAG AA 13.5:1 on white */
-  --text-secondary: #4A4A4A;       /* Secondary text - WCAG AA 8.6:1 on white */
-  --text-muted: #6B6B6B;           /* Muted/tertiary text - WCAG AA 5.7:1 on white */
-  --text-inverse: #FFFFFF;         /* Inverse text for dark backgrounds - WCAG AA on primary */
-  --text-accent: #7C85ED;          /* Accent text for links/highlights */
-  
-  /* ========== LIGHT SURFACE TEXT TOKENS (For white/light backgrounds) ========== */
-  /* REQUIRED for cards with white/light backgrounds to ensure contrast */
-  --text-primary-light: #1A1A1A;   /* Primary on light - WCAG AAA 13.5:1 */
-  --text-secondary-light: #4A4A4A; /* Secondary on light - WCAG AA 8.6:1 */
-  --text-muted-light: #666666;     /* Muted on light - WCAG AA 5.9:1 */
-  --text-disabled-light: #999999;  /* Disabled on light - WCAG AA 3.1:1 */
-  
-  /* ========== DARK SURFACE TEXT TOKENS (For highlighted/dark backgrounds) ========== */
-  /* For pricing cards, hero sections with dark backgrounds */
-  --text-primary-dark: #FFFFFF;    /* Primary on dark - WCAG AA+ on #1A1A1A */
-  --text-secondary-dark: #E5E5E5;  /* Secondary on dark - WCAG AA on #1A1A1A */
-  --text-muted-dark: #B0B0B0;      /* Muted on dark - WCAG AA on #1A1A1A */
-  
-  /* Background Mode Declarations */
-  --bg-mode-solid: solid;
-  --bg-mode-gradient: gradient;
-  --bg-mode-glass: glass;
-  --bg-mode-image: image;
-  
-  /* VSPEC Color System - Authority Focus */
-  /* Primary accent: Blue-Violet - USE SPARINGLY */
-  --vspec-primary: #7C85ED;        /* Blue-Violet - ONLY for active states, AI analysis, fixes, key actions */
-  
-  /* Authoritative Light Theme Backgrounds - Soft off-white for eye comfort */
-  --color-bg-base: #F8F9FA;        /* Page background - soft gray-white */
-  --color-bg-subtle: #F3F4F6;      /* Subtle background variation */
-  --color-surface: #FDFDFE;        /* Card surfaces - near-white, not pure white */
-  --color-border: #E5E7EB;         /* Defined borders - soft gray */
-  --color-border-subtle: #EBEDF0;  /* Subtle borders */
-  
-  /* Authoritative Text Hierarchy */
-  --color-text-primary: #1A1A1A;   /* Strong primary text */
-  --color-text-secondary: #4A4A4A; /* Secondary text */
-  --color-text-muted: #6B6B6B;     /* Muted text */
-  --color-text-disabled: #999999;  /* Disabled state */
-  
-  /* Accent Colors - Blue-Violet Primary Only */
-  --color-primary: #7C85ED;        /* Blue-Violet */
-  --color-primary-hover: #6366D9;  /* Darker on hover */
-  --color-primary-light: #EDEFFD;  /* Light tint for backgrounds */
-  --color-success: #0F9960;        /* Success states */
-  --color-warning: #D9822B;        /* Warning states */
-  --color-error: #DB3737;          /* Error states */
-  
-  /* 3D Effect Colors - Theme Adaptive */
-  --color-3d-highlight: rgba(255, 255, 255, 0.8);   /* Top highlight for 3D cards */
-  --color-3d-shadow: rgba(0, 0, 0, 0.1);            /* Bottom shadow line for 3D cards */
-  --color-3d-border: rgba(0, 0, 0, 0.06);           /* 3D card borders */
-  --color-3d-inset-light: rgba(255, 255, 255, 1);   /* Inner light reflection */
-  --color-3d-inset-dark: rgba(0, 0, 0, 0.04);       /* Inner dark shadow */
-  
-  /* Glass effect colors */
-  --color-glass-bg: rgba(255, 255, 255, 0.7);       /* Glass background */
-  --color-glass-border: rgba(255, 255, 255, 0.5);   /* Glass border */
-  --color-glass-inset: rgba(255, 255, 255, 0.8);    /* Glass inner glow */
-  
-  /* Spacing */
-  --spacing-xs: 0.25rem;
-  --spacing-sm: 0.5rem;
-  --spacing-md: 1rem;
-  --spacing-lg: 1.5rem;
-  --spacing-xl: 2rem;
-  --spacing-2xl: 3rem;
-
-  /* Z-Index Layer System */
-  --z-background: 0;
-  --z-content: 1;
-  --z-header: 50;
-  --z-dropdown: 100;
-  --z-sticky: 500;
-  --z-modal-backdrop: 9998;
-  --z-modal: 9999;
-  --z-toast: 10000;
-
-  /* Radius - Subtle and Structured */
-  --radius-sm: 0.25rem;
-  --radius-md: 0.375rem;
-  --radius-lg: 0.5rem;
-  --radius-xl: 0.75rem;
-  --radius-full: 9999px;
-  
-  /* Shadows - Authoritative Depth */
-  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
-  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.06), 0 1px 2px 0 rgba(0, 0, 0, 0.04);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
-  
-  /* 3D/2.5D Soft UI Shadows - Neomorphism inspired */
-  --shadow-3d-card: 
-    0 2px 4px -1px rgba(0, 0, 0, 0.06),
-    0 4px 8px -1px rgba(0, 0, 0, 0.04),
-    0 8px 16px -2px rgba(0, 0, 0, 0.03),
-    0 16px 32px -4px rgba(0, 0, 0, 0.02);
-  
-  --shadow-3d-button: 
-    0 1px 2px rgba(0, 0, 0, 0.05),
-    0 2px 4px rgba(0, 0, 0, 0.04),
-    0 4px 8px rgba(0, 0, 0, 0.03);
-  
-  --shadow-3d-button-hover: 
-    0 2px 4px rgba(0, 0, 0, 0.06),
-    0 4px 8px rgba(0, 0, 0, 0.05),
-    0 8px 16px rgba(0, 0, 0, 0.04);
-  
-  --shadow-3d-button-active: 
-    0 1px 2px rgba(0, 0, 0, 0.04),
-    0 2px 4px rgba(0, 0, 0, 0.03),
-    inset 0 1px 3px rgba(0, 0, 0, 0.08);
-  
-  --shadow-3d-input: 
-    inset 0 1px 2px rgba(0, 0, 0, 0.05),
-    inset 0 2px 4px rgba(0, 0, 0, 0.04);
-  
-  --shadow-3d-elevated: 
-    0 4px 8px rgba(0, 0, 0, 0.05),
-    0 8px 16px rgba(0, 0, 0, 0.04),
-    0 16px 32px rgba(0, 0, 0, 0.03),
-    0 32px 64px rgba(0, 0, 0, 0.02);
-  
-  /* Typography Scale - Decisive Hierarchy */
-  --text-xs: 0.6875rem;    /* 11px */
-  --text-sm: 0.8125rem;    /* 13px */
-  --text-base: 0.9375rem;  /* 15px */
-  --text-lg: 1.0625rem;    /* 17px */
-  --text-xl: 1.25rem;      /* 20px */
-  --text-2xl: 1.625rem;    /* 26px */
-  --text-3xl: 2rem;        /* 32px */
-  --text-4xl: 2.5rem;      /* 40px */
-  --text-5xl: 3rem;        /* 48px */
-  
-  /* Font Weight - Authority Hierarchy */
-  --font-weight-regular: 400;
-  --font-weight-body: 450;        /* Body text - slightly heavier */
-  --font-weight-medium: 500;
-  --font-weight-semibold: 600;    /* Headings start here */
-  --font-weight-bold: 700;        /* Major headings */
-  
-  /* Letter Spacing - Tighter for Authority */
-  --letter-spacing-tight: -0.02em;    /* H1, large headings */
-  --letter-spacing-snug: -0.01em;     /* H2-H3 */
-  --letter-spacing-normal: 0em;       /* Body text */
-  --letter-spacing-wide: 0.01em;      /* Small caps, labels */
-  
-  /* Line Heights - Structured */
-  --line-height-tight: 1.2;
-  --line-height-snug: 1.35;
-  --line-height-normal: 1.45;
-  --line-height-relaxed: 1.6;
-  
-  /* Content Width Constraints - Tool-Grade Density */
-  --content-width-text: 560px;        /* Max width for readable text */
-  --content-width-narrow: 480px;      /* Narrow content like forms */
-  --content-width-medium: 720px;      /* Medium content */
-  --content-width-wide: 960px;        /* Wide content */
-  
-  /* ========== 响应式断点系统 ========== */
-  --breakpoint-mobile: 639px;
-  --breakpoint-tablet: 1023px;
-  --breakpoint-desktop: 1024px;
-  --breakpoint-wide: 1440px;
-  
-  /* ========== 响应式容器宽度 ========== */
-  --container-mobile: 100%;
-  --container-tablet: 768px;
-  --container-desktop: 1200px;
-  --container-wide: 1400px;
-  
-  /* ========== 响应式字体大小 - Mobile ========== */
-  --text-mobile-xs: 0.625rem;     /* 10px */
-  --text-mobile-sm: 0.75rem;      /* 12px */
-  --text-mobile-base: 0.875rem;   /* 14px */
-  --text-mobile-lg: 1rem;         /* 16px */
-  --text-mobile-xl: 1.125rem;     /* 18px */
-  --text-mobile-2xl: 1.5rem;      /* 24px */
-  --text-mobile-3xl: 2rem;        /* 32px */
-  --text-mobile-4xl: 2.25rem;     /* 36px */
-  --text-mobile-5xl: 2.75rem;     /* 44px */
-  
-  /* ========== 响应式字体大小 - Tablet ========== */
-  --text-tablet-xs: 0.6875rem;    /* 11px */
-  --text-tablet-sm: 0.8125rem;    /* 13px */
-  --text-tablet-base: 0.9375rem;  /* 15px */
-  --text-tablet-lg: 1.0625rem;    /* 17px */
-  --text-tablet-xl: 1.25rem;      /* 20px */
-  --text-tablet-2xl: 1.625rem;    /* 26px */
-  --text-tablet-3xl: 2.75rem;     /* 44px */
-  --text-tablet-4xl: 3.5rem;      /* 56px */
-  --text-tablet-5xl: 4rem;        /* 64px */
-  
-  /* ========== 响应式字体大小 - Desktop (aliases to default) ========== */
-  --text-desktop-xs: var(--text-xs);
-  --text-desktop-sm: var(--text-sm);
-  --text-desktop-base: var(--text-base);
-  --text-desktop-lg: var(--text-lg);
-  --text-desktop-xl: var(--text-xl);
-  --text-desktop-2xl: var(--text-2xl);
-  --text-desktop-3xl: var(--text-3xl);
-  --text-desktop-4xl: var(--text-4xl);
-  --text-desktop-5xl: var(--text-5xl);
-  
-  /* ========== 响应式间距 - Mobile ========== */
-  --spacing-mobile-xs: 0.25rem;   /* 4px */
-  --spacing-mobile-sm: 0.5rem;    /* 8px */
-  --spacing-mobile-md: 1rem;      /* 16px */
-  --spacing-mobile-lg: 1.5rem;    /* 24px */
-  --spacing-mobile-xl: 2rem;      /* 32px */
-  --spacing-mobile-2xl: 2.5rem;   /* 40px */
-  --spacing-mobile-section: 3.75rem; /* 60px */
-  
-  /* ========== 响应式间距 - Tablet ========== */
-  --spacing-tablet-xs: 0.25rem;
-  --spacing-tablet-sm: 0.5rem;
-  --spacing-tablet-md: 1rem;
-  --spacing-tablet-lg: 1.5rem;
-  --spacing-tablet-xl: 2rem;
-  --spacing-tablet-2xl: 3rem;
-  --spacing-tablet-section: 5rem; /* 80px */
-  
-  /* ========== 响应式间距 - Desktop (aliases) ========== */
-  --spacing-desktop-xs: var(--spacing-xs);
-  --spacing-desktop-sm: var(--spacing-sm);
-  --spacing-desktop-md: var(--spacing-md);
-  --spacing-desktop-lg: var(--spacing-lg);
-  --spacing-desktop-xl: var(--spacing-xl);
-  --spacing-desktop-2xl: var(--spacing-2xl);
-  --spacing-desktop-section: 6rem; /* 96px */
-  
-  /* ========== 响应式行高 ========== */
-  --line-height-mobile-tight: 1.2;
-  --line-height-mobile-snug: 1.375;
-  --line-height-mobile-normal: 1.5;
-  --line-height-mobile-relaxed: 1.625;
-  
-  --line-height-tablet-tight: 1.2;
-  --line-height-tablet-snug: 1.4;
-  --line-height-tablet-normal: 1.6;
-  --line-height-tablet-relaxed: 1.75;
-  
-  --line-height-desktop-tight: var(--line-height-tight);
-  --line-height-desktop-snug: var(--line-height-snug);
-  --line-height-desktop-normal: var(--line-height-normal);
-  --line-height-desktop-relaxed: var(--line-height-relaxed);
-  
-  /* Legacy compatibility - using soft off-white for eye comfort */
-  --background: #F8F9FA;
-  --foreground: #1F2937;
-  --card: #FDFDFE;
-  --card-foreground: #1F2937;
-  --popover: #FDFDFE;
-  --popover-foreground: #1F2937;
-  --primary: #E5531A;
-  --primary-foreground: #FDFDFE;
-  --secondary: #F3F4F6;
-  --secondary-foreground: #1F2937;
-  --muted: #F3F4F6;
-  --muted-foreground: #6B7280;
-  --accent: #F3F4F6;
-  --accent-foreground: #1F2937;
-  --destructive: #DB3737;
-  --destructive-foreground: #FDFDFE;
-  --border: #E5E7EB;
-  --input: transparent;
-  --input-background: #F8F9FA;
-  --switch-background: #CCCCCC;
-  --ring: #E5531A;
-  --chart-1: #E5531A;
-  --chart-2: #0F9960;
-  --chart-3: #4A4A4A;
-  --chart-4: #D9822B;
-  --chart-5: #DB3737;
-  --radius: 0.5rem;
-  --sidebar: #F3F4F6;
-  --sidebar-foreground: #1F2937;
-  --sidebar-primary: #E5531A;
-  --sidebar-primary-foreground: #FDFDFE;
-  --sidebar-accent: #EBEDF0;
-  --sidebar-accent-foreground: #1F2937;
-  --sidebar-border: #E5E7EB;
-  --sidebar-ring: #E5531A;
-}
-
-.dark {
-  /* Dark Theme Semantic Text Tokens */
-  --text-primary: #E5E5E5;         /* Primary text - WCAG AA on dark */
-  --text-secondary: #B0B0B0;       /* Secondary text - WCAG AA on dark */
-  --text-muted: #8A8A8A;           /* Muted text - WCAG AA on dark */
-  --text-inverse: #1A1A1A;         /* Inverse text for light backgrounds */
-  --text-accent: #9BA0F5;          /* Lighter accent for dark mode */
-  
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.145 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.145 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.985 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.269 0 0);
-  --input: oklch(0.269 0 0);
-  --ring: oklch(0.439 0 0);
-  --font-weight-medium: 500;
-  --font-weight-normal: 400;
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.269 0 0);
-  --sidebar-ring: oklch(0.439 0 0);
-  
-  /* 3D Effect Colors for Dark Theme */
-  --color-surface: oklch(0.18 0 0);                  /* Slightly lighter than background */
-  --color-3d-highlight: rgba(255, 255, 255, 0.1);    /* Subtle light highlight */
-  --color-3d-shadow: rgba(0, 0, 0, 0.3);             /* Stronger shadow for contrast */
-  --color-3d-border: rgba(255, 255, 255, 0.1);       /* Light border for edges */
-  --color-3d-inset-light: rgba(255, 255, 255, 0.15); /* Subtle inner glow */
-  --color-3d-inset-dark: rgba(0, 0, 0, 0.3);         /* Stronger inner shadow */
-  
-  /* Glass effect for dark theme */
-  --color-glass-bg: rgba(255, 255, 255, 0.05);       /* Very subtle glass */
-  --color-glass-border: rgba(255, 255, 255, 0.15);   /* Light glass border */
-  --color-glass-inset: rgba(255, 255, 255, 0.1);     /* Subtle inner glow */
-}
+/* ============================================
+   TAILWIND THEME INTEGRATION
+   Maps CSS variables to Tailwind utilities
+   ============================================ */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-input-background: var(--input-background);
-  --color-switch-background: var(--switch-background);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  /* Colors */
+  --color-background: var(--color-bg-base);
+  --color-foreground: var(--color-text-primary);
+  --color-surface: var(--color-surface);
+
+  --color-primary: var(--color-primary);
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: var(--color-bg-subtle);
+  --color-secondary-foreground: var(--color-text-primary);
+
+  --color-muted: var(--color-text-muted);
+  --color-muted-foreground: var(--color-text-secondary);
+
+  --color-accent: var(--color-primary-bg);
+  --color-accent-foreground: var(--color-primary);
+
+  --color-destructive: var(--color-error);
+  --color-destructive-foreground: #ffffff;
+
+  --color-border: var(--color-border);
+  --color-input: var(--color-surface);
+  --color-ring: var(--color-primary);
+
+  /* Radius */
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-2xl: var(--radius-2xl);
+
+  /* Sidebar */
+  --color-sidebar: var(--color-surface);
+  --color-sidebar-foreground: var(--color-text-primary);
+  --color-sidebar-primary: var(--color-primary);
+  --color-sidebar-primary-foreground: #ffffff;
+  --color-sidebar-accent: var(--color-primary-bg);
+  --color-sidebar-accent-foreground: var(--color-primary);
+  --color-sidebar-border: transparent;
+  --color-sidebar-ring: var(--color-primary);
 }
+
+/* ============================================
+   BASE LAYER STYLES
+   ============================================ */
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-transparent;
+    outline-color: var(--color-primary);
   }
-
-  body {
-    @apply bg-background text-foreground;
-  }
-
-  /**
-  * Authoritative Typography System
-  * Strong hierarchy with decisive headings
-  * Body weight: 450 for readability
-  * Headings: 600-700 with tight letter-spacing
-  */
 
   html {
-    font-size: var(--font-size);
+    font-size: 16px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
   }
 
   body {
-    font-weight: var(--font-weight-body);
-    letter-spacing: var(--letter-spacing-normal);
+    font-family: var(--font-sans);
+    font-weight: var(--font-weight-normal);
     line-height: var(--line-height-normal);
+    color: var(--color-text-primary);
+    background: var(--color-bg-base);
   }
 
-  /* Decisive Heading Hierarchy */
-  h1 {
+  /* Neumorphism Typography Hierarchy */
+  h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    font-size: var(--text-3xl);
-    font-weight: var(--font-weight-bold);
-    line-height: var(--line-height-tight);
-    letter-spacing: var(--letter-spacing-tight);
     color: var(--color-text-primary);
+  }
+
+  h1 {
+    font-size: var(--text-5xl);
+    font-weight: var(--font-weight-extrabold);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--tracking-tight);
   }
 
   h2 {
-    font-family: var(--font-display);
-    font-size: var(--text-2xl);
-    font-weight: var(--font-weight-semibold);
-    line-height: var(--line-height-snug);
-    letter-spacing: var(--letter-spacing-snug);
-    color: var(--color-text-primary);
+    font-size: var(--text-4xl);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--tracking-tight);
   }
 
   h3 {
-    font-family: var(--font-display);
-    font-size: var(--text-xl);
-    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-3xl);
+    font-weight: var(--font-weight-bold);
     line-height: var(--line-height-snug);
-    letter-spacing: var(--letter-spacing-snug);
-    color: var(--color-text-primary);
   }
 
   h4 {
-    font-size: var(--text-lg);
+    font-size: var(--text-2xl);
     font-weight: var(--font-weight-semibold);
-    line-height: var(--line-height-normal);
-    letter-spacing: var(--letter-spacing-normal);
-    color: var(--color-text-primary);
+    line-height: var(--line-height-snug);
   }
 
   h5 {
-    font-size: var(--text-base);
+    font-size: var(--text-xl);
     font-weight: var(--font-weight-semibold);
     line-height: var(--line-height-normal);
-    letter-spacing: var(--letter-spacing-normal);
-    color: var(--color-text-primary);
   }
 
   h6 {
-    font-size: var(--text-sm);
+    font-size: var(--text-lg);
     font-weight: var(--font-weight-semibold);
     line-height: var(--line-height-normal);
-    letter-spacing: var(--letter-spacing-wide);
-    text-transform: uppercase;
-    color: var(--color-text-secondary);
   }
 
   p {
-    font-size: var(--text-base);
-    font-weight: var(--font-weight-body);
-    line-height: var(--line-height-normal);
-    color: var(--color-text-primary);
-  }
-
-  label {
-    font-size: var(--text-sm);
-    font-weight: var(--font-weight-medium);
-    line-height: var(--line-height-normal);
-    letter-spacing: var(--letter-spacing-normal);
+    font-size: var(--text-md);
+    line-height: var(--line-height-relaxed);
     color: var(--color-text-secondary);
   }
 
-  button {
-    font-size: var(--text-base);
-    font-weight: var(--font-weight-medium);
-    line-height: var(--line-height-normal);
-    letter-spacing: var(--letter-spacing-normal);
+  a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-out);
   }
 
-  input, textarea, select {
-    font-size: var(--text-base);
-    font-weight: var(--font-weight-body);
-    line-height: var(--line-height-normal);
-    letter-spacing: var(--letter-spacing-normal);
+  a:hover {
+    color: var(--color-primary-hover);
   }
 
-  /* Code Typography & Styling */
+  /* Focus States - Accessibility */
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /* Code Typography */
   code, pre {
     font-family: var(--font-mono);
     font-size: var(--text-sm);
   }
 
-  /* Inline code */
   :not(pre) > code {
-    background: rgba(124, 133, 237, 0.08);
-    border: 1px solid rgba(124, 133, 237, 0.25);
-    border-radius: 4px;
+    background: var(--color-primary-bg);
     padding: 0.125rem 0.375rem;
-    color: #5B63C4;
+    border-radius: var(--radius-sm);
+    color: var(--color-primary);
   }
 
-  .dark :not(pre) > code {
-    background: rgba(155, 160, 245, 0.15);
-    border: 1px solid rgba(155, 160, 245, 0.35);
-    color: #9BA0F5;
-  }
-
-  /* Code blocks */
   pre {
-    background: #1E1E1E;
-    border: 1px solid #3A3A3A;
-    border-radius: 8px;
+    background: #2D3748;
+    border-radius: var(--radius-lg);
     padding: 1rem;
     overflow-x: auto;
   }
 
   pre code {
     background: transparent;
-    border: none;
     padding: 0;
-    color: #E5E5E5;
-  }
-
-  .dark pre {
-    background: #0D0D0D;
-    border: 1px solid #2A2A2A;
-  }
-  
-  /* SaaS Gradient Animation */
-  @keyframes gradientShift {
-    0%, 100% {
-      background-position: 0% 50%;
-    }
-    50% {
-      background-position: 100% 50%;
-    }
-  }
-  
-  /* 3D Card and Button Effects */
-  .card-3d {
-    box-shadow: var(--shadow-3d-card);
-    transition: all 0.2s ease;
-  }
-  
-  .card-3d:hover {
-    box-shadow: var(--shadow-3d-elevated);
-    transform: translateY(-2px);
-  }
-  
-  .button-3d {
-    box-shadow: var(--shadow-3d-button);
-    transition: all 0.2s ease;
-  }
-  
-  .button-3d:hover {
-    box-shadow: var(--shadow-3d-button-hover);
-    transform: translateY(-1px);
-  }
-  
-  .button-3d:active {
-    box-shadow: var(--shadow-3d-button-active);
-    transform: translateY(0);
-  }
-  
-  .input-3d {
-    box-shadow: var(--shadow-3d-input);
+    color: #E2E8F0;
   }
 }
 
-/* ============================================================
-   Why Vspec Section - Dot Background Overlay
-   ============================================================ */
-.why-vspec-overlay {
-  background: linear-gradient(
-    180deg, 
-    rgba(250, 250, 250, 0.92) 0%, 
-    rgba(250, 250, 250, 0.85) 50%, 
-    rgba(250, 250, 250, 0.92) 100%
-  );
+/* ============================================
+   NEUMORPHISM COMPONENT STYLES
+   ============================================ */
+
+/* Neumorphism Card Variants */
+.card-neu {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-neu);
+  border-radius: var(--radius-2xl);
+  border: none;
+  transition: transform var(--duration-slow) var(--ease-out),
+              box-shadow var(--duration-slow) var(--ease-out);
 }
 
-.dark .why-vspec-overlay {
-  background: linear-gradient(
-    180deg, 
-    rgba(26, 26, 26, 0.85) 0%, 
-    rgba(26, 26, 26, 0.75) 50%, 
-    rgba(26, 26, 26, 0.85) 100%
-  );
+.card-neu:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-neu-hover);
 }
 
-/* ============================================================
-   Dashboard Background Overlay - Same style as Why Vspec
-   ============================================================ */
-.dashboard-bg-overlay {
-  background: linear-gradient(
-    180deg, 
-    rgba(245, 245, 245, 0.92) 0%, 
-    rgba(245, 245, 245, 0.88) 50%, 
-    rgba(245, 245, 245, 0.92) 100%
-  );
+/* Neumorphism Button Variants */
+.btn-neu {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-neu-sm);
+  border-radius: var(--radius-lg);
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: transform var(--duration-slow) var(--ease-out),
+              box-shadow var(--duration-slow) var(--ease-out);
 }
 
-.dark .dashboard-bg-overlay {
-  background: linear-gradient(
-    180deg,
-    rgba(30, 30, 30, 0.90) 0%,
-    rgba(30, 30, 30, 0.85) 50%,
-    rgba(30, 30, 30, 0.90) 100%
-  );
+.btn-neu:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-neu);
 }
 
-/* ============================================================
-   TipTap/ProseMirror Editor - Dark Mode Text Colors
-   ============================================================ */
+.btn-neu:active {
+  transform: translateY(0.5px);
+  box-shadow: var(--shadow-neu-inset-sm);
+}
+
+.btn-neu-primary {
+  background: var(--color-primary);
+  color: white;
+}
+
+.btn-neu-primary:hover {
+  background: var(--color-primary-hover);
+}
+
+.btn-neu-primary:active {
+  box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.2),
+              inset -4px -4px 8px rgba(255, 255, 255, 0.1);
+}
+
+/* Neumorphism Input Styles */
+.input-neu {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-neu-inset);
+  border-radius: var(--radius-lg);
+  border: none;
+  padding: 0.75rem 1rem;
+  font-family: var(--font-sans);
+  color: var(--color-text-primary);
+  width: 100%;
+  transition: box-shadow var(--duration-slow) var(--ease-out);
+}
+
+.input-neu:focus {
+  outline: none;
+  box-shadow: var(--shadow-neu-inset-deep),
+              0 0 0 2px var(--color-primary);
+}
+
+.input-neu::placeholder {
+  color: var(--color-text-placeholder);
+}
+
+/* Icon Well - Inset circular container */
+.icon-well {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-neu-inset-deep);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Nested Depth Decorative Circles */
+.circle-neu-outer {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-neu);
+  border-radius: var(--radius-full);
+  transition: transform var(--duration-slower) var(--ease-out),
+              box-shadow var(--duration-slower) var(--ease-out);
+}
+
+.circle-neu-outer:hover {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-neu-hover);
+}
+
+.circle-neu-inner {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-neu-inset);
+  border-radius: var(--radius-full);
+  transition: transform var(--duration-slower) var(--ease-out);
+}
+
+.circle-neu-outer:hover .circle-neu-inner {
+  transform: rotate(180deg);
+}
+
+/* ============================================
+   NAVIGATION STYLES
+   ============================================ */
+
+.nav-neu {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-neu-sm);
+  backdrop-filter: blur(12px);
+  border-radius: var(--radius-2xl);
+}
+
+.nav-link {
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-lg);
+  transition: all var(--duration-slow) var(--ease-out);
+}
+
+.nav-link:hover {
+  color: var(--color-text-primary);
+  background: var(--color-primary-bg);
+}
+
+.nav-link.active {
+  color: var(--color-primary);
+  box-shadow: var(--shadow-neu-inset-sm);
+}
+
+/* ============================================
+   MOBILE NAVIGATION
+   ============================================ */
+
+.mobile-menu-neu {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-neu);
+  border-radius: 0 0 var(--radius-2xl) var(--radius-2xl);
+}
+
+/* ============================================
+   PROSE EDITOR STYLES
+   ============================================ */
+
 .ProseMirror,
 .rich-text-editor-content {
-  color: var(--text-primary);
+  color: var(--color-text-primary);
 }
 
 .ProseMirror p,
@@ -672,46 +355,246 @@
 }
 
 .ProseMirror .is-editor-empty:first-child::before {
-  color: var(--text-muted);
+  color: var(--color-text-muted);
 }
 
-/* Dark mode specific editor styles */
-.dark .ProseMirror,
-.dark .rich-text-editor-content {
-  color: #E6EDF3;
+.ProseMirror a {
+  color: var(--color-primary);
 }
 
-.dark .ProseMirror p,
-.dark .ProseMirror h1,
-.dark .ProseMirror h2,
-.dark .ProseMirror h3,
-.dark .ProseMirror h4,
-.dark .ProseMirror h5,
-.dark .ProseMirror h6,
-.dark .ProseMirror li,
-.dark .ProseMirror blockquote {
-  color: #E6EDF3;
+.ProseMirror blockquote {
+  border-left: 3px solid var(--color-primary-bg);
+  padding-left: 1rem;
+  color: var(--color-text-secondary);
 }
 
-.dark .ProseMirror .is-editor-empty:first-child::before {
-  color: #6E7681;
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+/* Text classes using design tokens */
+.text-primary {
+  color: var(--color-text-primary);
 }
 
-/* Editor links in dark mode */
-.dark .ProseMirror a,
-.dark .ProseMirror .text-link {
-  color: #9BA0F5;
+.text-secondary {
+  color: var(--color-text-secondary);
 }
 
-/* Editor code blocks in dark mode */
-.dark .ProseMirror code {
-  background: rgba(155, 160, 245, 0.15);
-  border-color: rgba(155, 160, 245, 0.35);
-  color: #9BA0F5;
+.text-muted {
+  color: var(--color-text-muted);
 }
 
-/* Editor blockquote in dark mode */
-.dark .ProseMirror blockquote {
-  border-left-color: #30363D;
-  color: #8B949E;
+.text-accent {
+  color: var(--color-primary);
+}
+
+/* Background classes */
+.bg-surface {
+  background: var(--color-surface);
+}
+
+.bg-base {
+  background: var(--color-bg-base);
+}
+
+/* Shadow utility classes */
+.shadow-neu {
+  box-shadow: var(--shadow-neu);
+}
+
+.shadow-neu-hover {
+  box-shadow: var(--shadow-neu-hover);
+}
+
+.shadow-neu-sm {
+  box-shadow: var(--shadow-neu-sm);
+}
+
+.shadow-neu-inset {
+  box-shadow: var(--shadow-neu-inset);
+}
+
+.shadow-neu-inset-deep {
+  box-shadow: var(--shadow-neu-inset-deep);
+}
+
+/* ============================================
+   LANDING PAGE NEUMORPHISM STYLES
+   ============================================ */
+
+/* Why Vspec Cards */
+.why-vspec-card {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-neu);
+  border-radius: var(--radius-xl);
+  border: none;
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--duration-slow) var(--ease-out),
+              box-shadow var(--duration-slow) var(--ease-out);
+}
+
+.why-vspec-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-neu-hover);
+}
+
+.why-vspec-card-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-primary-light));
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-out);
+}
+
+.why-vspec-card:hover .why-vspec-card-accent {
+  opacity: 1;
+}
+
+.why-vspec-overlay {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(224, 229, 236, 0.5) 100%
+  );
+}
+
+/* Feature Drawer */
+.feature-drawer-neu {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-neu);
+  border-radius: var(--radius-2xl);
+  border: none;
+  overflow: hidden;
+}
+
+/* Pricing Cards */
+.pricing-card-neu {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-neu);
+  border-radius: var(--radius-2xl);
+  border: none;
+  padding: 2.5rem 2rem;
+  transition: transform var(--duration-slow) var(--ease-out),
+              box-shadow var(--duration-slow) var(--ease-out);
+}
+
+.pricing-card-neu:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-neu-hover);
+}
+
+.pricing-card-neu.highlighted {
+  background: var(--color-text-primary);
+  color: var(--color-text-inverse);
+}
+
+/* Stats Section */
+.stats-section-neu {
+  background: var(--color-primary);
+  box-shadow: var(--shadow-neu);
+}
+
+/* Use Cases Cards */
+.use-case-card-neu {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-neu);
+  border-radius: var(--radius-2xl);
+  border: none;
+  padding: 2rem;
+  transition: transform var(--duration-slow) var(--ease-out),
+              box-shadow var(--duration-slow) var(--ease-out);
+}
+
+.use-case-card-neu:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: var(--shadow-neu-hover);
+}
+
+/* Footer Neumorphism */
+.footer-neu {
+  background: var(--color-text-primary);
+  color: var(--color-text-inverse);
+}
+
+/* Hero CTA Buttons */
+.hero-btn-primary {
+  background: var(--color-text-primary);
+  color: var(--color-text-inverse);
+  border: none;
+  border-radius: var(--radius-full);
+  padding: 0.625rem 1.5rem;
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all var(--duration-slow) var(--ease-out);
+  box-shadow: var(--shadow-neu-sm);
+}
+
+.hero-btn-primary:hover {
+  transform: scale(1.05) translateY(-2px);
+  box-shadow: var(--shadow-neu);
+}
+
+.hero-btn-secondary {
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  border: none;
+  border-radius: var(--radius-full);
+  padding: 0.625rem 1.5rem;
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all var(--duration-slow) var(--ease-out);
+  box-shadow: var(--shadow-neu-sm);
+}
+
+.hero-btn-secondary:hover {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  transform: scale(1.05);
+  box-shadow: var(--shadow-neu);
+}
+
+/* Section backgrounds */
+.section-neu-surface {
+  background: var(--color-surface);
+}
+
+.section-neu-subtle {
+  background: var(--color-bg-subtle);
+}
+
+/* ============================================
+   RESPONSIVE MOBILE ADJUSTMENTS
+   ============================================ */
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: var(--text-4xl);
+  }
+
+  h2 {
+    font-size: var(--text-3xl);
+  }
+
+  h3 {
+    font-size: var(--text-2xl);
+  }
+
+  .card-neu {
+    border-radius: var(--radius-xl);
+    padding: 1.5rem;
+  }
+
+  .why-vspec-card {
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+  }
+
+  .pricing-card-neu {
+    padding: 1.5rem;
+  }
 }

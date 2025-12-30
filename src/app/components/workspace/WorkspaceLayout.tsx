@@ -34,19 +34,19 @@ import { useSubscription } from '../../hooks/useSubscription';
 import VspecLogoWithWordmark from '../VspecLogoWithWordmark';
 import { CommandPalette } from '../CommandPalette';
 
-// Theme colors by mode
-// Light theme uses soft off-white colors to reduce eye strain during long work sessions
+// Theme colors by mode - Neumorphism Design System
+// Light theme uses the Neumorphism "Cool Clay" aesthetic with soft shadows
 const THEME_COLORS = {
   light: {
-    bg: '#F8F9FA',           // Soft gray-white background
-    sidebar: '#F3F4F6',      // Slightly darker for contrast
-    surface: '#FDFDFE',      // Near-white but not pure white
-    border: '#E5E7EB',       // Soft gray border
-    borderHover: '#D1D5DB',  // Darker on hover
-    text: '#1F2937',         // Softer black for text
+    bg: '#E0E5EC',           // Neumorphism base surface color
+    sidebar: '#D1D9E6',      // Subtle variation for sidebar
+    surface: '#E0E5EC',      // Same as bg for cohesive look
+    border: 'transparent',   // Neumorphism uses shadows, not borders
+    borderHover: 'transparent',
+    text: '#3D4852',         // WCAG AAA compliant
     textSecondary: '#6B7280',
     textMuted: '#9CA3AF',
-    accent: '#7C85ED',
+    accent: '#7C85ED',       // Neumorphism primary accent
     accentBg: 'rgba(124, 133, 237, 0.1)',
   },
   dark: {
@@ -58,7 +58,7 @@ const THEME_COLORS = {
     text: '#E6EDF3',
     textSecondary: '#8B949E',
     textMuted: '#6E7681',
-    accent: '#7C85ED',
+    accent: '#7C85ED',       // Consistent primary accent
     accentBg: 'rgba(124, 133, 237, 0.15)',
   },
   sepia: {

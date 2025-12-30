@@ -6,8 +6,8 @@ import Group from '../../imports/Group-115-1581';
 import Group1000006259 from '../../imports/Group1000006259';
 import VspecGradientBackground from '../components/VspecGradientBackground';
 import SnakeGameAnimation from '../components/SnakeGameAnimation';
-// import backgroundDots from 'figma:asset/7313e4836adf58257dcd5cd7738c86e96ee03d4f.png';
-const backgroundDots = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"%3E%3Cpattern id="dots" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse"%3E%3Ccircle cx="20" cy="20" r="2" fill="%237C85ED" opacity="0.15"/%3E%3C/pattern%3E%3Crect fill="url(%23dots)" width="400" height="400"/%3E%3C/svg%3E';
+// Neumorphism dot pattern using primary color
+const backgroundDots = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"%3E%3Cpattern id="dots" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse"%3E%3Ccircle cx="20" cy="20" r="2" fill="%236C63FF" opacity="0.15"/%3E%3C/pattern%3E%3Crect fill="url(%23dots)" width="400" height="400"/%3E%3C/svg%3E';
 import UploadCloudOptimized from '../components/UploadCloudOptimized';
 import AiReviewOptimized from '../components/AiReviewOptimized';
 import TeamCollaborationOptimized from '../components/TeamCollaborationOptimized';
@@ -349,8 +349,8 @@ export default function LandingPageNew() {
               </p>
             </motion.div>
 
-            {/* CTA Buttons */}
-            <motion.div 
+            {/* CTA Buttons - Neumorphism Style */}
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
@@ -364,17 +364,18 @@ export default function LandingPageNew() {
             >
               <button
                 onClick={() => navigate('/signup')}
+                className="btn-neu"
                 style={{
-                  background: 'var(--text-primary)',
-                  color: 'var(--text-inverse)',
-                  border: '1px solid rgba(0,0,0,0.1)',
-                  borderRadius: '100px',
+                  background: 'var(--color-text-primary)',
+                  color: 'var(--color-text-inverse)',
+                  border: 'none',
+                  borderRadius: 'var(--radius-full)',
                   padding: isMobile ? '14px 32px' : '10px 24px',
                   fontFamily: 'var(--font-sans)',
                   fontWeight: 500,
                   fontSize: isMobile ? '16px' : '14px',
                   cursor: 'pointer',
-                  transition: 'all 0.3s cubic-bezier(0.22, 1, 0.36, 1)',
+                  transition: 'all var(--duration-slow) var(--ease-out)',
                   minHeight: isMobile ? '48px' : '36px',
                   width: isMobile ? '100%' : 'auto',
                   display: 'flex',
@@ -382,31 +383,33 @@ export default function LandingPageNew() {
                   justifyContent: 'center',
                   WebkitTapHighlightColor: 'transparent',
                   touchAction: 'manipulation',
+                  boxShadow: 'var(--shadow-neu-sm)',
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = 'scale(1.05)';
-                  e.currentTarget.style.boxShadow = '0 4px 16px rgba(0,0,0,0.15)';
+                  e.currentTarget.style.transform = 'scale(1.05) translateY(-2px)';
+                  e.currentTarget.style.boxShadow = 'var(--shadow-neu)';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.transform = 'scale(1)';
-                  e.currentTarget.style.boxShadow = 'none';
+                  e.currentTarget.style.boxShadow = 'var(--shadow-neu-sm)';
                 }}
               >
                 Get started
               </button>
               <button
                 onClick={() => navigate('/login')}
+                className="btn-neu"
                 style={{
                   background: 'var(--color-surface)',
-                  color: 'var(--text-primary)',
-                  border: '1px solid var(--color-border)',
-                  borderRadius: '100px',
+                  color: 'var(--color-text-primary)',
+                  border: 'none',
+                  borderRadius: 'var(--radius-full)',
                   padding: isMobile ? '14px 32px' : '10px 24px',
                   fontFamily: 'var(--font-sans)',
                   fontWeight: 500,
                   fontSize: isMobile ? '16px' : '14px',
                   cursor: 'pointer',
-                  transition: 'all 0.3s cubic-bezier(0.22, 1, 0.36, 1)',
+                  transition: 'all var(--duration-slow) var(--ease-out)',
                   minHeight: isMobile ? '48px' : '36px',
                   width: isMobile ? '100%' : 'auto',
                   display: 'flex',
@@ -414,18 +417,19 @@ export default function LandingPageNew() {
                   justifyContent: 'center',
                   WebkitTapHighlightColor: 'transparent',
                   touchAction: 'manipulation',
+                  boxShadow: 'var(--shadow-neu-sm)',
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.transform = 'scale(1.05)';
                   e.currentTarget.style.background = 'var(--color-primary)';
                   e.currentTarget.style.color = '#FFFFFF';
-                  e.currentTarget.style.borderColor = 'var(--color-primary)';
+                  e.currentTarget.style.boxShadow = 'var(--shadow-neu)';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.transform = 'scale(1)';
                   e.currentTarget.style.background = 'var(--color-surface)';
-                  e.currentTarget.style.color = 'var(--text-primary)';
-                  e.currentTarget.style.borderColor = 'var(--color-border)';
+                  e.currentTarget.style.color = 'var(--color-text-primary)';
+                  e.currentTarget.style.boxShadow = 'var(--shadow-neu-sm)';
                 }}
               >
                 Sign in
@@ -566,10 +570,10 @@ export default function LandingPageNew() {
                 </p>
                 <div style={{
                   display: 'inline-block',
-                  background: 'rgba(124, 133, 237, 0.1)',
-                  color: 'var(--text-accent)',
+                  background: 'var(--color-primary-bg)',
+                  color: 'var(--color-primary)',
                   padding: '6px 12px',
-                  borderRadius: '6px',
+                  borderRadius: 'var(--radius-sm)',
                   fontSize: '13px',
                   fontWeight: 600
                 }}>
@@ -903,7 +907,7 @@ export default function LandingPageNew() {
                     { icon: Sparkles, text: 'Smart content parsing' }
                   ].map((item, i) => (
                     <div key={i} style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-                      <item.icon style={{ width: '20px', height: '20px', color: '#7C85ED' }} />
+                      <item.icon style={{ width: '20px', height: '20px', color: 'var(--color-primary)' }} />
                       <span style={{
                         fontFamily: 'Inter, sans-serif',
                         fontSize: '18px',
@@ -981,7 +985,7 @@ export default function LandingPageNew() {
                     { icon: Zap, text: 'Instant recommendations' }
                   ].map((item, i) => (
                     <div key={i} style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-                      <item.icon style={{ width: '20px', height: '20px', color: '#7C85ED' }} />
+                      <item.icon style={{ width: '20px', height: '20px', color: 'var(--color-primary)' }} />
                       <span style={{
                         fontFamily: 'Inter, sans-serif',
                         fontSize: '18px',
@@ -1058,7 +1062,7 @@ export default function LandingPageNew() {
                     { icon: Lock, text: 'Granular permissions' }
                   ].map((item, i) => (
                     <div key={i} style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-                      <item.icon style={{ width: '20px', height: '20px', color: '#7C85ED' }} />
+                      <item.icon style={{ width: '20px', height: '20px', color: 'var(--color-primary)' }} />
                       <span style={{
                         fontFamily: 'Inter, sans-serif',
                         fontSize: '18px',
@@ -1136,7 +1140,7 @@ export default function LandingPageNew() {
                     { icon: Check, text: 'Instant updates' }
                   ].map((item, i) => (
                     <div key={i} style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-                      <item.icon style={{ width: '20px', height: '20px', color: '#7C85ED' }} />
+                      <item.icon style={{ width: '20px', height: '20px', color: 'var(--color-primary)' }} />
                       <span style={{
                         fontFamily: 'Inter, sans-serif',
                         fontSize: '18px',
@@ -1213,7 +1217,7 @@ export default function LandingPageNew() {
                     { icon: Zap, text: 'Real-time structure updates' }
                   ].map((item, i) => (
                     <div key={i} style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-                      <item.icon style={{ width: '20px', height: '20px', color: '#7C85ED' }} />
+                      <item.icon style={{ width: '20px', height: '20px', color: 'var(--color-primary)' }} />
                       <span style={{
                         fontFamily: 'Inter, sans-serif',
                         fontSize: '18px',
@@ -1536,9 +1540,9 @@ export default function LandingPageNew() {
         </div>
       </section>
 
-      {/* Social Proof - Stats */}
-      <section className="px-6" style={{ 
-        background: '#7C85ED',
+      {/* Social Proof - Stats - Neumorphism Primary */}
+      <section className="px-6 stats-section-neu" style={{
+        background: 'var(--color-primary)',
         paddingTop: '80px',
         paddingBottom: '80px'
       }}>
@@ -1653,25 +1657,25 @@ export default function LandingPageNew() {
                 title: 'Product Teams',
                 description: 'Maintain PRDs, specs, and feature docs with AI quality checks. Ensure consistency across all product documentation.',
                 icon: FileText,
-                color: '#7C85ED'
+                color: 'var(--color-primary)'
               },
               {
                 title: 'Engineering Teams',
                 description: 'Technical docs, API references, architecture guides. Auto-detect outdated code examples and broken links.',
                 icon: GitBranch,
-                color: '#7C85ED'
+                color: 'var(--color-primary)'
               },
               {
                 title: 'Developer Relations',
                 description: 'Create developer guides, tutorials, and SDK docs. Get AI suggestions for better developer experience.',
                 icon: Users,
-                color: '#7C85ED'
+                color: 'var(--color-primary)'
               },
               {
                 title: 'Technical Writers',
                 description: 'Professional documentation with AI-powered editing. Maintain style guides and terminology consistency automatically.',
                 icon: Sparkles,
-                color: '#7C85ED'
+                color: 'var(--color-primary)'
               }
             ].map((useCase, i) => (
               <motion.div
@@ -1767,55 +1771,54 @@ export default function LandingPageNew() {
               flexWrap: 'wrap'
             }}>
               <Link to="/signup">
-                <button style={{
-                  background: '#7C85ED',
+                <button className="btn-neu-primary" style={{
+                  background: 'var(--color-primary)',
                   color: '#ffffff',
                   border: 'none',
-                  borderRadius: '100px',
+                  borderRadius: 'var(--radius-full)',
                   padding: '16px 40px',
-                  fontFamily: 'Inter, sans-serif',
+                  fontFamily: 'var(--font-sans)',
                   fontWeight: 600,
                   fontSize: '16px',
                   cursor: 'pointer',
-                  transition: 'all 0.3s cubic-bezier(0.22, 1, 0.36, 1)',
-                  boxShadow: '0 4px 12px rgba(124, 133, 237, 0.3)'
+                  transition: 'all var(--duration-slow) var(--ease-out)',
+                  boxShadow: 'var(--shadow-neu)'
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = 'scale(1.05)';
-                  e.currentTarget.style.boxShadow = '0 8px 24px rgba(124, 133, 237, 0.4)';
+                  e.currentTarget.style.transform = 'scale(1.05) translateY(-2px)';
+                  e.currentTarget.style.boxShadow = 'var(--shadow-neu-hover)';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.transform = 'scale(1)';
-                  e.currentTarget.style.boxShadow = '0 4px 12px rgba(124, 133, 237, 0.3)';
+                  e.currentTarget.style.boxShadow = 'var(--shadow-neu)';
                 }}
                 >
                   Start for free
                 </button>
               </Link>
               <Link to="/pricing">
-                <button style={{
-                  background: '#ffffff',
-                  color: '#6B7280',
-                  border: '2px solid #E5E7EB',
-                  borderRadius: '100px',
-                  padding: '14px 40px',
-                  fontFamily: 'Inter, sans-serif',
+                <button className="btn-neu" style={{
+                  background: 'var(--color-surface)',
+                  color: 'var(--color-text-secondary)',
+                  border: 'none',
+                  borderRadius: 'var(--radius-full)',
+                  padding: '16px 40px',
+                  fontFamily: 'var(--font-sans)',
                   fontWeight: 600,
                   fontSize: '16px',
                   cursor: 'pointer',
-                  transition: 'all 0.3s cubic-bezier(0.22, 1, 0.36, 1)'
+                  transition: 'all var(--duration-slow) var(--ease-out)',
+                  boxShadow: 'var(--shadow-neu)'
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.transform = 'scale(1.05)';
-                  e.currentTarget.style.background = '#F3F4F6';
-                  e.currentTarget.style.borderColor = '#9CA3AF';
-                  e.currentTarget.style.color = '#374151';
+                  e.currentTarget.style.background = 'var(--color-bg-subtle)';
+                  e.currentTarget.style.color = 'var(--color-text-primary)';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.transform = 'scale(1)';
-                  e.currentTarget.style.background = '#ffffff';
-                  e.currentTarget.style.borderColor = '#E5E7EB';
-                  e.currentTarget.style.color = '#6B7280';
+                  e.currentTarget.style.background = 'var(--color-surface)';
+                  e.currentTarget.style.color = 'var(--color-text-secondary)';
                 }}
                 >
                   View pricing

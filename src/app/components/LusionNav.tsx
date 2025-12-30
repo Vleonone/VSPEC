@@ -112,8 +112,8 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
   }, [navigate]);
 
   const isDark = variant === 'dark' || (variant === 'transparent' && !isScrolled);
-  const textColor = isDark ? '#FFFFFF' : '#1A1A1A';
-  const mutedColor = isDark ? 'rgba(255,255,255,0.6)' : '#6B7280';
+  const textColor = isDark ? 'var(--color-text-inverse, #FFFFFF)' : 'var(--color-text-primary)';
+  const mutedColor = isDark ? 'rgba(255,255,255,0.6)' : 'var(--color-text-secondary)';
 
   const navLinks = [
     { label: t.nav.features, href: '/#features' },
@@ -182,9 +182,10 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
             <span style={{
               fontSize: '18px',
               fontWeight: 700,
-              color: isMenuOpen ? '#7C85ED' : (isDark ? '#FFFFFF' : '#7C85ED'),
+              color: isMenuOpen ? 'var(--color-primary)' : (isDark ? '#FFFFFF' : 'var(--color-primary)'),
               letterSpacing: '-0.02em',
               transition: 'color 0.3s ease',
+              fontFamily: 'var(--font-display)',
             }}>
               VSPEC
             </span>
@@ -245,31 +246,34 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
               hello@vspec.io
             </a>
 
-            {/* CTA Button (desktop) */}
+            {/* CTA Button (desktop) - Neumorphism Style */}
             {!isLoggedIn && (
               <Link
                 to="/signup"
-                className="hidden md:flex"
+                className="hidden md:flex btn-neu-primary"
                 style={{
                   display: 'flex',
                   alignItems: 'center',
                   gap: '6px',
                   padding: '10px 20px',
-                  background: '#7C85ED',
+                  background: 'var(--color-primary)',
                   color: '#FFFFFF',
                   fontSize: '14px',
                   fontWeight: 600,
-                  borderRadius: '100px',
+                  borderRadius: 'var(--radius-lg)',
                   textDecoration: 'none',
-                  transition: 'all 0.2s ease',
+                  transition: 'all var(--duration-slow) var(--ease-out)',
+                  boxShadow: 'var(--shadow-neu-sm)',
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.background = '#6B74DC';
+                  e.currentTarget.style.background = 'var(--color-primary-hover)';
                   e.currentTarget.style.transform = 'translateY(-2px)';
+                  e.currentTarget.style.boxShadow = 'var(--shadow-neu)';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.background = '#7C85ED';
+                  e.currentTarget.style.background = 'var(--color-primary)';
                   e.currentTarget.style.transform = 'translateY(0)';
+                  e.currentTarget.style.boxShadow = 'var(--shadow-neu-sm)';
                 }}
               >
                 {t.hero.cta.start}
@@ -288,7 +292,7 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  <DefaultAvatar user={user} size={36} showBorder borderColor="#7C85ED" />
+                  <DefaultAvatar user={user} size={36} showBorder borderColor="var(--color-primary)" />
                 </motion.div>
               </Link>
             )}
@@ -343,7 +347,7 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
               position: 'fixed',
               inset: 0,
               zIndex: 999,
-              background: '#FFFFFF',
+              background: 'var(--color-surface)',
               paddingTop: 'calc(72px + env(safe-area-inset-top, 0px))',
               overflowY: 'auto',
             }}
@@ -374,13 +378,13 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
                         alignItems: 'center',
                         justifyContent: 'space-between',
                         padding: '24px 0',
-                        borderBottom: '1px solid #E5E7EB',
+                        borderBottom: '1px solid var(--color-bg-subtle)',
                         textDecoration: 'none',
-                        transition: 'all 0.2s ease',
+                        transition: 'all var(--duration-normal) var(--ease-out)',
                       }}
                       onMouseEnter={(e) => {
                         e.currentTarget.style.paddingLeft = '16px';
-                        e.currentTarget.style.background = '#F9FAFB';
+                        e.currentTarget.style.background = 'var(--color-bg-subtle)';
                       }}
                       onMouseLeave={(e) => {
                         e.currentTarget.style.paddingLeft = '0';
@@ -388,14 +392,14 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
                       }}
                     >
                       <div>
-                        <div style={{ fontSize: '24px', fontWeight: 600, color: '#1A1A1A' }}>
+                        <div style={{ fontSize: '24px', fontWeight: 600, color: 'var(--color-text-primary)', fontFamily: 'var(--font-display)' }}>
                           {link.label}
                         </div>
-                        <div style={{ fontSize: '14px', color: '#6B7280', marginTop: '4px' }}>
+                        <div style={{ fontSize: '14px', color: 'var(--color-text-secondary)', marginTop: '4px' }}>
                           {link.desc}
                         </div>
                       </div>
-                      <ArrowUpRight size={20} color="#7C85ED" />
+                      <ArrowUpRight size={20} color="var(--color-primary)" />
                     </Link>
                   </motion.div>
                 ))}
@@ -410,42 +414,45 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
               >
                 {isLoggedIn ? (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                    {/* User Info */}
-                    <div style={{
+                    {/* User Info - Neumorphism Card */}
+                    <div className="card-neu" style={{
                       display: 'flex',
                       alignItems: 'center',
                       gap: '16px',
                       padding: '20px',
-                      background: '#F9FAFB',
-                      borderRadius: '16px',
+                      background: 'var(--color-surface)',
+                      borderRadius: 'var(--radius-xl)',
+                      boxShadow: 'var(--shadow-neu-inset)',
                     }}>
                       <DefaultAvatar user={user} size={48} />
                       <div>
-                        <div style={{ fontSize: '16px', fontWeight: 600, color: '#1A1A1A' }}>
+                        <div style={{ fontSize: '16px', fontWeight: 600, color: 'var(--color-text-primary)', fontFamily: 'var(--font-display)' }}>
                           {getDisplayName(user)}
                         </div>
                         {user?.email && (
-                          <div style={{ fontSize: '14px', color: '#6B7280' }}>{user.email}</div>
+                          <div style={{ fontSize: '14px', color: 'var(--color-text-secondary)' }}>{user.email}</div>
                         )}
                       </div>
                     </div>
 
-                    {/* Quick Links */}
+                    {/* Quick Links - Neumorphism Buttons */}
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px' }}>
                       <Link
                         to="/dashboard"
                         onClick={() => setIsMenuOpen(false)}
+                        className="btn-neu-primary"
                         style={{
                           display: 'flex',
                           alignItems: 'center',
                           gap: '8px',
                           padding: '16px',
-                          background: '#7C85ED',
+                          background: 'var(--color-primary)',
                           color: '#FFFFFF',
-                          borderRadius: '12px',
+                          borderRadius: 'var(--radius-lg)',
                           textDecoration: 'none',
                           fontSize: '14px',
                           fontWeight: 600,
+                          boxShadow: 'var(--shadow-neu-sm)',
                         }}
                       >
                         <LayoutDashboard size={18} />
@@ -454,17 +461,19 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
                       <Link
                         to="/workspace"
                         onClick={() => setIsMenuOpen(false)}
+                        className="btn-neu"
                         style={{
                           display: 'flex',
                           alignItems: 'center',
                           gap: '8px',
                           padding: '16px',
-                          background: '#1A1A1A',
+                          background: 'var(--color-text-primary)',
                           color: '#FFFFFF',
-                          borderRadius: '12px',
+                          borderRadius: 'var(--radius-lg)',
                           textDecoration: 'none',
                           fontSize: '14px',
                           fontWeight: 600,
+                          boxShadow: 'var(--shadow-neu-sm)',
                         }}
                       >
                         <FileText size={18} />
@@ -472,11 +481,12 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
                       </Link>
                     </div>
 
-                    {/* Settings & Logout */}
+                    {/* Settings & Logout - Neumorphism Style */}
                     <div style={{ display: 'flex', gap: '12px' }}>
                       <Link
                         to="/settings"
                         onClick={() => setIsMenuOpen(false)}
+                        className="btn-neu"
                         style={{
                           flex: 1,
                           display: 'flex',
@@ -484,13 +494,14 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
                           justifyContent: 'center',
                           gap: '8px',
                           padding: '14px',
-                          background: 'transparent',
-                          color: '#6B7280',
-                          border: '1px solid #E5E7EB',
-                          borderRadius: '12px',
+                          background: 'var(--color-surface)',
+                          color: 'var(--color-text-secondary)',
+                          borderRadius: 'var(--radius-lg)',
                           textDecoration: 'none',
                           fontSize: '14px',
                           fontWeight: 500,
+                          boxShadow: 'var(--shadow-neu-sm)',
+                          border: 'none',
                         }}
                       >
                         <Settings size={16} />
@@ -498,6 +509,7 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
                       </Link>
                       <button
                         onClick={handleLogout}
+                        className="btn-neu"
                         style={{
                           flex: 1,
                           display: 'flex',
@@ -505,13 +517,14 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
                           justifyContent: 'center',
                           gap: '8px',
                           padding: '14px',
-                          background: 'transparent',
-                          color: '#DC2626',
-                          border: '1px solid #FEE2E2',
-                          borderRadius: '12px',
+                          background: 'var(--color-surface)',
+                          color: 'var(--color-error)',
+                          borderRadius: 'var(--radius-lg)',
                           fontSize: '14px',
                           fontWeight: 500,
                           cursor: 'pointer',
+                          boxShadow: 'var(--shadow-neu-sm)',
+                          border: 'none',
                         }}
                       >
                         <LogOut size={16} />
@@ -524,18 +537,20 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
                     <Link
                       to="/signup"
                       onClick={() => setIsMenuOpen(false)}
+                      className="btn-neu-primary"
                       style={{
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
                         gap: '8px',
                         padding: '18px 24px',
-                        background: '#7C85ED',
+                        background: 'var(--color-primary)',
                         color: '#FFFFFF',
-                        borderRadius: '100px',
+                        borderRadius: 'var(--radius-xl)',
                         textDecoration: 'none',
                         fontSize: '16px',
                         fontWeight: 600,
+                        boxShadow: 'var(--shadow-neu)',
                       }}
                     >
                       {t.nav.signup}
@@ -544,18 +559,20 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
                     <Link
                       to="/login"
                       onClick={() => setIsMenuOpen(false)}
+                      className="btn-neu"
                       style={{
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
                         padding: '18px 24px',
-                        background: 'transparent',
-                        color: '#1A1A1A',
-                        border: '2px solid #E5E7EB',
-                        borderRadius: '100px',
+                        background: 'var(--color-surface)',
+                        color: 'var(--color-text-primary)',
+                        borderRadius: 'var(--radius-xl)',
                         textDecoration: 'none',
                         fontSize: '16px',
                         fontWeight: 600,
+                        boxShadow: 'var(--shadow-neu)',
+                        border: 'none',
                       }}
                     >
                       {t.nav.login}
@@ -586,20 +603,20 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
                 style={{
                   marginTop: '32px',
                   paddingTop: '24px',
-                  borderTop: '1px solid #E5E7EB',
+                  borderTop: '1px solid var(--color-bg-subtle)',
                   display: 'flex',
                   justifyContent: 'space-between',
                   alignItems: 'center',
                 }}
               >
-                <span style={{ fontSize: '13px', color: '#9CA3AF' }}>
+                <span style={{ fontSize: '13px', color: 'var(--color-text-muted)' }}>
                   {t.footer.copyright}
                 </span>
                 <a
                   href="mailto:hello@vspec.io"
                   style={{
                     fontSize: '13px',
-                    color: '#7C85ED',
+                    color: 'var(--color-primary)',
                     textDecoration: 'none',
                   }}
                 >

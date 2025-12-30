@@ -1,162 +1,223 @@
-/* VSPEC Design Tokens v2.0 */
+/**
+ * VSPEC Neumorphism Design System v3.0
+ * Unified design tokens for Soft UI aesthetic
+ *
+ * Philosophy: Elements appear molded from the same surface,
+ * using dual shadows to create tactile, physical depth.
+ */
 
 :root {
-  /* VSPEC Color System - Modern Purple Theme */
-  --color-primary: #7C85ED; /* VSPEC Purple */
-  --color-primary-hover: #5B63C4;
-  --color-primary-dark: #4A52A8;
-  --color-primary-light: #EDEFFD;
+  /* ============================================
+     NEUMORPHISM COLOR SYSTEM
+     ============================================ */
 
-  --color-secondary: #6B7280; /* Neutral Gray */
-  --color-secondary-hover: #4B5563;
+  /* Base Surface - The "Cool Clay" */
+  --color-bg-base: #E0E5EC;
+  --color-bg-subtle: #D1D9E6;
+  --color-surface: #E0E5EC;
+  --color-surface-solid: #E0E5EC;
 
-  --color-tertiary: #9B7DD4; /* Muted Purple - AI Suggestion */
-
-  /* Backgrounds */
-  --color-bg-base: #F8F9FA; /* Light Gray */
-  --color-bg-subtle: #F3F4F6;
-  --color-surface: #FFFFFF;
-  --color-surface-solid: #FDFDFE;
-
-  /* Text Colors */
-  --color-text-primary: #1F2937; /* Dark Gray */
-  --color-text-secondary: #6B7280;
-  --color-text-muted: rgba(107, 114, 128, 0.6);
-
-  /* Borders */
-  --color-border: rgba(0, 0, 0, 0.1);
-  --color-border-subtle: rgba(0, 0, 0, 0.05);
-
-  /* Status Colors */
-  --color-success: #10B981; /* Emerald Green */
-  --color-warning: #F59E0B; /* Amber */
-  --color-error: #DC2626; /* Red */
-  --color-info: #7C85ED; /* Purple */
-
-  /* AI State Colors */
-  --color-ai-added: rgba(34, 197, 94, 0.3); /* Muted green */
-  --color-ai-removed: rgba(239, 68, 68, 0.3); /* Muted red */
-  --color-ai-conflict: #EAB308; /* Amber */
+  /* Text Colors (WCAG Compliant) */
+  --color-text-primary: #3D4852;    /* 7.5:1 contrast ratio - AAA */
+  --color-text-secondary: #6B7280;  /* 4.6:1 contrast ratio - AA */
+  --color-text-muted: #9CA3AF;      /* For decorative text only */
+  --color-text-placeholder: #A0AEC0;
 
   /* Accent Colors */
-  --color-accent-primary: #7C85ED;
-  --color-accent-teal: #14B8A6;
-  --color-accent-purple: #9B7DD4;
-  
-  /* Inactive/Disabled */
-  --color-inactive: #2A2A2A;
-  --color-disabled: #3F3F46;
-  
-  /* Spacing System */
-  --spacing-xs: 4px;
-  --spacing-sm: 8px;
-  --spacing-md: 16px;
-  --spacing-lg: 24px;
-  --spacing-xl: 32px;
-  --spacing-2xl: 48px;
-  --spacing-3xl: 64px;
-  --spacing-section: 96px;
-  
-  /* Radius */
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
-  --radius-2xl: 24px;
+  --color-primary: #7C85ED;         /* Soft Violet - main accent */
+  --color-primary-hover: #5B54E8;
+  --color-primary-light: #8B84FF;
+  --color-primary-bg: rgba(124, 133, 237, 0.1);
+
+  --color-accent-teal: #38B2AC;     /* Success/positive */
+  --color-accent-purple: #9B7DD4;   /* AI/special */
+
+  /* Status Colors */
+  --color-success: #38B2AC;
+  --color-warning: #F6AD55;
+  --color-error: #FC8181;
+  --color-info: #7C85ED;
+
+  /* AI State Colors */
+  --color-ai-added: rgba(56, 178, 172, 0.3);
+  --color-ai-removed: rgba(252, 129, 129, 0.3);
+  --color-ai-conflict: #F6AD55;
+
+  /* Border - Neumorphism uses NO borders, shadows define edges */
+  --color-border: transparent;
+  --color-border-subtle: transparent;
+
+  /* ============================================
+     NEUMORPHISM SHADOW SYSTEM (The Physics)
+     ============================================ */
+
+  /* Shadow Colors - RGBA for smooth blending */
+  --shadow-light: rgba(255, 255, 255, 0.5);
+  --shadow-light-strong: rgba(255, 255, 255, 0.6);
+  --shadow-dark: rgb(163, 177, 198, 0.6);
+  --shadow-dark-strong: rgb(163, 177, 198, 0.7);
+
+  /* Extruded (Raised) Shadows */
+  --shadow-neu: 9px 9px 16px rgb(163, 177, 198, 0.6),
+                -9px -9px 16px rgba(255, 255, 255, 0.5);
+  --shadow-neu-hover: 12px 12px 20px rgb(163, 177, 198, 0.7),
+                      -12px -12px 20px rgba(255, 255, 255, 0.6);
+  --shadow-neu-sm: 5px 5px 10px rgb(163, 177, 198, 0.6),
+                   -5px -5px 10px rgba(255, 255, 255, 0.5);
+
+  /* Inset (Pressed) Shadows */
+  --shadow-neu-inset: inset 6px 6px 10px rgb(163, 177, 198, 0.6),
+                      inset -6px -6px 10px rgba(255, 255, 255, 0.5);
+  --shadow-neu-inset-deep: inset 10px 10px 20px rgb(163, 177, 198, 0.7),
+                           inset -10px -10px 20px rgba(255, 255, 255, 0.6);
+  --shadow-neu-inset-sm: inset 3px 3px 6px rgb(163, 177, 198, 0.6),
+                         inset -3px -3px 6px rgba(255, 255, 255, 0.5);
+
+  /* Legacy shadow aliases for compatibility */
+  --shadow-sm: var(--shadow-neu-sm);
+  --shadow-md: var(--shadow-neu);
+  --shadow-lg: var(--shadow-neu-hover);
+  --shadow-xl: var(--shadow-neu-hover);
+
+  /* ============================================
+     SPACING SYSTEM (Airy & Open)
+     ============================================ */
+  --spacing-xs: 0.25rem;   /* 4px */
+  --spacing-sm: 0.5rem;    /* 8px */
+  --spacing-md: 1rem;      /* 16px */
+  --spacing-lg: 1.5rem;    /* 24px */
+  --spacing-xl: 2rem;      /* 32px */
+  --spacing-2xl: 3rem;     /* 48px */
+  --spacing-3xl: 4rem;     /* 64px */
+  --spacing-section: 6rem; /* 96px */
+
+  /* ============================================
+     BORDER RADIUS (Soft & Pillowed)
+     ============================================ */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;      /* Container/Card default */
   --radius-full: 9999px;
-  
-  /* Typography - GitBook Standard (Inter) */
-  --font-mono: ui-monospace, 'JetBrains Mono', 'Courier New', monospace;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  
-  /* Typography Roles (4-tier system) */
-  /* 主题宣告型: 页面核心定位，拿走页面不成立 */
-  --font-declarative-size: 56px;
-  --font-declarative-weight: 700;
-  --font-declarative-line-height: 1.1;
-  
-  /* 结构解释型: 帮助理解，不抢注意力 */
-  --font-structural-size: 18px;
-  --font-structural-weight: 400;
-  --font-structural-line-height: 1.6;
-  
-  /* 操作工具型: 可被机器念出，功能性 */
-  --font-functional-size: 14px;
-  --font-functional-weight: 500;
-  --font-functional-line-height: 1.4;
-  
-  /* 情绪缓冲型: 没有它用户不安，提供信心 */
-  --font-reassuring-size: 13px;
-  --font-reassuring-weight: 400;
-  --font-reassuring-line-height: 1.5;
-  
-  --text-xs: 12px;
-  --text-sm: 14px;
-  --text-md: 16px;
-  --text-lg: 18px;
-  --text-xl: 24px;
-  --text-2xl: 32px;
-  --text-3xl: 48px;
-  --text-hero: 72px;
-  
+
+  /* ============================================
+     TYPOGRAPHY
+     ============================================ */
+
+  /* Font Families */
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Font Sizes */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-md: 1rem;         /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.5rem;       /* 24px */
+  --text-2xl: 2rem;        /* 32px */
+  --text-3xl: 2.5rem;      /* 40px */
+  --text-4xl: 3rem;        /* 48px */
+  --text-5xl: 3.5rem;      /* 56px */
+  --text-6xl: 4rem;        /* 64px */
+  --text-7xl: 4.5rem;      /* 72px */
+  --text-hero: 4.5rem;     /* 72px */
+
+  /* Font Weights */
   --font-weight-normal: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
-  
-  --line-height-tight: 1.2;
+  --font-weight-extrabold: 800;
+
+  /* Line Heights */
+  --line-height-tight: 1.1;
+  --line-height-snug: 1.25;
   --line-height-normal: 1.5;
   --line-height-relaxed: 1.75;
-  
-  /* Shadows */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
-  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.3);
-  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.4);
-  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.5);
-  
-  /* Glow Effects */
-  --glow-primary: 0 0 20px var(--color-primary);
-  --glow-secondary: 0 0 20px var(--color-secondary);
-  --glow-purple: 0 0 20px var(--color-tertiary);
-  
-  /* Animation Durations */
+
+  /* Letter Spacing */
+  --tracking-tight: -0.025em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.025em;
+
+  /* ============================================
+     ANIMATION & TRANSITIONS
+     ============================================ */
   --duration-instant: 100ms;
   --duration-fast: 150ms;
   --duration-normal: 200ms;
   --duration-slow: 300ms;
   --duration-slower: 500ms;
-  
-  /* Easing Functions */
+
   --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-in: cubic-bezier(0.4, 0, 1, 1);
   --ease-out: cubic-bezier(0, 0, 0.2, 1);
   --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  
-  /* Stagger Delays */
-  --stagger-fast: 30ms;
-  --stagger-normal: 50ms;
-  --stagger-slow: 100ms;
-  
-  /* Backdrop Effects */
-  --backdrop-blur: blur(12px);
-  --backdrop-blur-strong: blur(24px);
-  
-  /* Z-Index Layers */
+
+  /* ============================================
+     Z-INDEX LAYERS (Single Source of Truth)
+     Unified hierarchy for all overlays and modals
+     ============================================ */
   --z-base: 0;
-  --z-elevated: 10;
-  --z-dropdown: 100;
-  --z-modal: 1000;
-  --z-toast: 10000;
-  
-  /* Breakpoints */
+  --z-content: 10;
+  --z-elevated: 20;
+  --z-dropdown: 50;
+  --z-sticky: 100;
+  --z-fixed: 200;
+  --z-modal-backdrop: 500;
+  --z-modal: 510;
+  --z-popover: 600;
+  --z-tooltip: 700;
+  --z-notification: 800;
+  --z-overlay: 9000;
+  --z-tour: 9500;
+  --z-mobile-menu: 9900;
+  --z-max: 99999;
+
+  /* ============================================
+     BREAKPOINTS
+     ============================================ */
   --breakpoint-sm: 640px;
   --breakpoint-md: 768px;
   --breakpoint-lg: 1024px;
   --breakpoint-xl: 1280px;
   --breakpoint-2xl: 1440px;
+
+  /* ============================================
+     BACKWARD COMPATIBILITY ALIASES
+     Maps old variable names to new Neumorphism tokens
+     ============================================ */
+
+  /* Text Color Aliases */
+  --text-primary: var(--color-text-primary);
+  --text-secondary: var(--color-text-secondary);
+  --text-muted: var(--color-text-muted);
+  --text-accent: var(--color-primary);
+  --text-inverse: #FFFFFF;
+
+  /* Dark Mode Text Aliases */
+  --text-primary-dark: #FFFFFF;
+  --text-secondary-dark: rgba(255, 255, 255, 0.8);
+  --text-muted-dark: rgba(255, 255, 255, 0.5);
+
+  /* Light Mode Text Aliases (for dark backgrounds) */
+  --text-primary-light: #1A1A1A;
+  --text-muted-light: #9CA3AF;
+
+  /* Inverse color for text on primary/dark backgrounds */
+  --color-text-inverse: #FFFFFF;
+
+  /* Content Width */
+  --content-width-text: 680px;
+  --content-width-narrow: 560px;
+  --content-width-wide: 900px;
 }
 
-/* Prefers Reduced Motion */
+/* ============================================
+   REDUCED MOTION PREFERENCES
+   ============================================ */
 @media (prefers-reduced-motion: reduce) {
   :root {
     --duration-instant: 0.01ms;
@@ -167,65 +228,145 @@
   }
 }
 
-/* Utility Classes for V-BOOK */
-.vbook-glass {
+/* ============================================
+   NEUMORPHISM UTILITY CLASSES
+   ============================================ */
+
+/* Extruded (Raised) Elements */
+.neu-extruded {
   background: var(--color-surface);
-  backdrop-filter: var(--backdrop-blur);
-  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-neu);
+  border-radius: var(--radius-2xl);
+  border: none;
 }
 
-/* Card System - 3 Roles */
-/* 入口型卡片: 主要行动入口，强引导性 */
-.vbook-card-primary {
-  background: var(--color-surface);
-  backdrop-filter: var(--backdrop-blur);
-  border: 2px solid var(--color-primary);
-  border-radius: var(--radius-xl);
-  padding: var(--spacing-2xl);
-  transition: border-color var(--duration-fast) var(--ease-out);
-}
-
-.vbook-card-primary:hover {
-  border-color: var(--color-primary-hover);
-}
-
-/* 解释型卡片: 中等密度，提供上下文 */
-.vbook-card-secondary {
-  background: var(--color-surface);
-  backdrop-filter: var(--backdrop-blur);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: var(--spacing-xl);
-  transition: background var(--duration-fast) var(--ease-out);
-}
-
-.vbook-card-secondary:hover {
-  background: rgba(37, 37, 37, 0.7);
-}
-
-/* 辅助型卡片: 低密度，支撑信息 */
-.vbook-card-auxiliary {
-  background: rgba(37, 37, 37, 0.3);
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-md);
-  padding: var(--spacing-lg);
-}
-
-.vbook-card {
-  background: var(--color-surface);
-  backdrop-filter: var(--backdrop-blur);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: var(--spacing-lg);
-  transition: transform var(--duration-fast) var(--ease-out),
-              box-shadow var(--duration-fast) var(--ease-out);
-}
-
-.vbook-card:hover {
+.neu-extruded:hover {
+  box-shadow: var(--shadow-neu-hover);
   transform: translateY(-2px);
-  box-shadow: var(--shadow-lg);
 }
 
-.vbook-noise {
-  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' /%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+.neu-extruded-sm {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-neu-sm);
+  border-radius: var(--radius-lg);
+  border: none;
+}
+
+/* Inset (Pressed) Elements */
+.neu-inset {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-neu-inset);
+  border-radius: var(--radius-lg);
+  border: none;
+}
+
+.neu-inset-deep {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-neu-inset-deep);
+  border-radius: var(--radius-lg);
+  border: none;
+}
+
+/* Card Styles */
+.neu-card {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-neu);
+  border-radius: var(--radius-2xl);
+  padding: var(--spacing-xl);
+  border: none;
+  transition: transform var(--duration-slow) var(--ease-out),
+              box-shadow var(--duration-slow) var(--ease-out);
+}
+
+.neu-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-neu-hover);
+}
+
+/* Button Base */
+.neu-btn {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-neu-sm);
+  border-radius: var(--radius-lg);
+  border: none;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: transform var(--duration-slow) var(--ease-out),
+              box-shadow var(--duration-slow) var(--ease-out);
+}
+
+.neu-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-neu);
+}
+
+.neu-btn:active {
+  transform: translateY(0.5px);
+  box-shadow: var(--shadow-neu-inset-sm);
+}
+
+.neu-btn-primary {
+  background: var(--color-primary);
+  color: white;
+}
+
+.neu-btn-primary:active {
+  box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.2),
+              inset -4px -4px 8px rgba(255, 255, 255, 0.1);
+}
+
+/* Input Styles */
+.neu-input {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-neu-inset);
+  border-radius: var(--radius-lg);
+  border: none;
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-family: var(--font-sans);
+  color: var(--color-text-primary);
+  transition: box-shadow var(--duration-slow) var(--ease-out);
+}
+
+.neu-input:focus {
+  outline: none;
+  box-shadow: var(--shadow-neu-inset-deep);
+  ring: 2px solid var(--color-primary);
+  ring-offset: 2px;
+  ring-offset-color: var(--color-surface);
+}
+
+.neu-input::placeholder {
+  color: var(--color-text-placeholder);
+}
+
+/* Icon Wells */
+.neu-icon-well {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-neu-inset-deep);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Display Font Class */
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Float Animation for Decorative Elements */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
 }
