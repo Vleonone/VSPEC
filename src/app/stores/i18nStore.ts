@@ -137,6 +137,42 @@ export interface TranslationKeys {
     description: string;
     helpText: string;
   };
+  // Signup page
+  signup: {
+    title: string;
+    description: string;
+    features: {
+      aiChecks: string;
+      collaboration: string;
+      versionControl: string;
+      search: string;
+    };
+    trialInfo: string;
+    orCreateAccount: string;
+    signUpWith: string;
+    useExistingAccount: string;
+    continueWithGithub: string;
+    continueWithGoogle: string;
+    connecting: string;
+    did: {
+      title: string;
+      promo: string;
+      description: string;
+      success: string;
+      activated: string;
+    };
+    form: {
+      firstName: string;
+      lastName: string;
+      workEmail: string;
+      password: string;
+      passwordPlaceholder: string;
+      passwordHint: string;
+      creatingAccount: string;
+      createAccount: string;
+    };
+    haveAccount: string;
+  };
   // Landing page sections
   landing: {
     whyVspec: {
@@ -300,6 +336,41 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       description: 'It might have been moved or deleted.',
       helpText: 'Looking for something? Try these:',
     },
+    signup: {
+      title: 'Create account',
+      description: 'AI-driven documentation platform for specification writing and quality assurance.',
+      features: {
+        aiChecks: 'AI-powered quality checks',
+        collaboration: 'Real-time collaboration',
+        versionControl: 'Version control',
+        search: 'Advanced search',
+      },
+      trialInfo: '14-day trial period • No payment required • Cancel anytime',
+      orCreateAccount: 'or create account',
+      signUpWith: 'Sign up with',
+      useExistingAccount: 'Use existing account for quick setup',
+      continueWithGithub: 'Continue with GitHub',
+      continueWithGoogle: 'Continue with Google',
+      connecting: 'Connecting...',
+      did: {
+        title: 'Decentralized Identity (DID)',
+        promo: '1 MONTH PRO FREE',
+        description: 'Secure, private authentication with your Web3 wallet',
+        success: 'DID Authentication Successful',
+        activated: '1 month PRO subscription activated • Redirecting...',
+      },
+      form: {
+        firstName: 'First name',
+        lastName: 'Last name',
+        workEmail: 'Work email',
+        password: 'Password',
+        passwordPlaceholder: 'At least 8 characters',
+        passwordHint: 'Minimum 8 characters with letters and numbers',
+        creatingAccount: 'Creating account...',
+        createAccount: 'Create Account',
+      },
+      haveAccount: 'Have an account?',
+    },
     landing: {
       whyVspec: {
         title: 'Why teams choose Vspec',
@@ -458,6 +529,41 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       subtitle: 'Lo sentimos, la página que buscas no existe.',
       description: 'Puede que haya sido movida o eliminada.',
       helpText: '¿Buscas algo? Prueba estos:',
+    },
+    signup: {
+      title: 'Crear cuenta',
+      description: 'Plataforma de documentación impulsada por IA para redacción de especificaciones y control de calidad.',
+      features: {
+        aiChecks: 'Verificaciones de calidad con IA',
+        collaboration: 'Colaboración en tiempo real',
+        versionControl: 'Control de versiones',
+        search: 'Búsqueda avanzada',
+      },
+      trialInfo: '14 días de prueba • Sin pago requerido • Cancela cuando quieras',
+      orCreateAccount: 'o crear cuenta',
+      signUpWith: 'Registrarse con',
+      useExistingAccount: 'Usa una cuenta existente para configuración rápida',
+      continueWithGithub: 'Continuar con GitHub',
+      continueWithGoogle: 'Continuar con Google',
+      connecting: 'Conectando...',
+      did: {
+        title: 'Identidad Descentralizada (DID)',
+        promo: '1 MES PRO GRATIS',
+        description: 'Autenticación segura y privada con tu billetera Web3',
+        success: 'Autenticación DID exitosa',
+        activated: 'Suscripción PRO de 1 mes activada • Redirigiendo...',
+      },
+      form: {
+        firstName: 'Nombre',
+        lastName: 'Apellido',
+        workEmail: 'Correo de trabajo',
+        password: 'Contraseña',
+        passwordPlaceholder: 'Al menos 8 caracteres',
+        passwordHint: 'Mínimo 8 caracteres con letras y números',
+        creatingAccount: 'Creando cuenta...',
+        createAccount: 'Crear Cuenta',
+      },
+      haveAccount: '¿Ya tienes una cuenta?',
     },
     landing: {
       whyVspec: {
@@ -618,6 +724,41 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       description: 'อาจถูกย้ายหรือลบไปแล้ว',
       helpText: 'กำลังมองหาอะไร? ลองเหล่านี้:',
     },
+    signup: {
+      title: 'สร้างบัญชี',
+      description: 'แพลตฟอร์มเอกสารที่ขับเคลื่อนด้วย AI สำหรับการเขียนข้อกำหนดและการควบคุมคุณภาพ',
+      features: {
+        aiChecks: 'ตรวจสอบคุณภาพด้วย AI',
+        collaboration: 'การทำงานร่วมกันแบบเรียลไทม์',
+        versionControl: 'การควบคุมเวอร์ชัน',
+        search: 'การค้นหาขั้นสูง',
+      },
+      trialInfo: 'ทดลองใช้ 14 วัน • ไม่ต้องชำระเงิน • ยกเลิกได้ทุกเมื่อ',
+      orCreateAccount: 'หรือสร้างบัญชี',
+      signUpWith: 'สมัครด้วย',
+      useExistingAccount: 'ใช้บัญชีที่มีอยู่เพื่อการตั้งค่าที่รวดเร็ว',
+      continueWithGithub: 'ดำเนินการต่อด้วย GitHub',
+      continueWithGoogle: 'ดำเนินการต่อด้วย Google',
+      connecting: 'กำลังเชื่อมต่อ...',
+      did: {
+        title: 'ตัวตนแบบกระจายศูนย์ (DID)',
+        promo: 'PRO ฟรี 1 เดือน',
+        description: 'การยืนยันตัวตนที่ปลอดภัยและเป็นส่วนตัวด้วยกระเป๋า Web3 ของคุณ',
+        success: 'การยืนยันตัวตน DID สำเร็จ',
+        activated: 'เปิดใช้งานสมาชิก PRO 1 เดือนแล้ว • กำลังเปลี่ยนเส้นทาง...',
+      },
+      form: {
+        firstName: 'ชื่อ',
+        lastName: 'นามสกุล',
+        workEmail: 'อีเมลที่ทำงาน',
+        password: 'รหัสผ่าน',
+        passwordPlaceholder: 'อย่างน้อย 8 ตัวอักษร',
+        passwordHint: 'อย่างน้อย 8 ตัวอักษร มีตัวอักษรและตัวเลข',
+        creatingAccount: 'กำลังสร้างบัญชี...',
+        createAccount: 'สร้างบัญชี',
+      },
+      haveAccount: 'มีบัญชีอยู่แล้ว?',
+    },
     landing: {
       whyVspec: {
         title: 'ทำไมทีมเลือก Vspec',
@@ -776,6 +917,41 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       subtitle: '抱歉，您访问的页面不存在。',
       description: '该页面可能已被移动或删除。',
       helpText: '在找什么？试试这些：',
+    },
+    signup: {
+      title: '创建账户',
+      description: 'AI驱动的文档平台，用于规范编写和质量保证。',
+      features: {
+        aiChecks: 'AI驱动的质量检查',
+        collaboration: '实时协作',
+        versionControl: '版本控制',
+        search: '高级搜索',
+      },
+      trialInfo: '14天试用期 • 无需付款 • 随时取消',
+      orCreateAccount: '或创建账户',
+      signUpWith: '使用以下方式注册',
+      useExistingAccount: '使用现有账户快速设置',
+      continueWithGithub: '使用 GitHub 继续',
+      continueWithGoogle: '使用 Google 继续',
+      connecting: '连接中...',
+      did: {
+        title: '去中心化身份 (DID)',
+        promo: '免费1个月PRO',
+        description: '使用您的Web3钱包进行安全、私密的身份验证',
+        success: 'DID身份验证成功',
+        activated: '1个月PRO订阅已激活 • 正在跳转...',
+      },
+      form: {
+        firstName: '名',
+        lastName: '姓',
+        workEmail: '工作邮箱',
+        password: '密码',
+        passwordPlaceholder: '至少8个字符',
+        passwordHint: '至少8个字符，包含字母和数字',
+        creatingAccount: '正在创建账户...',
+        createAccount: '创建账户',
+      },
+      haveAccount: '已有账户？',
     },
     landing: {
       whyVspec: {
@@ -936,6 +1112,41 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       description: '移動または削除された可能性があります。',
       helpText: 'お探しですか？こちらをお試しください：',
     },
+    signup: {
+      title: 'アカウント作成',
+      description: '仕様書作成と品質保証のためのAI駆動ドキュメントプラットフォーム。',
+      features: {
+        aiChecks: 'AI品質チェック',
+        collaboration: 'リアルタイムコラボレーション',
+        versionControl: 'バージョン管理',
+        search: '高度な検索',
+      },
+      trialInfo: '14日間トライアル • 支払い不要 • いつでもキャンセル',
+      orCreateAccount: 'またはアカウント作成',
+      signUpWith: '以下で登録',
+      useExistingAccount: '既存のアカウントで素早くセットアップ',
+      continueWithGithub: 'GitHubで続行',
+      continueWithGoogle: 'Googleで続行',
+      connecting: '接続中...',
+      did: {
+        title: '分散型ID (DID)',
+        promo: 'PRO1ヶ月無料',
+        description: 'Web3ウォレットで安全でプライベートな認証',
+        success: 'DID認証成功',
+        activated: '1ヶ月PROサブスクリプション有効化 • リダイレクト中...',
+      },
+      form: {
+        firstName: '名',
+        lastName: '姓',
+        workEmail: '仕事用メール',
+        password: 'パスワード',
+        passwordPlaceholder: '8文字以上',
+        passwordHint: '8文字以上、英数字を含む',
+        creatingAccount: 'アカウント作成中...',
+        createAccount: 'アカウント作成',
+      },
+      haveAccount: 'アカウントをお持ちですか？',
+    },
     landing: {
       whyVspec: {
         title: 'チームがVspecを選ぶ理由',
@@ -1094,6 +1305,41 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       subtitle: '죄송합니다, 찾으시는 페이지가 존재하지 않습니다.',
       description: '이동되었거나 삭제되었을 수 있습니다.',
       helpText: '무엇을 찾으시나요? 이것들을 시도해보세요:',
+    },
+    signup: {
+      title: '계정 만들기',
+      description: '명세서 작성 및 품질 보증을 위한 AI 기반 문서 플랫폼.',
+      features: {
+        aiChecks: 'AI 기반 품질 검사',
+        collaboration: '실시간 협업',
+        versionControl: '버전 관리',
+        search: '고급 검색',
+      },
+      trialInfo: '14일 체험 • 결제 불필요 • 언제든 취소',
+      orCreateAccount: '또는 계정 만들기',
+      signUpWith: '다음으로 가입',
+      useExistingAccount: '기존 계정으로 빠른 설정',
+      continueWithGithub: 'GitHub로 계속',
+      continueWithGoogle: 'Google로 계속',
+      connecting: '연결 중...',
+      did: {
+        title: '탈중앙화 신원 (DID)',
+        promo: 'PRO 1개월 무료',
+        description: 'Web3 지갑으로 안전하고 프라이빗한 인증',
+        success: 'DID 인증 성공',
+        activated: '1개월 PRO 구독 활성화 • 리디렉션 중...',
+      },
+      form: {
+        firstName: '이름',
+        lastName: '성',
+        workEmail: '업무 이메일',
+        password: '비밀번호',
+        passwordPlaceholder: '최소 8자',
+        passwordHint: '최소 8자, 문자와 숫자 포함',
+        creatingAccount: '계정 생성 중...',
+        createAccount: '계정 만들기',
+      },
+      haveAccount: '이미 계정이 있으신가요?',
     },
     landing: {
       whyVspec: {
