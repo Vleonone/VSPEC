@@ -32,6 +32,17 @@ export interface TranslationKeys {
     login: string;
     signup: string;
     logout: string;
+    howItWorks: string;
+    workspace: string;
+    myDocuments: string;
+    descriptions: {
+      features: string;
+      pricing: string;
+      docs: string;
+      templates: string;
+      canvas: string;
+      api: string;
+    };
   };
   // Hero section
   hero: {
@@ -42,6 +53,7 @@ export interface TranslationKeys {
     cta: {
       start: string;
       demo: string;
+      signIn: string;
     };
   };
   // Common
@@ -60,6 +72,9 @@ export interface TranslationKeys {
     free: string;
     premium: string;
     new: string;
+    back: string;
+    goHome: string;
+    goBack: string;
   };
   // Auth
   auth: {
@@ -69,12 +84,23 @@ export interface TranslationKeys {
     rememberMe: string;
     continueWith: string;
     orContinueWith: string;
+    orUseEmail: string;
     noAccount: string;
     hasAccount: string;
     signUp: string;
     signIn: string;
+    signInTitle: string;
+    signInDesc: string;
+    signingIn: string;
+    createAccount: string;
     verifyEmail: string;
     checkEmail: string;
+    connected: string;
+    redirecting: string;
+    endToEndEncryption: string;
+    crossDeviceSync: string;
+    termsAgree: string;
+    and: string;
   };
   // Templates
   templates: {
@@ -101,6 +127,63 @@ export interface TranslationKeys {
     terms: string;
     privacy: string;
     contact: string;
+    documentation: string;
+    poweredBy: string;
+  };
+  // 404 Page
+  notFound: {
+    title: string;
+    subtitle: string;
+    description: string;
+    helpText: string;
+  };
+  // Landing page sections
+  landing: {
+    whyVspec: {
+      title: string;
+      subtitle: string;
+      features: {
+        aiTitle: string;
+        aiDesc: string;
+        aiHighlight: string;
+        graphTitle: string;
+        graphDesc: string;
+        graphHighlight: string;
+        collabTitle: string;
+        collabDesc: string;
+        collabHighlight: string;
+        qualityTitle: string;
+        qualityDesc: string;
+        qualityHighlight: string;
+      };
+    };
+    howItWorks: {
+      title: string;
+      subtitle: string;
+    };
+    pricing: {
+      title: string;
+      subtitle: string;
+      proTip: string;
+    };
+    stats: {
+      title: string;
+      documents: string;
+      errors: string;
+      saved: string;
+      satisfaction: string;
+    };
+    useCases: {
+      title: string;
+      subtitle: string;
+    };
+    cta: {
+      title: string;
+      subtitle: string;
+      startFree: string;
+      viewPricing: string;
+      joinTeams: string;
+    };
   };
 }
 
@@ -118,6 +201,17 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       login: 'Log in',
       signup: 'Sign up',
       logout: 'Log out',
+      howItWorks: 'How it Works',
+      workspace: 'Workspace',
+      myDocuments: 'My Documents',
+      descriptions: {
+        features: 'AI-powered document creation',
+        pricing: 'Simple, transparent pricing',
+        docs: 'Learn how to use VSPEC',
+        templates: 'Start with pre-built templates',
+        canvas: 'Visual document builder',
+        api: 'Developer documentation',
+      },
     },
     hero: {
       title: 'Documentation platform,',
@@ -127,6 +221,7 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       cta: {
         start: 'Get Started',
         demo: 'View Demo',
+        signIn: 'Sign in',
       },
     },
     common: {
@@ -144,6 +239,9 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       free: 'Free',
       premium: 'Premium',
       new: 'New',
+      back: 'Back',
+      goHome: 'Go Home',
+      goBack: 'Go Back',
     },
     auth: {
       email: 'Email',
@@ -152,12 +250,23 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       rememberMe: 'Remember me',
       continueWith: 'Continue with',
       orContinueWith: 'or continue with',
+      orUseEmail: 'or use email',
       noAccount: "Don't have an account?",
       hasAccount: 'Already have an account?',
       signUp: 'Sign up',
       signIn: 'Sign in',
+      signInTitle: 'Sign in',
+      signInDesc: 'Access your documentation workspace and continue your work.',
+      signingIn: 'Signing in...',
+      createAccount: 'Create account',
       verifyEmail: 'Verify your email',
       checkEmail: 'Check your email for a verification link',
+      connected: 'Connected!',
+      redirecting: 'Redirecting...',
+      endToEndEncryption: 'End-to-end encryption',
+      crossDeviceSync: 'Cross-device synchronization',
+      termsAgree: 'By signing in, you agree to our',
+      and: 'and',
     },
     templates: {
       title: 'Template Marketplace',
@@ -182,6 +291,61 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       terms: 'Terms of Service',
       privacy: 'Privacy Policy',
       contact: 'Contact',
+      documentation: 'Documentation',
+      poweredBy: 'Powered by VelonLabs',
+    },
+    notFound: {
+      title: 'Page Not Found',
+      subtitle: "Sorry, the page you're looking for doesn't exist.",
+      description: 'It might have been moved or deleted.',
+      helpText: 'Looking for something? Try these:',
+    },
+    landing: {
+      whyVspec: {
+        title: 'Why teams choose Vspec',
+        subtitle: 'The only documentation platform built for quality-first teams who need AI-powered error detection',
+        features: {
+          aiTitle: 'AI that actually understands',
+          aiDesc: 'Not just spell-check. Our AI analyzes logic flow, terminology consistency, and structural coherence across your entire documentation.',
+          aiHighlight: 'Save 10+ hours/week on reviews',
+          graphTitle: 'Auto structure visualization',
+          graphDesc: 'Obsidian-style graph view automatically generated from your content. See document relationships and gaps instantly.',
+          graphHighlight: 'Find missing docs in seconds',
+          collabTitle: 'Real-time collaboration',
+          collabDesc: 'Multiple editors, live cursor tracking, conflict-free merging. Like Figma, but for documentation.',
+          collabHighlight: '3x faster team updates',
+          qualityTitle: 'Quality scoring built-in',
+          qualityDesc: 'Every document gets a quality score. Track improvement over time and enforce documentation standards automatically.',
+          qualityHighlight: '80% fewer errors in production',
+        },
+      },
+      howItWorks: {
+        title: 'How it works',
+        subtitle: 'From draft to published documentation',
+      },
+      pricing: {
+        title: 'Built for every team size',
+        subtitle: 'Start free to experience AI-powered documentation. Upgrade when you need advanced features and team collaboration.',
+        proTip: 'Pro users save 10+ hours per week with advanced AI analysis',
+      },
+      stats: {
+        title: 'Trusted by documentation teams worldwide',
+        documents: 'Documents analyzed',
+        errors: 'Fewer errors in production',
+        saved: 'Saved per week per team',
+        satisfaction: 'Customer satisfaction',
+      },
+      useCases: {
+        title: 'Built for every documentation need',
+        subtitle: 'From startups to enterprises, Vspec adapts to your workflow',
+      },
+      cta: {
+        title: 'Ready to elevate your documentation?',
+        subtitle: 'Start free. No credit card required. Upgrade anytime.',
+        startFree: 'Start for free',
+        viewPricing: 'View pricing',
+        joinTeams: 'Join 500+ teams using Vspec to build better documentation',
+      },
     },
   },
   es: {
@@ -196,6 +360,17 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       login: 'Iniciar sesión',
       signup: 'Registrarse',
       logout: 'Cerrar sesión',
+      howItWorks: 'Cómo Funciona',
+      workspace: 'Espacio de trabajo',
+      myDocuments: 'Mis Documentos',
+      descriptions: {
+        features: 'Creación de documentos con IA',
+        pricing: 'Precios simples y transparentes',
+        docs: 'Aprende a usar VSPEC',
+        templates: 'Comienza con plantillas predefinidas',
+        canvas: 'Constructor visual de documentos',
+        api: 'Documentación para desarrolladores',
+      },
     },
     hero: {
       title: 'Plataforma de documentación,',
@@ -205,6 +380,7 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       cta: {
         start: 'Comenzar',
         demo: 'Ver Demo',
+        signIn: 'Iniciar sesión',
       },
     },
     common: {
@@ -222,6 +398,9 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       free: 'Gratis',
       premium: 'Premium',
       new: 'Nuevo',
+      back: 'Volver',
+      goHome: 'Ir al Inicio',
+      goBack: 'Volver Atrás',
     },
     auth: {
       email: 'Correo electrónico',
@@ -230,12 +409,23 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       rememberMe: 'Recordarme',
       continueWith: 'Continuar con',
       orContinueWith: 'o continuar con',
+      orUseEmail: 'o usar correo',
       noAccount: '¿No tienes una cuenta?',
       hasAccount: '¿Ya tienes una cuenta?',
       signUp: 'Registrarse',
       signIn: 'Iniciar sesión',
+      signInTitle: 'Iniciar sesión',
+      signInDesc: 'Accede a tu espacio de trabajo de documentación y continúa tu trabajo.',
+      signingIn: 'Iniciando sesión...',
+      createAccount: 'Crear cuenta',
       verifyEmail: 'Verifica tu correo',
       checkEmail: 'Revisa tu correo para el enlace de verificación',
+      connected: '¡Conectado!',
+      redirecting: 'Redirigiendo...',
+      endToEndEncryption: 'Cifrado de extremo a extremo',
+      crossDeviceSync: 'Sincronización entre dispositivos',
+      termsAgree: 'Al iniciar sesión, aceptas nuestros',
+      and: 'y',
     },
     templates: {
       title: 'Mercado de Plantillas',
@@ -260,6 +450,61 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       terms: 'Términos de Servicio',
       privacy: 'Política de Privacidad',
       contact: 'Contacto',
+      documentation: 'Documentación',
+      poweredBy: 'Desarrollado por VelonLabs',
+    },
+    notFound: {
+      title: 'Página No Encontrada',
+      subtitle: 'Lo sentimos, la página que buscas no existe.',
+      description: 'Puede que haya sido movida o eliminada.',
+      helpText: '¿Buscas algo? Prueba estos:',
+    },
+    landing: {
+      whyVspec: {
+        title: 'Por qué los equipos eligen Vspec',
+        subtitle: 'La única plataforma de documentación construida para equipos que priorizan la calidad',
+        features: {
+          aiTitle: 'IA que realmente entiende',
+          aiDesc: 'No solo corrección ortográfica. Nuestra IA analiza flujo lógico, consistencia terminológica y coherencia estructural.',
+          aiHighlight: 'Ahorra 10+ horas/semana en revisiones',
+          graphTitle: 'Visualización automática de estructura',
+          graphDesc: 'Vista de gráfico estilo Obsidian generada automáticamente. Ve las relaciones entre documentos al instante.',
+          graphHighlight: 'Encuentra documentos faltantes en segundos',
+          collabTitle: 'Colaboración en tiempo real',
+          collabDesc: 'Múltiples editores, seguimiento de cursores, fusión sin conflictos. Como Figma, pero para documentación.',
+          collabHighlight: '3x más rápido en actualizaciones',
+          qualityTitle: 'Puntuación de calidad integrada',
+          qualityDesc: 'Cada documento recibe una puntuación. Rastrea mejoras y aplica estándares automáticamente.',
+          qualityHighlight: '80% menos errores en producción',
+        },
+      },
+      howItWorks: {
+        title: 'Cómo funciona',
+        subtitle: 'Desde el borrador hasta la documentación publicada',
+      },
+      pricing: {
+        title: 'Para equipos de todos los tamaños',
+        subtitle: 'Comienza gratis. Actualiza cuando necesites características avanzadas.',
+        proTip: 'Los usuarios Pro ahorran 10+ horas por semana con análisis IA avanzado',
+      },
+      stats: {
+        title: 'Confianza de equipos de documentación en todo el mundo',
+        documents: 'Documentos analizados',
+        errors: 'Menos errores en producción',
+        saved: 'Ahorro por semana por equipo',
+        satisfaction: 'Satisfacción del cliente',
+      },
+      useCases: {
+        title: 'Para cada necesidad de documentación',
+        subtitle: 'Desde startups hasta empresas, Vspec se adapta a tu flujo de trabajo',
+      },
+      cta: {
+        title: '¿Listo para mejorar tu documentación?',
+        subtitle: 'Comienza gratis. Sin tarjeta de crédito. Actualiza cuando quieras.',
+        startFree: 'Comenzar gratis',
+        viewPricing: 'Ver precios',
+        joinTeams: 'Únete a 500+ equipos usando Vspec',
+      },
     },
   },
   th: {
@@ -274,6 +519,17 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       login: 'เข้าสู่ระบบ',
       signup: 'สมัครสมาชิก',
       logout: 'ออกจากระบบ',
+      howItWorks: 'วิธีการทำงาน',
+      workspace: 'พื้นที่ทำงาน',
+      myDocuments: 'เอกสารของฉัน',
+      descriptions: {
+        features: 'สร้างเอกสารด้วย AI',
+        pricing: 'ราคาที่โปร่งใสและเรียบง่าย',
+        docs: 'เรียนรู้วิธีใช้ VSPEC',
+        templates: 'เริ่มต้นด้วยเทมเพลตสำเร็จรูป',
+        canvas: 'ตัวสร้างเอกสารแบบภาพ',
+        api: 'เอกสารสำหรับนักพัฒนา',
+      },
     },
     hero: {
       title: 'แพลตฟอร์มเอกสาร,',
@@ -283,6 +539,7 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       cta: {
         start: 'เริ่มต้นใช้งาน',
         demo: 'ดูตัวอย่าง',
+        signIn: 'เข้าสู่ระบบ',
       },
     },
     common: {
@@ -300,6 +557,9 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       free: 'ฟรี',
       premium: 'พรีเมียม',
       new: 'ใหม่',
+      back: 'กลับ',
+      goHome: 'ไปหน้าแรก',
+      goBack: 'ย้อนกลับ',
     },
     auth: {
       email: 'อีเมล',
@@ -308,12 +568,23 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       rememberMe: 'จดจำฉัน',
       continueWith: 'ดำเนินการต่อด้วย',
       orContinueWith: 'หรือดำเนินการต่อด้วย',
+      orUseEmail: 'หรือใช้อีเมล',
       noAccount: 'ยังไม่มีบัญชี?',
       hasAccount: 'มีบัญชีอยู่แล้ว?',
       signUp: 'สมัครสมาชิก',
       signIn: 'เข้าสู่ระบบ',
+      signInTitle: 'เข้าสู่ระบบ',
+      signInDesc: 'เข้าถึงพื้นที่ทำงานเอกสารของคุณและทำงานต่อ',
+      signingIn: 'กำลังเข้าสู่ระบบ...',
+      createAccount: 'สร้างบัญชี',
       verifyEmail: 'ยืนยันอีเมลของคุณ',
       checkEmail: 'ตรวจสอบอีเมลของคุณเพื่อรับลิงก์ยืนยัน',
+      connected: 'เชื่อมต่อแล้ว!',
+      redirecting: 'กำลังเปลี่ยนเส้นทาง...',
+      endToEndEncryption: 'การเข้ารหัสแบบ end-to-end',
+      crossDeviceSync: 'ซิงค์ข้ามอุปกรณ์',
+      termsAgree: 'เมื่อเข้าสู่ระบบ คุณยอมรับ',
+      and: 'และ',
     },
     templates: {
       title: 'ตลาดเทมเพลต',
@@ -338,6 +609,61 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       terms: 'ข้อกำหนดการใช้งาน',
       privacy: 'นโยบายความเป็นส่วนตัว',
       contact: 'ติดต่อ',
+      documentation: 'เอกสาร',
+      poweredBy: 'พัฒนาโดย VelonLabs',
+    },
+    notFound: {
+      title: 'ไม่พบหน้า',
+      subtitle: 'ขออภัย หน้าที่คุณกำลังมองหาไม่มีอยู่',
+      description: 'อาจถูกย้ายหรือลบไปแล้ว',
+      helpText: 'กำลังมองหาอะไร? ลองเหล่านี้:',
+    },
+    landing: {
+      whyVspec: {
+        title: 'ทำไมทีมเลือก Vspec',
+        subtitle: 'แพลตฟอร์มเอกสารเดียวที่สร้างสำหรับทีมที่ให้ความสำคัญกับคุณภาพ',
+        features: {
+          aiTitle: 'AI ที่เข้าใจจริงๆ',
+          aiDesc: 'ไม่ใช่แค่ตรวจสะกด AI ของเราวิเคราะห์ลำดับตรรกะ ความสอดคล้องของคำศัพท์ และความต่อเนื่องของโครงสร้าง',
+          aiHighlight: 'ประหยัด 10+ ชั่วโมง/สัปดาห์ในการตรวจสอบ',
+          graphTitle: 'การแสดงโครงสร้างอัตโนมัติ',
+          graphDesc: 'มุมมองกราฟแบบ Obsidian สร้างอัตโนมัติจากเนื้อหาของคุณ ดูความสัมพันธ์ของเอกสารทันที',
+          graphHighlight: 'ค้นหาเอกสารที่หายไปในไม่กี่วินาที',
+          collabTitle: 'การทำงานร่วมกันแบบเรียลไทม์',
+          collabDesc: 'หลายผู้แก้ไข ติดตามเคอร์เซอร์สด การรวมที่ไม่มีความขัดแย้ง เหมือน Figma แต่สำหรับเอกสาร',
+          collabHighlight: 'เร็วขึ้น 3 เท่าในการอัพเดตทีม',
+          qualityTitle: 'การให้คะแนนคุณภาพในตัว',
+          qualityDesc: 'ทุกเอกสารได้รับคะแนนคุณภาพ ติดตามการปรับปรุงและบังคับใช้มาตรฐานอัตโนมัติ',
+          qualityHighlight: 'ลดข้อผิดพลาดในโปรดักชัน 80%',
+        },
+      },
+      howItWorks: {
+        title: 'วิธีการทำงาน',
+        subtitle: 'จากร่างไปสู่เอกสารที่เผยแพร่',
+      },
+      pricing: {
+        title: 'สร้างสำหรับทีมทุกขนาด',
+        subtitle: 'เริ่มฟรีเพื่อสัมผัสเอกสารที่ขับเคลื่อนด้วย AI อัพเกรดเมื่อต้องการคุณสมบัติขั้นสูง',
+        proTip: 'ผู้ใช้ Pro ประหยัด 10+ ชั่วโมงต่อสัปดาห์ด้วยการวิเคราะห์ AI ขั้นสูง',
+      },
+      stats: {
+        title: 'ได้รับความไว้วางใจจากทีมเอกสารทั่วโลก',
+        documents: 'เอกสารที่วิเคราะห์',
+        errors: 'ลดข้อผิดพลาดในโปรดักชัน',
+        saved: 'ประหยัดต่อสัปดาห์ต่อทีม',
+        satisfaction: 'ความพึงพอใจของลูกค้า',
+      },
+      useCases: {
+        title: 'สร้างสำหรับทุกความต้องการเอกสาร',
+        subtitle: 'จากสตาร์ทอัพถึงองค์กร Vspec ปรับตัวเข้ากับเวิร์กโฟลว์ของคุณ',
+      },
+      cta: {
+        title: 'พร้อมยกระดับเอกสารของคุณหรือยัง?',
+        subtitle: 'เริ่มฟรี ไม่ต้องใช้บัตรเครดิต อัพเกรดได้ทุกเมื่อ',
+        startFree: 'เริ่มใช้ฟรี',
+        viewPricing: 'ดูราคา',
+        joinTeams: 'เข้าร่วมกับ 500+ ทีมที่ใช้ Vspec',
+      },
     },
   },
   'zh-CN': {
@@ -352,6 +678,17 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       login: '登录',
       signup: '注册',
       logout: '退出登录',
+      howItWorks: '工作原理',
+      workspace: '工作区',
+      myDocuments: '我的文档',
+      descriptions: {
+        features: 'AI驱动的文档创建',
+        pricing: '简单透明的价格',
+        docs: '学习如何使用VSPEC',
+        templates: '从预建模板开始',
+        canvas: '可视化文档构建器',
+        api: '开发者文档',
+      },
     },
     hero: {
       title: '文档平台，',
@@ -361,6 +698,7 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       cta: {
         start: '开始使用',
         demo: '查看演示',
+        signIn: '登录',
       },
     },
     common: {
@@ -378,6 +716,9 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       free: '免费',
       premium: '高级',
       new: '新',
+      back: '返回',
+      goHome: '回到首页',
+      goBack: '返回上一页',
     },
     auth: {
       email: '邮箱',
@@ -386,12 +727,23 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       rememberMe: '记住我',
       continueWith: '使用以下方式继续',
       orContinueWith: '或使用以下方式继续',
+      orUseEmail: '或使用邮箱',
       noAccount: '还没有账户？',
       hasAccount: '已有账户？',
       signUp: '注册',
       signIn: '登录',
+      signInTitle: '登录',
+      signInDesc: '访问您的文档工作区，继续您的工作。',
+      signingIn: '登录中...',
+      createAccount: '创建账户',
       verifyEmail: '验证您的邮箱',
       checkEmail: '请检查您的邮箱获取验证链接',
+      connected: '已连接！',
+      redirecting: '正在跳转...',
+      endToEndEncryption: '端到端加密',
+      crossDeviceSync: '跨设备同步',
+      termsAgree: '登录即表示您同意我们的',
+      and: '和',
     },
     templates: {
       title: '模板市场',
@@ -416,6 +768,61 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       terms: '服务条款',
       privacy: '隐私政策',
       contact: '联系我们',
+      documentation: '文档',
+      poweredBy: '由 VelonLabs 提供支持',
+    },
+    notFound: {
+      title: '页面未找到',
+      subtitle: '抱歉，您访问的页面不存在。',
+      description: '该页面可能已被移动或删除。',
+      helpText: '在找什么？试试这些：',
+    },
+    landing: {
+      whyVspec: {
+        title: '为什么团队选择 Vspec',
+        subtitle: '为注重质量的团队打造的唯一文档平台，提供AI驱动的错误检测',
+        features: {
+          aiTitle: '真正理解的AI',
+          aiDesc: '不仅仅是拼写检查。我们的AI分析逻辑流程、术语一致性和结构连贯性。',
+          aiHighlight: '每周节省10+小时审核时间',
+          graphTitle: '自动结构可视化',
+          graphDesc: '类似Obsidian的图形视图自动生成。即时查看文档关系和缺失内容。',
+          graphHighlight: '几秒内找到缺失的文档',
+          collabTitle: '实时协作',
+          collabDesc: '多人编辑、实时光标追踪、无冲突合并。像Figma一样，但用于文档。',
+          collabHighlight: '团队更新速度提升3倍',
+          qualityTitle: '内置质量评分',
+          qualityDesc: '每个文档都有质量评分。跟踪改进并自动执行文档标准。',
+          qualityHighlight: '生产环境错误减少80%',
+        },
+      },
+      howItWorks: {
+        title: '工作原理',
+        subtitle: '从草稿到发布的文档',
+      },
+      pricing: {
+        title: '适合各种规模的团队',
+        subtitle: '免费开始体验AI驱动的文档。需要高级功能时再升级。',
+        proTip: 'Pro用户每周通过高级AI分析节省10+小时',
+      },
+      stats: {
+        title: '全球文档团队的信赖之选',
+        documents: '分析的文档数',
+        errors: '生产错误减少',
+        saved: '每周每团队节省',
+        satisfaction: '客户满意度',
+      },
+      useCases: {
+        title: '满足各种文档需求',
+        subtitle: '从初创公司到企业，Vspec适应您的工作流程',
+      },
+      cta: {
+        title: '准备好提升您的文档了吗？',
+        subtitle: '免费开始。无需信用卡。随时升级。',
+        startFree: '免费开始',
+        viewPricing: '查看价格',
+        joinTeams: '加入500+使用Vspec的团队',
+      },
     },
   },
   ja: {
@@ -430,6 +837,17 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       login: 'ログイン',
       signup: '新規登録',
       logout: 'ログアウト',
+      howItWorks: '使い方',
+      workspace: 'ワークスペース',
+      myDocuments: 'マイドキュメント',
+      descriptions: {
+        features: 'AI搭載ドキュメント作成',
+        pricing: 'シンプルで透明な料金',
+        docs: 'VSPECの使い方を学ぶ',
+        templates: '既成テンプレートで開始',
+        canvas: 'ビジュアルドキュメントビルダー',
+        api: '開発者ドキュメント',
+      },
     },
     hero: {
       title: 'ドキュメントプラットフォーム、',
@@ -439,6 +857,7 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       cta: {
         start: '始める',
         demo: 'デモを見る',
+        signIn: 'ログイン',
       },
     },
     common: {
@@ -456,6 +875,9 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       free: '無料',
       premium: 'プレミアム',
       new: '新着',
+      back: '戻る',
+      goHome: 'ホームへ',
+      goBack: '前に戻る',
     },
     auth: {
       email: 'メールアドレス',
@@ -464,12 +886,23 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       rememberMe: 'ログイン状態を保持',
       continueWith: '次で続行',
       orContinueWith: 'または次で続行',
+      orUseEmail: 'またはメールで',
       noAccount: 'アカウントをお持ちでないですか？',
       hasAccount: 'すでにアカウントをお持ちですか？',
       signUp: '新規登録',
       signIn: 'ログイン',
+      signInTitle: 'ログイン',
+      signInDesc: 'ドキュメントワークスペースにアクセスして、作業を続けましょう。',
+      signingIn: 'ログイン中...',
+      createAccount: 'アカウント作成',
       verifyEmail: 'メールアドレスを確認',
       checkEmail: '確認リンクをメールでお送りしました',
+      connected: '接続完了！',
+      redirecting: 'リダイレクト中...',
+      endToEndEncryption: 'エンドツーエンド暗号化',
+      crossDeviceSync: 'クロスデバイス同期',
+      termsAgree: 'ログインすると、以下に同意したことになります',
+      and: 'と',
     },
     templates: {
       title: 'テンプレートマーケット',
@@ -494,6 +927,61 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       terms: '利用規約',
       privacy: 'プライバシーポリシー',
       contact: 'お問い合わせ',
+      documentation: 'ドキュメント',
+      poweredBy: 'VelonLabs提供',
+    },
+    notFound: {
+      title: 'ページが見つかりません',
+      subtitle: '申し訳ありませんが、お探しのページは存在しません。',
+      description: '移動または削除された可能性があります。',
+      helpText: 'お探しですか？こちらをお試しください：',
+    },
+    landing: {
+      whyVspec: {
+        title: 'チームがVspecを選ぶ理由',
+        subtitle: '品質を重視するチームのために構築された唯一のドキュメントプラットフォーム',
+        features: {
+          aiTitle: '本当に理解するAI',
+          aiDesc: 'スペルチェックだけではありません。AIが論理フロー、用語の一貫性、構造の整合性を分析します。',
+          aiHighlight: 'レビュー時間を週10時間以上節約',
+          graphTitle: '自動構造可視化',
+          graphDesc: 'Obsidianスタイルのグラフビューが自動生成。ドキュメントの関係と不足を即座に確認。',
+          graphHighlight: '不足ドキュメントを数秒で発見',
+          collabTitle: 'リアルタイムコラボレーション',
+          collabDesc: '複数エディター、ライブカーソル追跡、競合のないマージ。Figmaのように、ドキュメント用。',
+          collabHighlight: 'チーム更新が3倍高速',
+          qualityTitle: '組み込み品質スコアリング',
+          qualityDesc: 'すべてのドキュメントに品質スコア。改善を追跡し、標準を自動的に適用。',
+          qualityHighlight: '本番エラー80%削減',
+        },
+      },
+      howItWorks: {
+        title: '使い方',
+        subtitle: 'ドラフトから公開まで',
+      },
+      pricing: {
+        title: 'あらゆる規模のチームに',
+        subtitle: '無料で開始してAIドキュメントを体験。高度な機能が必要な時にアップグレード。',
+        proTip: 'Proユーザーは高度なAI分析で週10時間以上節約',
+      },
+      stats: {
+        title: '世界中のドキュメントチームに信頼されています',
+        documents: '分析されたドキュメント',
+        errors: '本番エラー削減',
+        saved: 'チームあたり週節約時間',
+        satisfaction: '顧客満足度',
+      },
+      useCases: {
+        title: 'あらゆるドキュメントニーズに',
+        subtitle: 'スタートアップから企業まで、Vspecはワークフローに適応',
+      },
+      cta: {
+        title: 'ドキュメントを向上させる準備はできましたか？',
+        subtitle: '無料で開始。クレジットカード不要。いつでもアップグレード。',
+        startFree: '無料で始める',
+        viewPricing: '料金を見る',
+        joinTeams: 'Vspecを使う500以上のチームに参加',
+      },
     },
   },
   ko: {
@@ -508,6 +996,17 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       login: '로그인',
       signup: '회원가입',
       logout: '로그아웃',
+      howItWorks: '사용 방법',
+      workspace: '워크스페이스',
+      myDocuments: '내 문서',
+      descriptions: {
+        features: 'AI 기반 문서 작성',
+        pricing: '간단하고 투명한 가격',
+        docs: 'VSPEC 사용법 배우기',
+        templates: '미리 만들어진 템플릿으로 시작',
+        canvas: '비주얼 문서 빌더',
+        api: '개발자 문서',
+      },
     },
     hero: {
       title: '문서 플랫폼,',
@@ -517,6 +1016,7 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       cta: {
         start: '시작하기',
         demo: '데모 보기',
+        signIn: '로그인',
       },
     },
     common: {
@@ -534,6 +1034,9 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       free: '무료',
       premium: '프리미엄',
       new: '신규',
+      back: '뒤로',
+      goHome: '홈으로',
+      goBack: '이전으로',
     },
     auth: {
       email: '이메일',
@@ -542,12 +1045,23 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       rememberMe: '로그인 유지',
       continueWith: '다음으로 계속',
       orContinueWith: '또는 다음으로 계속',
+      orUseEmail: '또는 이메일 사용',
       noAccount: '계정이 없으신가요?',
       hasAccount: '이미 계정이 있으신가요?',
       signUp: '회원가입',
       signIn: '로그인',
+      signInTitle: '로그인',
+      signInDesc: '문서 워크스페이스에 접근하여 작업을 계속하세요.',
+      signingIn: '로그인 중...',
+      createAccount: '계정 만들기',
       verifyEmail: '이메일 인증',
       checkEmail: '인증 링크를 이메일로 보내드렸습니다',
+      connected: '연결됨!',
+      redirecting: '리디렉션 중...',
+      endToEndEncryption: '엔드투엔드 암호화',
+      crossDeviceSync: '기기 간 동기화',
+      termsAgree: '로그인하면 다음에 동의하는 것입니다',
+      and: '및',
     },
     templates: {
       title: '템플릿 마켓플레이스',
@@ -572,6 +1086,61 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       terms: '이용약관',
       privacy: '개인정보처리방침',
       contact: '문의',
+      documentation: '문서',
+      poweredBy: 'VelonLabs 제공',
+    },
+    notFound: {
+      title: '페이지를 찾을 수 없습니다',
+      subtitle: '죄송합니다, 찾으시는 페이지가 존재하지 않습니다.',
+      description: '이동되었거나 삭제되었을 수 있습니다.',
+      helpText: '무엇을 찾으시나요? 이것들을 시도해보세요:',
+    },
+    landing: {
+      whyVspec: {
+        title: '팀이 Vspec을 선택하는 이유',
+        subtitle: '품질을 최우선으로 하는 팀을 위해 구축된 유일한 문서 플랫폼',
+        features: {
+          aiTitle: '진정으로 이해하는 AI',
+          aiDesc: '맞춤법 검사만이 아닙니다. AI가 논리 흐름, 용어 일관성, 구조적 일관성을 분석합니다.',
+          aiHighlight: '주당 10시간 이상 검토 시간 절약',
+          graphTitle: '자동 구조 시각화',
+          graphDesc: 'Obsidian 스타일 그래프 뷰가 자동 생성됩니다. 문서 관계와 누락을 즉시 확인하세요.',
+          graphHighlight: '누락된 문서를 몇 초 만에 발견',
+          collabTitle: '실시간 협업',
+          collabDesc: '다중 편집자, 라이브 커서 추적, 충돌 없는 병합. Figma처럼, 문서용으로.',
+          collabHighlight: '팀 업데이트 3배 빠름',
+          qualityTitle: '내장 품질 점수',
+          qualityDesc: '모든 문서에 품질 점수 부여. 개선 사항을 추적하고 표준을 자동 적용합니다.',
+          qualityHighlight: '프로덕션 오류 80% 감소',
+        },
+      },
+      howItWorks: {
+        title: '사용 방법',
+        subtitle: '초안에서 게시된 문서까지',
+      },
+      pricing: {
+        title: '모든 규모의 팀을 위해',
+        subtitle: '무료로 시작하여 AI 문서를 경험하세요. 고급 기능이 필요할 때 업그레이드하세요.',
+        proTip: 'Pro 사용자는 고급 AI 분석으로 주당 10시간 이상 절약',
+      },
+      stats: {
+        title: '전 세계 문서 팀의 신뢰',
+        documents: '분석된 문서',
+        errors: '프로덕션 오류 감소',
+        saved: '팀당 주간 절약 시간',
+        satisfaction: '고객 만족도',
+      },
+      useCases: {
+        title: '모든 문서 요구에 맞게 구축',
+        subtitle: '스타트업부터 기업까지, Vspec은 워크플로우에 적응합니다',
+      },
+      cta: {
+        title: '문서를 향상시킬 준비가 되셨나요?',
+        subtitle: '무료로 시작. 신용카드 불필요. 언제든 업그레이드.',
+        startFree: '무료로 시작',
+        viewPricing: '가격 보기',
+        joinTeams: 'Vspec을 사용하는 500개 이상의 팀에 합류하세요',
+      },
     },
   },
 };

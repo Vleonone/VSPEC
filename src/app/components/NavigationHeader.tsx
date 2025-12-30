@@ -9,6 +9,8 @@ import { ArrowLeft, LogOut, Settings, FileText, LayoutDashboard, Menu, X } from 
 import VspecLogo from './VspecLogo';
 import { DefaultAvatar, getDisplayName, type UserForAvatar } from './DefaultAvatar';
 import { MobileMenu } from './NavigationComponents';
+import { useTranslation } from '../stores/i18nStore';
+import LanguageSelector from './LanguageSelector';
 
 interface NavigationHeaderProps {
   /** Background variant - determines logo color */
@@ -34,6 +36,7 @@ export function NavigationHeader({
   className = ''
 }: NavigationHeaderProps) {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [user, setUser] = useState<UserForAvatar | null>(null);
   const [showUserMenu, setShowUserMenu] = useState(false);
@@ -202,10 +205,10 @@ export function NavigationHeader({
           {/* Desktop Navigation Links */}
           <div className="hidden md:flex items-center gap-1 mr-4">
             {[
-              { label: 'Features', href: '/#features' },
-              { label: 'How it Works', href: '/#how-it-works' },
-              { label: 'Pricing', href: '/pricing' },
-              { label: 'Docs', href: '/docs' },
+              { label: t.nav.features, href: '/#features' },
+              { label: t.nav.howItWorks, href: '/#how-it-works' },
+              { label: t.nav.pricing, href: '/pricing' },
+              { label: t.nav.docs, href: '/docs' },
             ].map((link) => (
               <Link
                 key={link.href}
@@ -247,7 +250,7 @@ export function NavigationHeader({
                 }}
               >
                 <LayoutDashboard className="w-4 h-4" />
-                Dashboard
+                {t.nav.dashboard}
               </Link>
 
               {/* User Menu */}
@@ -320,7 +323,7 @@ export function NavigationHeader({
                           onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
                         >
                           <LayoutDashboard className="w-4 h-4" />
-                          Dashboard
+                          {t.nav.dashboard}
                         </Link>
                         <Link
                           to="/documents"
@@ -335,7 +338,7 @@ export function NavigationHeader({
                           onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
                         >
                           <FileText className="w-4 h-4" />
-                          My Documents
+                          {t.nav.myDocuments}
                         </Link>
                         <Link
                           to="/settings"
@@ -350,7 +353,7 @@ export function NavigationHeader({
                           onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
                         >
                           <Settings className="w-4 h-4" />
-                          Settings
+                          {t.nav.settings}
                         </Link>
 
                         <div style={{ height: '1px', background: '#E5E7EB', margin: '8px 0' }} />
@@ -370,7 +373,7 @@ export function NavigationHeader({
                           onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
                         >
                           <LogOut className="w-4 h-4" />
-                          Log Out
+                          {t.nav.logout}
                         </button>
                       </div>
                     </div>
@@ -393,7 +396,7 @@ export function NavigationHeader({
                 onMouseEnter={(e) => e.currentTarget.style.color = textColor}
                 onMouseLeave={(e) => e.currentTarget.style.color = mutedColor}
               >
-                Log In
+                {t.nav.login}
               </Link>
               <Link
                 to="/signup"
@@ -415,10 +418,12 @@ export function NavigationHeader({
                   e.currentTarget.style.transform = 'translateY(0)';
                 }}
               >
-                Sign Up Free
+                {t.nav.signup}
               </Link>
             </>
           )}
+          {/* Language Selector */}
+          <LanguageSelector variant="compact" />
           </div>
 
           {/* Mobile Menu Toggle - uses Tailwind responsive class */}
@@ -451,10 +456,10 @@ export function NavigationHeader({
         onClose={() => setIsMobileMenuOpen(false)}
         onNavigate={(path) => navigate(path)}
         items={[
-          { label: 'Features', href: '/#features' },
-          { label: 'How it Works', href: '/#how-it-works' },
-          { label: 'Pricing', href: '/pricing' },
-          { label: 'Docs', href: '/docs' },
+          { label: t.nav.features, href: '/#features' },
+          { label: t.nav.howItWorks, href: '/#how-it-works' },
+          { label: t.nav.pricing, href: '/pricing' },
+          { label: t.nav.docs, href: '/docs' },
         ]}
         logo={
           <div className="flex items-center gap-2">
@@ -516,7 +521,7 @@ export function NavigationHeader({
                     }}
                   >
                     <LayoutDashboard size={18} />
-                    Go to Dashboard
+                    {t.nav.dashboard}
                   </button>
                 </Link>
                 <button
@@ -543,7 +548,7 @@ export function NavigationHeader({
                   }}
                 >
                   <LogOut size={18} />
-                  Log Out
+                  {t.nav.logout}
                 </button>
               </>
             ) : (
@@ -565,7 +570,7 @@ export function NavigationHeader({
                       WebkitTapHighlightColor: 'transparent',
                     }}
                   >
-                    Sign in
+                    {t.nav.login}
                   </button>
                 </Link>
                 <Link to="/signup" onClick={() => setIsMobileMenuOpen(false)}>
@@ -585,7 +590,7 @@ export function NavigationHeader({
                       WebkitTapHighlightColor: 'transparent',
                     }}
                   >
-                    Sign up free
+                    {t.nav.signup}
                   </button>
                 </Link>
               </>
