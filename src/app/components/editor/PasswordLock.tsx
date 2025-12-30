@@ -149,9 +149,9 @@ export default function PasswordLock({ documentId, onClose }: PasswordLockProps)
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                   {isLocked ? (
-                    <Lock style={{ width: '24px', height: '24px', color: '#6C63FF' }} />
+                    <Lock style={{ width: '24px', height: '24px', color: '#7C85ED' }} />
                   ) : (
-                    <Unlock style={{ width: '24px', height: '24px', color: '#6C63FF' }} />
+                    <Unlock style={{ width: '24px', height: '24px', color: '#7C85ED' }} />
                   )}
                   <h2 style={{ margin: 0, fontSize: '20px', fontWeight: 600, color: '#1F2937' }}>
                     {isLocked ? 'Password Protection Active' : 'Password Protect Document'}
@@ -238,7 +238,7 @@ export default function PasswordLock({ documentId, onClose }: PasswordLockProps)
                           transition: 'border 0.2s'
                         }}
                         onFocus={(e) => {
-                          if (!error) e.currentTarget.style.borderColor = '#6C63FF';
+                          if (!error) e.currentTarget.style.borderColor = '#7C85ED';
                         }}
                         onBlur={(e) => {
                           if (!error) e.currentTarget.style.borderColor = '#E5E7EB';
@@ -296,7 +296,7 @@ export default function PasswordLock({ documentId, onClose }: PasswordLockProps)
                         transition: 'border 0.2s'
                       }}
                       onFocus={(e) => {
-                        if (!error) e.currentTarget.style.borderColor = '#6C63FF';
+                        if (!error) e.currentTarget.style.borderColor = '#7C85ED';
                       }}
                       onBlur={(e) => {
                         if (!error) e.currentTarget.style.borderColor = '#E5E7EB';
@@ -327,7 +327,7 @@ export default function PasswordLock({ documentId, onClose }: PasswordLockProps)
                       padding: '12px',
                       borderRadius: '8px',
                       border: 'none',
-                      background: '#6C63FF',
+                      background: '#7C85ED',
                       color: 'white',
                       fontSize: '14px',
                       fontWeight: 500,
@@ -340,7 +340,7 @@ export default function PasswordLock({ documentId, onClose }: PasswordLockProps)
                       e.currentTarget.style.transform = 'translateY(-1px)';
                     }}
                     onMouseLeave={(e) => {
-                      e.currentTarget.style.background = '#6C63FF';
+                      e.currentTarget.style.background = '#7C85ED';
                       e.currentTarget.style.transform = 'translateY(0)';
                     }}
                   >

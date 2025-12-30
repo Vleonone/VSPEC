@@ -38,7 +38,7 @@ export function AdminHeader({ title, subtitle }: AdminHeaderProps) {
             <input
               type="text"
               placeholder="Search..."
-              className="w-64 pl-10 pr-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#6C63FF] focus:border-transparent"
+              className="w-64 pl-10 pr-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#7C85ED] focus:border-transparent"
             />
           </div>
 
@@ -57,7 +57,7 @@ export function AdminHeader({ title, subtitle }: AdminHeaderProps) {
               <p className="text-sm font-medium text-gray-900">Administrator</p>
               <p className="text-xs text-gray-500">VSPEC Admin</p>
             </div>
-            <div className="w-10 h-10 bg-[#6C63FF] rounded-full flex items-center justify-center">
+            <div className="w-10 h-10 bg-[#7C85ED] rounded-full flex items-center justify-center">
               <Shield className="w-5 h-5 text-white" />
             </div>
             <button

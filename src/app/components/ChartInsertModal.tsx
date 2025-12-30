@@ -66,7 +66,7 @@ export function ChartInsertModal({ isOpen, onClose, onInsert }: ChartInsertModal
       },
       options: {
         title: 'Sample Chart',
-        colors: ['#6C63FF']
+        colors: ['#7C85ED']
       }
     };
     
@@ -104,11 +104,11 @@ export function ChartInsertModal({ isOpen, onClose, onInsert }: ChartInsertModal
                 <button
                   key={template.id}
                   onClick={() => handleInsertChart(template.id)}
-                  className="group p-5 border-2 border-gray-200 rounded-xl hover:border-[#6C63FF] hover:bg-[#6C63FF]/5 transition-all text-left"
+                  className="group p-5 border-2 border-gray-200 rounded-xl hover:border-[#7C85ED] hover:bg-[#7C85ED]/5 transition-all text-left"
                 >
                   {/* Icon */}
-                  <div className="w-12 h-12 bg-[#6C63FF]/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-[#6C63FF]/20 transition-colors">
-                    <Icon className="w-6 h-6 text-[#6C63FF]" />
+                  <div className="w-12 h-12 bg-[#7C85ED]/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-[#7C85ED]/20 transition-colors">
+                    <Icon className="w-6 h-6 text-[#7C85ED]" />
                   </div>
 
                   {/* Info */}
@@ -121,7 +121,7 @@ export function ChartInsertModal({ isOpen, onClose, onInsert }: ChartInsertModal
 
                   {/* Preview indicator */}
                   <div className="mt-4 pt-3 border-t border-gray-100">
-                    <span className="text-xs text-[#6C63FF] font-medium" style={{ fontFamily: 'Inter, sans-serif' }}>
+                    <span className="text-xs text-[#7C85ED] font-medium" style={{ fontFamily: 'Inter, sans-serif' }}>
                       Click to insert →
                     </span>
                   </div>

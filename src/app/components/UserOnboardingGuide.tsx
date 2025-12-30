@@ -42,7 +42,7 @@ const ONBOARDING_STEPS: OnboardingStep[] = [
       'AI-powered insights at a glance'
     ],
     icon: Sparkles,
-    color: '#6C63FF'
+    color: '#7C85ED'
   },
   {
     id: 'quick-actions',

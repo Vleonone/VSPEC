@@ -33,7 +33,7 @@ function Group2() {
 
 export default function VspecLogoGray() {
   return (
-    <div className="relative size-full bg-[#6C63FF]" data-name="VspecLogoGray">
+    <div className="relative size-full bg-[#7C85ED]" data-name="VspecLogoGray">
       <Group1 />
       <Group2 />
     </div>

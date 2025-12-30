@@ -15,9 +15,9 @@ export function MarkdownRenderer({ content, theme = 'light' }: MarkdownRendererP
       case 'sepia':
         return '#8B7355';
       case 'soft-dark':
-        return '#6C63FF';
+        return '#7C85ED';
       default:
-        return '#6C63FF';
+        return '#7C85ED';
     }
   };
 
@@ -69,7 +69,7 @@ export function MarkdownRenderer({ content, theme = 'light' }: MarkdownRendererP
                   fontWeight: 600,
                   textTransform: 'uppercase',
                   letterSpacing: '0.5px',
-                  color: '#6C63FF',
+                  color: '#7C85ED',
                   borderBottom: '1px solid rgba(124, 133, 237, 0.1)'
                 }}>
                   {language}
@@ -101,7 +101,7 @@ export function MarkdownRenderer({ content, theme = 'light' }: MarkdownRendererP
                   borderRadius: '4px',
                   fontSize: '13px',
                   fontFamily: 'Monaco, Menlo, Consolas, monospace',
-                  color: '#6C63FF',
+                  color: '#7C85ED',
                   border: '1px solid rgba(124, 133, 237, 0.15)'
                 }}
                 {...props}
@@ -265,7 +265,7 @@ export function MarkdownRenderer({ content, theme = 'light' }: MarkdownRendererP
               fontSize: '13px',
               textTransform: 'uppercase',
               letterSpacing: '0.5px',
-              color: '#6C63FF'
+              color: '#7C85ED'
             }}>
               {children}
             </th>
@@ -298,7 +298,7 @@ export function MarkdownRenderer({ content, theme = 'light' }: MarkdownRendererP
             display: 'flex',
             alignItems: 'center',
             gap: '8px',
-            color: '#6C63FF',
+            color: '#7C85ED',
             fontWeight: 600,
             marginBottom: '6px'
           }}>

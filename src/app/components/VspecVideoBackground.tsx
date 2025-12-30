@@ -39,17 +39,17 @@ export default function VspecVideoBackground({
 
       {/* Fallback Gradient (shows if video doesn't load) */}
       {showFallbackGradient && (
-        <div className="absolute inset-0 bg-gradient-to-br from-[#6C63FF]/5 via-transparent to-[#6C63FF]/10" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#7C85ED]/5 via-transparent to-[#7C85ED]/10" />
       )}
 
       {/* Brand Color Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#6C63FF]/10 via-transparent to-white/80" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#7C85ED]/10 via-transparent to-white/80" />
 
       {/* Dot Grid Pattern */}
       <div 
         className="absolute inset-0 opacity-20"
         style={{
-          backgroundImage: `radial-gradient(circle, #6C63FF 1px, transparent 1px)`,
+          backgroundImage: `radial-gradient(circle, #7C85ED 1px, transparent 1px)`,
           backgroundSize: '32px 32px',
           backgroundPosition: '0 0, 16px 16px'
         }}

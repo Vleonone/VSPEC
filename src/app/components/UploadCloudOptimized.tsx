@@ -40,7 +40,7 @@ export default function UploadCloudOptimized({
             width: '40px',
             height: '40px',
             border: '3px solid #e0e0e0',
-            borderTopColor: '#6C63FF',
+            borderTopColor: '#7C85ED',
             borderRadius: '50%',
             animation: 'spin 1s linear infinite'
           }} />

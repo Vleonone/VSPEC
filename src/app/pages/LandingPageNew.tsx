@@ -633,7 +633,7 @@ export default function LandingPageNew() {
               <div 
                 className="absolute inset-0 opacity-30"
                 style={{
-                  backgroundImage: `radial-gradient(circle, #6C63FF 2px, transparent 2px)`,
+                  backgroundImage: `radial-gradient(circle, #7C85ED 2px, transparent 2px)`,
                   backgroundSize: '40px 40px',
                   animation: 'dotFloat 20s linear infinite'
                 }}
@@ -926,7 +926,7 @@ export default function LandingPageNew() {
                 interactionType="tilt"
                 intensity={40}
                 glow={true}
-                glowColor="#6C63FF"
+                glowColor="#7C85ED"
                 style={{
                   flex: '1',
                   aspectRatio: '570/596',
@@ -1004,7 +1004,7 @@ export default function LandingPageNew() {
                 interactionType="lift"
                 intensity={40}
                 glow={true}
-                glowColor="#6C63FF"
+                glowColor="#7C85ED"
                 style={{
                   flex: '1',
                   aspectRatio: '570/596',
@@ -1081,7 +1081,7 @@ export default function LandingPageNew() {
                 interactionType="glow"
                 intensity={40}
                 glow={true}
-                glowColor="#6C63FF"
+                glowColor="#7C85ED"
                 style={{
                   flex: '1',
                   aspectRatio: '570/596',
@@ -1159,7 +1159,7 @@ export default function LandingPageNew() {
                 interactionType="tilt"
                 intensity={40}
                 glow={true}
-                glowColor="#6C63FF"
+                glowColor="#7C85ED"
                 style={{
                   flex: '1',
                   aspectRatio: '570/596',
@@ -1236,7 +1236,7 @@ export default function LandingPageNew() {
                 interactionType="lift"
                 intensity={40}
                 glow={true}
-                glowColor="#6C63FF"
+                glowColor="#7C85ED"
                 style={{
                   flex: '1',
                   aspectRatio: '1/1',
@@ -1397,7 +1397,7 @@ export default function LandingPageNew() {
                     top: '-12px',
                     left: '50%',
                     transform: 'translateX(-50%)',
-                    background: '#6C63FF',
+                    background: '#7C85ED',
                     color: '#ffffff',
                     padding: '6px 16px',
                     borderRadius: '100px',
@@ -1690,7 +1690,7 @@ export default function LandingPageNew() {
                   interactionType={i % 2 === 0 ? 'tilt' : 'lift'}
                   intensity={40}
                   glow={true}
-                  glowColor="#6C63FF"
+                  glowColor="#7C85ED"
                   style={{
                     background: '#ffffff',
                     border: '1px solid #E8E8E8'

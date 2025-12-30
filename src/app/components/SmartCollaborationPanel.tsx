@@ -32,7 +32,7 @@ const MOCK_COLLABORATORS: Collaborator[] = [
     avatar: 'SC',
     status: 'online',
     role: 'Technical Writer',
-    color: '#6C63FF',
+    color: '#7C85ED',
   },
   {
     id: '2',
@@ -178,9 +178,9 @@ export default function SmartCollaborationPanel() {
             style={{
               padding: '8px 12px',
               borderRadius: '8px',
-              border: `1px solid ${showAISuggestions ? '#6C63FF' : 'var(--color-border)'}`,
+              border: `1px solid ${showAISuggestions ? '#7C85ED' : 'var(--color-border)'}`,
               background: showAISuggestions ? 'rgba(124, 133, 237, 0.1)' : 'white',
-              color: showAISuggestions ? '#6C63FF' : 'var(--text-secondary)',
+              color: showAISuggestions ? '#7C85ED' : 'var(--text-secondary)',
               fontFamily: 'var(--font-sans)',
               fontSize: '13px',
               fontWeight: 600,
@@ -382,13 +382,13 @@ export default function SmartCollaborationPanel() {
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '6px' }}>
-                    <Sparkles size={14} color="#6C63FF" />
+                    <Sparkles size={14} color="#7C85ED" />
                     <span
                       style={{
                         fontFamily: 'var(--font-sans)',
                         fontSize: '12px',
                         fontWeight: 600,
-                        color: '#6C63FF',
+                        color: '#7C85ED',
                       }}
                     >
                       AI Suggestion

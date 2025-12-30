@@ -21,7 +21,7 @@ export function StatsCard({
   change,
   changeLabel,
   icon: Icon,
-  iconColor = '#6C63FF',
+  iconColor = '#7C85ED',
   iconBgColor = 'rgba(124, 133, 237, 0.1)',
 }: StatsCardProps) {
   const isPositive = change !== undefined && change >= 0;

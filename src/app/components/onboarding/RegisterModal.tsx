@@ -79,7 +79,7 @@ export default function RegisterModal({ onRegister, onSkip }: RegisterModalProps
           width: '80px',
           height: '80px',
           borderRadius: '50%',
-          background: 'linear-gradient(135deg, #6C63FF 0%, #9B7FED 100%)',
+          background: 'linear-gradient(135deg, #7C85ED 0%, #9B7FED 100%)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -122,7 +122,7 @@ export default function RegisterModal({ onRegister, onSkip }: RegisterModalProps
               width: '6px',
               height: '6px',
               borderRadius: '50%',
-              background: '#6C63FF'
+              background: '#7C85ED'
             }} />
             <span style={{ fontSize: '14px', color: '#374151' }}>
               Unlimited documents & storage
@@ -133,7 +133,7 @@ export default function RegisterModal({ onRegister, onSkip }: RegisterModalProps
               width: '6px',
               height: '6px',
               borderRadius: '50%',
-              background: '#6C63FF'
+              background: '#7C85ED'
             }} />
             <span style={{ fontSize: '14px', color: '#374151' }}>
               Advanced AI proofreading & suggestions
@@ -144,7 +144,7 @@ export default function RegisterModal({ onRegister, onSkip }: RegisterModalProps
               width: '6px',
               height: '6px',
               borderRadius: '50%',
-              background: '#6C63FF'
+              background: '#7C85ED'
             }} />
             <span style={{ fontSize: '14px', color: '#374151' }}>
               Team collaboration & sharing
@@ -161,7 +161,7 @@ export default function RegisterModal({ onRegister, onSkip }: RegisterModalProps
               padding: '14px 24px',
               borderRadius: '10px',
               border: 'none',
-              background: '#6C63FF',
+              background: '#7C85ED',
               color: 'white',
               fontSize: '15px',
               fontWeight: 600,
@@ -177,7 +177,7 @@ export default function RegisterModal({ onRegister, onSkip }: RegisterModalProps
               e.currentTarget.style.boxShadow = '0 6px 16px rgba(124, 133, 237, 0.4)';
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.background = '#6C63FF';
+              e.currentTarget.style.background = '#7C85ED';
               e.currentTarget.style.transform = 'translateY(0)';
               e.currentTarget.style.boxShadow = '0 4px 12px rgba(124, 133, 237, 0.3)';
             }}

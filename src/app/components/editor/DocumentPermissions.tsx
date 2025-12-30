@@ -199,7 +199,7 @@ export default function DocumentPermissions({ documentId, onClose }: DocumentPer
                 marginBottom: '24px'
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                  <Lock style={{ width: '24px', height: '24px', color: '#6C63FF' }} />
+                  <Lock style={{ width: '24px', height: '24px', color: '#7C85ED' }} />
                   <h2 style={{ margin: 0, fontSize: '20px', fontWeight: 600, color: '#1F2937' }}>
                     Document Permissions
                   </h2>
@@ -257,7 +257,7 @@ export default function DocumentPermissions({ documentId, onClose }: DocumentPer
                           style={{
                             padding: '12px 16px',
                             borderRadius: '8px',
-                            border: `2px solid ${selectedPermission === perm.level ? '#6C63FF' : '#E5E7EB'}`,
+                            border: `2px solid ${selectedPermission === perm.level ? '#7C85ED' : '#E5E7EB'}`,
                             background: selectedPermission === perm.level ? '#F3F4FF' : 'white',
                             cursor: 'pointer',
                             textAlign: 'left',
@@ -267,7 +267,7 @@ export default function DocumentPermissions({ documentId, onClose }: DocumentPer
                             transition: 'all 0.2s'
                           }}
                         >
-                          <perm.icon style={{ width: '18px', height: '18px', color: '#6C63FF' }} />
+                          <perm.icon style={{ width: '18px', height: '18px', color: '#7C85ED' }} />
                           <div style={{ flex: 1 }}>
                             <div style={{ fontSize: '14px', fontWeight: 600, color: '#1F2937' }}>
                               {perm.label}
@@ -352,7 +352,7 @@ export default function DocumentPermissions({ documentId, onClose }: DocumentPer
                       padding: '12px',
                       borderRadius: '8px',
                       border: 'none',
-                      background: '#6C63FF',
+                      background: '#7C85ED',
                       color: 'white',
                       fontSize: '14px',
                       fontWeight: 500,

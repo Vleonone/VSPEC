@@ -759,7 +759,7 @@ export default function Docs() {
     text: '#F0F0F5',         // Primary text (near white)
     textSecondary: '#A0A0B8',// Secondary text
     textMuted: '#6B6B85',    // Muted text
-    accent: '#6C63FF',       // Purple accent
+    accent: '#7C85ED',       // Purple accent
     accentHover: '#8B94F5',  // Accent hover (lighter)
     accentDim: 'rgba(124, 133, 237, 0.15)', // Accent background
     codeBlock: '#16162A',    // Code block background

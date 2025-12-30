@@ -55,7 +55,7 @@ export default function WelcomeScreen({ onStart }: WelcomeScreenProps) {
                 width: '4px',
                 height: '4px',
                 borderRadius: '50%',
-                background: '#6C63FF',
+                background: '#7C85ED',
               }}
             />
           ))}
@@ -190,7 +190,7 @@ export default function WelcomeScreen({ onStart }: WelcomeScreenProps) {
                 right: '20px',
               }}
             >
-              <Sparkles size={24} color="#6C63FF" />
+              <Sparkles size={24} color="#7C85ED" />
             </motion.div>
 
             <motion.div
@@ -210,7 +210,7 @@ export default function WelcomeScreen({ onStart }: WelcomeScreenProps) {
                 left: '20px',
               }}
             >
-              <Sparkles size={20} color="#6C63FF" />
+              <Sparkles size={20} color="#7C85ED" />
             </motion.div>
           </motion.div>
 
@@ -233,7 +233,7 @@ export default function WelcomeScreen({ onStart }: WelcomeScreenProps) {
               animate={{
                 backgroundImage: [
                   'linear-gradient(90deg, #111827 0%, #111827 100%)',
-                  'linear-gradient(90deg, #111827 0%, #6C63FF 50%, #111827 100%)',
+                  'linear-gradient(90deg, #111827 0%, #7C85ED 50%, #111827 100%)',
                   'linear-gradient(90deg, #111827 0%, #111827 100%)',
                 ],
               }}
@@ -242,7 +242,7 @@ export default function WelcomeScreen({ onStart }: WelcomeScreenProps) {
                 repeat: Infinity,
               }}
             >
-              Welcome to <span style={{ color: '#6C63FF' }}>VSPEC</span>
+              Welcome to <span style={{ color: '#7C85ED' }}>VSPEC</span>
             </motion.h1>
 
             <p
@@ -254,7 +254,7 @@ export default function WelcomeScreen({ onStart }: WelcomeScreenProps) {
                 marginBottom: '40px',
               }}
             >
-              Hi! I'm <strong style={{ color: '#6C63FF' }}>Little V</strong>, your AI documentation assistant.
+              Hi! I'm <strong style={{ color: '#7C85ED' }}>Little V</strong>, your AI documentation assistant.
               <br />
               Let me show you around your new workspace!
             </p>
@@ -273,7 +273,7 @@ export default function WelcomeScreen({ onStart }: WelcomeScreenProps) {
                 padding: '16px 48px',
                 borderRadius: '100px',
                 border: 'none',
-                background: 'linear-gradient(135deg, #6C63FF 0%, #6B75DD 100%)',
+                background: 'linear-gradient(135deg, #7C85ED 0%, #6B75DD 100%)',
                 color: 'white',
                 fontFamily: 'Inter, sans-serif',
                 fontWeight: 700,

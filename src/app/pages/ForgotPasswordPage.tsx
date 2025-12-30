@@ -133,7 +133,7 @@ export default function ForgotPasswordPage() {
                   setEmail('');
                 }}
                 className="hover:opacity-80 transition-opacity"
-                style={{ color: '#6C63FF', fontWeight: 500 }}
+                style={{ color: '#7C85ED', fontWeight: 500 }}
               >
                 try again
               </button>
@@ -231,7 +231,7 @@ export default function ForgotPasswordPage() {
                     fontSize: '15px',
                     fontWeight: 500,
                     height: '44px',
-                    background: '#6C63FF',
+                    background: '#7C85ED',
                     color: '#FFFFFF',
                     border: 'none'
                   }}
@@ -257,7 +257,7 @@ export default function ForgotPasswordPage() {
                 to="/login"
                 className="hover:opacity-80 transition-opacity"
                 style={{
-                  color: '#6C63FF',
+                  color: '#7C85ED',
                   fontWeight: 500
                 }}
               >

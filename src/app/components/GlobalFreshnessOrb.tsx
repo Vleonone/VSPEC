@@ -30,7 +30,7 @@ export function GlobalFreshnessOrb({ trustScore }: GlobalFreshnessOrbProps) {
         ? '#4B5563'  // gray-600 - High trust (gray = stable)
         : trustScore >= 40 
         ? '#6B7280'  // gray-500 - Medium trust
-        : '#6C63FF'; // Blue-Violet - Low trust (warning)
+        : '#7C85ED'; // Blue-Violet - Low trust (warning)
 
       const drawOrb = (rotation: number) => {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -82,7 +82,7 @@ export function GlobalFreshnessOrb({ trustScore }: GlobalFreshnessOrbProps) {
         // Low score warning glow
         if (trustScore < 40) {
           ctx.shadowBlur = 12;
-          ctx.shadowColor = '#6C63FF';
+          ctx.shadowColor = '#7C85ED';
           ctx.beginPath();
           ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
           ctx.stroke();
@@ -120,7 +120,7 @@ export function GlobalFreshnessOrb({ trustScore }: GlobalFreshnessOrbProps) {
     ? '#4B5563' 
     : trustScore >= 40 
     ? '#6B7280' 
-    : '#6C63FF';
+    : '#7C85ED';
 
   return (
     <div className="flex flex-col items-center justify-center h-full" ref={containerRef}>
@@ -143,7 +143,7 @@ export function GlobalFreshnessOrb({ trustScore }: GlobalFreshnessOrbProps) {
           {trustScore}%
         </div>
         {trustScore < 40 && (
-          <div className="text-xs mt-1" style={{ color: '#6C63FF', fontWeight: 500 }}>
+          <div className="text-xs mt-1" style={{ color: '#7C85ED', fontWeight: 500 }}>
             ⚠️ Needs attention
           </div>
         )}

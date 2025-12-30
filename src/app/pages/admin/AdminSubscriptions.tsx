@@ -303,7 +303,7 @@ export function AdminSubscriptions() {
                 placeholder="Search by user or email..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#6C63FF] focus:border-transparent"
+                className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#7C85ED] focus:border-transparent"
               />
             </div>
             <div className="flex items-center gap-2">
@@ -311,7 +311,7 @@ export function AdminSubscriptions() {
               <select
                 value={planFilter}
                 onChange={(e) => setPlanFilter(e.target.value)}
-                className="px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#6C63FF] focus:border-transparent"
+                className="px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#7C85ED] focus:border-transparent"
               >
                 <option value="all">All Plans</option>
                 <option value="pro">Pro</option>
@@ -321,7 +321,7 @@ export function AdminSubscriptions() {
             </div>
             <button
               onClick={() => setShowAddModal(true)}
-              className="flex items-center gap-2 px-4 py-2 bg-[#6C63FF] text-white rounded-lg text-sm font-medium hover:bg-[#6B74DC] transition-colors"
+              className="flex items-center gap-2 px-4 py-2 bg-[#7C85ED] text-white rounded-lg text-sm font-medium hover:bg-[#6B74DC] transition-colors"
             >
               <Plus className="w-4 h-4" />
               Add Subscription
@@ -479,7 +479,7 @@ export function AdminSubscriptions() {
                   type="text"
                   value={formData.user}
                   onChange={(e) => setFormData({ ...formData, user: e.target.value })}
-                  className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#6C63FF] focus:border-transparent"
+                  className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#7C85ED] focus:border-transparent"
                   placeholder="Enter user name"
                 />
               </div>
@@ -492,7 +492,7 @@ export function AdminSubscriptions() {
                   type="email"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#6C63FF] focus:border-transparent"
+                  className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#7C85ED] focus:border-transparent"
                   placeholder="Enter email address"
                 />
               </div>
@@ -504,7 +504,7 @@ export function AdminSubscriptions() {
                 <select
                   value={formData.plan}
                   onChange={(e) => setFormData({ ...formData, plan: e.target.value as 'Pro' | 'Team' | 'Enterprise' })}
-                  className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#6C63FF] focus:border-transparent"
+                  className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#7C85ED] focus:border-transparent"
                 >
                   <option value="Pro">Pro - $19/mo</option>
                   <option value="Team">Team - $49/mo</option>
@@ -519,7 +519,7 @@ export function AdminSubscriptions() {
                 <select
                   value={formData.status}
                   onChange={(e) => setFormData({ ...formData, status: e.target.value as 'active' | 'trial' })}
-                  className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#6C63FF] focus:border-transparent"
+                  className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#7C85ED] focus:border-transparent"
                 >
                   <option value="active">Active</option>
                   <option value="trial">Trial</option>
@@ -533,7 +533,7 @@ export function AdminSubscriptions() {
                 <select
                   value={formData.duration}
                   onChange={(e) => setFormData({ ...formData, duration: parseInt(e.target.value) })}
-                  className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#6C63FF] focus:border-transparent"
+                  className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#7C85ED] focus:border-transparent"
                 >
                   <option value={1}>1 Month</option>
                   <option value={3}>3 Months</option>
@@ -551,7 +551,7 @@ export function AdminSubscriptions() {
                   type="text"
                   value={formData.paymentMethod}
                   onChange={(e) => setFormData({ ...formData, paymentMethod: e.target.value })}
-                  className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#6C63FF] focus:border-transparent"
+                  className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#7C85ED] focus:border-transparent"
                   placeholder="e.g., Admin Grant, Visa ****1234"
                 />
               </div>
@@ -566,7 +566,7 @@ export function AdminSubscriptions() {
               </button>
               <button
                 onClick={handleAddSubscription}
-                className="flex-1 px-4 py-2 bg-[#6C63FF] text-white rounded-lg text-sm font-medium hover:bg-[#6B74DC] transition-colors"
+                className="flex-1 px-4 py-2 bg-[#7C85ED] text-white rounded-lg text-sm font-medium hover:bg-[#6B74DC] transition-colors"
               >
                 Add Subscription
               </button>
@@ -602,7 +602,7 @@ export function AdminSubscriptions() {
                   type="text"
                   value={formData.user}
                   onChange={(e) => setFormData({ ...formData, user: e.target.value })}
-                  className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#6C63FF] focus:border-transparent"
+                  className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#7C85ED] focus:border-transparent"
                 />
               </div>
 
@@ -614,7 +614,7 @@ export function AdminSubscriptions() {
                   type="email"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#6C63FF] focus:border-transparent"
+                  className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#7C85ED] focus:border-transparent"
                 />
               </div>
 
@@ -625,7 +625,7 @@ export function AdminSubscriptions() {
                 <select
                   value={formData.plan}
                   onChange={(e) => setFormData({ ...formData, plan: e.target.value as 'Pro' | 'Team' | 'Enterprise' })}
-                  className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#6C63FF] focus:border-transparent"
+                  className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#7C85ED] focus:border-transparent"
                 >
                   <option value="Pro">Pro - $19/mo</option>
                   <option value="Team">Team - $49/mo</option>
@@ -640,7 +640,7 @@ export function AdminSubscriptions() {
                 <select
                   value={formData.status}
                   onChange={(e) => setFormData({ ...formData, status: e.target.value as 'active' | 'cancelled' | 'past_due' | 'trial' })}
-                  className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#6C63FF] focus:border-transparent"
+                  className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#7C85ED] focus:border-transparent"
                 >
                   <option value="active">Active</option>
                   <option value="trial">Trial</option>
@@ -656,7 +656,7 @@ export function AdminSubscriptions() {
                 <select
                   value={formData.duration}
                   onChange={(e) => setFormData({ ...formData, duration: parseInt(e.target.value) })}
-                  className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#6C63FF] focus:border-transparent"
+                  className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#7C85ED] focus:border-transparent"
                 >
                   <option value={0}>No Extension</option>
                   <option value={1}>+1 Month</option>
@@ -674,7 +674,7 @@ export function AdminSubscriptions() {
                   type="text"
                   value={formData.paymentMethod}
                   onChange={(e) => setFormData({ ...formData, paymentMethod: e.target.value })}
-                  className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#6C63FF] focus:border-transparent"
+                  className="w-full px-4 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#7C85ED] focus:border-transparent"
                 />
               </div>
             </div>
@@ -691,7 +691,7 @@ export function AdminSubscriptions() {
               </button>
               <button
                 onClick={handleEditSubscription}
-                className="flex-1 px-4 py-2 bg-[#6C63FF] text-white rounded-lg text-sm font-medium hover:bg-[#6B74DC] transition-colors"
+                className="flex-1 px-4 py-2 bg-[#7C85ED] text-white rounded-lg text-sm font-medium hover:bg-[#6B74DC] transition-colors"
               >
                 Save Changes
               </button>

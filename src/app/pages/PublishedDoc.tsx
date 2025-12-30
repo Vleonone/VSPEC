@@ -262,7 +262,7 @@ export default function PublishedDoc() {
             w-full text-left py-2 px-3 rounded-lg text-sm transition-all
             ${depth > 0 ? 'ml-4' : ''}
             ${isActive
-              ? 'bg-[#6C63FF]/10 text-[#6C63FF] font-medium'
+              ? 'bg-[#7C85ED]/10 text-[#7C85ED] font-medium'
               : darkMode
                 ? 'text-gray-400 hover:text-white hover:bg-white/5'
                 : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
@@ -288,7 +288,7 @@ export default function PublishedDoc() {
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
             <Link to="/" className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-[#6C63FF] rounded-lg flex items-center justify-center">
+              <div className="w-8 h-8 bg-[#7C85ED] rounded-lg flex items-center justify-center">
                 <span className="text-white font-bold text-sm">V</span>
               </div>
               <span className="font-semibold text-lg" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>
@@ -327,7 +327,7 @@ export default function PublishedDoc() {
               {/* Edit (if owner) */}
               <Link
                 to="/workspace"
-                className="hidden sm:flex items-center gap-2 px-4 py-2 bg-[#6C63FF] text-white rounded-lg hover:bg-[#6B74DC] transition-colors text-sm font-medium"
+                className="hidden sm:flex items-center gap-2 px-4 py-2 bg-[#7C85ED] text-white rounded-lg hover:bg-[#6B74DC] transition-colors text-sm font-medium"
               >
                 <Edit3 className="w-4 h-4" />
                 Edit
@@ -394,7 +394,7 @@ export default function PublishedDoc() {
                     <span
                       key={tag}
                       className={`px-3 py-1 rounded-full text-xs font-medium ${
-                        darkMode ? 'bg-[#6C63FF]/20 text-[#6C63FF]' : 'bg-[#6C63FF]/10 text-[#6C63FF]'
+                        darkMode ? 'bg-[#7C85ED]/20 text-[#7C85ED]' : 'bg-[#7C85ED]/10 text-[#7C85ED]'
                       }`}
                     >
                       {tag}
@@ -414,7 +414,7 @@ export default function PublishedDoc() {
               {/* Author and Meta */}
               <div className="flex flex-wrap items-center gap-4 text-sm">
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 bg-[#6C63FF] rounded-full flex items-center justify-center">
+                  <div className="w-8 h-8 bg-[#7C85ED] rounded-full flex items-center justify-center">
                     <User className="w-4 h-4 text-white" />
                   </div>
                   <span className={darkMode ? 'text-gray-300' : 'text-gray-700'}>{DEMO_META.author}</span>
@@ -438,7 +438,7 @@ export default function PublishedDoc() {
                 ${darkMode ? 'prose-invert' : ''}
                 prose-headings:font-semibold
                 prose-headings:scroll-mt-20
-                prose-a:text-[#6C63FF]
+                prose-a:text-[#7C85ED]
                 prose-a:no-underline
                 hover:prose-a:underline
                 prose-code:bg-gray-100
@@ -594,8 +594,8 @@ console.log(analysis.issues);`}</code></pre>
               <span className={`text-sm ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>
                 Made with
               </span>
-              <Link to="/" className="flex items-center gap-1.5 text-[#6C63FF] font-medium text-sm hover:underline">
-                <div className="w-5 h-5 bg-[#6C63FF] rounded flex items-center justify-center">
+              <Link to="/" className="flex items-center gap-1.5 text-[#7C85ED] font-medium text-sm hover:underline">
+                <div className="w-5 h-5 bg-[#7C85ED] rounded flex items-center justify-center">
                   <span className="text-white font-bold text-xs">V</span>
                 </div>
                 VSPEC
@@ -617,7 +617,7 @@ console.log(analysis.issues);`}</code></pre>
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.8 }}
             onClick={scrollToTop}
-            className="fixed bottom-8 right-8 p-3 bg-[#6C63FF] text-white rounded-full shadow-lg hover:bg-[#6B74DC] transition-colors z-50"
+            className="fixed bottom-8 right-8 p-3 bg-[#7C85ED] text-white rounded-full shadow-lg hover:bg-[#6B74DC] transition-colors z-50"
           >
             <ArrowUp className="w-5 h-5" />
           </motion.button>

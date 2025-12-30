@@ -110,7 +110,7 @@ export function DocumentPasswordModal({
               alignItems: 'center',
               justifyContent: 'center'
             }}>
-              <Lock className="w-5 h-5" style={{ color: '#6C63FF' }} />
+              <Lock className="w-5 h-5" style={{ color: '#7C85ED' }} />
             </div>
             <div>
               <h3 style={{
@@ -197,7 +197,7 @@ export function DocumentPasswordModal({
                       outline: 'none',
                       transition: 'border-color 0.2s'
                     }}
-                    onFocus={(e) => e.currentTarget.style.borderColor = '#6C63FF'}
+                    onFocus={(e) => e.currentTarget.style.borderColor = '#7C85ED'}
                     onBlur={(e) => e.currentTarget.style.borderColor = '#D1D5DB'}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter') handleSubmit();
@@ -255,7 +255,7 @@ export function DocumentPasswordModal({
                     outline: 'none',
                     transition: 'border-color 0.2s'
                   }}
-                  onFocus={(e) => e.currentTarget.style.borderColor = '#6C63FF'}
+                  onFocus={(e) => e.currentTarget.style.borderColor = '#7C85ED'}
                   onBlur={(e) => e.currentTarget.style.borderColor = '#D1D5DB'}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter') handleSubmit();
@@ -307,7 +307,7 @@ export function DocumentPasswordModal({
                       outline: 'none',
                       transition: 'border-color 0.2s'
                     }}
-                    onFocus={(e) => e.currentTarget.style.borderColor = '#6C63FF'}
+                    onFocus={(e) => e.currentTarget.style.borderColor = '#7C85ED'}
                     onBlur={(e) => e.currentTarget.style.borderColor = '#D1D5DB'}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter') handleSubmit();
@@ -374,8 +374,8 @@ export function DocumentPasswordModal({
               onClick={handleSubmit}
               style={{
                 flex: 1,
-                background: '#6C63FF',
-                borderColor: '#6C63FF',
+                background: '#7C85ED',
+                borderColor: '#7C85ED',
                 color: 'white'
               }}
             >

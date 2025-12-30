@@ -72,7 +72,7 @@ export function OAuthConfirmModal({
             }}
           />
 
-          {/* Modal */}
+          {/* Modal - Mobile Responsive */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -83,13 +83,15 @@ export function OAuthConfirmModal({
               top: '50%',
               left: '50%',
               transform: 'translate(-50%, -50%)',
-              width: '100%',
+              width: 'calc(100% - 32px)',
               maxWidth: '420px',
+              maxHeight: 'calc(100vh - 48px)',
+              overflowY: 'auto',
               background: '#FFFFFF',
               borderRadius: '16px',
               boxShadow: '0 20px 60px rgba(0, 0, 0, 0.2)',
               zIndex: 1001,
-              overflow: 'hidden',
+              margin: '0 16px',
             }}
           >
             {/* Header */}
@@ -171,7 +173,7 @@ export function OAuthConfirmModal({
                   marginBottom: '20px',
                 }}
               >
-                <Shield size={18} style={{ color: '#6C63FF', marginTop: '2px', flexShrink: 0 }} />
+                <Shield size={18} style={{ color: '#7C85ED', marginTop: '2px', flexShrink: 0 }} />
                 <div>
                   <p
                     style={{
@@ -226,7 +228,7 @@ export function OAuthConfirmModal({
                           width: '6px',
                           height: '6px',
                           borderRadius: '50%',
-                          background: '#6C63FF',
+                          background: '#7C85ED',
                         }}
                       />
                       <span style={{ fontSize: '13px', color: '#333333' }}>

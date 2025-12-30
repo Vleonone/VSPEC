@@ -215,7 +215,7 @@ const ActionCard = memo(({
           <span
             className="absolute top-4 right-4 px-2.5 py-1 text-[10px] font-bold text-white rounded-full"
             style={{
-              background: 'linear-gradient(135deg, #6C63FF 0%, #5B63C4 100%)',
+              background: 'linear-gradient(135deg, #7C85ED 0%, #5B63C4 100%)',
               fontFamily: 'Inter, sans-serif',
               letterSpacing: '0.05em',
               boxShadow: '0 2px 8px rgba(124, 133, 237, 0.4)'
@@ -241,14 +241,14 @@ const ActionCard = memo(({
         {/* Icon without container - clean minimal style */}
         <div className="mb-4">
           <Icon
-            className="w-8 h-8 text-gray-700 group-hover:text-[#6C63FF] group-hover:scale-105 transition-all duration-300"
+            className="w-8 h-8 text-gray-700 group-hover:text-[#7C85ED] group-hover:scale-105 transition-all duration-300"
             strokeWidth={1.5}
           />
         </div>
 
         {/* Title and Description */}
         <h3
-          className="text-base font-semibold text-gray-900 mb-1 group-hover:text-[#6C63FF] transition-colors"
+          className="text-base font-semibold text-gray-900 mb-1 group-hover:text-[#7C85ED] transition-colors"
           style={{ fontFamily: 'Inter, sans-serif' }}
         >
           {title}
@@ -261,7 +261,7 @@ const ActionCard = memo(({
         </p>
 
         {/* Link arrow with gradient */}
-        <div className="flex items-center gap-1.5 text-gray-400 group-hover:text-[#6C63FF] transition-colors duration-200">
+        <div className="flex items-center gap-1.5 text-gray-400 group-hover:text-[#7C85ED] transition-colors duration-200">
           <span className="text-xs font-medium" style={{ fontFamily: 'Inter, sans-serif' }}>
             {linkText || 'Open'}
           </span>
@@ -574,7 +574,7 @@ export default function Dashboard() {
                           </p>
                           <p style={{
                             fontSize: '11px',
-                            color: '#6C63FF',
+                            color: '#7C85ED',
                             fontFamily: 'Inter, sans-serif'
                           }}>
                             ● {t.dashboard.userMenu.online}
@@ -628,11 +628,11 @@ export default function Dashboard() {
                               width: 8,
                               height: 8,
                               borderRadius: '50%',
-                              background: '#6C63FF'
+                              background: '#7C85ED'
                             }} />
                             <span style={{
                               fontSize: '11px',
-                              color: '#6C63FF',
+                              color: '#7C85ED',
                               fontFamily: 'Inter, sans-serif'
                             }}>
                               {t.dashboard.userMenu.online}
@@ -901,7 +901,7 @@ export default function Dashboard() {
                       }}
                     >
                       <span style={{ color: 'var(--text-primary)' }}>{t.dashboard.hero.create}{' '}</span>
-                      <span className="transition-all duration-500" style={{ color: '#6C63FF' }}>{t.dashboard.hero.document}</span>
+                      <span className="transition-all duration-500" style={{ color: '#7C85ED' }}>{t.dashboard.hero.document}</span>
                     </h2>
                     <p
                       className="transform group-hover:translate-x-2 transition-transform duration-700 delay-75"
@@ -921,7 +921,7 @@ export default function Dashboard() {
                   <div
                     className="flex items-center transition-all duration-500 group-hover:gap-5"
                     style={{
-                      color: '#6C63FF',
+                      color: '#7C85ED',
                       gap: isMobile ? '8px' : '12px'
                     }}
                   >
@@ -1118,7 +1118,7 @@ export default function Dashboard() {
               marginBottom: isMobile ? '24px' : '48px'
             }}>
               <div className="flex items-center gap-3 mb-3">
-                <Brain className="w-7 h-7 text-[#6C63FF]" strokeWidth={1.5} />
+                <Brain className="w-7 h-7 text-[#7C85ED]" strokeWidth={1.5} />
                 <h2
                   style={{
                     fontFamily: 'Inter, sans-serif',

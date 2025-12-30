@@ -46,8 +46,8 @@ const THEME_COLORS = {
     text: '#3D4852',         // WCAG AAA compliant
     textSecondary: '#6B7280',
     textMuted: '#9CA3AF',
-    accent: '#6C63FF',       // Neumorphism primary accent
-    accentBg: 'rgba(108, 99, 255, 0.1)',
+    accent: '#7C85ED',       // Neumorphism primary accent
+    accentBg: 'rgba(124, 133, 237, 0.1)',
   },
   dark: {
     bg: '#0D1117',
@@ -58,8 +58,8 @@ const THEME_COLORS = {
     text: '#E6EDF3',
     textSecondary: '#8B949E',
     textMuted: '#6E7681',
-    accent: '#6C63FF',       // Consistent primary accent
-    accentBg: 'rgba(108, 99, 255, 0.15)',
+    accent: '#7C85ED',       // Consistent primary accent
+    accentBg: 'rgba(124, 133, 237, 0.15)',
   },
   sepia: {
     bg: '#F4ECD8',
@@ -781,7 +781,7 @@ export default function WorkspaceLayout({
                             }}>
                               {notif.type === 'success' && <CheckCircle size={16} color="#10B981" />}
                               {notif.type === 'warning' && <AlertCircle size={16} color="#F59E0B" />}
-                              {notif.type === 'info' && <Info size={16} color="#6C63FF" />}
+                              {notif.type === 'info' && <Info size={16} color="#7C85ED" />}
                             </div>
                             <div style={{ flex: 1, minWidth: 0 }}>
                               <div style={{ fontWeight: 500, fontSize: '13px', color: colors.text }}>
@@ -878,7 +878,7 @@ export default function WorkspaceLayout({
                       width: '32px',
                       height: '32px',
                       borderRadius: '50%',
-                      background: isPro ? 'linear-gradient(135deg, #6C63FF, #A78BFA)' : colors.accent,
+                      background: isPro ? 'linear-gradient(135deg, #7C85ED, #A78BFA)' : colors.accent,
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -967,7 +967,7 @@ export default function WorkspaceLayout({
                               width: '36px',
                               height: '36px',
                               borderRadius: '50%',
-                              background: isPro ? 'linear-gradient(135deg, #6C63FF, #A78BFA)' : colors.accent,
+                              background: isPro ? 'linear-gradient(135deg, #7C85ED, #A78BFA)' : colors.accent,
                               display: 'flex',
                               alignItems: 'center',
                               justifyContent: 'center',

@@ -95,7 +95,7 @@ export function DemoGuideTour() {
             bottom: '24px',
             left: '24px',
             zIndex: 100,
-            background: '#6C63FF',
+            background: '#7C85ED',
             color: '#ffffff',
             border: 'none',
             borderRadius: '100px',
@@ -174,7 +174,7 @@ export function DemoGuideTour() {
                   marginBottom: '8px'
                 }}>
                   <div style={{
-                    background: '#6C63FF',
+                    background: '#7C85ED',
                     color: '#ffffff',
                     padding: '4px 12px',
                     borderRadius: '100px',
@@ -237,7 +237,7 @@ export function DemoGuideTour() {
                         width: i === currentStep ? '24px' : '8px',
                         height: '8px',
                         borderRadius: '100px',
-                        background: i === currentStep ? '#6C63FF' : '#E0E0E0',
+                        background: i === currentStep ? '#7C85ED' : '#E0E0E0',
                         transition: 'all 0.3s ease'
                       }}
                     />
@@ -279,7 +279,7 @@ export function DemoGuideTour() {
                 <button
                   onClick={handleNext}
                   style={{
-                    background: '#6C63FF',
+                    background: '#7C85ED',
                     color: '#ffffff',
                     border: 'none',
                     borderRadius: '100px',
@@ -297,7 +297,7 @@ export function DemoGuideTour() {
                     e.currentTarget.style.background = '#6B75DC';
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.background = '#6C63FF';
+                    e.currentTarget.style.background = '#7C85ED';
                   }}
                 >
                   {currentStep === TOUR_STEPS.length - 1 ? 'Get Started' : 'Next'}

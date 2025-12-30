@@ -75,8 +75,8 @@ export default function AIScanAnimation({
             left: 0,
             right: 0,
             height: '2px',
-            background: 'linear-gradient(90deg, transparent, #6C63FF, transparent)',
-            boxShadow: '0 0 10px #6C63FF',
+            background: 'linear-gradient(90deg, transparent, #7C85ED, transparent)',
+            boxShadow: '0 0 10px #7C85ED',
             zIndex: 10,
           }}
         />
@@ -177,14 +177,14 @@ export default function AIScanAnimation({
               animate={{ rotate: 360 }}
               transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
             >
-              <Loader2 size={12} color="#6C63FF" />
+              <Loader2 size={12} color="#7C85ED" />
             </motion.div>
           ) : phase === 'complete' ? (
             <CheckCircle size={12} color="#10B981" />
           ) : (
-            <Sparkles size={12} color="#6C63FF" />
+            <Sparkles size={12} color="#7C85ED" />
           )}
-          <span style={{ fontSize: '9px', fontWeight: 600, color: phase === 'complete' ? '#10B981' : '#6C63FF' }}>
+          <span style={{ fontSize: '9px', fontWeight: 600, color: phase === 'complete' ? '#10B981' : '#7C85ED' }}>
             {phase === 'scanning' ? 'Scanning...' : phase === 'complete' ? 'Complete' : 'AI Analysis'}
           </span>
         </div>
@@ -203,7 +203,7 @@ export default function AIScanAnimation({
             animate={{ width: `${scanProgress}%` }}
             style={{
               height: '100%',
-              background: phase === 'complete' ? '#10B981' : '#6C63FF',
+              background: phase === 'complete' ? '#10B981' : '#7C85ED',
               borderRadius: '2px',
             }}
           />

@@ -79,7 +79,7 @@ export default function AppEntry() {
           marginTop: '24px',
           fontSize: '18px',
           fontWeight: 700,
-          color: '#6C63FF',
+          color: '#7C85ED',
           letterSpacing: '0.1em',
           opacity: showSplash ? 1 : 0,
           transition: 'opacity 0.3s ease',

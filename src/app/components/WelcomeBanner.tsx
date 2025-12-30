@@ -100,7 +100,7 @@ export default function WelcomeBanner({ context, onDismiss }: WelcomeBannerProps
                   className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
                   style={{ background: 'rgba(124, 133, 237, 0.15)' }}
                 >
-                  <Icon className="w-6 h-6 text-[#6C63FF]" />
+                  <Icon className="w-6 h-6 text-[#7C85ED]" />
                 </div>
 
                 {/* Content */}
@@ -144,7 +144,7 @@ export default function WelcomeBanner({ context, onDismiss }: WelcomeBannerProps
                   onClick={handleDismiss}
                   className="px-4 py-2 rounded-lg text-sm font-medium text-white transition-colors"
                   style={{
-                    background: '#6C63FF',
+                    background: '#7C85ED',
                     fontFamily: 'Inter, sans-serif'
                   }}
                 >

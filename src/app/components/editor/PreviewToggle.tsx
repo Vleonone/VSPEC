@@ -25,9 +25,9 @@ export default function PreviewToggle({ isPreview, onToggle }: PreviewToggleProp
         padding: '8px 16px',
         borderRadius: '8px',
         // FROZEN: Use CSS variables for dark mode support
-        border: `1px solid ${isPreview ? '#6C63FF' : 'var(--color-border, #E5E7EB)'}`,
+        border: `1px solid ${isPreview ? '#7C85ED' : 'var(--color-border, #E5E7EB)'}`,
         background: isPreview ? 'rgba(124, 133, 237, 0.1)' : 'var(--color-surface, #FFFFFF)',
-        color: isPreview ? '#6C63FF' : 'var(--text-secondary, #6B7280)',
+        color: isPreview ? '#7C85ED' : 'var(--text-secondary, #6B7280)',
         fontSize: '14px',
         fontWeight: 500,
         cursor: 'pointer',
@@ -35,11 +35,11 @@ export default function PreviewToggle({ isPreview, onToggle }: PreviewToggleProp
         boxShadow: isPreview ? '0 2px 8px rgba(124, 133, 237, 0.15)' : 'none'
       }}
       onMouseEnter={(e) => {
-        e.currentTarget.style.borderColor = '#6C63FF';
+        e.currentTarget.style.borderColor = '#7C85ED';
         e.currentTarget.style.transform = 'translateY(-1px)';
       }}
       onMouseLeave={(e) => {
-        e.currentTarget.style.borderColor = isPreview ? '#6C63FF' : 'var(--color-border, #E5E7EB)';
+        e.currentTarget.style.borderColor = isPreview ? '#7C85ED' : 'var(--color-border, #E5E7EB)';
         e.currentTarget.style.transform = 'translateY(0)';
       }}
     >

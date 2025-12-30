@@ -114,7 +114,7 @@ const TEMPLATES: Template[] = [
 
 const CATEGORIES = [
   { id: 'all', label: 'All Templates', color: 'var(--text-muted)' },
-  { id: 'technical', label: 'Technical', color: '#6C63FF' },
+  { id: 'technical', label: 'Technical', color: '#7C85ED' },
   { id: 'business', label: 'Business', color: '#F59E0B' },
   { id: 'product', label: 'Product', color: '#10B981' },
   { id: 'operations', label: 'Operations', color: '#8B5CF6' },

@@ -75,7 +75,7 @@ const THEME_COLORS = {
     text: '#1A1A1A',
     textSecondary: '#6B7280',
     textMuted: '#9CA3AF',
-    accent: '#6C63FF',
+    accent: '#7C85ED',
     accentBg: 'rgba(124, 133, 237, 0.1)',
   },
   dark: {
@@ -87,7 +87,7 @@ const THEME_COLORS = {
     text: '#E6EDF3',
     textSecondary: '#8B949E',
     textMuted: '#6E7681',
-    accent: '#6C63FF',
+    accent: '#7C85ED',
     accentBg: 'rgba(124, 133, 237, 0.15)',
   },
   sepia: {
@@ -564,7 +564,7 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
             h3 { font-size: 14pt; margin-top: 20px; }
             code { background: #f4f4f4; padding: 2px 6px; border-radius: 4px; }
             img { max-width: 100%; height: auto; }
-            blockquote { border-left: 3px solid #6C63FF; padding-left: 1em; color: #666; font-style: italic; }
+            blockquote { border-left: 3px solid #7C85ED; padding-left: 1em; color: #666; font-style: italic; }
             @media print { body { padding: 0; } }
           </style>
         </head>

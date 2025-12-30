@@ -24,10 +24,10 @@
   --color-text-placeholder: #A0AEC0;
 
   /* Accent Colors */
-  --color-primary: #6C63FF;         /* Soft Violet - main accent */
+  --color-primary: #7C85ED;         /* Soft Violet - main accent */
   --color-primary-hover: #5B54E8;
   --color-primary-light: #8B84FF;
-  --color-primary-bg: rgba(108, 99, 255, 0.1);
+  --color-primary-bg: rgba(124, 133, 237, 0.1);
 
   --color-accent-teal: #38B2AC;     /* Success/positive */
   --color-accent-purple: #9B7DD4;   /* AI/special */
@@ -36,7 +36,7 @@
   --color-success: #38B2AC;
   --color-warning: #F6AD55;
   --color-error: #FC8181;
-  --color-info: #6C63FF;
+  --color-info: #7C85ED;
 
   /* AI State Colors */
   --color-ai-added: rgba(56, 178, 172, 0.3);

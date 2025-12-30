@@ -143,7 +143,7 @@ export function CookieConsentBanner() {
                   }}>
                     We use cookies to improve your experience, analyze site traffic, and personalize content.
                     By clicking "Accept", you consent to our use of cookies.{' '}
-                    <Link to="/privacy" style={{ color: '#6C63FF', textDecoration: 'underline' }}>
+                    <Link to="/privacy" style={{ color: '#7C85ED', textDecoration: 'underline' }}>
                       Learn more
                     </Link>
                   </p>
@@ -166,7 +166,7 @@ export function CookieConsentBanner() {
                   onClick={handleAccept}
                   className="flex-1 md:flex-none px-5 py-2.5 rounded-lg text-sm font-medium transition-colors hover:opacity-90"
                   style={{
-                    background: 'linear-gradient(135deg, #6C63FF 0%, #6366F1 100%)',
+                    background: 'linear-gradient(135deg, #7C85ED 0%, #6366F1 100%)',
                     border: 'none',
                     color: '#FFFFFF',
                     fontFamily: 'Inter, sans-serif',

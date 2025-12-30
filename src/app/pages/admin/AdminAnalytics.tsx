@@ -72,7 +72,7 @@ export function AdminAnalytics() {
           subtitle="Track usage statistics and conversion metrics"
         />
         <div className="flex items-center justify-center py-20">
-          <Loader2 className="w-8 h-8 text-[#6C63FF] animate-spin" />
+          <Loader2 className="w-8 h-8 text-[#7C85ED] animate-spin" />
         </div>
       </>
     );
@@ -149,7 +149,7 @@ export function AdminAnalytics() {
                 recentActivity.map((data, index) => (
                   <div key={index} className="flex-1 flex flex-col items-center gap-2">
                     <div
-                      className="w-full bg-[#6C63FF] rounded-t-lg transition-all hover:bg-[#6B74DC] min-h-[4px]"
+                      className="w-full bg-[#7C85ED] rounded-t-lg transition-all hover:bg-[#6B74DC] min-h-[4px]"
                       style={{ height: `${(data.activeUsers / maxUsers) * 200}px` }}
                       title={`${data.activeUsers} active users`}
                     />
@@ -179,7 +179,7 @@ export function AdminAnalytics() {
                     </div>
                     <div className="h-3 bg-gray-100 rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-[#6C63FF] rounded-full transition-all"
+                        className="h-full bg-[#7C85ED] rounded-full transition-all"
                         style={{ width: `${stage.percentage}%` }}
                       />
                     </div>
@@ -195,7 +195,7 @@ export function AdminAnalytics() {
           {/* Geographic Distribution */}
           <div className="bg-white rounded-xl border border-gray-200 p-6">
             <h3 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
-              <Globe className="w-5 h-5 text-[#6C63FF]" />
+              <Globe className="w-5 h-5 text-[#7C85ED]" />
               Geographic Distribution
             </h3>
             {geoStats.length === 0 ? (
@@ -215,7 +215,7 @@ export function AdminAnalytics() {
                     </div>
                     <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-[#6C63FF] rounded-full transition-all"
+                        className="h-full bg-[#7C85ED] rounded-full transition-all"
                         style={{ width: `${geo.percentage}%` }}
                       />
                     </div>
@@ -228,7 +228,7 @@ export function AdminAnalytics() {
           {/* Device Distribution */}
           <div className="bg-white rounded-xl border border-gray-200 p-6">
             <h3 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
-              <Smartphone className="w-5 h-5 text-[#6C63FF]" />
+              <Smartphone className="w-5 h-5 text-[#7C85ED]" />
               Device Distribution
             </h3>
             {deviceStats.length === 0 ? (

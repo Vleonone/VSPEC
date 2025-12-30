@@ -26,7 +26,7 @@ export function GovernanceQueue({ conflicts }: GovernanceQueueProps) {
   const getStatusColor = (confidence: number) => {
     if (confidence >= 95) return '#4B5563';  // gray-600 - High confidence (stable)
     if (confidence >= 80) return '#6B7280';  // gray-500 - Medium confidence
-    return '#6C63FF'; // Blue-Violet - Low confidence (needs attention)
+    return '#7C85ED'; // Blue-Violet - Low confidence (needs attention)
   };
 
   return (
@@ -38,7 +38,7 @@ export function GovernanceQueue({ conflicts }: GovernanceQueueProps) {
         <span 
           className="px-2 py-1 text-xs font-medium rounded-full"
           style={{
-            backgroundColor: conflicts.some(c => c.confidence < 80) ? '#6C63FF' : '#111827',
+            backgroundColor: conflicts.some(c => c.confidence < 80) ? '#7C85ED' : '#111827',
             color: '#FFFFFF',
             fontWeight: 600
           }}
@@ -70,7 +70,7 @@ export function GovernanceQueue({ conflicts }: GovernanceQueueProps) {
                   <span>•</span>
                   <span 
                     style={{ 
-                      color: conflict.confidence < 80 ? '#6C63FF' : 'inherit',
+                      color: conflict.confidence < 80 ? '#7C85ED' : 'inherit',
                       fontWeight: conflict.confidence < 80 ? 600 : 400
                     }}
                   >
@@ -88,7 +88,7 @@ export function GovernanceQueue({ conflicts }: GovernanceQueueProps) {
         style={{ 
           fontFamily: 'Inter, sans-serif', 
           fontWeight: 600,
-          backgroundColor: conflicts.some(c => c.confidence < 80) ? '#6C63FF' : '#111827',
+          backgroundColor: conflicts.some(c => c.confidence < 80) ? '#7C85ED' : '#111827',
           color: '#FFFFFF'
         }}
         onMouseEnter={(e) => {

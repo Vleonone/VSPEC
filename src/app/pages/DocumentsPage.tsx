@@ -169,7 +169,7 @@ export default function DocumentsPage() {
             </Link>
             <div className="w-px h-6 bg-gray-200" />
             <div className="flex items-center gap-2">
-              <FolderOpen className="w-5 h-5" style={{ color: '#6C63FF' }} />
+              <FolderOpen className="w-5 h-5" style={{ color: '#7C85ED' }} />
               <h1 style={{ fontSize: '18px', fontWeight: '600', color: '#1F2937' }}>
                 {t.workspace.documentsPage.title}
               </h1>
@@ -185,7 +185,7 @@ export default function DocumentsPage() {
                 padding: '10px 20px',
                 borderRadius: '8px',
                 border: 'none',
-                background: '#6C63FF',
+                background: '#7C85ED',
                 color: '#fff',
                 fontSize: '14px',
                 fontWeight: '600',
@@ -257,7 +257,7 @@ export default function DocumentsPage() {
                 style={{
                   padding: '10px',
                   border: 'none',
-                  background: viewMode === 'grid' ? '#6C63FF' : '#fff',
+                  background: viewMode === 'grid' ? '#7C85ED' : '#fff',
                   cursor: 'pointer'
                 }}
               >
@@ -269,7 +269,7 @@ export default function DocumentsPage() {
                   padding: '10px',
                   border: 'none',
                   borderLeft: '1px solid #E5E7EB',
-                  background: viewMode === 'list' ? '#6C63FF' : '#fff',
+                  background: viewMode === 'list' ? '#7C85ED' : '#fff',
                   cursor: 'pointer'
                 }}
               >
@@ -289,7 +289,7 @@ export default function DocumentsPage() {
                 padding: '8px 16px',
                 borderRadius: '100px',
                 border: 'none',
-                background: selectedCategory === cat.id ? '#6C63FF' : '#F3F4F6',
+                background: selectedCategory === cat.id ? '#7C85ED' : '#F3F4F6',
                 color: selectedCategory === cat.id ? '#fff' : '#6B7280',
                 fontSize: '14px',
                 fontWeight: '500',
@@ -332,7 +332,7 @@ export default function DocumentsPage() {
                 padding: '10px 20px',
                 borderRadius: '8px',
                 border: 'none',
-                background: '#6C63FF',
+                background: '#7C85ED',
                 color: '#fff',
                 fontSize: '14px',
                 fontWeight: '600',
@@ -374,7 +374,7 @@ export default function DocumentsPage() {
                           justifyContent: 'center'
                         }}
                       >
-                        <FileText className="w-5 h-5" style={{ color: '#6C63FF' }} />
+                        <FileText className="w-5 h-5" style={{ color: '#7C85ED' }} />
                       </div>
                       <button
                         onClick={(e) => {
@@ -532,7 +532,7 @@ export default function DocumentsPage() {
                       flexShrink: 0
                     }}
                   >
-                    <FileText className="w-4 h-4" style={{ color: '#6C63FF' }} />
+                    <FileText className="w-4 h-4" style={{ color: '#7C85ED' }} />
                   </div>
                   <div className="flex-1 min-w-0">
                     <h3 style={{ fontSize: '14px', fontWeight: '600', color: '#1F2937' }}>

@@ -135,7 +135,7 @@ export default function Pricing() {
       tagline: 'For professionals',
       price: { monthly: 29, annual: 290 },
       popular: true,
-      color: '#6C63FF',
+      color: '#7C85ED',
       limits: {
         documents: 'Unlimited',
         aiCalls: 'Unlimited',
@@ -278,7 +278,7 @@ export default function Pricing() {
                 padding: '10px 24px',
                 borderRadius: '8px',
                 border: 'none',
-                background: billingCycle === 'monthly' ? '#6C63FF' : 'transparent',
+                background: billingCycle === 'monthly' ? '#7C85ED' : 'transparent',
                 color: billingCycle === 'monthly' ? 'white' : '#6B7280',
                 fontFamily: 'var(--font-sans)',
                 fontWeight: 600,
@@ -295,7 +295,7 @@ export default function Pricing() {
                 padding: '10px 24px',
                 borderRadius: '8px',
                 border: 'none',
-                background: billingCycle === 'annual' ? '#6C63FF' : 'transparent',
+                background: billingCycle === 'annual' ? '#7C85ED' : 'transparent',
                 color: billingCycle === 'annual' ? 'white' : '#6B7280',
                 fontFamily: 'var(--font-sans)',
                 fontWeight: 600,
@@ -378,7 +378,7 @@ export default function Pricing() {
                     left: '50%',
                     transform: 'translateX(-50%)',
                     padding: '6px 16px',
-                    background: 'linear-gradient(135deg, #6C63FF 0%, #6366F1 100%)',
+                    background: 'linear-gradient(135deg, #7C85ED 0%, #6366F1 100%)',
                     color: 'white',
                     fontSize: '11px',
                     fontWeight: 700,
@@ -561,9 +561,9 @@ export default function Pricing() {
                     borderRadius: '10px',
                     border: 'none',
                     background: isPopular
-                      ? 'linear-gradient(135deg, #6C63FF 0%, #6366F1 100%)'
+                      ? 'linear-gradient(135deg, #7C85ED 0%, #6366F1 100%)'
                       : tier.id === 'enterprise' ? '#111827' : 'white',
-                    color: isPopular || tier.id === 'enterprise' ? 'white' : '#6C63FF',
+                    color: isPopular || tier.id === 'enterprise' ? 'white' : '#7C85ED',
                     fontFamily: 'var(--font-sans)',
                     fontWeight: 700,
                     fontSize: '16px',
@@ -578,7 +578,7 @@ export default function Pricing() {
                       ? '0 4px 16px rgba(124, 133, 237, 0.4)'
                       : tier.id === 'enterprise'
                         ? '0 4px 16px rgba(17, 24, 39, 0.3)'
-                        : '0 0 0 2px #6C63FF inset',
+                        : '0 0 0 2px #7C85ED inset',
                     opacity: loadingTier === tier.id ? 0.7 : 1,
                   }}
                   onMouseEnter={(e) => {
@@ -588,7 +588,7 @@ export default function Pricing() {
                         ? '0 8px 24px rgba(124, 133, 237, 0.5)'
                         : tier.id === 'enterprise'
                           ? '0 8px 24px rgba(17, 24, 39, 0.4)'
-                          : '0 0 0 2px #6C63FF inset, 0 4px 12px rgba(124, 133, 237, 0.2)';
+                          : '0 0 0 2px #7C85ED inset, 0 4px 12px rgba(124, 133, 237, 0.2)';
                     }
                   }}
                   onMouseLeave={(e) => {
@@ -597,7 +597,7 @@ export default function Pricing() {
                       ? '0 4px 16px rgba(124, 133, 237, 0.4)'
                       : tier.id === 'enterprise'
                         ? '0 4px 16px rgba(17, 24, 39, 0.3)'
-                        : '0 0 0 2px #6C63FF inset';
+                        : '0 0 0 2px #7C85ED inset';
                   }}>
                   {loadingTier === tier.id ? (
                     <>
@@ -735,8 +735,8 @@ export default function Pricing() {
                   fontWeight: 700,
                   fontSize: '14px',
                   color: '#FFFFFF',
-                  borderBottom: '2px solid #6C63FF',
-                  background: '#6C63FF',
+                  borderBottom: '2px solid #7C85ED',
+                  background: '#7C85ED',
                   width: '21.67%',
                 }}>
                   Pro
@@ -780,7 +780,7 @@ export default function Pricing() {
                         alignItems: 'center',
                         gap: '12px',
                       }}>
-                        <Icon size={18} color="#6C63FF" strokeWidth={2} />
+                        <Icon size={18} color="#7C85ED" strokeWidth={2} />
                         <span style={{
                           fontSize: '15px',
                           color: 'var(--text-secondary)',
@@ -828,7 +828,7 @@ export default function Pricing() {
               borderRadius: '8px',
               border: '1px solid #E5E7EB',
               background: 'white',
-              color: '#6C63FF',
+              color: '#7C85ED',
               fontFamily: 'var(--font-sans)',
               fontWeight: 600,
               fontSize: '14px',
@@ -839,7 +839,7 @@ export default function Pricing() {
               transition: 'all 0.2s ease',
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = '#6C63FF';
+              e.currentTarget.style.borderColor = '#7C85ED';
               e.currentTarget.style.background = 'rgba(124, 133, 237, 0.04)';
             }}
             onMouseLeave={(e) => {
@@ -885,7 +885,7 @@ export default function Pricing() {
           transition={{ duration: 0.5 }}
           style={{
             padding: isMobile ? '40px 24px' : '56px 48px',
-            background: 'linear-gradient(135deg, #6C63FF 0%, #6366F1 100%)',
+            background: 'linear-gradient(135deg, #7C85ED 0%, #6366F1 100%)',
             borderRadius: '24px',
             boxShadow: '0 16px 48px rgba(124, 133, 237, 0.3)',
           }}
@@ -921,7 +921,7 @@ export default function Pricing() {
                 borderRadius: '10px',
                 border: 'none',
                 background: 'white',
-                color: '#6C63FF',
+                color: '#7C85ED',
                 fontFamily: 'var(--font-sans)',
                 fontWeight: 700,
                 fontSize: '16px',

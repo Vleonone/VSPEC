@@ -72,7 +72,7 @@ export default function VelonEcosystemFlow() {
         <motion.path
           key={`conn-${index}`}
           d={`M ${fromNode.x} ${fromNode.y + 4} Q ${midX} ${fromNode.y + controlOffset} ${toNode.x} ${toNode.y - 1}`}
-          stroke={isActive ? '#6C63FF' : '#4A5568'}
+          stroke={isActive ? '#7C85ED' : '#4A5568'}
           strokeWidth={isActive ? 2 : 1}
           fill="none"
           initial={{ pathLength: 0, opacity: 0 }}
@@ -98,7 +98,7 @@ export default function VelonEcosystemFlow() {
         y1={fromNode.y + 4}
         x2={toNode.x}
         y2={toNode.y - 1}
-        stroke={isActive ? '#6C63FF' : '#4A5568'}
+        stroke={isActive ? '#7C85ED' : '#4A5568'}
         strokeWidth={isActive ? 2 : 1}
         initial={{ pathLength: 0, opacity: 0 }}
         animate={{ 
@@ -288,14 +288,14 @@ export default function VelonEcosystemFlow() {
               width={node.isHighlight ? 24 : 16}
               height={4}
               rx={0.5}
-              fill={node.isHighlight ? '#6C63FF' : 'rgba(0, 0, 0, 0)'}
-              stroke={hoveredNode === node.id ? '#6C63FF' : (node.isHighlight ? '#6C63FF' : '#4A5568')}
+              fill={node.isHighlight ? '#7C85ED' : 'rgba(0, 0, 0, 0)'}
+              stroke={hoveredNode === node.id ? '#7C85ED' : (node.isHighlight ? '#7C85ED' : '#4A5568')}
               strokeWidth={hoveredNode === node.id ? 0.3 : 0.15}
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ 
                 opacity: 1, 
                 scale: hoveredNode === node.id ? 1.05 : 1,
-                fill: node.isHighlight ? '#6C63FF' : (hoveredNode === node.id ? '#2D3748' : 'rgba(0, 0, 0, 0)')
+                fill: node.isHighlight ? '#7C85ED' : (hoveredNode === node.id ? '#2D3748' : 'rgba(0, 0, 0, 0)')
               }}
               transition={{ 
                 duration: 0.6, 

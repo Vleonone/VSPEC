@@ -18,7 +18,7 @@ export default function Card3D({
   interactionType = 'tilt',
   hover = true,
   glow = false,
-  glowColor = '#6C63FF',
+  glowColor = '#7C85ED',
   intensity = 40,
   className = '',
   style = {}

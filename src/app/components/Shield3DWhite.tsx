@@ -80,7 +80,7 @@ export default function Shield3DWhite({ size = 40, interactive = true }: Shield3
           {/* Center Checkmark - Security Symbol in Purple */}
           <path
             d="M35 55 L45 65 L65 40"
-            stroke="#6C63FF"
+            stroke="#7C85ED"
             strokeWidth="6"
             strokeLinecap="round"
             strokeLinejoin="round"

@@ -220,7 +220,7 @@ function createOfflineResponse() {
         h1 {
           font-size: 24px;
           margin-bottom: 12px;
-          color: #6C63FF;
+          color: #7C85ED;
         }
         p {
           font-size: 16px;
@@ -229,7 +229,7 @@ function createOfflineResponse() {
           margin-bottom: 24px;
         }
         button {
-          background: #6C63FF;
+          background: #7C85ED;
           color: white;
           border: none;
           padding: 12px 24px;

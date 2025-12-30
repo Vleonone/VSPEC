@@ -67,7 +67,7 @@ export function ComingSoonModal({
               <div
                 className="relative px-6 pt-8 pb-6"
                 style={{
-                  background: 'linear-gradient(135deg, #6C63FF 0%, #6366F1 100%)'
+                  background: 'linear-gradient(135deg, #7C85ED 0%, #6366F1 100%)'
                 }}
               >
                 <button
@@ -128,12 +128,12 @@ export function ComingSoonModal({
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="your@email.com"
-                          className="flex-1 px-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#6C63FF] focus:border-transparent"
+                          className="flex-1 px-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#7C85ED] focus:border-transparent"
                         />
                         <button
                           onClick={handleNotify}
                           disabled={!email}
-                          className="px-4 py-2.5 bg-[#6C63FF] text-white rounded-lg text-sm font-medium hover:bg-[#6B74DC] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1"
+                          className="px-4 py-2.5 bg-[#7C85ED] text-white rounded-lg text-sm font-medium hover:bg-[#6B74DC] transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1"
                         >
                           Notify Me
                           <ArrowRight className="w-4 h-4" />

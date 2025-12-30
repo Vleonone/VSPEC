@@ -35,7 +35,7 @@ export default function AIAssistantCharacter({ mood, size = 'medium' }: AIAssist
               cx="65"
               cy="30"
               r="3"
-              fill="#6C63FF"
+              fill="#7C85ED"
               opacity="0.4"
               animate={{ scale: [1, 1.2, 1], opacity: [0.4, 0.6, 0.4] }}
               transition={{ duration: 2, repeat: Infinity, delay: 0 }}
@@ -44,7 +44,7 @@ export default function AIAssistantCharacter({ mood, size = 'medium' }: AIAssist
               cx="70"
               cy="22"
               r="4"
-              fill="#6C63FF"
+              fill="#7C85ED"
               opacity="0.3"
               animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }}
               transition={{ duration: 2, repeat: Infinity, delay: 0.5 }}
@@ -134,7 +134,7 @@ export default function AIAssistantCharacter({ mood, size = 'medium' }: AIAssist
             {/* Sweat drop */}
             <motion.path
               d="M25 40 Q26 42 25 44 Q24 42 25 40"
-              fill="#6C63FF"
+              fill="#7C85ED"
               opacity="0.5"
               animate={{ y: [0, 3, 0] }}
               transition={{ duration: 1, repeat: Infinity }}
@@ -222,14 +222,14 @@ export default function AIAssistantCharacter({ mood, size = 'medium' }: AIAssist
             {/* Tears */}
             <motion.path
               d="M37 48 Q36 52 37 54 Q38 52 37 48"
-              fill="#6C63FF"
+              fill="#7C85ED"
               opacity="0.6"
               animate={{ y: [0, 8, 8], opacity: [0.6, 0.6, 0] }}
               transition={{ duration: 2, repeat: Infinity }}
             />
             <motion.path
               d="M53 48 Q52 52 53 54 Q54 52 53 48"
-              fill="#6C63FF"
+              fill="#7C85ED"
               opacity="0.6"
               animate={{ y: [0, 8, 8], opacity: [0.6, 0.6, 0] }}
               transition={{ duration: 2, repeat: Infinity, delay: 0.3 }}
@@ -241,7 +241,7 @@ export default function AIAssistantCharacter({ mood, size = 'medium' }: AIAssist
               cx="35"
               cy="52"
               r="2"
-              fill="#6C63FF"
+              fill="#7C85ED"
               opacity="0.4"
               animate={{ y: [0, 10, 10], opacity: [0.4, 0.4, 0] }}
               transition={{ duration: 1.5, repeat: Infinity, delay: 0.5 }}
@@ -250,7 +250,7 @@ export default function AIAssistantCharacter({ mood, size = 'medium' }: AIAssist
               cx="55"
               cy="52"
               r="2"
-              fill="#6C63FF"
+              fill="#7C85ED"
               opacity="0.4"
               animate={{ y: [0, 10, 10], opacity: [0.4, 0.4, 0] }}
               transition={{ duration: 1.5, repeat: Infinity, delay: 0.8 }}
@@ -272,14 +272,14 @@ export default function AIAssistantCharacter({ mood, size = 'medium' }: AIAssist
             {/* Sweat drops */}
             <motion.path
               d="M28 40 Q29 43 28 45 Q27 43 28 40"
-              fill="#6C63FF"
+              fill="#7C85ED"
               opacity="0.5"
               animate={{ y: [0, 4, 0], opacity: [0.5, 0.3, 0.5] }}
               transition={{ duration: 2, repeat: Infinity }}
             />
             <motion.path
               d="M62 40 Q63 43 62 45 Q61 43 62 40"
-              fill="#6C63FF"
+              fill="#7C85ED"
               opacity="0.5"
               animate={{ y: [0, 4, 0], opacity: [0.5, 0.3, 0.5] }}
               transition={{ duration: 2, repeat: Infinity, delay: 0.4 }}

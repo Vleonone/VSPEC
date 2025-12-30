@@ -88,7 +88,7 @@ export default function ErrorFixAnimation({
                 exit={{ opacity: 0, scale: 0.8 }}
                 style={{
                   background: currentFixIndex === 0 ? 'rgba(124, 133, 237, 0.2)' : 'rgba(239, 68, 68, 0.15)',
-                  borderBottom: currentFixIndex === 0 ? '2px solid #6C63FF' : '2px wavy #EF4444',
+                  borderBottom: currentFixIndex === 0 ? '2px solid #7C85ED' : '2px wavy #EF4444',
                   padding: '0 2px',
                 }}
               >
@@ -119,7 +119,7 @@ export default function ErrorFixAnimation({
                 exit={{ opacity: 0, scale: 0.8 }}
                 style={{
                   background: currentFixIndex === 1 ? 'rgba(124, 133, 237, 0.2)' : 'rgba(245, 158, 11, 0.15)',
-                  borderBottom: currentFixIndex === 1 ? '2px solid #6C63FF' : '2px wavy #F59E0B',
+                  borderBottom: currentFixIndex === 1 ? '2px solid #7C85ED' : '2px wavy #F59E0B',
                   padding: '0 2px',
                 }}
               >
@@ -154,7 +154,7 @@ export default function ErrorFixAnimation({
                 exit={{ opacity: 0, scale: 0.8 }}
                 style={{
                   background: currentFixIndex === 2 ? 'rgba(124, 133, 237, 0.2)' : 'rgba(239, 68, 68, 0.15)',
-                  borderBottom: currentFixIndex === 2 ? '2px solid #6C63FF' : '2px wavy #EF4444',
+                  borderBottom: currentFixIndex === 2 ? '2px solid #7C85ED' : '2px wavy #EF4444',
                   padding: '0 2px',
                 }}
               >
@@ -193,12 +193,12 @@ export default function ErrorFixAnimation({
           gap: '6px',
         }}
       >
-        <Wand2 size={12} color="#6C63FF" />
-        <span style={{ fontSize: '9px', fontWeight: 600, color: '#6C63FF' }}>
+        <Wand2 size={12} color="#7C85ED" />
+        <span style={{ fontSize: '9px', fontWeight: 600, color: '#7C85ED' }}>
           Auto-Fix
         </span>
         <div style={{ flex: 1 }} />
-        <span style={{ fontSize: '8px', color: phase === 'complete' ? '#10B981' : '#6C63FF' }}>
+        <span style={{ fontSize: '8px', color: phase === 'complete' ? '#10B981' : '#7C85ED' }}>
           {fixedItems.length}/{FIXES.length}
         </span>
       </div>
@@ -259,7 +259,7 @@ export default function ErrorFixAnimation({
                     animate={{ rotate: 360 }}
                     transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
                   >
-                    <Loader2 size={10} color="#6C63FF" />
+                    <Loader2 size={10} color="#7C85ED" />
                   </motion.div>
                 ) : null}
               </div>
@@ -291,7 +291,7 @@ export default function ErrorFixAnimation({
           animate={{ width: `${(fixedItems.length / FIXES.length) * 100}%` }}
           style={{
             height: '100%',
-            background: phase === 'complete' ? '#10B981' : '#6C63FF',
+            background: phase === 'complete' ? '#10B981' : '#7C85ED',
           }}
         />
       </div>

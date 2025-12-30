@@ -126,7 +126,7 @@ export function AIAvatar({
           <defs>
             {/* Gradients */}
             <linearGradient id="ai-grad1" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" style={{ stopColor: '#6C63FF', stopOpacity: 1 }} />
+              <stop offset="0%" style={{ stopColor: '#7C85ED', stopOpacity: 1 }} />
               <stop offset="100%" style={{ stopColor: '#5B65D8', stopOpacity: 1 }} />
             </linearGradient>
 
@@ -137,7 +137,7 @@ export function AIAvatar({
 
             <linearGradient id="ai-grad-top" x1="50%" y1="0%" x2="50%" y2="100%">
               <stop offset="0%" style={{ stopColor: '#9B9FEF', stopOpacity: 1 }} />
-              <stop offset="100%" style={{ stopColor: '#6C63FF', stopOpacity: 1 }} />
+              <stop offset="100%" style={{ stopColor: '#7C85ED', stopOpacity: 1 }} />
             </linearGradient>
 
             {/* Eye glow */}
@@ -152,8 +152,8 @@ export function AIAvatar({
             {/* Pulse glow for center */}
             <radialGradient id="pulse-glow" cx="50%" cy="50%">
               <stop offset="0%" style={{ stopColor: '#FFFFFF', stopOpacity: 0.9 }} />
-              <stop offset="50%" style={{ stopColor: '#6C63FF', stopOpacity: 0.5 }} />
-              <stop offset="100%" style={{ stopColor: '#6C63FF', stopOpacity: 0 }} />
+              <stop offset="50%" style={{ stopColor: '#7C85ED', stopOpacity: 0.5 }} />
+              <stop offset="100%" style={{ stopColor: '#7C85ED', stopOpacity: 0 }} />
             </radialGradient>
           </defs>
 
@@ -296,7 +296,7 @@ export function AIAvatar({
             cx="145"
             cy="65"
             r="3"
-            fill="#6C63FF"
+            fill="#7C85ED"
             animate={{
               opacity: isThinking ? [0.5, 1, 0.5] : 0.8,
             }}
@@ -370,7 +370,7 @@ export function AIAvatar({
               style={{
                 fontSize: variant === 'chat' ? '13px' : '14px',
                 fontWeight: 600,
-                color: '#6C63FF',
+                color: '#7C85ED',
                 fontFamily: "var(--font-logo, 'Geist'), 'Space Grotesk', sans-serif",
                 letterSpacing: '-0.01em',
               }}

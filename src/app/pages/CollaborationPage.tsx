@@ -78,7 +78,7 @@ const roleConfig = {
   },
   editor: {
     label: 'Editor',
-    color: '#6C63FF',
+    color: '#7C85ED',
     bgColor: 'rgba(124, 133, 237, 0.1)',
     permissions: ['Read', 'Edit', 'Comment']
   },
@@ -190,7 +190,7 @@ export default function CollaborationPage() {
             <span style={{
               fontSize: '22px',
               fontWeight: 700,
-              color: '#6C63FF',
+              color: '#7C85ED',
               letterSpacing: '-0.02em',
               fontFamily: "var(--font-logo, 'Geist'), 'Space Grotesk', sans-serif",
               pointerEvents: 'none'
@@ -243,7 +243,7 @@ export default function CollaborationPage() {
                 <div style={{
                   fontSize: '24px',
                   fontWeight: '700',
-                  color: '#6C63FF'
+                  color: '#7C85ED'
                 }}>
                   {teamMembers.length}
                 </div>
@@ -326,7 +326,7 @@ export default function CollaborationPage() {
                 fontSize: '14px',
                 fontWeight: '600',
                 marginBottom: '12px',
-                color: '#6C63FF'
+                color: '#7C85ED'
               }}>
                 Collaboration Workflow
               </h4>
@@ -346,7 +346,7 @@ export default function CollaborationPage() {
                       width: '20px',
                       height: '20px',
                       borderRadius: '50%',
-                      background: '#6C63FF',
+                      background: '#7C85ED',
                       color: 'white',
                       display: 'flex',
                       alignItems: 'center',
@@ -380,8 +380,8 @@ export default function CollaborationPage() {
                   onClick={() => setActiveTab(tab.id)}
                   className="flex items-center gap-2 px-4 py-3 transition-colors"
                   style={{
-                    borderBottom: `2px solid ${activeTab === tab.id ? '#6C63FF' : 'transparent'}`,
-                    color: activeTab === tab.id ? '#6C63FF' : '#6B6B6B',
+                    borderBottom: `2px solid ${activeTab === tab.id ? '#7C85ED' : 'transparent'}`,
+                    color: activeTab === tab.id ? '#7C85ED' : '#6B6B6B',
                     fontSize: '14px',
                     fontWeight: activeTab === tab.id ? '600' : '400'
                   }}
@@ -390,7 +390,7 @@ export default function CollaborationPage() {
                   {tab.label}
                   {tab.count > 0 && (
                     <span style={{
-                      background: activeTab === tab.id ? '#6C63FF' : '#E5E5E5',
+                      background: activeTab === tab.id ? '#7C85ED' : '#E5E5E5',
                       color: activeTab === tab.id ? 'white' : '#6B6B6B',
                       padding: '2px 8px',
                       borderRadius: '12px',
@@ -420,8 +420,8 @@ export default function CollaborationPage() {
                   <Button
                     onClick={() => setShowInviteModal(true)}
                     style={{
-                      background: '#6C63FF',
-                      borderColor: '#6C63FF'
+                      background: '#7C85ED',
+                      borderColor: '#7C85ED'
                     }}
                   >
                     <UserPlus className="w-4 h-4 mr-2" />
@@ -445,7 +445,7 @@ export default function CollaborationPage() {
                       </p>
                       <Button
                         onClick={() => setShowInviteModal(true)}
-                        style={{ background: '#6C63FF', borderColor: '#6C63FF' }}
+                        style={{ background: '#7C85ED', borderColor: '#7C85ED' }}
                       >
                         <UserPlus className="w-4 h-4 mr-2" />
                         Invite First Member
@@ -587,7 +587,7 @@ export default function CollaborationPage() {
                       style={{
                         background: '#FFFFFF',
                         borderRadius: '16px',
-                        border: `1px solid ${comment.resolved ? '#E5E5E5' : '#6C63FF'}`,
+                        border: `1px solid ${comment.resolved ? '#E5E5E5' : '#7C85ED'}`,
                         opacity: comment.resolved ? 0.6 : 1
                       }}
                     >
@@ -597,7 +597,7 @@ export default function CollaborationPage() {
                             width: '36px',
                             height: '36px',
                             borderRadius: '50%',
-                            background: '#6C63FF',
+                            background: '#7C85ED',
                             color: 'white',
                             display: 'flex',
                             alignItems: 'center',
@@ -637,8 +637,8 @@ export default function CollaborationPage() {
                             size="sm"
                             onClick={() => handleResolveComment(comment.id)}
                             style={{
-                              background: '#6C63FF',
-                              borderColor: '#6C63FF'
+                              background: '#7C85ED',
+                              borderColor: '#7C85ED'
                             }}
                           >
                             Mark Resolved
@@ -799,8 +799,8 @@ export default function CollaborationPage() {
                             className="flex-1"
                             onClick={() => handleApproveRequest(request.id)}
                             style={{
-                              background: '#6C63FF',
-                              borderColor: '#6C63FF'
+                              background: '#7C85ED',
+                              borderColor: '#7C85ED'
                             }}
                           >
                             <CheckCircle className="w-4 h-4 mr-2" />
@@ -915,8 +915,8 @@ export default function CollaborationPage() {
                 onClick={handleInviteMember}
                 disabled={!newMemberEmail}
                 style={{
-                  background: '#6C63FF',
-                  borderColor: '#6C63FF'
+                  background: '#7C85ED',
+                  borderColor: '#7C85ED'
                 }}
               >
                 Send Invitation

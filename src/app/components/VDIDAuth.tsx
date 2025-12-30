@@ -115,7 +115,7 @@ function VDIDAuthButton({
     if (variant === 'primary') {
       return {
         ...baseStyle,
-        background: '#6C63FF',
+        background: '#7C85ED',
         color: '#FFFFFF',
       };
     } else if (variant === 'secondary') {
@@ -155,7 +155,7 @@ function VDIDAuthButton({
         }}
         onMouseLeave={(e) => {
           if (variant === 'primary') {
-            e.currentTarget.style.background = '#6C63FF';
+            e.currentTarget.style.background = '#7C85ED';
           } else if (variant === 'secondary') {
             e.currentTarget.style.background = '#FAFAFA';
           } else {
@@ -236,7 +236,7 @@ function VDIDBenefitsCard() {
             marginBottom: '8px'
           }}
         >
-          <VDIDLogoIcon size={20} color="#6C63FF" />
+          <VDIDLogoIcon size={20} color="#7C85ED" />
           <h3
             style={{
               fontFamily: 'Inter, sans-serif',
@@ -278,7 +278,7 @@ function VDIDBenefitsCard() {
                 width: '18px',
                 height: '18px',
                 borderRadius: '50%',
-                background: '#6C63FF',
+                background: '#7C85ED',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -359,7 +359,7 @@ function VDIDStatusBadge({ vid, did, address }: VDIDStatusBadgeProps) {
           width: '8px',
           height: '8px',
           borderRadius: '50%',
-          background: '#6C63FF'
+          background: '#7C85ED'
         }}
       />
       <span
@@ -367,12 +367,12 @@ function VDIDStatusBadge({ vid, did, address }: VDIDStatusBadgeProps) {
           fontFamily: 'Inter, sans-serif',
           fontSize: '13px',
           fontWeight: 600,
-          color: '#6C63FF'
+          color: '#7C85ED'
         }}
       >
         {displayText}
       </span>
-      <VDIDLogoIcon size={14} color="#6C63FF" />
+      <VDIDLogoIcon size={14} color="#7C85ED" />
     </div>
   );
 }

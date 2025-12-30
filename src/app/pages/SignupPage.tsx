@@ -210,7 +210,7 @@ export default function SignupPage() {
               <span style={{
                 fontSize: '28px',
                 fontWeight: 700,
-                color: '#6C63FF',
+                color: '#7C85ED',
                 letterSpacing: '-0.02em',
                 fontFamily: "var(--font-logo, 'Geist'), 'Space Grotesk', sans-serif",
                 pointerEvents: 'none'
@@ -264,7 +264,7 @@ export default function SignupPage() {
                     alignItems: 'center',
                     justifyContent: 'center'
                   }}>
-                    <Check className="w-4 h-4" style={{ color: '#6C63FF' }} strokeWidth={2.5} />
+                    <Check className="w-4 h-4" style={{ color: '#7C85ED' }} strokeWidth={2.5} />
                   </div>
                   <p style={{
                     fontSize: '17px',
@@ -308,7 +308,7 @@ export default function SignupPage() {
                 margin: '0 auto'
               }}
             >
-              <MultitaskCharacterIllustration color="#6C63FF" />
+              <MultitaskCharacterIllustration color="#7C85ED" />
             </div>
           </div>
 
@@ -454,7 +454,7 @@ export default function SignupPage() {
                     <div
                       style={{
                         padding: '4px 10px',
-                        background: '#6C63FF',
+                        background: '#7C85ED',
                         borderRadius: '100px',
                         fontSize: '11px',
                         fontWeight: 700,
@@ -695,7 +695,7 @@ export default function SignupPage() {
                     fontSize: '15px',
                     fontWeight: 500,
                     fontFamily: 'Inter, sans-serif',
-                    background: '#6C63FF',
+                    background: '#7C85ED',
                     color: '#FFFFFF',
                     border: 'none',
                     padding: '14px 24px',
@@ -706,7 +706,7 @@ export default function SignupPage() {
                     if (!isLoading) e.currentTarget.style.background = '#6366D9';
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.background = '#6C63FF';
+                    e.currentTarget.style.background = '#7C85ED';
                   }}
                 >
                   {isLoading ? (
@@ -732,7 +732,7 @@ export default function SignupPage() {
                 to="/login"
                 className="hover:opacity-80 transition-opacity"
                 style={{
-                  color: '#6C63FF',
+                  color: '#7C85ED',
                   fontWeight: 500,
                   textDecoration: 'none'
                 }}
@@ -752,7 +752,7 @@ export default function SignupPage() {
                 to="/terms"
                 className="hover:opacity-80 transition-opacity"
                 style={{
-                  color: '#6C63FF',
+                  color: '#7C85ED',
                   textDecoration: 'none'
                 }}
               >
@@ -763,7 +763,7 @@ export default function SignupPage() {
                 to="/privacy"
                 className="hover:opacity-80 transition-opacity"
                 style={{
-                  color: '#6C63FF',
+                  color: '#7C85ED',
                   textDecoration: 'none'
                 }}
               >

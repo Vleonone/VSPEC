@@ -134,7 +134,7 @@ export default function OnboardingTour({ onComplete, steps }: OnboardingTourProp
               top: targetRect.y - 8,
               width: targetRect.width + 16,
               height: targetRect.height + 16,
-              border: '3px solid #6C63FF',
+              border: '3px solid #7C85ED',
               borderRadius: '12px',
               boxShadow: '0 0 0 4px rgba(124, 133, 237, 0.2), 0 0 20px rgba(124, 133, 237, 0.4)',
               pointerEvents: 'none',
@@ -225,7 +225,7 @@ export default function OnboardingTour({ onComplete, steps }: OnboardingTourProp
                         flex: 1,
                         height: '3px',
                         borderRadius: '2px',
-                        background: index === currentStep ? '#6C63FF' : '#E5E7EB',
+                        background: index === currentStep ? '#7C85ED' : '#E5E7EB',
                         transition: 'all 0.3s ease',
                       }}
                     />
@@ -302,7 +302,7 @@ export default function OnboardingTour({ onComplete, steps }: OnboardingTourProp
                         padding: '10px 24px',
                         borderRadius: '100px',
                         border: 'none',
-                        background: '#6C63FF',
+                        background: '#7C85ED',
                         color: 'white',
                         fontFamily: 'var(--font-sans)',
                         fontWeight: 600,

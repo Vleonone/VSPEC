@@ -61,7 +61,7 @@ export default function LanguageSelector({
           className="flex items-center justify-center w-9 h-9 rounded-lg transition-all"
           style={{
             background: isOpen ? 'rgba(124, 133, 237, 0.1)' : 'transparent',
-            color: isOpen ? '#6C63FF' : 'inherit',
+            color: isOpen ? '#7C85ED' : 'inherit',
           }}
           aria-label="Select language"
           aria-expanded={isOpen}
@@ -224,7 +224,7 @@ function LanguageDropdown({
               <div style={{
                 fontSize: '14px',
                 fontWeight: isSelected ? 600 : 500,
-                color: isSelected ? '#6C63FF' : 'var(--text-primary)',
+                color: isSelected ? '#7C85ED' : 'var(--text-primary)',
               }}>
                 {showNativeName ? locale.nativeName : locale.name}
               </div>
@@ -239,7 +239,7 @@ function LanguageDropdown({
               )}
             </div>
             {isSelected && (
-              <Check className="w-4 h-4" style={{ color: '#6C63FF' }} />
+              <Check className="w-4 h-4" style={{ color: '#7C85ED' }} />
             )}
           </button>
         );
@@ -279,7 +279,7 @@ export function LanguageSwitcherInline({ className = '' }: { className?: string 
             style={{
               fontSize: '13px',
               fontWeight: locale === loc.code ? 600 : 400,
-              color: locale === loc.code ? '#6C63FF' : 'var(--text-muted)',
+              color: locale === loc.code ? '#7C85ED' : 'var(--text-muted)',
               background: locale === loc.code ? 'rgba(124, 133, 237, 0.1)' : 'transparent',
             }}
             title={loc.name}

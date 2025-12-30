@@ -87,7 +87,7 @@ export default function NotFound() {
                 transform: 'translate(-50%, -50%)',
               }}
             >
-              <Search size={isMobile ? 48 : 64} color="#6C63FF" strokeWidth={1.5} />
+              <Search size={isMobile ? 48 : 64} color="#7C85ED" strokeWidth={1.5} />
             </motion.div>
           </h1>
         </motion.div>
@@ -155,7 +155,7 @@ export default function NotFound() {
                 padding: '14px 32px',
                 borderRadius: '100px',
                 border: 'none',
-                background: '#6C63FF',
+                background: '#7C85ED',
                 color: 'white',
                 fontFamily: 'var(--font-sans)',
                 fontWeight: 600,
@@ -203,8 +203,8 @@ export default function NotFound() {
               width: isMobile ? '100%' : 'auto',
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = '#6C63FF';
-              e.currentTarget.style.color = '#6C63FF';
+              e.currentTarget.style.borderColor = '#7C85ED';
+              e.currentTarget.style.color = '#7C85ED';
               e.currentTarget.style.transform = 'translateY(-2px)';
             }}
             onMouseLeave={(e) => {
@@ -269,7 +269,7 @@ export default function NotFound() {
                   display: 'inline-block',
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.background = '#6C63FF';
+                  e.currentTarget.style.background = '#7C85ED';
                   e.currentTarget.style.color = 'white';
                 }}
                 onMouseLeave={(e) => {

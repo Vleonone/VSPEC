@@ -85,7 +85,7 @@ function DraggableDocItem({ item, level, activeDoc, onMove, onToggle, onSelect }
       left: 0,
       right: 0,
       height: '2px',
-      background: '#6C63FF',
+      background: '#7C85ED',
       zIndex: 10,
     };
 
@@ -98,7 +98,7 @@ function DraggableDocItem({ item, level, activeDoc, onMove, onToggle, onSelect }
         position: 'absolute' as const,
         inset: 0,
         background: 'rgba(124, 133, 237, 0.1)',
-        border: '2px dashed #6C63FF',
+        border: '2px dashed #7C85ED',
         borderRadius: '8px',
         zIndex: 10,
       };

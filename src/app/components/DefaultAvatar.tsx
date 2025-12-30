@@ -87,7 +87,7 @@ export function DefaultAvatar({
   size = 40,
   className = '',
   showBorder = false,
-  borderColor = '#6C63FF'
+  borderColor = '#7C85ED'
 }: DefaultAvatarProps) {
   const initials = getAvatarInitials(user);
   const hasAvatar = user?.avatar;
@@ -115,7 +115,7 @@ export function DefaultAvatar({
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    background: 'linear-gradient(135deg, #6C63FF 0%, #5B63C4 100%)',
+    background: 'linear-gradient(135deg, #7C85ED 0%, #5B63C4 100%)',
     color: '#FFFFFF',
     fontSize: `${adjustedFontSize}px`,
     fontWeight: 600,

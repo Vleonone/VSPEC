@@ -132,7 +132,7 @@ export default function UserPublicProfile() {
             <span style={{
               fontSize: '22px',
               fontWeight: 700,
-              color: '#6C63FF',
+              color: '#7C85ED',
               letterSpacing: '-0.02em'
             }}>
               VSPEC

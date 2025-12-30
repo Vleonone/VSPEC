@@ -568,7 +568,7 @@ export default function SettingsPage() {
                       border: '1px solid rgba(124, 133, 237, 0.3)',
                       fontSize: '14px',
                       background: 'rgba(124, 133, 237, 0.05)',
-                      color: '#6C63FF',
+                      color: '#7C85ED',
                       fontFamily: 'monospace',
                       fontWeight: '600'
                     }}
@@ -701,7 +701,7 @@ export default function SettingsPage() {
                     padding: '8px 16px',
                     borderRadius: '8px',
                     border: 'none',
-                    background: is2FAEnabled ? '#10B981' : '#6C63FF',
+                    background: is2FAEnabled ? '#10B981' : '#7C85ED',
                     color: '#fff',
                     fontSize: '14px',
                     fontWeight: '500',
@@ -817,7 +817,7 @@ export default function SettingsPage() {
                     height: '28px',
                     borderRadius: '14px',
                     border: 'none',
-                    background: notifications[item.key as keyof typeof notifications] ? '#6C63FF' : '#E5E7EB',
+                    background: notifications[item.key as keyof typeof notifications] ? '#7C85ED' : '#E5E7EB',
                     cursor: 'pointer',
                     position: 'relative',
                     transition: 'background 0.2s'
@@ -877,7 +877,7 @@ export default function SettingsPage() {
                     style={{
                       padding: '4px 12px',
                       borderRadius: '100px',
-                      background: subscription.isPro ? 'linear-gradient(135deg, #FFD700, #FFA500)' : '#6C63FF',
+                      background: subscription.isPro ? 'linear-gradient(135deg, #FFD700, #FFA500)' : '#7C85ED',
                       color: subscription.isPro ? '#1A1A1A' : '#fff',
                       fontSize: '12px',
                       fontWeight: '600'
@@ -952,7 +952,7 @@ export default function SettingsPage() {
                     display: 'inline-block',
                     padding: '12px 24px',
                     borderRadius: '8px',
-                    background: '#6C63FF',
+                    background: '#7C85ED',
                     color: '#fff',
                     fontSize: '14px',
                     fontWeight: '600',
@@ -1003,7 +1003,7 @@ export default function SettingsPage() {
                   <div style={{
                     width: `${Math.min(subscription.getUsagePercent(), 100)}%`,
                     height: '100%',
-                    background: subscription.getUsagePercent() > 80 ? '#EF4444' : '#6C63FF',
+                    background: subscription.getUsagePercent() > 80 ? '#EF4444' : '#7C85ED',
                     borderRadius: '4px',
                     transition: 'width 0.3s ease'
                   }} />
@@ -1091,7 +1091,7 @@ export default function SettingsPage() {
             </Link>
             <div className="w-px h-6 bg-gray-200" />
             <div className="flex items-center gap-2">
-              <Settings className="w-5 h-5" style={{ color: '#6C63FF' }} />
+              <Settings className="w-5 h-5" style={{ color: '#7C85ED' }} />
               <h1 style={{ fontSize: '18px', fontWeight: '600', color: '#1F2937' }}>Settings</h1>
             </div>
           </div>
@@ -1123,7 +1123,7 @@ export default function SettingsPage() {
                     background: activeTab === tab.id ? 'rgba(124, 133, 237, 0.1)' : 'transparent',
                     border: 'none',
                     cursor: 'pointer',
-                    color: activeTab === tab.id ? '#6C63FF' : '#6B7280',
+                    color: activeTab === tab.id ? '#7C85ED' : '#6B7280',
                     fontWeight: activeTab === tab.id ? '600' : '400',
                     fontSize: '14px',
                     textAlign: 'left'
@@ -1193,7 +1193,7 @@ export default function SettingsPage() {
                   padding: '12px 24px',
                   borderRadius: '8px',
                   border: 'none',
-                  background: '#6C63FF',
+                  background: '#7C85ED',
                   color: '#fff',
                   fontSize: '14px',
                   fontWeight: '600',
@@ -1294,7 +1294,7 @@ export default function SettingsPage() {
                   padding: '10px 16px',
                   borderRadius: '8px',
                   border: 'none',
-                  background: '#6C63FF',
+                  background: '#7C85ED',
                   color: '#fff',
                   fontSize: '14px',
                   fontWeight: '500',
@@ -1345,7 +1345,7 @@ export default function SettingsPage() {
             {/* Modal Header */}
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-3">
-                <Key className="w-5 h-5" style={{ color: '#6C63FF' }} />
+                <Key className="w-5 h-5" style={{ color: '#7C85ED' }} />
                 <h3 style={{ fontSize: '18px', fontWeight: '600', color: '#1F2937' }}>
                   Change Password
                 </h3>
@@ -1553,7 +1553,7 @@ export default function SettingsPage() {
                   padding: '12px 16px',
                   borderRadius: '8px',
                   border: 'none',
-                  background: '#6C63FF',
+                  background: '#7C85ED',
                   color: '#fff',
                   fontSize: '14px',
                   fontWeight: '500',
@@ -1609,7 +1609,7 @@ export default function SettingsPage() {
             {/* Modal Header */}
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-3">
-                <Globe className="w-5 h-5" style={{ color: '#6C63FF' }} />
+                <Globe className="w-5 h-5" style={{ color: '#7C85ED' }} />
                 <h3 style={{ fontSize: '18px', fontWeight: '600', color: '#1F2937' }}>
                   Active Sessions
                 </h3>
@@ -1640,7 +1640,7 @@ export default function SettingsPage() {
               }}
             >
               <div className="flex items-start gap-3">
-                <Monitor className="w-5 h-5 mt-1" style={{ color: '#6C63FF' }} />
+                <Monitor className="w-5 h-5 mt-1" style={{ color: '#7C85ED' }} />
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-1">
                     <h4 style={{ fontSize: '14px', fontWeight: '600', color: '#1F2937' }}>
@@ -1757,7 +1757,7 @@ export default function SettingsPage() {
             {/* Modal Header */}
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-3">
-                <CreditCard className="w-5 h-5" style={{ color: '#6C63FF' }} />
+                <CreditCard className="w-5 h-5" style={{ color: '#7C85ED' }} />
                 <h3 style={{ fontSize: '18px', fontWeight: '600', color: '#1F2937' }}>
                   Payment Method
                 </h3>
@@ -1797,7 +1797,7 @@ export default function SettingsPage() {
                   width: '100%',
                   padding: '16px',
                   borderRadius: '12px',
-                  border: paymentMethod?.type === 'card' ? '2px solid #6C63FF' : '1px solid #E5E7EB',
+                  border: paymentMethod?.type === 'card' ? '2px solid #7C85ED' : '1px solid #E5E7EB',
                   background: paymentMethod?.type === 'card' ? 'rgba(124, 133, 237, 0.05)' : '#fff',
                   cursor: 'pointer',
                   textAlign: 'left',
@@ -1824,7 +1824,7 @@ export default function SettingsPage() {
                   <p style={{ fontSize: '12px', color: '#6B7280' }}>Visa, Mastercard, Amex</p>
                 </div>
                 {paymentMethod?.type === 'card' && (
-                  <Check className="w-5 h-5 ml-auto" style={{ color: '#6C63FF' }} />
+                  <Check className="w-5 h-5 ml-auto" style={{ color: '#7C85ED' }} />
                 )}
               </button>
 
@@ -1842,7 +1842,7 @@ export default function SettingsPage() {
                   width: '100%',
                   padding: '16px',
                   borderRadius: '12px',
-                  border: paymentMethod?.type === 'paypal' ? '2px solid #6C63FF' : '1px solid #E5E7EB',
+                  border: paymentMethod?.type === 'paypal' ? '2px solid #7C85ED' : '1px solid #E5E7EB',
                   background: paymentMethod?.type === 'paypal' ? 'rgba(124, 133, 237, 0.05)' : '#fff',
                   cursor: 'pointer',
                   textAlign: 'left',
@@ -1872,7 +1872,7 @@ export default function SettingsPage() {
                   <p style={{ fontSize: '12px', color: '#6B7280' }}>Fast and secure checkout</p>
                 </div>
                 {paymentMethod?.type === 'paypal' && (
-                  <Check className="w-5 h-5 ml-auto" style={{ color: '#6C63FF' }} />
+                  <Check className="w-5 h-5 ml-auto" style={{ color: '#7C85ED' }} />
                 )}
               </button>
             </div>

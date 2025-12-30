@@ -140,9 +140,9 @@ const colors = {
   textMuted: '#6E7681',
 
   // Accent Colors
-  accent: '#6C63FF',
+  accent: '#7C85ED',
   accentHover: '#8B93F0',
-  accentMuted: '#6C63FF30',
+  accentMuted: '#7C85ED30',
 
   // Status Colors
   success: '#3FB950',
@@ -151,7 +151,7 @@ const colors = {
   info: '#58A6FF',
 
   // Node Colors
-  nodeColors: ['#6C63FF', '#3FB950', '#D29922', '#F85149', '#A371F7', '#58A6FF'],
+  nodeColors: ['#7C85ED', '#3FB950', '#D29922', '#F85149', '#A371F7', '#58A6FF'],
 };
 
 // Types
@@ -1732,7 +1732,7 @@ export default function CanvasPage() {
                     gap: '6px',
                   }}>
                     {[
-                      '#6C63FF', '#6366F1', '#8B5CF6', '#A855F7',
+                      '#7C85ED', '#6366F1', '#8B5CF6', '#A855F7',
                       '#EC4899', '#F43F5E', '#EF4444', '#F97316',
                       '#F59E0B', '#EAB308', '#84CC16', '#22C55E',
                       '#10B981', '#14B8A6', '#06B6D4', '#0EA5E9',
@@ -1773,7 +1773,7 @@ export default function CanvasPage() {
                     </label>
                     <input
                       type="color"
-                      defaultValue={segments.find(s => s.id === colorPickerOpen)?.color || '#6C63FF'}
+                      defaultValue={segments.find(s => s.id === colorPickerOpen)?.color || '#7C85ED'}
                       onChange={(e) => handleChangeColor(colorPickerOpen, e.target.value)}
                       style={{
                         width: '100%',

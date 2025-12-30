@@ -77,7 +77,7 @@ export default function AdminLogin() {
             width: '64px',
             height: '64px',
             borderRadius: '16px',
-            background: 'linear-gradient(135deg, #6C63FF 0%, #6366F1 100%)',
+            background: 'linear-gradient(135deg, #7C85ED 0%, #6366F1 100%)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -129,7 +129,7 @@ export default function AdminLogin() {
                   transition: 'all 0.2s ease',
                 }}
                 onFocus={(e) => {
-                  e.target.style.borderColor = '#6C63FF';
+                  e.target.style.borderColor = '#7C85ED';
                   e.target.style.background = 'rgba(255, 255, 255, 0.08)';
                 }}
                 onBlur={(e) => {
@@ -176,7 +176,7 @@ export default function AdminLogin() {
               padding: '16px',
               borderRadius: '12px',
               border: 'none',
-              background: 'linear-gradient(135deg, #6C63FF 0%, #6366F1 100%)',
+              background: 'linear-gradient(135deg, #7C85ED 0%, #6366F1 100%)',
               color: 'white',
               fontSize: '16px',
               fontWeight: 600,

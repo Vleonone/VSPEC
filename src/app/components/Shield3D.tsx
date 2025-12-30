@@ -106,7 +106,7 @@ export default function Shield3D({ size = 40, interactive = true }: Shield3DProp
           <defs>
             {/* Main Shield Gradient - Purple Theme */}
             <linearGradient id="shieldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#6C63FF" />
+              <stop offset="0%" stopColor="#7C85ED" />
               <stop offset="50%" stopColor="#667eea" />
               <stop offset="100%" stopColor="#764ba2" />
             </linearGradient>

@@ -222,7 +222,7 @@ export default function FAQ() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             <Link to="/" className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-[#6C63FF] rounded-lg flex items-center justify-center">
+              <div className="w-8 h-8 bg-[#7C85ED] rounded-lg flex items-center justify-center">
                 <span className="text-white font-bold text-sm">V</span>
               </div>
               <span className="font-semibold text-lg" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>
@@ -242,13 +242,13 @@ export default function FAQ() {
       </header>
 
       {/* Hero */}
-      <div className="bg-gradient-to-b from-[#6C63FF]/5 to-white py-16">
+      <div className="bg-gradient-to-b from-[#7C85ED]/5 to-white py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#6C63FF]/10 rounded-full text-[#6C63FF] text-sm font-medium mb-6">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#7C85ED]/10 rounded-full text-[#7C85ED] text-sm font-medium mb-6">
               <HelpCircle className="w-4 h-4" />
               Help Center
             </div>
@@ -270,7 +270,7 @@ export default function FAQ() {
                 placeholder="Search questions..."
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
-                className="w-full pl-12 pr-4 py-4 bg-white border border-gray-200 rounded-2xl text-lg focus:outline-none focus:ring-2 focus:ring-[#6C63FF] focus:border-transparent shadow-sm"
+                className="w-full pl-12 pr-4 py-4 bg-white border border-gray-200 rounded-2xl text-lg focus:outline-none focus:ring-2 focus:ring-[#7C85ED] focus:border-transparent shadow-sm"
               />
             </div>
           </motion.div>
@@ -288,7 +288,7 @@ export default function FAQ() {
             </p>
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-[#6C63FF] text-white rounded-xl font-medium hover:bg-[#6B74DC] transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-[#7C85ED] text-white rounded-xl font-medium hover:bg-[#6B74DC] transition-colors"
             >
               <MessageCircle className="w-5 h-5" />
               Ask Us Directly
@@ -304,7 +304,7 @@ export default function FAQ() {
                 transition={{ delay: categoryIndex * 0.1 }}
               >
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-10 h-10 bg-[#6C63FF]/10 rounded-xl flex items-center justify-center text-[#6C63FF]">
+                  <div className="w-10 h-10 bg-[#7C85ED]/10 rounded-xl flex items-center justify-center text-[#7C85ED]">
                     {category.icon}
                   </div>
                   <h2 className="text-2xl font-bold text-gray-900">{category.name}</h2>
@@ -357,7 +357,7 @@ export default function FAQ() {
         )}
 
         {/* Contact CTA */}
-        <div className="mt-16 p-8 bg-gradient-to-r from-[#6C63FF]/10 to-purple-100/50 rounded-2xl text-center">
+        <div className="mt-16 p-8 bg-gradient-to-r from-[#7C85ED]/10 to-purple-100/50 rounded-2xl text-center">
           <h3 className="text-2xl font-bold text-gray-900 mb-3">Still have questions?</h3>
           <p className="text-gray-600 mb-6">
             Can't find what you're looking for? Our support team is here to help.
@@ -365,7 +365,7 @@ export default function FAQ() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-[#6C63FF] text-white rounded-xl font-medium hover:bg-[#6B74DC] transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-[#7C85ED] text-white rounded-xl font-medium hover:bg-[#6B74DC] transition-colors"
             >
               <Mail className="w-5 h-5" />
               Contact Support
@@ -388,7 +388,7 @@ export default function FAQ() {
             <div className="flex items-center gap-6 text-sm text-gray-500">
               <Link to="/terms" className="hover:text-gray-900 transition-colors">Terms</Link>
               <Link to="/privacy" className="hover:text-gray-900 transition-colors">Privacy</Link>
-              <Link to="/faq" className="hover:text-gray-900 transition-colors font-medium text-[#6C63FF]">FAQ</Link>
+              <Link to="/faq" className="hover:text-gray-900 transition-colors font-medium text-[#7C85ED]">FAQ</Link>
             </div>
           </div>
         </div>

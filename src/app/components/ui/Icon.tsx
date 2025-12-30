@@ -28,7 +28,7 @@ const sizeMap = {
 };
 
 const colorMap = {
-  primary: '#6C63FF',      // VSPEC Purple
+  primary: '#7C85ED',      // VSPEC Purple
   secondary: '#6B6B6B',    // Neutral Gray
   success: '#10B981',      // Green
   warning: '#F59E0B',      // Orange

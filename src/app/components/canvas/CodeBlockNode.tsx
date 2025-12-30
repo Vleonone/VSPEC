@@ -17,7 +17,7 @@ const colors = {
   textPrimary: '#E6EDF3',
   textSecondary: '#8B949E',
   textMuted: '#6E7681',
-  accent: '#6C63FF',
+  accent: '#7C85ED',
   success: '#3FB950',
   error: '#F85149',
   warning: '#D29922',

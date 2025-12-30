@@ -200,21 +200,21 @@ export default function AILoadingAnimation({
           width: '6px',
           height: '6px',
           borderRadius: '50%',
-          background: '#6C63FF',
+          background: '#7C85ED',
           animation: 'pulse 1.4s ease-in-out infinite',
         }} />
         <div style={{
           width: '6px',
           height: '6px',
           borderRadius: '50%',
-          background: '#6C63FF',
+          background: '#7C85ED',
           animation: 'pulse 1.4s ease-in-out 0.2s infinite',
         }} />
         <div style={{
           width: '6px',
           height: '6px',
           borderRadius: '50%',
-          background: '#6C63FF',
+          background: '#7C85ED',
           animation: 'pulse 1.4s ease-in-out 0.4s infinite',
         }} />
       </div>
