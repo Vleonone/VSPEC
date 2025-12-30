@@ -173,6 +173,121 @@ export interface TranslationKeys {
     };
     haveAccount: string;
   };
+  // Dashboard page
+  dashboard: {
+    header: {
+      tagline: string;
+      search: string;
+      notifications: string;
+      settings: string;
+    };
+    userMenu: {
+      online: string;
+      myDocuments: string;
+      signOut: string;
+    };
+    notifications: {
+      title: string;
+      close: string;
+      noNotifications: string;
+    };
+    search: {
+      placeholder: string;
+      results: string;
+      result: string;
+      noResults: string;
+    };
+    hero: {
+      create: string;
+      document: string;
+      description: string;
+      startWriting: string;
+    };
+    workspace: {
+      title: string;
+      subtitle: string;
+      myDocuments: {
+        title: string;
+        description: string;
+        linkText: string;
+      };
+      editor: {
+        title: string;
+        description: string;
+        linkText: string;
+      };
+      canvas: {
+        title: string;
+        description: string;
+        linkText: string;
+      };
+      templates: {
+        title: string;
+        description: string;
+        linkText: string;
+      };
+    };
+    stats: {
+      totalDocuments: string;
+      thisWeek: string;
+      protected: string;
+      folders: string;
+    };
+    activity: {
+      title: string;
+      documentCreated: string;
+      documentUpdated: string;
+      viewAll: string;
+    };
+    aiTools: {
+      title: string;
+      subtitle: string;
+    };
+    tour: {
+      createDocument: {
+        title: string;
+        description: string;
+      };
+      myDocuments: {
+        title: string;
+        description: string;
+      };
+      editor: {
+        title: string;
+        description: string;
+      };
+      templates: {
+        title: string;
+        description: string;
+      };
+      canvas: {
+        title: string;
+        description: string;
+      };
+    };
+  };
+  // Workspace/Editor page
+  workspace: {
+    untitledDocument: string;
+    save: string;
+    saving: string;
+    saved: string;
+    unsaved: string;
+    publish: string;
+    publishing: string;
+    published: string;
+    newDocument: string;
+    fromTemplate: string;
+    saveDocument: string;
+    exportDocument: string;
+    publishDocument: string;
+    structureView: string;
+    keyboardShortcuts: string;
+    incorrectPassword: string;
+    documentPublished: string;
+    documentSavedLocally: string;
+    publishFailed: string;
+  };
   // Landing page sections
   landing: {
     whyVspec: {
@@ -371,6 +486,119 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       },
       haveAccount: 'Have an account?',
     },
+    workspace: {
+      untitledDocument: 'Untitled Document',
+      save: 'Save',
+      saving: 'Saving...',
+      saved: 'Saved',
+      unsaved: 'Save*',
+      publish: 'Publish',
+      publishing: 'Publishing...',
+      published: 'Published!',
+      newDocument: 'New Document',
+      fromTemplate: 'From Template',
+      saveDocument: 'Save Document',
+      exportDocument: 'Export Document',
+      publishDocument: 'Publish Document',
+      structureView: 'Structure View',
+      keyboardShortcuts: 'Keyboard Shortcuts',
+      incorrectPassword: 'Incorrect password. Please try again.',
+      documentPublished: 'Document published successfully!',
+      documentSavedLocally: 'Document saved locally. Log in to publish to the cloud.',
+      publishFailed: 'Publish failed',
+    },
+    dashboard: {
+      header: {
+        tagline: 'Corporate Knowledge OS',
+        search: 'Search',
+        notifications: 'Notifications',
+        settings: 'Settings',
+      },
+      userMenu: {
+        online: 'Online',
+        myDocuments: 'My Documents',
+        signOut: 'Sign Out',
+      },
+      notifications: {
+        title: 'Notifications',
+        close: 'Close',
+        noNotifications: 'No recent notifications',
+      },
+      search: {
+        placeholder: 'Search documents, templates, settings...',
+        results: 'results',
+        result: 'result',
+        noResults: 'No results for',
+      },
+      hero: {
+        create: 'Create',
+        document: 'Document',
+        description: 'Start a new document with AI-powered assistance, templates, and real-time collaboration',
+        startWriting: 'Start Writing',
+      },
+      workspace: {
+        title: 'Workspace',
+        subtitle: 'Your tools and documents',
+        myDocuments: {
+          title: 'My Documents',
+          description: 'Browse and manage your document library',
+          linkText: 'Browse',
+        },
+        editor: {
+          title: 'Workspace',
+          description: 'Write with AI-powered assistance',
+          linkText: 'Open Workspace',
+        },
+        canvas: {
+          title: 'Canvas',
+          description: 'Visual mind mapping workspace',
+          linkText: 'Open Canvas',
+        },
+        templates: {
+          title: 'Templates',
+          description: '100+ professional templates',
+          linkText: 'Browse',
+        },
+      },
+      stats: {
+        totalDocuments: 'Total Documents',
+        thisWeek: 'This Week',
+        protected: 'Protected',
+        folders: 'Folders',
+      },
+      activity: {
+        title: 'Recent Activity',
+        documentCreated: 'Document created',
+        documentUpdated: 'Document updated',
+        viewAll: 'View all documents',
+      },
+      aiTools: {
+        title: 'AI Tools Preview',
+        subtitle: 'Preview of AI-powered document analysis features',
+      },
+      tour: {
+        createDocument: {
+          title: 'Create New Document',
+          description: 'Click here to start a new document. You can write with AI assistance, use templates, or start from scratch.',
+        },
+        myDocuments: {
+          title: 'My Documents',
+          description: 'Access all your saved documents here. You can search, filter, organize into folders, and manage your library.',
+        },
+        editor: {
+          title: 'AI Editor',
+          description: 'Open the AI-powered editor. Get real-time suggestions, grammar fixes, and intelligent writing assistance.',
+        },
+        templates: {
+          title: 'Templates Library',
+          description: 'Browse 100+ professional templates for PRDs, API docs, legal documents, and more. Save time with ready-made formats.',
+        },
+        canvas: {
+          title: 'Visual Canvas',
+          description: 'Create mind maps and visual documentation plans. Perfect for brainstorming and organizing complex projects. (PRO feature)',
+        },
+      },
+    },
     landing: {
       whyVspec: {
         title: 'Why teams choose Vspec',
@@ -564,6 +792,119 @@ const translations: Record<LocaleCode, TranslationKeys> = {
         createAccount: 'Crear Cuenta',
       },
       haveAccount: '¿Ya tienes una cuenta?',
+    },
+    workspace: {
+      untitledDocument: 'Documento sin título',
+      save: 'Guardar',
+      saving: 'Guardando...',
+      saved: 'Guardado',
+      unsaved: 'Guardar*',
+      publish: 'Publicar',
+      publishing: 'Publicando...',
+      published: '¡Publicado!',
+      newDocument: 'Nuevo Documento',
+      fromTemplate: 'Desde Plantilla',
+      saveDocument: 'Guardar Documento',
+      exportDocument: 'Exportar Documento',
+      publishDocument: 'Publicar Documento',
+      structureView: 'Vista de Estructura',
+      keyboardShortcuts: 'Atajos de Teclado',
+      incorrectPassword: 'Contraseña incorrecta. Por favor, inténtalo de nuevo.',
+      documentPublished: '¡Documento publicado exitosamente!',
+      documentSavedLocally: 'Documento guardado localmente. Inicia sesión para publicar en la nube.',
+      publishFailed: 'Error al publicar',
+    },
+    dashboard: {
+      header: {
+        tagline: 'Sistema Operativo de Conocimiento Corporativo',
+        search: 'Buscar',
+        notifications: 'Notificaciones',
+        settings: 'Configuración',
+      },
+      userMenu: {
+        online: 'En línea',
+        myDocuments: 'Mis Documentos',
+        signOut: 'Cerrar Sesión',
+      },
+      notifications: {
+        title: 'Notificaciones',
+        close: 'Cerrar',
+        noNotifications: 'Sin notificaciones recientes',
+      },
+      search: {
+        placeholder: 'Buscar documentos, plantillas, configuración...',
+        results: 'resultados',
+        result: 'resultado',
+        noResults: 'Sin resultados para',
+      },
+      hero: {
+        create: 'Crear',
+        document: 'Documento',
+        description: 'Comienza un nuevo documento con asistencia de IA, plantillas y colaboración en tiempo real',
+        startWriting: 'Empezar a Escribir',
+      },
+      workspace: {
+        title: 'Espacio de Trabajo',
+        subtitle: 'Tus herramientas y documentos',
+        myDocuments: {
+          title: 'Mis Documentos',
+          description: 'Explora y gestiona tu biblioteca de documentos',
+          linkText: 'Explorar',
+        },
+        editor: {
+          title: 'Espacio de Trabajo',
+          description: 'Escribe con asistencia de IA',
+          linkText: 'Abrir Espacio',
+        },
+        canvas: {
+          title: 'Canvas',
+          description: 'Espacio visual de mapas mentales',
+          linkText: 'Abrir Canvas',
+        },
+        templates: {
+          title: 'Plantillas',
+          description: 'Más de 100 plantillas profesionales',
+          linkText: 'Explorar',
+        },
+      },
+      stats: {
+        totalDocuments: 'Total de Documentos',
+        thisWeek: 'Esta Semana',
+        protected: 'Protegidos',
+        folders: 'Carpetas',
+      },
+      activity: {
+        title: 'Actividad Reciente',
+        documentCreated: 'Documento creado',
+        documentUpdated: 'Documento actualizado',
+        viewAll: 'Ver todos los documentos',
+      },
+      aiTools: {
+        title: 'Vista Previa de Herramientas IA',
+        subtitle: 'Vista previa de funciones de análisis de documentos con IA',
+      },
+      tour: {
+        createDocument: {
+          title: 'Crear Nuevo Documento',
+          description: 'Haz clic aquí para crear un nuevo documento. Puedes escribir con asistencia de IA, usar plantillas o empezar desde cero.',
+        },
+        myDocuments: {
+          title: 'Mis Documentos',
+          description: 'Accede a todos tus documentos guardados. Puedes buscar, filtrar, organizar en carpetas y gestionar tu biblioteca.',
+        },
+        editor: {
+          title: 'Editor IA',
+          description: 'Abre el editor con IA. Obtén sugerencias en tiempo real, correcciones gramaticales y asistencia inteligente.',
+        },
+        templates: {
+          title: 'Biblioteca de Plantillas',
+          description: 'Explora más de 100 plantillas profesionales para PRDs, documentos API, legales y más.',
+        },
+        canvas: {
+          title: 'Canvas Visual',
+          description: 'Crea mapas mentales y planes de documentación visual. Perfecto para lluvia de ideas. (Función PRO)',
+        },
+      },
     },
     landing: {
       whyVspec: {
@@ -759,6 +1100,119 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       },
       haveAccount: 'มีบัญชีอยู่แล้ว?',
     },
+    workspace: {
+      untitledDocument: 'เอกสารไม่มีชื่อ',
+      save: 'บันทึก',
+      saving: 'กำลังบันทึก...',
+      saved: 'บันทึกแล้ว',
+      unsaved: 'บันทึก*',
+      publish: 'เผยแพร่',
+      publishing: 'กำลังเผยแพร่...',
+      published: 'เผยแพร่แล้ว!',
+      newDocument: 'เอกสารใหม่',
+      fromTemplate: 'จากเทมเพลต',
+      saveDocument: 'บันทึกเอกสาร',
+      exportDocument: 'ส่งออกเอกสาร',
+      publishDocument: 'เผยแพร่เอกสาร',
+      structureView: 'มุมมองโครงสร้าง',
+      keyboardShortcuts: 'แป้นพิมพ์ลัด',
+      incorrectPassword: 'รหัสผ่านไม่ถูกต้อง กรุณาลองอีกครั้ง',
+      documentPublished: 'เผยแพร่เอกสารสำเร็จ!',
+      documentSavedLocally: 'บันทึกเอกสารในเครื่องแล้ว เข้าสู่ระบบเพื่อเผยแพร่บนคลาวด์',
+      publishFailed: 'การเผยแพร่ล้มเหลว',
+    },
+    dashboard: {
+      header: {
+        tagline: 'ระบบปฏิบัติการความรู้องค์กร',
+        search: 'ค้นหา',
+        notifications: 'การแจ้งเตือน',
+        settings: 'การตั้งค่า',
+      },
+      userMenu: {
+        online: 'ออนไลน์',
+        myDocuments: 'เอกสารของฉัน',
+        signOut: 'ออกจากระบบ',
+      },
+      notifications: {
+        title: 'การแจ้งเตือน',
+        close: 'ปิด',
+        noNotifications: 'ไม่มีการแจ้งเตือนล่าสุด',
+      },
+      search: {
+        placeholder: 'ค้นหาเอกสาร, เทมเพลต, การตั้งค่า...',
+        results: 'ผลลัพธ์',
+        result: 'ผลลัพธ์',
+        noResults: 'ไม่พบผลลัพธ์สำหรับ',
+      },
+      hero: {
+        create: 'สร้าง',
+        document: 'เอกสาร',
+        description: 'เริ่มต้นเอกสารใหม่ด้วยความช่วยเหลือจาก AI, เทมเพลต และการทำงานร่วมกันแบบเรียลไทม์',
+        startWriting: 'เริ่มเขียน',
+      },
+      workspace: {
+        title: 'พื้นที่ทำงาน',
+        subtitle: 'เครื่องมือและเอกสารของคุณ',
+        myDocuments: {
+          title: 'เอกสารของฉัน',
+          description: 'เรียกดูและจัดการไลบรารีเอกสารของคุณ',
+          linkText: 'เรียกดู',
+        },
+        editor: {
+          title: 'พื้นที่ทำงาน',
+          description: 'เขียนด้วยความช่วยเหลือจาก AI',
+          linkText: 'เปิดพื้นที่ทำงาน',
+        },
+        canvas: {
+          title: 'แคนวาส',
+          description: 'พื้นที่ทำงานแผนที่ความคิดแบบภาพ',
+          linkText: 'เปิดแคนวาส',
+        },
+        templates: {
+          title: 'เทมเพลต',
+          description: 'เทมเพลตมืออาชีพกว่า 100 รายการ',
+          linkText: 'เรียกดู',
+        },
+      },
+      stats: {
+        totalDocuments: 'เอกสารทั้งหมด',
+        thisWeek: 'สัปดาห์นี้',
+        protected: 'ได้รับการป้องกัน',
+        folders: 'โฟลเดอร์',
+      },
+      activity: {
+        title: 'กิจกรรมล่าสุด',
+        documentCreated: 'สร้างเอกสารแล้ว',
+        documentUpdated: 'อัปเดตเอกสารแล้ว',
+        viewAll: 'ดูเอกสารทั้งหมด',
+      },
+      aiTools: {
+        title: 'ตัวอย่างเครื่องมือ AI',
+        subtitle: 'ตัวอย่างคุณสมบัติการวิเคราะห์เอกสารด้วย AI',
+      },
+      tour: {
+        createDocument: {
+          title: 'สร้างเอกสารใหม่',
+          description: 'คลิกที่นี่เพื่อสร้างเอกสารใหม่ คุณสามารถเขียนด้วยความช่วยเหลือจาก AI ใช้เทมเพลต หรือเริ่มจากศูนย์',
+        },
+        myDocuments: {
+          title: 'เอกสารของฉัน',
+          description: 'เข้าถึงเอกสารที่บันทึกไว้ทั้งหมดที่นี่ คุณสามารถค้นหา กรอง จัดระเบียบเป็นโฟลเดอร์ และจัดการไลบรารี',
+        },
+        editor: {
+          title: 'โปรแกรมแก้ไข AI',
+          description: 'เปิดโปรแกรมแก้ไขที่ขับเคลื่อนด้วย AI รับข้อเสนอแนะแบบเรียลไทม์ แก้ไขไวยากรณ์ และความช่วยเหลือในการเขียนอัจฉริยะ',
+        },
+        templates: {
+          title: 'ไลบรารีเทมเพลต',
+          description: 'เรียกดูเทมเพลตมืออาชีพกว่า 100 รายการสำหรับ PRD, เอกสาร API, เอกสารกฎหมาย และอื่นๆ',
+        },
+        canvas: {
+          title: 'แคนวาสภาพ',
+          description: 'สร้างแผนที่ความคิดและแผนเอกสารภาพ เหมาะสำหรับการระดมความคิด (คุณสมบัติ PRO)',
+        },
+      },
+    },
     landing: {
       whyVspec: {
         title: 'ทำไมทีมเลือก Vspec',
@@ -952,6 +1406,119 @@ const translations: Record<LocaleCode, TranslationKeys> = {
         createAccount: '创建账户',
       },
       haveAccount: '已有账户？',
+    },
+    workspace: {
+      untitledDocument: '无标题文档',
+      save: '保存',
+      saving: '保存中...',
+      saved: '已保存',
+      unsaved: '保存*',
+      publish: '发布',
+      publishing: '发布中...',
+      published: '已发布！',
+      newDocument: '新建文档',
+      fromTemplate: '从模板创建',
+      saveDocument: '保存文档',
+      exportDocument: '导出文档',
+      publishDocument: '发布文档',
+      structureView: '结构视图',
+      keyboardShortcuts: '键盘快捷键',
+      incorrectPassword: '密码错误，请重试。',
+      documentPublished: '文档发布成功！',
+      documentSavedLocally: '文档已保存到本地。登录后可发布到云端。',
+      publishFailed: '发布失败',
+    },
+    dashboard: {
+      header: {
+        tagline: '企业知识操作系统',
+        search: '搜索',
+        notifications: '通知',
+        settings: '设置',
+      },
+      userMenu: {
+        online: '在线',
+        myDocuments: '我的文档',
+        signOut: '退出登录',
+      },
+      notifications: {
+        title: '通知',
+        close: '关闭',
+        noNotifications: '暂无最近通知',
+      },
+      search: {
+        placeholder: '搜索文档、模板、设置...',
+        results: '个结果',
+        result: '个结果',
+        noResults: '没有找到结果：',
+      },
+      hero: {
+        create: '创建',
+        document: '文档',
+        description: '使用AI辅助、模板和实时协作开始新文档',
+        startWriting: '开始写作',
+      },
+      workspace: {
+        title: '工作区',
+        subtitle: '您的工具和文档',
+        myDocuments: {
+          title: '我的文档',
+          description: '浏览和管理您的文档库',
+          linkText: '浏览',
+        },
+        editor: {
+          title: '工作区',
+          description: '使用AI辅助写作',
+          linkText: '打开工作区',
+        },
+        canvas: {
+          title: '画布',
+          description: '可视化思维导图工作区',
+          linkText: '打开画布',
+        },
+        templates: {
+          title: '模板',
+          description: '100+专业模板',
+          linkText: '浏览',
+        },
+      },
+      stats: {
+        totalDocuments: '总文档数',
+        thisWeek: '本周',
+        protected: '已保护',
+        folders: '文件夹',
+      },
+      activity: {
+        title: '最近活动',
+        documentCreated: '文档已创建',
+        documentUpdated: '文档已更新',
+        viewAll: '查看所有文档',
+      },
+      aiTools: {
+        title: 'AI工具预览',
+        subtitle: 'AI文档分析功能预览',
+      },
+      tour: {
+        createDocument: {
+          title: '创建新文档',
+          description: '点击此处创建新文档。您可以使用AI辅助写作、使用模板或从头开始。',
+        },
+        myDocuments: {
+          title: '我的文档',
+          description: '在此访问所有保存的文档。您可以搜索、筛选、整理到文件夹并管理您的文档库。',
+        },
+        editor: {
+          title: 'AI编辑器',
+          description: '打开AI驱动的编辑器。获取实时建议、语法修正和智能写作辅助。',
+        },
+        templates: {
+          title: '模板库',
+          description: '浏览100+专业模板，包括PRD、API文档、法律文档等。使用现成格式节省时间。',
+        },
+        canvas: {
+          title: '可视化画布',
+          description: '创建思维导图和可视化文档计划。非常适合头脑风暴和组织复杂项目。（PRO功能）',
+        },
+      },
     },
     landing: {
       whyVspec: {
@@ -1147,6 +1714,119 @@ const translations: Record<LocaleCode, TranslationKeys> = {
       },
       haveAccount: 'アカウントをお持ちですか？',
     },
+    workspace: {
+      untitledDocument: '無題のドキュメント',
+      save: '保存',
+      saving: '保存中...',
+      saved: '保存済み',
+      unsaved: '保存*',
+      publish: '公開',
+      publishing: '公開中...',
+      published: '公開完了！',
+      newDocument: '新規ドキュメント',
+      fromTemplate: 'テンプレートから',
+      saveDocument: 'ドキュメントを保存',
+      exportDocument: 'ドキュメントをエクスポート',
+      publishDocument: 'ドキュメントを公開',
+      structureView: '構造ビュー',
+      keyboardShortcuts: 'キーボードショートカット',
+      incorrectPassword: 'パスワードが違います。もう一度お試しください。',
+      documentPublished: 'ドキュメントが正常に公開されました！',
+      documentSavedLocally: 'ドキュメントがローカルに保存されました。クラウドに公開するにはログインしてください。',
+      publishFailed: '公開に失敗しました',
+    },
+    dashboard: {
+      header: {
+        tagline: '企業ナレッジOS',
+        search: '検索',
+        notifications: '通知',
+        settings: '設定',
+      },
+      userMenu: {
+        online: 'オンライン',
+        myDocuments: 'マイドキュメント',
+        signOut: 'サインアウト',
+      },
+      notifications: {
+        title: '通知',
+        close: '閉じる',
+        noNotifications: '最近の通知はありません',
+      },
+      search: {
+        placeholder: 'ドキュメント、テンプレート、設定を検索...',
+        results: '件の結果',
+        result: '件の結果',
+        noResults: '結果が見つかりません：',
+      },
+      hero: {
+        create: '作成',
+        document: 'ドキュメント',
+        description: 'AIアシスタント、テンプレート、リアルタイムコラボレーションで新しいドキュメントを開始',
+        startWriting: '書き始める',
+      },
+      workspace: {
+        title: 'ワークスペース',
+        subtitle: 'ツールとドキュメント',
+        myDocuments: {
+          title: 'マイドキュメント',
+          description: 'ドキュメントライブラリを閲覧・管理',
+          linkText: '閲覧',
+        },
+        editor: {
+          title: 'ワークスペース',
+          description: 'AIアシスタントで執筆',
+          linkText: 'ワークスペースを開く',
+        },
+        canvas: {
+          title: 'キャンバス',
+          description: 'ビジュアルマインドマップワークスペース',
+          linkText: 'キャンバスを開く',
+        },
+        templates: {
+          title: 'テンプレート',
+          description: '100以上のプロフェッショナルテンプレート',
+          linkText: '閲覧',
+        },
+      },
+      stats: {
+        totalDocuments: '総ドキュメント数',
+        thisWeek: '今週',
+        protected: '保護済み',
+        folders: 'フォルダ',
+      },
+      activity: {
+        title: '最近のアクティビティ',
+        documentCreated: 'ドキュメント作成',
+        documentUpdated: 'ドキュメント更新',
+        viewAll: 'すべてのドキュメントを表示',
+      },
+      aiTools: {
+        title: 'AIツールプレビュー',
+        subtitle: 'AIドキュメント分析機能のプレビュー',
+      },
+      tour: {
+        createDocument: {
+          title: '新規ドキュメント作成',
+          description: 'ここをクリックして新しいドキュメントを作成。AIアシスタント、テンプレート、または白紙から開始できます。',
+        },
+        myDocuments: {
+          title: 'マイドキュメント',
+          description: '保存したすべてのドキュメントにアクセス。検索、フィルター、フォルダ整理、ライブラリ管理が可能です。',
+        },
+        editor: {
+          title: 'AIエディター',
+          description: 'AI搭載エディターを開く。リアルタイム提案、文法修正、インテリジェントな執筆支援を受けられます。',
+        },
+        templates: {
+          title: 'テンプレートライブラリ',
+          description: 'PRD、APIドキュメント、法務文書など100以上のプロフェッショナルテンプレートを閲覧。既製フォーマットで時間を節約。',
+        },
+        canvas: {
+          title: 'ビジュアルキャンバス',
+          description: 'マインドマップとビジュアルドキュメント計画を作成。ブレインストーミングや複雑なプロジェクトの整理に最適。（PRO機能）',
+        },
+      },
+    },
     landing: {
       whyVspec: {
         title: 'チームがVspecを選ぶ理由',
@@ -1340,6 +2020,119 @@ const translations: Record<LocaleCode, TranslationKeys> = {
         createAccount: '계정 만들기',
       },
       haveAccount: '이미 계정이 있으신가요?',
+    },
+    workspace: {
+      untitledDocument: '제목 없는 문서',
+      save: '저장',
+      saving: '저장 중...',
+      saved: '저장됨',
+      unsaved: '저장*',
+      publish: '게시',
+      publishing: '게시 중...',
+      published: '게시됨!',
+      newDocument: '새 문서',
+      fromTemplate: '템플릿에서',
+      saveDocument: '문서 저장',
+      exportDocument: '문서 내보내기',
+      publishDocument: '문서 게시',
+      structureView: '구조 보기',
+      keyboardShortcuts: '키보드 단축키',
+      incorrectPassword: '비밀번호가 올바르지 않습니다. 다시 시도하세요.',
+      documentPublished: '문서가 성공적으로 게시되었습니다!',
+      documentSavedLocally: '문서가 로컬에 저장되었습니다. 클라우드에 게시하려면 로그인하세요.',
+      publishFailed: '게시 실패',
+    },
+    dashboard: {
+      header: {
+        tagline: '기업 지식 OS',
+        search: '검색',
+        notifications: '알림',
+        settings: '설정',
+      },
+      userMenu: {
+        online: '온라인',
+        myDocuments: '내 문서',
+        signOut: '로그아웃',
+      },
+      notifications: {
+        title: '알림',
+        close: '닫기',
+        noNotifications: '최근 알림 없음',
+      },
+      search: {
+        placeholder: '문서, 템플릿, 설정 검색...',
+        results: '개 결과',
+        result: '개 결과',
+        noResults: '결과를 찾을 수 없음:',
+      },
+      hero: {
+        create: '생성',
+        document: '문서',
+        description: 'AI 지원, 템플릿, 실시간 협업으로 새 문서 시작',
+        startWriting: '작성 시작',
+      },
+      workspace: {
+        title: '워크스페이스',
+        subtitle: '도구와 문서',
+        myDocuments: {
+          title: '내 문서',
+          description: '문서 라이브러리 탐색 및 관리',
+          linkText: '탐색',
+        },
+        editor: {
+          title: '워크스페이스',
+          description: 'AI 지원으로 작성',
+          linkText: '워크스페이스 열기',
+        },
+        canvas: {
+          title: '캔버스',
+          description: '시각적 마인드맵 워크스페이스',
+          linkText: '캔버스 열기',
+        },
+        templates: {
+          title: '템플릿',
+          description: '100개 이상의 전문 템플릿',
+          linkText: '탐색',
+        },
+      },
+      stats: {
+        totalDocuments: '총 문서 수',
+        thisWeek: '이번 주',
+        protected: '보호됨',
+        folders: '폴더',
+      },
+      activity: {
+        title: '최근 활동',
+        documentCreated: '문서 생성됨',
+        documentUpdated: '문서 업데이트됨',
+        viewAll: '모든 문서 보기',
+      },
+      aiTools: {
+        title: 'AI 도구 미리보기',
+        subtitle: 'AI 문서 분석 기능 미리보기',
+      },
+      tour: {
+        createDocument: {
+          title: '새 문서 만들기',
+          description: '여기를 클릭하여 새 문서를 시작하세요. AI 지원, 템플릿 사용 또는 처음부터 작성할 수 있습니다.',
+        },
+        myDocuments: {
+          title: '내 문서',
+          description: '저장된 모든 문서에 접근하세요. 검색, 필터링, 폴더 정리, 라이브러리 관리가 가능합니다.',
+        },
+        editor: {
+          title: 'AI 에디터',
+          description: 'AI 기반 에디터를 엽니다. 실시간 제안, 문법 수정, 지능형 작성 지원을 받으세요.',
+        },
+        templates: {
+          title: '템플릿 라이브러리',
+          description: 'PRD, API 문서, 법률 문서 등 100개 이상의 전문 템플릿을 탐색하세요. 미리 만들어진 형식으로 시간을 절약하세요.',
+        },
+        canvas: {
+          title: '비주얼 캔버스',
+          description: '마인드맵과 시각적 문서 계획을 만드세요. 브레인스토밍과 복잡한 프로젝트 정리에 완벽합니다. (PRO 기능)',
+        },
+      },
     },
     landing: {
       whyVspec: {

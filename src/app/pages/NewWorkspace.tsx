@@ -19,6 +19,7 @@ import { useDocumentStore } from '../stores/documentStore';
 import { useWorkspaceStore } from '../stores/workspaceStore';
 import { useResponsive } from '../hooks/useResponsive';
 import useSubscription from '../hooks/useSubscription';
+import { useTranslation } from '../stores/i18nStore';
 import { supabase } from '../../lib/supabase';
 import { logger } from '../../lib/logger';
 import {
@@ -214,6 +215,7 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
   const { openDocumentTab, theme, setTheme } = useWorkspaceStore();
   const { isPro } = useSubscription();
   const { isMobile, isTablet } = useResponsive();
+  const { t } = useTranslation();
   const isCompact = isMobile || isTablet;
 
   // Convert stored markdown to HTML for the editor
@@ -260,7 +262,7 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
       // Cmd/Ctrl + N = New document
       if (isMod && e.key === 'n') {
         e.preventDefault();
-        const newDoc = addDocument({ title: 'Untitled Document' });
+        const newDoc = addDocument({ title: t.workspace.untitledDocument });
         openDocumentTab(newDoc.id, newDoc.title);
       }
 
@@ -341,15 +343,15 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
       setUnlockPassword('');
       setUnlockError('');
     } else {
-      setUnlockError('Incorrect password. Please try again.');
+      setUnlockError(t.workspace.incorrectPassword);
     }
-  }, [activeDoc, unlockPassword, unlockDocument]);
+  }, [activeDoc, unlockPassword, unlockDocument, t]);
 
   // Create new document handler
   const handleCreateNewDocument = useCallback(() => {
-    const newDoc = addDocument({ title: 'Untitled Document' });
+    const newDoc = addDocument({ title: t.workspace.untitledDocument });
     openDocumentTab(newDoc.id, newDoc.title);
-  }, [addDocument, openDocumentTab]);
+  }, [addDocument, openDocumentTab, t]);
 
   // Create document from template
   const handleCreateFromTemplate = useCallback((template: { name: string; structure: { title: string; children?: string[] }[] }) => {
@@ -1178,7 +1180,7 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
               }}
             >
               <Globe size={14} />
-              {!isCompact && (publishStatus === 'publishing' ? 'Publishing...' : publishStatus === 'published' ? 'Published!' : 'Publish')}
+              {!isCompact && (publishStatus === 'publishing' ? t.workspace.publishing : publishStatus === 'published' ? t.workspace.published : t.workspace.publish)}
             </button>
 
             <button
@@ -1201,7 +1203,7 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
               }}
             >
               <Save size={14} />
-              {saveStatus === 'saving' ? 'Saving...' : saveStatus === 'unsaved' ? 'Save*' : 'Saved'}
+              {saveStatus === 'saving' ? t.workspace.saving : saveStatus === 'unsaved' ? t.workspace.unsaved : t.workspace.saved}
             </button>
           </div>
         </div>
@@ -1741,16 +1743,16 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
             {/* Commands List */}
             <div style={{ maxHeight: '400px', overflowY: 'auto', padding: '8px' }}>
               {[
-                { icon: Plus, label: 'New Document', shortcut: '⌘N', action: () => { const newDoc = addDocument({ title: 'Untitled Document' }); openDocumentTab(newDoc.id, newDoc.title); setShowCommandPalette(false); } },
-                { icon: Zap, label: 'From Template', shortcut: '⌘⇧T', action: () => { setShowTemplateSelector(true); setShowCommandPalette(false); } },
-                { icon: Save, label: 'Save Document', shortcut: '⌘S', action: () => { if (activeDoc) { setSaveStatus('saving'); const md = htmlToMarkdown(htmlContent); updateDocument(activeDoc.id, { content: md }); setTimeout(() => setSaveStatus('saved'), 500); } setShowCommandPalette(false); } },
-                { icon: Download, label: 'Export Document', shortcut: '⌘E', action: () => { setShowExportMenu(true); setShowCommandPalette(false); } },
-                { icon: Globe, label: 'Publish Document', shortcut: '⌘P', action: () => { if (activeDoc) setShowPublishModal(true); setShowCommandPalette(false); } },
-                { icon: GitBranch, label: 'Structure View', shortcut: '⌘G', action: () => { setShowStructureView(!showStructureView); setShowCommandPalette(false); } },
+                { icon: Plus, label: t.workspace.newDocument, shortcut: '⌘N', action: () => { const newDoc = addDocument({ title: t.workspace.untitledDocument }); openDocumentTab(newDoc.id, newDoc.title); setShowCommandPalette(false); } },
+                { icon: Zap, label: t.workspace.fromTemplate, shortcut: '⌘⇧T', action: () => { setShowTemplateSelector(true); setShowCommandPalette(false); } },
+                { icon: Save, label: t.workspace.saveDocument, shortcut: '⌘S', action: () => { if (activeDoc) { setSaveStatus('saving'); const md = htmlToMarkdown(htmlContent); updateDocument(activeDoc.id, { content: md }); setTimeout(() => setSaveStatus('saved'), 500); } setShowCommandPalette(false); } },
+                { icon: Download, label: t.workspace.exportDocument, shortcut: '⌘E', action: () => { setShowExportMenu(true); setShowCommandPalette(false); } },
+                { icon: Globe, label: t.workspace.publishDocument, shortcut: '⌘P', action: () => { if (activeDoc) setShowPublishModal(true); setShowCommandPalette(false); } },
+                { icon: GitBranch, label: t.workspace.structureView, shortcut: '⌘G', action: () => { setShowStructureView(!showStructureView); setShowCommandPalette(false); } },
                 { icon: Sparkles, label: 'AI Tools', action: () => { setShowAIToolsMenu(true); setShowCommandPalette(false); } },
-                { icon: Keyboard, label: 'Keyboard Shortcuts', shortcut: '⌘/', action: () => { setShowKeyboardHelp(true); setShowCommandPalette(false); } },
-                { icon: Settings, label: 'Settings', action: () => { window.location.href = '/settings'; } },
-                { icon: Home, label: 'Dashboard', action: () => { window.location.href = '/dashboard'; } },
+                { icon: Keyboard, label: t.workspace.keyboardShortcuts, shortcut: '⌘/', action: () => { setShowKeyboardHelp(true); setShowCommandPalette(false); } },
+                { icon: Settings, label: t.nav.settings, action: () => { window.location.href = '/settings'; } },
+                { icon: Home, label: t.nav.dashboard, action: () => { window.location.href = '/dashboard'; } },
               ]
                 .filter(cmd =>
                   commandSearch === '' ||
