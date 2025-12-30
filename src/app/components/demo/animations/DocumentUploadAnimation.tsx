@@ -191,7 +191,7 @@ export default function DocumentUploadAnimation({
         alignItems: 'center',
         justifyContent: 'center',
         position: 'relative',
-        padding: '16px',
+        padding: compact ? '4px' : '16px',
       }}
     >
       <MockWorkspace

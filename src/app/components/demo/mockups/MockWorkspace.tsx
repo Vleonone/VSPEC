@@ -92,8 +92,9 @@ export default function MockWorkspace({
         borderRadius: '8px',
         overflow: 'hidden',
         // Mobile: use smaller, simpler layout without complex scaling
-        minWidth: compact ? '280px' : 'auto',
-        minHeight: compact ? '200px' : 'auto',
+        minWidth: compact ? '240px' : 'auto',
+        maxWidth: '100%',
+        minHeight: compact ? '180px' : 'auto',
       }}
     >
       {/* Top Bar */}

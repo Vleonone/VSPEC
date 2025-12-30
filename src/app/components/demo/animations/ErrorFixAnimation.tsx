@@ -306,7 +306,7 @@ export default function ErrorFixAnimation({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '16px',
+        padding: compact ? '4px' : '16px',
       }}
     >
       <MockWorkspace
