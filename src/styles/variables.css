@@ -16,6 +16,7 @@
   --color-bg-subtle: #D1D9E6;
   --color-surface: #E0E5EC;
   --color-surface-solid: #E0E5EC;
+  --color-surface-card: #FFFFFF;  /* White cards stand out from background */
 
   /* Text Colors (WCAG Compliant) */
   --color-text-primary: #3D4852;    /* 7.5:1 contrast ratio - AAA */
