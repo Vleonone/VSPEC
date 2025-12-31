@@ -1,7 +1,7 @@
 import { useState, useEffect, lazy, Suspense, memo, useMemo, useCallback } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useDocumentStore } from '../stores/documentStore';
-import { supabase } from '../../lib/supabase';
+import { clearAllUserData } from '../utils/security';
 import {
   FileText,
   FolderOpen,
@@ -419,18 +419,10 @@ export default function Dashboard() {
       ).slice(0, 8);
   }, [searchQuery, documents]);
 
-  // Handle logout with Supabase signOut
+  // Handle logout with comprehensive cleanup
   const handleLogout = useCallback(async () => {
     setShowUserMenu(false);
-    try {
-      await supabase.auth.signOut();
-    } catch (error) {
-      logger.error('Supabase signOut error:', error);
-    }
-    localStorage.removeItem('auth_method');
-    localStorage.removeItem('vdid_user');
-    localStorage.removeItem('vspec_user');
-    sessionStorage.clear();
+    await clearAllUserData();
     navigate('/');
   }, [navigate]);
 

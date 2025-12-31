@@ -11,6 +11,7 @@ import { DefaultAvatar, getDisplayName, type UserForAvatar } from './DefaultAvat
 import { MobileMenu } from './NavigationComponents';
 import { useTranslation } from '../stores/i18nStore';
 import LanguageSelector from './LanguageSelector';
+import { clearAllUserData } from '../utils/security';
 
 interface NavigationHeaderProps {
   /** Background variant - determines logo color */
@@ -103,12 +104,8 @@ export function NavigationHeader({
     return () => window.removeEventListener('storage', checkAuth);
   }, []);
 
-  const handleLogout = () => {
-    localStorage.removeItem('vdid_user');
-    localStorage.removeItem('auth_method');
-    localStorage.removeItem('vspec_subscription');
-    localStorage.removeItem('vspec_user_profile');
-    localStorage.removeItem('vspec_notifications');
+  const handleLogout = async () => {
+    await clearAllUserData();
     setIsLoggedIn(false);
     setUser(null);
     setShowUserMenu(false);
