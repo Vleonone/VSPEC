@@ -135,7 +135,7 @@ export default function App() {
 
                 {/* Protected Routes */}
                 <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-                <Route path="/workspace" element={<NewWorkspace />} />
+                <Route path="/workspace" element={<ProtectedRoute><NewWorkspace /></ProtectedRoute>} />
                 <Route path="/documents" element={<ProtectedRoute><DocumentsPage /></ProtectedRoute>} />
                 <Route path="/collaboration" element={<ProtectedRoute><CollaborationPage /></ProtectedRoute>} />
 
