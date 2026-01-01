@@ -11,6 +11,7 @@ import VspecLogo from './VspecLogo';
 import { DefaultAvatar, getDisplayName, type UserForAvatar } from './DefaultAvatar';
 import LanguageSelector from './LanguageSelector';
 import { useTranslation } from '../stores/i18nStore';
+import { clearAllUserData } from '../utils/security';
 
 interface LusionNavProps {
   variant?: 'light' | 'dark' | 'transparent';
@@ -100,11 +101,8 @@ export function LusionNav({ variant = 'transparent' }: LusionNavProps) {
     return () => { document.body.style.overflow = ''; };
   }, [isMenuOpen]);
 
-  const handleLogout = useCallback(() => {
-    localStorage.removeItem('vdid_user');
-    localStorage.removeItem('auth_method');
-    localStorage.removeItem('vspec_subscription');
-    localStorage.removeItem('vspec_user_profile');
+  const handleLogout = useCallback(async () => {
+    await clearAllUserData();
     setIsLoggedIn(false);
     setUser(null);
     setIsMenuOpen(false);

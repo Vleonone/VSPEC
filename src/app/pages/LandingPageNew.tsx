@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { Menu, X, Sparkles, FileText, GitBranch, Users, Lock, Zap, Check, Network, XCircle, LayoutDashboard, Settings, LogOut } from 'lucide-react';
+import { Sparkles, FileText, GitBranch, Users, Lock, Zap, Check, Network, XCircle } from 'lucide-react';
 import Group from '../../imports/Group-115-1581';
 import Group1000006259 from '../../imports/Group1000006259';
 import VspecGradientBackground from '../components/VspecGradientBackground';
@@ -47,7 +47,6 @@ export default function LandingPageNew() {
   // Authentication state
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [user, setUser] = useState<UserForAvatar | null>(null);
-  const [showUserMenu, setShowUserMenu] = useState(false);
 
   // Check authentication state
   useEffect(() => {
@@ -113,15 +112,6 @@ export default function LandingPageNew() {
       navigate('/dashboard', { replace: true });
     }
   }, [isLoggedIn, navigate]);
-
-  const handleLogout = () => {
-    localStorage.removeItem('vdid_user');
-    localStorage.removeItem('auth_method');
-    localStorage.removeItem('vspec_subscription');
-    setIsLoggedIn(false);
-    setUser(null);
-    setShowUserMenu(false);
-  };
 
   useEffect(() => {
     const interval = setInterval(() => {
