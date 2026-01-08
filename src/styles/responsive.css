@@ -1,0 +1,523 @@
+/**
+ * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ * VSPEC Responsive Design System
+ * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ * 
+ * Breakpoints:
+ * - Mobile: < 768px
+ * - Tablet: 768px - 1024px
+ * - Desktop: > 1024px
+ */
+
+/* ===============================================
+   LANDING PAGE RESPONSIVE STYLES
+   =============================================== */
+
+/* Mobile Styles (< 768px) */
+@media (max-width: 767px) {
+  /* Hero Section */
+  .hero-title {
+    font-size: 36px !important;
+    line-height: 40px !important;
+    letter-spacing: -1.08px !important;
+  }
+
+  .hero-content {
+    flex-direction: column !important;
+    gap: 24px !important;
+    padding-top: 20px !important;
+  }
+
+  .hero-animation {
+    width: 100% !important;
+    height: 300px !important;
+    max-width: 400px !important;
+  }
+
+  .hero-description {
+    font-size: 16px !important;
+    line-height: 24px !important;
+  }
+
+  .hero-smile-icon {
+    display: none !important;
+  }
+
+  /* Section Headers */
+  .section-header-title {
+    font-size: 32px !important;
+    line-height: 1.2 !important;
+  }
+
+  .section-subtitle {
+    font-size: 16px !important;
+  }
+
+  /* Workflow Steps */
+  .workflow-step {
+    flex-direction: column !important;
+    gap: 32px !important;
+  }
+
+  .workflow-step-reverse {
+    flex-direction: column !important;
+  }
+
+  .workflow-step-title {
+    font-size: 36px !important;
+    line-height: 40px !important;
+    letter-spacing: -1.08px !important;
+  }
+
+  .workflow-step-description {
+    font-size: 16px !important;
+    line-height: 24px !important;
+  }
+
+  .workflow-step-image {
+    max-width: 100% !important;
+  }
+
+  /* Features Section */
+  .features-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .features-drawer-title {
+    font-size: 24px !important;
+    padding: 24px !important;
+  }
+
+  .features-drawer-content {
+    padding: 24px !important;
+  }
+
+  .features-drawer-description {
+    font-size: 16px !important;
+    line-height: 24px !important;
+  }
+
+  /* Pricing Section */
+  .pricing-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .pricing-card-highlighted {
+    transform: scale(1) !important;
+  }
+
+  /* Navigation */
+  .nav-desktop-menu {
+    display: none !important;
+  }
+
+  .nav-logo {
+    width: 120px !important;
+  }
+
+  .nav-logo-icon {
+    width: 40px !important;
+    height: 40px !important;
+  }
+
+  /* Footer */
+  .footer-content {
+    flex-direction: column !important;
+    gap: 24px !important;
+    text-align: center !important;
+  }
+
+  /* Spacing */
+  .section-padding-y {
+    padding-top: 60px !important;
+    padding-bottom: 60px !important;
+  }
+
+  .section-margin-y {
+    margin-top: 40px !important;
+    margin-bottom: 40px !important;
+  }
+
+  /* Transition Image */
+  .transition-section {
+    height: 120px !important;
+    margin-top: 40px !important;
+    margin-bottom: 40px !important;
+  }
+}
+
+/* Tablet Styles (768px - 1024px) */
+@media (min-width: 768px) and (max-width: 1024px) {
+  /* Hero Section */
+  .hero-title {
+    font-size: 56px !important;
+    line-height: 60px !important;
+    letter-spacing: -1.68px !important;
+  }
+
+  .hero-animation {
+    width: 400px !important;
+    height: 400px !important;
+  }
+
+  .hero-description {
+    font-size: 18px !important;
+    line-height: 27px !important;
+  }
+
+  .hero-smile-icon {
+    transform: scale(1.5) !important;
+    right: -120px !important;
+  }
+
+  /* Section Headers */
+  .section-header-title {
+    font-size: 40px !important;
+  }
+
+  /* Workflow Steps */
+  .workflow-step-title {
+    font-size: 44px !important;
+    line-height: 48px !important;
+    letter-spacing: -1.32px !important;
+  }
+
+  .workflow-step-description {
+    font-size: 18px !important;
+    line-height: 28px !important;
+  }
+
+  /* Features Section */
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .features-drawer-title {
+    font-size: 30px !important;
+  }
+
+  /* Pricing Section */
+  .pricing-grid {
+    grid-template-columns: 1fr !important;
+    max-width: 500px !important;
+    margin: 0 auto !important;
+  }
+
+  .pricing-card-highlighted {
+    transform: scale(1.02) !important;
+  }
+}
+
+/* ===============================================
+   LOGIN PAGE RESPONSIVE STYLES
+   =============================================== */
+
+@media (max-width: 767px) {
+  .login-container {
+    padding: 24px !important;
+  }
+
+  .login-card {
+    padding: 32px 24px !important;
+    max-width: 100% !important;
+  }
+
+  .login-title {
+    font-size: 28px !important;
+  }
+
+  .login-subtitle {
+    font-size: 14px !important;
+  }
+
+  .login-or-divider {
+    margin: 20px 0 !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .login-card {
+    padding: 48px 40px !important;
+  }
+}
+
+/* ===============================================
+   DASHBOARD RESPONSIVE STYLES
+   =============================================== */
+
+@media (max-width: 767px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .dashboard-sidebar {
+    position: fixed !important;
+    left: -100% !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    width: 280px !important;
+    z-index: 1000 !important;
+    transition: left 0.3s ease !important;
+  }
+
+  .dashboard-sidebar.open {
+    left: 0 !important;
+  }
+
+  .dashboard-header-title {
+    font-size: 24px !important;
+  }
+
+  .dashboard-stats-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .dashboard-card-padding {
+    padding: 20px !important;
+  }
+
+  .dashboard-mobile-menu-toggle {
+    display: block !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .dashboard-stats-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .dashboard-sidebar {
+    width: 240px !important;
+  }
+
+  .dashboard-mobile-menu-toggle {
+    display: none !important;
+  }
+}
+
+/* ===============================================
+   UTILITY RESPONSIVE CLASSES
+   =============================================== */
+
+/* Hide on Mobile */
+@media (max-width: 767px) {
+  .hide-mobile {
+    display: none !important;
+  }
+}
+
+/* Hide on Tablet */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .hide-tablet {
+    display: none !important;
+  }
+}
+
+/* Hide on Desktop */
+@media (min-width: 1025px) {
+  .hide-desktop {
+    display: none !important;
+  }
+}
+
+/* Show on Mobile Only */
+@media (min-width: 768px) {
+  .show-mobile-only {
+    display: none !important;
+  }
+}
+
+/* Show on Tablet and Up */
+@media (max-width: 767px) {
+  .show-tablet-up {
+    display: none !important;
+  }
+}
+
+/* Responsive Text Sizes */
+@media (max-width: 767px) {
+  .text-responsive-xl {
+    font-size: 36px !important;
+    line-height: 1.2 !important;
+  }
+
+  .text-responsive-lg {
+    font-size: 24px !important;
+    line-height: 1.3 !important;
+  }
+
+  .text-responsive-md {
+    font-size: 18px !important;
+    line-height: 1.5 !important;
+  }
+
+  .text-responsive-sm {
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+  }
+}
+
+/* Responsive Spacing */
+@media (max-width: 767px) {
+  .spacing-responsive-lg {
+    padding: 60px 24px !important;
+  }
+
+  .spacing-responsive-md {
+    padding: 40px 20px !important;
+  }
+
+  .spacing-responsive-sm {
+    padding: 24px 16px !important;
+  }
+
+  .gap-responsive-lg {
+    gap: 24px !important;
+  }
+
+  .gap-responsive-md {
+    gap: 16px !important;
+  }
+
+  .gap-responsive-sm {
+    gap: 12px !important;
+  }
+}
+
+/* Responsive Containers */
+@media (max-width: 767px) {
+  .container-responsive {
+    max-width: 100% !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .container-responsive {
+    max-width: 720px !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+}
+
+@media (min-width: 1025px) {
+  .container-responsive {
+    max-width: 1400px !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+}
+
+/* ===============================================
+   HERO FLOW ANIMATION RESPONSIVE
+   =============================================== */
+
+@media (max-width: 767px) {
+  .hero-flow-animation {
+    height: 280px !important;
+  }
+
+  .hero-flow-animation .document-card {
+    transform: scale(0.6);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .hero-flow-animation {
+    height: 400px !important;
+  }
+}
+
+/* ===============================================
+   DEMO PANEL RESPONSIVE
+   =============================================== */
+
+@media (max-width: 767px) {
+  .demo-panel-container {
+    flex-direction: column !important;
+    padding: 16px !important;
+  }
+
+  .demo-animation-container {
+    min-height: 220px !important;
+    max-height: 280px !important;
+  }
+
+  .demo-lottie-background {
+    min-width: 100% !important;
+    min-height: 100% !important;
+  }
+
+  .demo-progress-sidebar {
+    display: none !important;
+  }
+}
+
+/* ===============================================
+   MOBILE MENU ISOLATION
+   =============================================== */
+
+/* 改进的 body scroll lock - 不使用 position: fixed 避免 iOS 问题 */
+.mobile-menu-open {
+  overflow: hidden !important;
+  touch-action: none !important;
+  overscroll-behavior: none !important;
+  /* 避免使用 position: fixed，因为它会导致 iOS Safari 视口问题 */
+}
+
+/* iOS Safari 特殊处理 */
+@supports (-webkit-touch-callout: none) {
+  .mobile-menu-open {
+    position: fixed !important;
+    width: 100% !important;
+    height: 100% !important;
+    height: 100dvh !important;
+  }
+}
+
+.mobile-menu-backdrop {
+  z-index: 9998 !important;
+  /* 确保完全覆盖 */
+  position: fixed !important;
+  inset: 0 !important;
+}
+
+.mobile-menu-panel {
+  z-index: 9999 !important;
+  /* 使用 dvh 确保正确高度 */
+  max-height: 100vh;
+  max-height: 100dvh;
+}
+
+/* ===============================================
+   VALUE PROPS GRID MOBILE
+   =============================================== */
+
+@media (max-width: 480px) {
+  .value-props-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+}
+
+/* ===============================================
+   LANDING PAGE MOBILE TYPOGRAPHY
+   =============================================== */
+
+@media (max-width: 767px) {
+  .landing-hero-title {
+    font-size: 28px !important;
+    line-height: 34px !important;
+  }
+
+  .landing-hero-subtitle {
+    font-size: 15px !important;
+    line-height: 22px !important;
+    padding: 0 16px !important;
+  }
+
+  .landing-animated-word {
+    min-width: 100px !important;
+  }
+}

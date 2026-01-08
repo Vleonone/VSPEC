@@ -1,0 +1,373 @@
+/**
+ * VSPEC Neumorphism Design System v3.0
+ * Unified design tokens for Soft UI aesthetic
+ *
+ * Philosophy: Elements appear molded from the same surface,
+ * using dual shadows to create tactile, physical depth.
+ */
+
+:root {
+  /* ============================================
+     NEUMORPHISM COLOR SYSTEM
+     ============================================ */
+
+  /* Base Surface - The "Cool Clay" */
+  --color-bg-base: #E0E5EC;
+  --color-bg-subtle: #D1D9E6;
+  --color-surface: #E0E5EC;
+  --color-surface-solid: #E0E5EC;
+  --color-surface-card: #FFFFFF;  /* White cards stand out from background */
+
+  /* Text Colors (WCAG Compliant) */
+  --color-text-primary: #3D4852;    /* 7.5:1 contrast ratio - AAA */
+  --color-text-secondary: #6B7280;  /* 4.6:1 contrast ratio - AA */
+  --color-text-muted: #9CA3AF;      /* For decorative text only */
+  --color-text-placeholder: #A0AEC0;
+
+  /* Accent Colors */
+  --color-primary: #7C85ED;         /* Soft Violet - main accent */
+  --color-primary-hover: #5B54E8;
+  --color-primary-light: #8B84FF;
+  --color-primary-bg: rgba(124, 133, 237, 0.1);
+
+  --color-accent-teal: #38B2AC;     /* Success/positive */
+  --color-accent-purple: #9B7DD4;   /* AI/special */
+
+  /* Status Colors */
+  --color-success: #38B2AC;
+  --color-warning: #F6AD55;
+  --color-error: #FC8181;
+  --color-info: #7C85ED;
+
+  /* AI State Colors */
+  --color-ai-added: rgba(56, 178, 172, 0.3);
+  --color-ai-removed: rgba(252, 129, 129, 0.3);
+  --color-ai-conflict: #F6AD55;
+
+  /* Border - Neumorphism uses NO borders, shadows define edges */
+  --color-border: transparent;
+  --color-border-subtle: transparent;
+
+  /* ============================================
+     NEUMORPHISM SHADOW SYSTEM (The Physics)
+     ============================================ */
+
+  /* Shadow Colors - RGBA for smooth blending */
+  --shadow-light: rgba(255, 255, 255, 0.5);
+  --shadow-light-strong: rgba(255, 255, 255, 0.6);
+  --shadow-dark: rgb(163, 177, 198, 0.6);
+  --shadow-dark-strong: rgb(163, 177, 198, 0.7);
+
+  /* Extruded (Raised) Shadows */
+  --shadow-neu: 9px 9px 16px rgb(163, 177, 198, 0.6),
+                -9px -9px 16px rgba(255, 255, 255, 0.5);
+  --shadow-neu-hover: 12px 12px 20px rgb(163, 177, 198, 0.7),
+                      -12px -12px 20px rgba(255, 255, 255, 0.6);
+  --shadow-neu-sm: 5px 5px 10px rgb(163, 177, 198, 0.6),
+                   -5px -5px 10px rgba(255, 255, 255, 0.5);
+
+  /* Inset (Pressed) Shadows */
+  --shadow-neu-inset: inset 6px 6px 10px rgb(163, 177, 198, 0.6),
+                      inset -6px -6px 10px rgba(255, 255, 255, 0.5);
+  --shadow-neu-inset-deep: inset 10px 10px 20px rgb(163, 177, 198, 0.7),
+                           inset -10px -10px 20px rgba(255, 255, 255, 0.6);
+  --shadow-neu-inset-sm: inset 3px 3px 6px rgb(163, 177, 198, 0.6),
+                         inset -3px -3px 6px rgba(255, 255, 255, 0.5);
+
+  /* Legacy shadow aliases for compatibility */
+  --shadow-sm: var(--shadow-neu-sm);
+  --shadow-md: var(--shadow-neu);
+  --shadow-lg: var(--shadow-neu-hover);
+  --shadow-xl: var(--shadow-neu-hover);
+
+  /* ============================================
+     SPACING SYSTEM (Airy & Open)
+     ============================================ */
+  --spacing-xs: 0.25rem;   /* 4px */
+  --spacing-sm: 0.5rem;    /* 8px */
+  --spacing-md: 1rem;      /* 16px */
+  --spacing-lg: 1.5rem;    /* 24px */
+  --spacing-xl: 2rem;      /* 32px */
+  --spacing-2xl: 3rem;     /* 48px */
+  --spacing-3xl: 4rem;     /* 64px */
+  --spacing-section: 6rem; /* 96px */
+
+  /* ============================================
+     BORDER RADIUS (Soft & Pillowed)
+     ============================================ */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;      /* Container/Card default */
+  --radius-full: 9999px;
+
+  /* ============================================
+     TYPOGRAPHY
+     ============================================ */
+
+  /* Font Families */
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Font Sizes */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-md: 1rem;         /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.5rem;       /* 24px */
+  --text-2xl: 2rem;        /* 32px */
+  --text-3xl: 2.5rem;      /* 40px */
+  --text-4xl: 3rem;        /* 48px */
+  --text-5xl: 3.5rem;      /* 56px */
+  --text-6xl: 4rem;        /* 64px */
+  --text-7xl: 4.5rem;      /* 72px */
+  --text-hero: 4.5rem;     /* 72px */
+
+  /* Font Weights */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* Line Heights */
+  --line-height-tight: 1.1;
+  --line-height-snug: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+
+  /* Letter Spacing */
+  --tracking-tight: -0.025em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.025em;
+
+  /* ============================================
+     ANIMATION & TRANSITIONS
+     ============================================ */
+  --duration-instant: 100ms;
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+  --duration-slower: 500ms;
+
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  /* ============================================
+     Z-INDEX LAYERS (Single Source of Truth)
+     Unified hierarchy for all overlays and modals
+     ============================================ */
+  --z-base: 0;
+  --z-content: 10;
+  --z-elevated: 20;
+  --z-dropdown: 50;
+  --z-sticky: 100;
+  --z-fixed: 200;
+  --z-modal-backdrop: 500;
+  --z-modal: 510;
+  --z-popover: 600;
+  --z-tooltip: 700;
+  --z-notification: 800;
+  --z-overlay: 9000;
+  --z-tour: 9500;
+  --z-mobile-menu: 9900;
+  --z-max: 99999;
+
+  /* ============================================
+     BREAKPOINTS
+     ============================================ */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1440px;
+
+  /* ============================================
+     BACKWARD COMPATIBILITY ALIASES
+     Maps old variable names to new Neumorphism tokens
+     ============================================ */
+
+  /* Text Color Aliases */
+  --text-primary: var(--color-text-primary);
+  --text-secondary: var(--color-text-secondary);
+  --text-muted: var(--color-text-muted);
+  --text-accent: var(--color-primary);
+  --text-inverse: #FFFFFF;
+
+  /* Dark Mode Text Aliases */
+  --text-primary-dark: #FFFFFF;
+  --text-secondary-dark: rgba(255, 255, 255, 0.8);
+  --text-muted-dark: rgba(255, 255, 255, 0.5);
+
+  /* Light Mode Text Aliases (for dark backgrounds) */
+  --text-primary-light: #1A1A1A;
+  --text-muted-light: #9CA3AF;
+
+  /* Inverse color for text on primary/dark backgrounds */
+  --color-text-inverse: #FFFFFF;
+
+  /* Content Width */
+  --content-width-text: 680px;
+  --content-width-narrow: 560px;
+  --content-width-wide: 900px;
+}
+
+/* ============================================
+   REDUCED MOTION PREFERENCES
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-instant: 0.01ms;
+    --duration-fast: 0.01ms;
+    --duration-normal: 0.01ms;
+    --duration-slow: 0.01ms;
+    --duration-slower: 0.01ms;
+  }
+}
+
+/* ============================================
+   NEUMORPHISM UTILITY CLASSES
+   ============================================ */
+
+/* Extruded (Raised) Elements */
+.neu-extruded {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-neu);
+  border-radius: var(--radius-2xl);
+  border: none;
+}
+
+.neu-extruded:hover {
+  box-shadow: var(--shadow-neu-hover);
+  transform: translateY(-2px);
+}
+
+.neu-extruded-sm {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-neu-sm);
+  border-radius: var(--radius-lg);
+  border: none;
+}
+
+/* Inset (Pressed) Elements */
+.neu-inset {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-neu-inset);
+  border-radius: var(--radius-lg);
+  border: none;
+}
+
+.neu-inset-deep {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-neu-inset-deep);
+  border-radius: var(--radius-lg);
+  border: none;
+}
+
+/* Card Styles */
+.neu-card {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-neu);
+  border-radius: var(--radius-2xl);
+  padding: var(--spacing-xl);
+  border: none;
+  transition: transform var(--duration-slow) var(--ease-out),
+              box-shadow var(--duration-slow) var(--ease-out);
+}
+
+.neu-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-neu-hover);
+}
+
+/* Button Base */
+.neu-btn {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-neu-sm);
+  border-radius: var(--radius-lg);
+  border: none;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: transform var(--duration-slow) var(--ease-out),
+              box-shadow var(--duration-slow) var(--ease-out);
+}
+
+.neu-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-neu);
+}
+
+.neu-btn:active {
+  transform: translateY(0.5px);
+  box-shadow: var(--shadow-neu-inset-sm);
+}
+
+.neu-btn-primary {
+  background: var(--color-primary);
+  color: white;
+}
+
+.neu-btn-primary:active {
+  box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.2),
+              inset -4px -4px 8px rgba(255, 255, 255, 0.1);
+}
+
+/* Input Styles */
+.neu-input {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-neu-inset);
+  border-radius: var(--radius-lg);
+  border: none;
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-family: var(--font-sans);
+  color: var(--color-text-primary);
+  transition: box-shadow var(--duration-slow) var(--ease-out);
+}
+
+.neu-input:focus {
+  outline: none;
+  box-shadow: var(--shadow-neu-inset-deep);
+  ring: 2px solid var(--color-primary);
+  ring-offset: 2px;
+  ring-offset-color: var(--color-surface);
+}
+
+.neu-input::placeholder {
+  color: var(--color-text-placeholder);
+}
+
+/* Icon Wells */
+.neu-icon-well {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-neu-inset-deep);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Display Font Class */
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Float Animation for Decorative Elements */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}

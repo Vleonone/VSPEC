@@ -1,0 +1,403 @@
+/**
+ * 性能和用户体验优化样式
+ */
+
+/* ========== 硬件加速 ========== */
+.gpu-accelerated {
+  transform: translateZ(0);
+  will-change: transform;
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* ========== 平滑滚动 ========== */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* ========== 移动端视口高度修复 (100vh 问题) ========== */
+/* 使用 dvh (dynamic viewport height) 解决 iOS Safari 地址栏问题 */
+/* 只定义 CSS 变量，不强制应用到全局元素，避免与现有布局冲突 */
+:root {
+  --vh: 1vh;
+  --app-height: 100vh;
+}
+
+@supports (height: 100dvh) {
+  :root {
+    --app-height: 100dvh;
+  }
+}
+
+@supports (height: 100svh) {
+  :root {
+    --app-height-small: 100svh;
+    --app-height-large: 100lvh;
+  }
+}
+
+/* 使用 .full-height 类来应用动态视口高度 */
+.full-height {
+  min-height: var(--app-height);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ========== 触摸优化 ========== */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 仅对交互元素禁用触摸呼出菜单 */
+button, a, [role="button"], img {
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* 文本内容允许选择和右键菜单 */
+p, span, h1, h2, h3, h4, h5, h6, li, td, th, label, article, section, div {
+  -webkit-touch-callout: default;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+input, textarea, select {
+  touch-action: manipulation;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* ========== 移动端最小触摸目标 ========== */
+/* 注意：只对明确标记的元素应用最小尺寸，避免破坏布局 */
+@media (max-width: 768px) {
+  /* 使用 class 来标记需要最小触摸目标的元素 */
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* 移动端性能优化 - 减少卡顿 */
+  .scroll-container,
+  [data-scroll-container] {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+}
+
+/* ========== 图片性能优化 ========== */
+img {
+  content-visibility: auto;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+/* ========== 延迟加载内容 ========== */
+.lazy-load-container {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 500px;
+}
+
+/* ========== 防止布局偏移 ========== */
+.aspect-ratio-16-9 {
+  aspect-ratio: 16 / 9;
+}
+
+.aspect-ratio-4-3 {
+  aspect-ratio: 4 / 3;
+}
+
+.aspect-ratio-1-1 {
+  aspect-ratio: 1 / 1;
+}
+
+/* ========== 焦点状态优化 (可访问性) ========== */
+*:focus-visible {
+  outline: 2px solid var(--text-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+*:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ========== 文本选择优化 ========== */
+::selection {
+  background-color: rgba(124, 133, 237, 0.2);
+  color: var(--text-primary);
+}
+
+/* ========== 滚动条样式 ========== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-base);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.2) var(--color-bg-base);
+}
+
+/* ========== iOS输入框优化 ========== */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+input[type="tel"],
+input[type="url"],
+textarea {
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 0;
+}
+
+/* ========== 防止缩放抖动 ========== */
+@media (max-width: 768px) {
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="search"],
+  input[type="tel"],
+  input[type="url"],
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+/* ========== 加载状态 ========== */
+.loading-pulse {
+  animation: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* ========== 渐入动画 ========== */
+.fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========== 响应式文本 ========== */
+.text-responsive-hero {
+  font-size: clamp(36px, 6vw, 76px);
+  line-height: 1.1;
+}
+
+.text-responsive-heading {
+  font-size: clamp(28px, 4vw, 48px);
+  line-height: 1.2;
+}
+
+.text-responsive-body {
+  font-size: clamp(15px, 2vw, 16px);
+  line-height: 1.5;
+}
+
+/* ========== 安全区域适配 (iPhone X+ / PWA) ========== */
+
+/* Global CSS variables for safe areas - accessible by JS */
+:root {
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+
+  /* Note: Z-index hierarchy is defined in variables.css as single source of truth */
+
+  /* Responsive container widths */
+  --container-sm: min(100%, 640px);
+  --container-md: min(100%, 768px);
+  --container-lg: min(100%, 1024px);
+  --container-xl: min(100%, 1280px);
+
+  /* Mobile-safe tooltip/panel widths */
+  --tooltip-width: min(360px, calc(100vw - 32px));
+  --panel-width: min(400px, calc(100vw - 16px));
+}
+
+@supports (padding: max(0px)) {
+  body {
+    padding-left: max(0px, env(safe-area-inset-left));
+    padding-right: max(0px, env(safe-area-inset-right));
+    /* Note: top/bottom handled by sticky headers and toolbars */
+  }
+
+  /* All sticky top headers need safe-area-inset-top */
+  .sticky.top-0,
+  [class*="sticky"][class*="top-0"],
+  header.sticky {
+    padding-top: env(safe-area-inset-top, 0px) !important;
+  }
+
+  /* Bottom toolbars need safe-area-inset-bottom */
+  .fixed.bottom-0,
+  [class*="fixed"][class*="bottom-0"] {
+    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+  }
+}
+
+/* ========== Z-Index Layer Classes ========== */
+.z-base { z-index: var(--z-base); }
+.z-content { z-index: var(--z-content); }
+.z-elevated { z-index: var(--z-elevated); }
+.z-dropdown { z-index: var(--z-dropdown); }
+.z-sticky { z-index: var(--z-sticky); }
+.z-fixed { z-index: var(--z-fixed); }
+.z-modal-backdrop { z-index: var(--z-modal-backdrop); }
+.z-modal { z-index: var(--z-modal); }
+.z-popover { z-index: var(--z-popover); }
+.z-tooltip { z-index: var(--z-tooltip); }
+.z-notification { z-index: var(--z-notification); }
+.z-overlay { z-index: var(--z-overlay); }
+.z-tour { z-index: var(--z-tour); }
+.z-mobile-menu { z-index: var(--z-mobile-menu); }
+.z-max { z-index: var(--z-max); }
+
+/* ========== Responsive Width Utilities ========== */
+.w-responsive-tooltip {
+  width: var(--tooltip-width);
+  max-width: 100%;
+}
+
+.w-responsive-panel {
+  width: var(--panel-width);
+  max-width: 100%;
+}
+
+/* ========== Mobile Demo/Animation Container ========== */
+@media (max-width: 768px) {
+  .demo-container {
+    /* Scale down and contain */
+    transform: scale(0.75);
+    transform-origin: center top;
+    overflow: hidden;
+  }
+
+  .demo-workspace-preview {
+    /* Ensure full visibility with scaling */
+    width: 133% !important;
+    height: 133% !important;
+    transform: scale(0.75);
+    transform-origin: top left;
+  }
+}
+
+/* ========== 高对比度模式支持 ========== */
+@media (prefers-contrast: high) {
+  * {
+    border-width: 2px !important;
+  }
+  
+  button, a {
+    text-decoration: underline;
+  }
+}
+
+/* ========== 暗色模式基础支持 (为未来准备) ========== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: light; /* 强制使用浅色模式，因为当前只支持浅色 */
+  }
+}
+
+/* ========== 减少不必要的重绘 ========== */
+.contain-paint {
+  contain: paint;
+}
+
+.contain-layout {
+  contain: layout;
+}
+
+.contain-size {
+  contain: size;
+}
+
+.contain-strict {
+  contain: strict;
+}
+
+/* ========== 网格间隙优化 ========== */
+.grid-responsive {
+  display: grid;
+  gap: clamp(16px, 3vw, 32px);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+
+/* ========== 移动端导航优化 ========== */
+@media (max-width: 768px) {
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+}
+
+/* ========== 打印样式优化 ========== */
+@media print {
+  nav, .no-print {
+    display: none !important;
+  }
+  
+  * {
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  
+  a[href]:after {
+    content: " (" attr(href) ")";
+  }
+}
+
+/* ========== 性能监控标记 ========== */
+.performance-critical {
+  will-change: transform, opacity;
+}
+
+/* 动画完成后移除will-change */
+.performance-critical.animation-complete {
+  will-change: auto;
+}

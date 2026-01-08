@@ -1,0 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&display=swap');
+
+/* VSPEC Brand Font - Geist (by Vercel) */
+/* Modern geometric sans-serif, loaded via Google Fonts */
+
+/* Logo font variable - Geist as primary, fallback to Space Grotesk */
+:root {
+  --font-logo: 'Geist', 'Space Grotesk', system-ui, sans-serif;
+}

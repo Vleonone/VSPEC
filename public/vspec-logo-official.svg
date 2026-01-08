@@ -1,0 +1,159 @@
+<svg width="512" height="512" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Gradient definitions -->
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#7C85ED;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#6366D9;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="grad2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#7C85ED;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#5558C9;stop-opacity:1" />
+    </linearGradient>
+
+    <linearGradient id="grad3" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#6B6B6B;stop-opacity:0.8" />
+      <stop offset="100%" style="stop-color:#7C85ED;stop-opacity:1" />
+    </linearGradient>
+
+    <!-- Pulsing glow gradient for center -->
+    <radialGradient id="pulse-glow" cx="50%" cy="50%">
+      <stop offset="0%" style="stop-color:#7C85ED;stop-opacity:0.8" />
+      <stop offset="50%" style="stop-color:#9B9FEF;stop-opacity:0.4" />
+      <stop offset="100%" style="stop-color:#7C85ED;stop-opacity:0" />
+    </radialGradient>
+
+    <!-- Glow filter -->
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Enhanced pulse filter -->
+    <filter id="pulse-filter">
+      <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Main V shape - Left face -->
+  <path
+    d="M 50 60 L 100 30 L 100 120 L 50 150 Z"
+    fill="url(#grad1)"
+    opacity="0.95"
+  />
+
+  <!-- Main V shape - Right face -->
+  <path
+    d="M 100 30 L 150 60 L 150 150 L 100 120 Z"
+    fill="url(#grad2)"
+    opacity="0.9"
+  />
+
+  <!-- V shape - Top -->
+  <path
+    d="M 50 60 L 100 30 L 150 60 L 100 90 Z"
+    fill="#7C85ED"
+    opacity="1"
+  />
+
+  <!-- Internal book pages - Left page -->
+  <path
+    d="M 70 85 L 100 70 L 100 140 L 70 125 Z"
+    fill="#7C85ED"
+    opacity="0.6"
+  />
+
+  <!-- Internal book pages - Right page -->
+  <path
+    d="M 100 70 L 130 85 L 130 125 L 100 140 Z"
+    fill="#5558C9"
+    opacity="0.5"
+  />
+
+  <!-- Center highlight line -->
+  <path
+    d="M 100 70 L 100 140"
+    stroke="#6B6B6B"
+    stroke-width="2"
+    opacity="0.6"
+  />
+
+  <!-- Decorative geometry - Top left corner -->
+  <circle
+    cx="55"
+    cy="65"
+    r="3"
+    fill="#6B6B6B"
+    opacity="0.8"
+    filter="url(#glow)"
+  />
+
+  <!-- Decorative geometry - Top right corner -->
+  <circle
+    cx="145"
+    cy="65"
+    r="3"
+    fill="#7C85ED"
+    opacity="0.8"
+    filter="url(#glow)"
+  />
+
+  <!-- Bottom shadow -->
+  <ellipse
+    cx="100"
+    cy="160"
+    rx="50"
+    ry="8"
+    fill="#000000"
+    opacity="0.2"
+  />
+
+  <!-- Pulsing center effect -->
+  <rect
+    x="95"
+    y="85"
+    width="10"
+    height="40"
+    fill="url(#pulse-glow)"
+    filter="url(#pulse-filter)"
+    opacity="0.6"
+  >
+    <animate
+      attributeName="opacity"
+      values="0;0.6;0.8;0.6;0"
+      dur="3s"
+      repeatCount="indefinite"
+    />
+  </rect>
+
+  <!-- Additional glow layer -->
+  <ellipse
+    cx="100"
+    cy="105"
+    rx="15"
+    ry="30"
+    fill="#7C85ED"
+    filter="url(#pulse-filter)"
+    opacity="0.3"
+  >
+    <animate
+      attributeName="opacity"
+      values="0;0.3;0.5;0.3;0"
+      dur="3s"
+      repeatCount="indefinite"
+    />
+    <animate
+      attributeName="rx"
+      values="12;15;18;15;12"
+      dur="3s"
+      repeatCount="indefinite"
+    />
+  </ellipse>
+</svg>
