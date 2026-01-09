@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import teamCollabImage from '../../assets/team-collaboration.webp';
+import teamCollabImage from '../../assets/team-collaboration.png';
 
 interface TeamCollaborationOptimizedProps {
   width?: string;

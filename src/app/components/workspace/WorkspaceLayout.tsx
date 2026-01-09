@@ -140,22 +140,6 @@ export default function WorkspaceLayout({
   // Mobile view state
   const [mobileActiveView, setMobileActiveView] = useState<'docs' | 'ai' | 'search' | 'settings'>('docs');
 
-  // Mobile scroll lock when drawer is open
-  useScrollLock(isMobile && (leftSidebarOpen || rightSidebarOpen));
-
-  // Notifications - empty by default, will be populated by real notifications system
-  // TODO: Connect to real notification store/service when implemented
-  const notifications: { id: string; type: string; title: string; message: string; time: string }[] = [];
-
-  // Navigation handlers
-  const handleGoHome = useCallback(() => {
-    navigate('/');
-  }, [navigate]);
-
-  const handleGoDashboard = useCallback(() => {
-    navigate('/dashboard');
-  }, [navigate]);
-
   // Workspace store
   const {
     leftSidebarOpen,
@@ -174,6 +158,22 @@ export default function WorkspaceLayout({
 
   // Get current theme colors
   const colors = THEME_COLORS[effectiveTheme];
+
+  // Mobile scroll lock when drawer is open
+  useScrollLock(isMobile && (leftSidebarOpen || rightSidebarOpen));
+
+  // Notifications - empty by default, will be populated by real notifications system
+  // TODO: Connect to real notification store/service when implemented
+  const notifications: { id: string; type: string; title: string; message: string; time: string }[] = [];
+
+  // Navigation handlers
+  const handleGoHome = useCallback(() => {
+    navigate('/');
+  }, [navigate]);
+
+  const handleGoDashboard = useCallback(() => {
+    navigate('/dashboard');
+  }, [navigate]);
 
   // Resize handlers - with touch support
   const leftResizeRef = useRef<HTMLDivElement>(null);
@@ -772,8 +772,8 @@ export default function WorkspaceLayout({
                               height: '32px',
                               borderRadius: '50%',
                               background: notif.type === 'success' ? 'rgba(16, 185, 129, 0.1)' :
-                                         notif.type === 'warning' ? 'rgba(245, 158, 11, 0.1)' :
-                                         'rgba(124, 133, 237, 0.1)',
+                                notif.type === 'warning' ? 'rgba(245, 158, 11, 0.1)' :
+                                  'rgba(124, 133, 237, 0.1)',
                               display: 'flex',
                               alignItems: 'center',
                               justifyContent: 'center',
@@ -1169,8 +1169,9 @@ export default function WorkspaceLayout({
         <main
           style={{
             flex: 1,
-            overflow: 'auto',
+            overflow: 'hidden', // Page components manage their own scrolling
             background: colors.bg,
+            position: 'relative',
           }}
         >
           {mainContent}

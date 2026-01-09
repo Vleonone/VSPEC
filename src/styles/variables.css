@@ -16,22 +16,29 @@
   --color-bg-subtle: #D1D9E6;
   --color-surface: #E0E5EC;
   --color-surface-solid: #E0E5EC;
-  --color-surface-card: #FFFFFF;  /* White cards stand out from background */
+  --color-surface-card: #FFFFFF;
+  /* White cards stand out from background */
 
   /* Text Colors (WCAG Compliant) */
-  --color-text-primary: #3D4852;    /* 7.5:1 contrast ratio - AAA */
-  --color-text-secondary: #6B7280;  /* 4.6:1 contrast ratio - AA */
-  --color-text-muted: #9CA3AF;      /* For decorative text only */
+  --color-text-primary: #3D4852;
+  /* 7.5:1 contrast ratio - AAA */
+  --color-text-secondary: #6B7280;
+  /* 4.6:1 contrast ratio - AA */
+  --color-text-muted: #9CA3AF;
+  /* For decorative text only */
   --color-text-placeholder: #A0AEC0;
 
   /* Accent Colors */
-  --color-primary: #7C85ED;         /* Soft Violet - main accent */
+  --color-primary: #7C85ED;
+  /* Soft Violet - main accent */
   --color-primary-hover: #5B54E8;
   --color-primary-light: #8B84FF;
   --color-primary-bg: rgba(124, 133, 237, 0.1);
 
-  --color-accent-teal: #38B2AC;     /* Success/positive */
-  --color-accent-purple: #9B7DD4;   /* AI/special */
+  --color-accent-teal: #38B2AC;
+  /* Success/positive */
+  --color-accent-purple: #9B7DD4;
+  /* AI/special */
 
   /* Status Colors */
   --color-success: #38B2AC;
@@ -60,19 +67,19 @@
 
   /* Extruded (Raised) Shadows */
   --shadow-neu: 9px 9px 16px rgb(163, 177, 198, 0.6),
-                -9px -9px 16px rgba(255, 255, 255, 0.5);
+    -9px -9px 16px rgba(255, 255, 255, 0.5);
   --shadow-neu-hover: 12px 12px 20px rgb(163, 177, 198, 0.7),
-                      -12px -12px 20px rgba(255, 255, 255, 0.6);
+    -12px -12px 20px rgba(255, 255, 255, 0.6);
   --shadow-neu-sm: 5px 5px 10px rgb(163, 177, 198, 0.6),
-                   -5px -5px 10px rgba(255, 255, 255, 0.5);
+    -5px -5px 10px rgba(255, 255, 255, 0.5);
 
   /* Inset (Pressed) Shadows */
   --shadow-neu-inset: inset 6px 6px 10px rgb(163, 177, 198, 0.6),
-                      inset -6px -6px 10px rgba(255, 255, 255, 0.5);
+    inset -6px -6px 10px rgba(255, 255, 255, 0.5);
   --shadow-neu-inset-deep: inset 10px 10px 20px rgb(163, 177, 198, 0.7),
-                           inset -10px -10px 20px rgba(255, 255, 255, 0.6);
+    inset -10px -10px 20px rgba(255, 255, 255, 0.6);
   --shadow-neu-inset-sm: inset 3px 3px 6px rgb(163, 177, 198, 0.6),
-                         inset -3px -3px 6px rgba(255, 255, 255, 0.5);
+    inset -3px -3px 6px rgba(255, 255, 255, 0.5);
 
   /* Legacy shadow aliases for compatibility */
   --shadow-sm: var(--shadow-neu-sm);
@@ -83,14 +90,22 @@
   /* ============================================
      SPACING SYSTEM (Airy & Open)
      ============================================ */
-  --spacing-xs: 0.25rem;   /* 4px */
-  --spacing-sm: 0.5rem;    /* 8px */
-  --spacing-md: 1rem;      /* 16px */
-  --spacing-lg: 1.5rem;    /* 24px */
-  --spacing-xl: 2rem;      /* 32px */
-  --spacing-2xl: 3rem;     /* 48px */
-  --spacing-3xl: 4rem;     /* 64px */
-  --spacing-section: 6rem; /* 96px */
+  --spacing-xs: 0.25rem;
+  /* 4px */
+  --spacing-sm: 0.5rem;
+  /* 8px */
+  --spacing-md: 1rem;
+  /* 16px */
+  --spacing-lg: 1.5rem;
+  /* 24px */
+  --spacing-xl: 2rem;
+  /* 32px */
+  --spacing-2xl: 3rem;
+  /* 48px */
+  --spacing-3xl: 4rem;
+  /* 64px */
+  --spacing-section: 6rem;
+  /* 96px */
 
   /* ============================================
      BORDER RADIUS (Soft & Pillowed)
@@ -99,7 +114,8 @@
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-xl: 24px;
-  --radius-2xl: 32px;      /* Container/Card default */
+  --radius-2xl: 32px;
+  /* Container/Card default */
   --radius-full: 9999px;
 
   /* ============================================
@@ -107,23 +123,54 @@
      ============================================ */
 
   /* Font Families */
-  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Geist', 'Space Grotesk', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   /* Font Sizes */
-  --text-xs: 0.75rem;      /* 12px */
-  --text-sm: 0.875rem;     /* 14px */
-  --text-md: 1rem;         /* 16px */
-  --text-lg: 1.125rem;     /* 18px */
-  --text-xl: 1.5rem;       /* 24px */
-  --text-2xl: 2rem;        /* 32px */
-  --text-3xl: 2.5rem;      /* 40px */
-  --text-4xl: 3rem;        /* 48px */
-  --text-5xl: 3.5rem;      /* 56px */
-  --text-6xl: 4rem;        /* 64px */
-  --text-7xl: 4.5rem;      /* 72px */
-  --text-hero: 4.5rem;     /* 72px */
+  --text-xs: 0.75rem;
+  /* 12px */
+  --text-sm: 0.875rem;
+  /* 14px */
+  --text-md: 1rem;
+  /* 16px */
+  --text-lg: 1.125rem;
+  /* 18px */
+  --text-xl: 1.5rem;
+  /* 24px */
+  --text-2xl: 2rem;
+  /* 32px */
+  --text-3xl: 2.5rem;
+  /* 40px */
+  --text-4xl: 3rem;
+  /* 48px */
+  --text-5xl: 3.5rem;
+  /* 56px */
+  --text-6xl: 4rem;
+  /* 64px */
+  --text-7xl: 4.5rem;
+  /* 72px */
+  --text-hero: 4.5rem;
+  /* 72px */
+
+  /* Responsive Text Sizes */
+  --text-mobile-4xl: 2.25rem;
+  /* 36px */
+  --text-mobile-3xl: 2rem;
+  /* 32px */
+  --text-mobile-2xl: 1.5rem;
+  /* 24px */
+  --text-mobile-xl: 1.25rem;
+  /* 20px */
+  --text-mobile-lg: 1.125rem;
+  /* 18px */
+  --text-mobile-md: 1rem;
+  /* 16px */
+
+  --text-tablet-4xl: 3rem;
+  /* 48px */
+  --text-tablet-3xl: 2.5rem;
+  /* 40px */
 
   /* Font Weights */
   --font-weight-normal: 400;
@@ -142,6 +189,16 @@
   --tracking-tight: -0.025em;
   --tracking-normal: 0;
   --tracking-wide: 0.025em;
+
+  /* Responsive Line Heights */
+  --line-height-mobile-tight: 1.2;
+  --line-height-mobile-normal: 1.5;
+
+  /* Responsive Spacing */
+  --spacing-mobile-lg: 1.25rem;
+  --spacing-mobile-xl: 2rem;
+  --spacing-mobile-2xl: 3rem;
+  --spacing-mobile-section: 4rem;
 
   /* ============================================
      ANIMATION & TRANSITIONS
@@ -276,7 +333,7 @@
   padding: var(--spacing-xl);
   border: none;
   transition: transform var(--duration-slow) var(--ease-out),
-              box-shadow var(--duration-slow) var(--ease-out);
+    box-shadow var(--duration-slow) var(--ease-out);
 }
 
 .neu-card:hover {
@@ -296,7 +353,7 @@
   color: var(--color-text-primary);
   cursor: pointer;
   transition: transform var(--duration-slow) var(--ease-out),
-              box-shadow var(--duration-slow) var(--ease-out);
+    box-shadow var(--duration-slow) var(--ease-out);
 }
 
 .neu-btn:hover {
@@ -316,7 +373,7 @@
 
 .neu-btn-primary:active {
   box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.2),
-              inset -4px -4px 8px rgba(255, 255, 255, 0.1);
+    inset -4px -4px 8px rgba(255, 255, 255, 0.1);
 }
 
 /* Input Styles */
@@ -334,9 +391,8 @@
 .neu-input:focus {
   outline: none;
   box-shadow: var(--shadow-neu-inset-deep);
-  ring: 2px solid var(--color-primary);
-  ring-offset: 2px;
-  ring-offset-color: var(--color-surface);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 .neu-input::placeholder {
@@ -360,9 +416,12 @@
 
 /* Float Animation for Decorative Elements */
 @keyframes float {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-10px);
   }

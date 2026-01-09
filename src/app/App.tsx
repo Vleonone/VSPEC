@@ -125,6 +125,7 @@ export default function App() {
                 {/* Critical path - no lazy loading */}
                 <Route path="/" element={<SmartLandingRoute />} />
                 <Route path="/login" element={<LoginPage />} />
+                <Route path="/signin" element={<Navigate to="/login" replace />} />
                 <Route path="/signup" element={<SignupPage />} />
                 <Route path="/forgot-password" element={<ForgotPasswordPage />} />
 

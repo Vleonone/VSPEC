@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import uploadImage from '../../assets/upload-parse.webp';
+import uploadImage from '../../assets/upload-parse.png';
 
 interface UploadCloudOptimizedProps {
   width?: string;

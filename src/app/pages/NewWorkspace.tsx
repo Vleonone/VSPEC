@@ -238,11 +238,26 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
   const commandInputRef = useRef<HTMLInputElement>(null);
   const [showStructureView, setShowStructureView] = useState(false);
   const [structureViewExpanded, setStructureViewExpanded] = useState(false);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
 
-  // Get current markdown content for structure view
-  const currentMarkdownContent = useMemo(() => {
-    return htmlToMarkdown(htmlContent);
-  }, [htmlContent]);
+  // Handle automatic scrolling to top after paste
+  const handlePaste = useCallback(() => {
+    // Wait for the editor to update the DOM
+    setTimeout(() => {
+      if (scrollContainerRef.current) {
+        scrollContainerRef.current.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      }
+    }, 100);
+  }, []);
+
+  // Debounced markdown content for structure view and other background tasks
+  const [debouncedMarkdown, setDebouncedMarkdown] = useState(() => htmlToMarkdown(htmlContent));
+
+  // Current markdown for structure view - derived from debounced state
+  const currentMarkdownContent = useMemo(() => debouncedMarkdown, [debouncedMarkdown]);
 
   // Keyboard shortcuts
   useEffect(() => {
@@ -390,31 +405,38 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
   useEffect(() => {
     if (!activeDoc) return;
 
-    const currentMarkdown = htmlToMarkdown(htmlContent);
-    if (currentMarkdown === activeDoc.content) return;
-
-    setSaveStatus('unsaved');
-
-    // Clear previous timer
+    // Use a secondary check to avoid unnecessary conversion on every keystroke
+    // if the changes are minor, but for safety we debounce the whole thing
     if (autoSaveTimerRef.current) {
       clearTimeout(autoSaveTimerRef.current);
     }
 
-    // Set new auto-save timer (3 seconds delay)
+    setSaveStatus('unsaved');
+
+    // Increased delay to 2 seconds and moved conversion INSIDE the timer
+    // to prevent UI lag during typing/pasting
     autoSaveTimerRef.current = setTimeout(() => {
-      if (activeDoc) {
+      // PRO TIP: Only convert to MD when actually saving
+      const currentMarkdown = htmlToMarkdown(htmlContent);
+
+      // Update debounced state for structure view
+      setDebouncedMarkdown(currentMarkdown);
+
+      if (currentMarkdown !== activeDoc.content) {
         setSaveStatus('saving');
         updateDocument(activeDoc.id, { content: currentMarkdown });
         setTimeout(() => setSaveStatus('saved'), 500);
+      } else {
+        setSaveStatus('saved');
       }
-    }, 3000);
+    }, 2000);
 
     return () => {
       if (autoSaveTimerRef.current) {
         clearTimeout(autoSaveTimerRef.current);
       }
     };
-  }, [activeDoc, htmlContent, updateDocument]);
+  }, [htmlContent, activeDoc?.id]); // Only react to content or doc change
 
   // Publish handler
   const handlePublish = useCallback(() => {
@@ -792,41 +814,41 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
                 {t.workspace.aiTools}
               </button>
 
-            {showAIToolsMenu && (
-              <div style={{
-                position: 'absolute',
-                top: '100%',
-                right: 0,
-                marginTop: '4px',
-                background: colors.surface,
-                border: `1px solid ${colors.border}`,
-                borderRadius: '8px',
-                boxShadow: '0 4px 20px rgba(0, 0, 0, 0.15)',
-                zIndex: 9999,
-                minWidth: '220px',
-                overflow: 'hidden',
-              }}>
-                <Link
-                  to="/templates"
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '10px',
-                    padding: '10px 14px',
-                    color: colors.text,
-                    textDecoration: 'none',
-                    fontSize: '13px',
-                    transition: 'background 0.15s ease',
-                  }}
-                  onMouseEnter={(e) => e.currentTarget.style.background = colors.accentBg}
-                  onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
-                >
-                  <FileSearch size={16} color={colors.accent} />
-                  {t.workspace.templateMarketplace}
-                </Link>
-              </div>
-            )}
-          </div>
+              {showAIToolsMenu && (
+                <div style={{
+                  position: 'absolute',
+                  top: '100%',
+                  right: 0,
+                  marginTop: '4px',
+                  background: colors.surface,
+                  border: `1px solid ${colors.border}`,
+                  borderRadius: '8px',
+                  boxShadow: '0 4px 20px rgba(0, 0, 0, 0.15)',
+                  zIndex: 9999,
+                  minWidth: '220px',
+                  overflow: 'hidden',
+                }}>
+                  <Link
+                    to="/templates"
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '10px',
+                      padding: '10px 14px',
+                      color: colors.text,
+                      textDecoration: 'none',
+                      fontSize: '13px',
+                      transition: 'background 0.15s ease',
+                    }}
+                    onMouseEnter={(e) => e.currentTarget.style.background = colors.accentBg}
+                    onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
+                  >
+                    <FileSearch size={16} color={colors.accent} />
+                    {t.workspace.templateMarketplace}
+                  </Link>
+                </div>
+              )}
+            </div>
           )}
 
           {/* Mode toggle */}
@@ -1221,306 +1243,311 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
         minHeight: 0, // Critical: allows flex item to shrink below content size
       }}>
         {/* Main Editor Area */}
-        <div style={{
-          flex: showStructureView ? '1 1 60%' : '1 1 100%',
-          overflow: 'auto',
-          padding: '24px',
-          transition: 'flex 0.3s ease',
-          minHeight: 0, // Critical: allows flex item to shrink
-        }}>
-        {activeDoc ? (
-          isLocked ? (
-            // Locked document UI
+        <div
+          ref={scrollContainerRef}
+          onPaste={handlePaste}
+          style={{
+            flex: showStructureView ? '1 1 60%' : '1 1 100%',
+            overflow: 'auto',
+            padding: '24px',
+            transition: 'flex 0.3s ease',
+            minHeight: 0, // Critical: allows flex item to shrink
+            scrollBehavior: 'smooth',
+          }}
+        >
+          {activeDoc ? (
+            isLocked ? (
+              // Locked document UI
+              <div style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                height: '100%',
+                maxWidth: '400px',
+                margin: '0 auto',
+                textAlign: 'center',
+              }}>
+                <div style={{
+                  width: '80px',
+                  height: '80px',
+                  borderRadius: '50%',
+                  background: '#FEE2E2',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  marginBottom: '24px',
+                }}>
+                  <Lock size={40} color="#DC2626" />
+                </div>
+
+                <h2 style={{
+                  fontSize: '24px',
+                  fontWeight: 700,
+                  color: colors.text,
+                  marginBottom: '8px',
+                }}>
+                  Document Locked
+                </h2>
+
+                <p style={{
+                  fontSize: '14px',
+                  color: colors.textSecondary,
+                  marginBottom: '24px',
+                  lineHeight: 1.6,
+                }}>
+                  "{activeDoc.title}" is protected with a password. Enter the password to view and edit this document.
+                </p>
+
+                {unlockError && (
+                  <div style={{
+                    width: '100%',
+                    padding: '10px 14px',
+                    background: '#FEE2E2',
+                    borderRadius: '8px',
+                    color: '#DC2626',
+                    fontSize: '13px',
+                    marginBottom: '16px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                  }}>
+                    <ShieldAlert size={16} />
+                    {unlockError}
+                  </div>
+                )}
+
+                <div style={{ width: '100%', marginBottom: '16px' }}>
+                  <input
+                    type="password"
+                    value={unlockPassword}
+                    onChange={(e) => setUnlockPassword(e.target.value)}
+                    onKeyDown={(e) => e.key === 'Enter' && handleUnlock()}
+                    placeholder="Enter password"
+                    autoFocus
+                    style={{
+                      width: '100%',
+                      padding: '12px 16px',
+                      background: colors.surface,
+                      border: `1px solid ${colors.border}`,
+                      borderRadius: '8px',
+                      fontSize: '14px',
+                      color: colors.text,
+                      outline: 'none',
+                      boxSizing: 'border-box',
+                    }}
+                  />
+                </div>
+
+                <button
+                  onClick={handleUnlock}
+                  style={{
+                    width: '100%',
+                    padding: '12px 24px',
+                    background: colors.accent,
+                    color: '#fff',
+                    border: 'none',
+                    borderRadius: '8px',
+                    fontSize: '14px',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '8px',
+                    transition: 'all 0.2s ease',
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.transform = 'translateY(-1px)';
+                    e.currentTarget.style.boxShadow = '0 4px 12px rgba(124, 133, 237, 0.3)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.transform = 'translateY(0)';
+                    e.currentTarget.style.boxShadow = 'none';
+                  }}
+                >
+                  <Lock size={16} />
+                  Unlock Document
+                </button>
+
+                <p style={{
+                  fontSize: '12px',
+                  color: colors.textMuted,
+                  marginTop: '16px',
+                }}>
+                  Forgot password? Right-click the document in the file tree to remove the lock (requires password).
+                </p>
+              </div>
+            ) : (
+              // Normal document editor with WYSIWYG
+              <div style={{
+                maxWidth: '900px',
+                margin: '0 auto',
+              }}>
+                {/* Document title */}
+                <input
+                  type="text"
+                  value={activeDoc.title}
+                  onChange={(e) => updateDocument(activeDoc.id, { title: e.target.value })}
+                  style={{
+                    width: '100%',
+                    fontSize: '28px',
+                    fontWeight: 700,
+                    color: colors.text,
+                    background: 'transparent',
+                    border: 'none',
+                    outline: 'none',
+                    marginBottom: '24px',
+                    fontFamily: 'Inter, sans-serif',
+                  }}
+                  placeholder="Untitled Document"
+                />
+
+                {/* Editor / Preview Toggle */}
+                {editorMode === 'preview' ? (
+                  // Preview Mode - Rendered HTML
+                  <div
+                    className={`prose prose-lg max-w-none ${themeKey === 'dark' ? 'prose-dark' : ''}`}
+                    style={{
+                      color: colors.text,
+                      lineHeight: 1.8,
+                      fontSize: '16px',
+                    }}
+                    dangerouslySetInnerHTML={{ __html: htmlContent }}
+                  />
+                ) : (
+                  // Edit Mode - WYSIWYG Rich Text Editor
+                  <RichTextEditor
+                    content={htmlContent}
+                    onChange={setHtmlContent}
+                    colors={colors}
+                    isPro={isPro}
+                    onImageUpload={async (file) => {
+                      // Validate file type and size
+                      const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+                      if (!allowedTypes.includes(file.type)) {
+                        logger.warn('Unsupported image format');
+                        return URL.createObjectURL(file); // Fallback
+                      }
+                      if (file.size > 5 * 1024 * 1024) {
+                        logger.warn('Image size exceeds 5MB limit');
+                        return URL.createObjectURL(file); // Fallback
+                      }
+
+                      try {
+                        // Generate unique filename
+                        const ext = file.name.split('.').pop() || 'png';
+                        const fileName = `${crypto.randomUUID()}.${ext}`;
+                        const filePath = `documents/${activeDoc?.id || 'uploads'}/${fileName}`;
+
+                        // Upload to Supabase Storage
+                        const { data, error } = await supabase.storage
+                          .from('images')
+                          .upload(filePath, file, {
+                            cacheControl: '3600',
+                            contentType: file.type
+                          });
+
+                        if (error) {
+                          logger.warn('Cloud upload failed, using local URL:', error.message);
+                          return URL.createObjectURL(file);
+                        }
+
+                        // Get public URL
+                        const { data: { publicUrl } } = supabase.storage
+                          .from('images')
+                          .getPublicUrl(filePath);
+
+                        return publicUrl;
+                      } catch (error) {
+                        logger.error('Image upload error:', error);
+                        return URL.createObjectURL(file); // Fallback to local
+                      }
+                    }}
+                  />
+                )}
+              </div>
+            )
+          ) : (
+            // Empty state
             <div style={{
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
               justifyContent: 'center',
               height: '100%',
-              maxWidth: '400px',
-              margin: '0 auto',
-              textAlign: 'center',
+              color: colors.textMuted,
             }}>
-              <div style={{
-                width: '80px',
-                height: '80px',
-                borderRadius: '50%',
-                background: '#FEE2E2',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                marginBottom: '24px',
-              }}>
-                <Lock size={40} color="#DC2626" />
-              </div>
-
-              <h2 style={{
-                fontSize: '24px',
-                fontWeight: 700,
-                color: colors.text,
+              <FileText size={64} style={{ marginBottom: '16px', opacity: 0.3 }} />
+              <h3 style={{
+                fontSize: '18px',
+                fontWeight: 600,
                 marginBottom: '8px',
-              }}>
-                Document Locked
-              </h2>
-
-              <p style={{
-                fontSize: '14px',
                 color: colors.textSecondary,
-                marginBottom: '24px',
-                lineHeight: 1.6,
               }}>
-                "{activeDoc.title}" is protected with a password. Enter the password to view and edit this document.
+                No Document Open
+              </h3>
+              <p style={{ fontSize: '14px', marginBottom: '24px' }}>
+                Select a document from the file tree, or create a new one
               </p>
-
-              {unlockError && (
-                <div style={{
-                  width: '100%',
-                  padding: '10px 14px',
-                  background: '#FEE2E2',
-                  borderRadius: '8px',
-                  color: '#DC2626',
-                  fontSize: '13px',
-                  marginBottom: '16px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                }}>
-                  <ShieldAlert size={16} />
-                  {unlockError}
-                </div>
-              )}
-
-              <div style={{ width: '100%', marginBottom: '16px' }}>
-                <input
-                  type="password"
-                  value={unlockPassword}
-                  onChange={(e) => setUnlockPassword(e.target.value)}
-                  onKeyDown={(e) => e.key === 'Enter' && handleUnlock()}
-                  placeholder="Enter password"
-                  autoFocus
+              <div style={{ display: 'flex', gap: '12px' }}>
+                <button
+                  onClick={handleCreateNewDocument}
                   style={{
-                    width: '100%',
-                    padding: '12px 16px',
-                    background: colors.surface,
-                    border: `1px solid ${colors.border}`,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    padding: '10px 20px',
+                    background: colors.accent,
+                    color: '#fff',
+                    border: 'none',
                     borderRadius: '8px',
+                    cursor: 'pointer',
                     fontSize: '14px',
-                    color: colors.text,
-                    outline: 'none',
-                    boxSizing: 'border-box',
+                    fontWeight: 500,
+                    transition: 'all 0.2s ease',
                   }}
-                />
-              </div>
-
-              <button
-                onClick={handleUnlock}
-                style={{
-                  width: '100%',
-                  padding: '12px 24px',
-                  background: colors.accent,
-                  color: '#fff',
-                  border: 'none',
-                  borderRadius: '8px',
-                  fontSize: '14px',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '8px',
-                  transition: 'all 0.2s ease',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = 'translateY(-1px)';
-                  e.currentTarget.style.boxShadow = '0 4px 12px rgba(124, 133, 237, 0.3)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.boxShadow = 'none';
-                }}
-              >
-                <Lock size={16} />
-                Unlock Document
-              </button>
-
-              <p style={{
-                fontSize: '12px',
-                color: colors.textMuted,
-                marginTop: '16px',
-              }}>
-                Forgot password? Right-click the document in the file tree to remove the lock (requires password).
-              </p>
-            </div>
-          ) : (
-            // Normal document editor with WYSIWYG
-            <div style={{
-              maxWidth: '900px',
-              margin: '0 auto',
-            }}>
-              {/* Document title */}
-              <input
-                type="text"
-                value={activeDoc.title}
-                onChange={(e) => updateDocument(activeDoc.id, { title: e.target.value })}
-                style={{
-                  width: '100%',
-                  fontSize: '28px',
-                  fontWeight: 700,
-                  color: colors.text,
-                  background: 'transparent',
-                  border: 'none',
-                  outline: 'none',
-                  marginBottom: '24px',
-                  fontFamily: 'Inter, sans-serif',
-                }}
-                placeholder="Untitled Document"
-              />
-
-              {/* Editor / Preview Toggle */}
-              {editorMode === 'preview' ? (
-                // Preview Mode - Rendered HTML
-                <div
-                  className={`prose prose-lg max-w-none ${themeKey === 'dark' ? 'prose-dark' : ''}`}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.transform = 'scale(1.02)';
+                    e.currentTarget.style.boxShadow = '0 4px 12px rgba(124, 133, 237, 0.3)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.transform = 'scale(1)';
+                    e.currentTarget.style.boxShadow = 'none';
+                  }}
+                >
+                  <Plus size={18} />
+                  Blank Document
+                </button>
+                <button
+                  onClick={() => setShowTemplateSelector(true)}
                   style={{
-                    color: colors.text,
-                    lineHeight: 1.8,
-                    fontSize: '16px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    padding: '10px 20px',
+                    background: 'transparent',
+                    color: colors.accent,
+                    border: `1px solid ${colors.accent}`,
+                    borderRadius: '8px',
+                    cursor: 'pointer',
+                    fontSize: '14px',
+                    fontWeight: 500,
+                    transition: 'all 0.2s ease',
                   }}
-                  dangerouslySetInnerHTML={{ __html: htmlContent }}
-                />
-              ) : (
-                // Edit Mode - WYSIWYG Rich Text Editor
-                <RichTextEditor
-                  content={htmlContent}
-                  onChange={setHtmlContent}
-                  colors={colors}
-                  isPro={isPro}
-                  onImageUpload={async (file) => {
-                    // Validate file type and size
-                    const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
-                    if (!allowedTypes.includes(file.type)) {
-                      logger.warn('Unsupported image format');
-                      return URL.createObjectURL(file); // Fallback
-                    }
-                    if (file.size > 5 * 1024 * 1024) {
-                      logger.warn('Image size exceeds 5MB limit');
-                      return URL.createObjectURL(file); // Fallback
-                    }
-
-                    try {
-                      // Generate unique filename
-                      const ext = file.name.split('.').pop() || 'png';
-                      const fileName = `${crypto.randomUUID()}.${ext}`;
-                      const filePath = `documents/${activeDoc?.id || 'uploads'}/${fileName}`;
-
-                      // Upload to Supabase Storage
-                      const { data, error } = await supabase.storage
-                        .from('images')
-                        .upload(filePath, file, {
-                          cacheControl: '3600',
-                          contentType: file.type
-                        });
-
-                      if (error) {
-                        logger.warn('Cloud upload failed, using local URL:', error.message);
-                        return URL.createObjectURL(file);
-                      }
-
-                      // Get public URL
-                      const { data: { publicUrl } } = supabase.storage
-                        .from('images')
-                        .getPublicUrl(filePath);
-
-                      return publicUrl;
-                    } catch (error) {
-                      logger.error('Image upload error:', error);
-                      return URL.createObjectURL(file); // Fallback to local
-                    }
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.background = `${colors.accent}10`;
                   }}
-                />
-              )}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.background = 'transparent';
+                  }}
+                >
+                  <Layers size={18} />
+                  From Template
+                </button>
+              </div>
             </div>
-          )
-        ) : (
-          // Empty state
-          <div style={{
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            height: '100%',
-            color: colors.textMuted,
-          }}>
-            <FileText size={64} style={{ marginBottom: '16px', opacity: 0.3 }} />
-            <h3 style={{
-              fontSize: '18px',
-              fontWeight: 600,
-              marginBottom: '8px',
-              color: colors.textSecondary,
-            }}>
-              No Document Open
-            </h3>
-            <p style={{ fontSize: '14px', marginBottom: '24px' }}>
-              Select a document from the file tree, or create a new one
-            </p>
-            <div style={{ display: 'flex', gap: '12px' }}>
-              <button
-                onClick={handleCreateNewDocument}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  padding: '10px 20px',
-                  background: colors.accent,
-                  color: '#fff',
-                  border: 'none',
-                  borderRadius: '8px',
-                  cursor: 'pointer',
-                  fontSize: '14px',
-                  fontWeight: 500,
-                  transition: 'all 0.2s ease',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = 'scale(1.02)';
-                  e.currentTarget.style.boxShadow = '0 4px 12px rgba(124, 133, 237, 0.3)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = 'scale(1)';
-                  e.currentTarget.style.boxShadow = 'none';
-                }}
-              >
-                <Plus size={18} />
-                Blank Document
-              </button>
-              <button
-                onClick={() => setShowTemplateSelector(true)}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  padding: '10px 20px',
-                  background: 'transparent',
-                  color: colors.accent,
-                  border: `1px solid ${colors.accent}`,
-                  borderRadius: '8px',
-                  cursor: 'pointer',
-                  fontSize: '14px',
-                  fontWeight: 500,
-                  transition: 'all 0.2s ease',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = `${colors.accent}10`;
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = 'transparent';
-                }}
-              >
-                <Layers size={18} />
-                From Template
-              </button>
-            </div>
-          </div>
-        )}
+          )}
         </div>
 
         {/* Structure View Panel */}
@@ -1651,18 +1678,18 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
                     {keys.replace(/─/g, '').trim()}
                   </div>
                 ) : (
-                <div key={keys} style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: `1px solid ${colors.border}` }}>
-                  <span style={{ color: colors.textSecondary, fontSize: '13px' }}>{action}</span>
-                  <kbd style={{
-                    background: colors.background,
-                    padding: '4px 8px',
-                    borderRadius: '4px',
-                    fontSize: '12px',
-                    fontFamily: 'monospace',
-                    color: colors.text,
-                    border: `1px solid ${colors.border}`,
-                  }}>{keys}</kbd>
-                </div>
+                  <div key={keys} style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: `1px solid ${colors.border}` }}>
+                    <span style={{ color: colors.textSecondary, fontSize: '13px' }}>{action}</span>
+                    <kbd style={{
+                      background: colors.background,
+                      padding: '4px 8px',
+                      borderRadius: '4px',
+                      fontSize: '12px',
+                      fontFamily: 'monospace',
+                      color: colors.text,
+                      border: `1px solid ${colors.border}`,
+                    }}>{keys}</kbd>
+                  </div>
                 )
               ))}
             </div>

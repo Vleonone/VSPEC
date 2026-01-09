@@ -37,10 +37,10 @@ export default function LandingPageNew() {
   // Animated word rotation - More impactful keywords
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
   const words = ['spec', 'API', 'guide', 'PRD'];
-  
+
   // Drawer state for Features section
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  
+
   // Mobile menu state
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -106,7 +106,7 @@ export default function LandingPageNew() {
   // PWA auto-redirect: if logged in and in standalone mode, go to dashboard
   useEffect(() => {
     const isPWA = window.matchMedia('(display-mode: standalone)').matches ||
-                  (window.navigator as any).standalone === true;
+      (window.navigator as any).standalone === true;
 
     if (isPWA && isLoggedIn) {
       navigate('/dashboard', { replace: true });
@@ -123,8 +123,8 @@ export default function LandingPageNew() {
   // Animation variants for scroll-triggered animations
   const fadeInUp = {
     hidden: { opacity: 0, y: 60 },
-    visible: { 
-      opacity: 1, 
+    visible: {
+      opacity: 1,
       y: 0,
       transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] as const }
     }
@@ -142,14 +142,14 @@ export default function LandingPageNew() {
   };
 
   return (
-    <div className="min-h-screen" style={{ 
+    <div className="min-h-screen" style={{
       background: 'var(--color-bg-base)',
       fontFamily: 'var(--font-sans)',
       position: 'relative'
     }}>
       {/* GLOBAL MOTION SYSTEM - Level 0: Page-Level Motion */}
       <GlobalMotionBackground />
-      
+
       {/* Fixed Navigation */}
       <LusionNav variant="transparent" />
 
@@ -162,7 +162,7 @@ export default function LandingPageNew() {
         {/* VSPEC Brand Gradient Background */}
         <VspecGradientBackground variant="hero" showGrid={true} />
 
-        <div className="relative max-w-7xl mx-auto" style={{ 
+        <div className="relative max-w-7xl mx-auto" style={{
           zIndex: 10,
           paddingLeft: isMobile ? '20px' : '24px',
           paddingRight: isMobile ? '20px' : '24px',
@@ -208,7 +208,7 @@ export default function LandingPageNew() {
               flexDirection: isMobile ? 'column' : 'row',
             }}>
               {/* Left: Title First Line + Animated Words */}
-              <motion.div 
+              <motion.div
                 initial={{ opacity: 0, x: -40 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
@@ -216,10 +216,10 @@ export default function LandingPageNew() {
               >
                 <h1 style={{
                   fontFamily: 'var(--font-display)',
-                  fontWeight: isMobile ? 700 : 600,
-                  fontSize: isMobile ? '32px' : isTablet ? '48px' : '76px',
-                  lineHeight: isMobile ? '38px' : isTablet ? '54px' : '78px',
-                  letterSpacing: isMobile ? '-0.96px' : isTablet ? '-1.44px' : '-2.28px',
+                  fontWeight: isMobile ? 'var(--font-weight-bold)' : 'var(--font-weight-semibold)',
+                  fontSize: isMobile ? 'var(--text-mobile-4xl)' : isTablet ? 'var(--text-tablet-4xl)' : 'var(--text-hero)',
+                  lineHeight: isMobile ? 'var(--line-height-mobile-tight)' : 'var(--line-height-tight)',
+                  letterSpacing: 'var(--tracking-tight)',
                   color: 'var(--text-primary)',
                   margin: 0
                 }}>
@@ -227,7 +227,7 @@ export default function LandingPageNew() {
                   <br />
                   <span style={{ display: 'inline-block', position: 'relative' }}>
                     for every{' '}
-                    <span style={{ 
+                    <span style={{
                       display: 'inline-block',
                       position: 'relative',
                       minWidth: isMobile ? '140px' : isTablet ? '200px' : '280px',
@@ -251,10 +251,10 @@ export default function LandingPageNew() {
                     </span>
                   </span>
                 </h1>
-                
+
                 {/* Smile Icon - Positioned to the right of title (Hidden on mobile) */}
                 {!isMobile && (
-                  <motion.div 
+                  <motion.div
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: 0.5, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
@@ -276,7 +276,7 @@ export default function LandingPageNew() {
 
               {/* Right: Hero Animation */}
               {!isMobile && (
-                <motion.div 
+                <motion.div
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: 0.2, duration: 1, ease: [0.22, 1, 0.36, 1] }}
@@ -292,7 +292,7 @@ export default function LandingPageNew() {
             </div>
 
             {/* Description */}
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
@@ -300,10 +300,10 @@ export default function LandingPageNew() {
             >
               <p style={{
                 fontFamily: 'var(--font-sans)',
-                fontWeight: 400,
-                fontSize: isMobile ? '16px' : isTablet ? '18px' : '20px',
-                lineHeight: isMobile ? '24px' : isTablet ? '27px' : '30px',
-                color: 'var(--text-primary)',
+                fontWeight: 'var(--font-weight-normal)',
+                fontSize: isMobile ? 'var(--text-mobile-lg)' : 'var(--text-lg)',
+                lineHeight: 'var(--line-height-normal)',
+                color: 'var(--text-secondary)',
                 maxWidth: 'var(--content-width-text)',
                 margin: 0
               }}>
@@ -405,7 +405,7 @@ export default function LandingPageNew() {
       <InteractiveDemoPanel />
 
       {/* Value Proposition - Why Vspec */}
-      <section className="px-6" style={{ 
+      <section className="px-6" style={{
         position: 'relative',
         backgroundImage: `url(${backgroundDots})`,
         backgroundSize: 'cover',
@@ -416,14 +416,14 @@ export default function LandingPageNew() {
         overflow: 'hidden'
       }}>
         {/* Gradient Overlay for subtle effect - adapts to theme */}
-        <div 
+        <div
           className="why-vspec-overlay"
           style={{
             position: 'absolute',
             inset: 0,
             pointerEvents: 'none',
             zIndex: 1
-          }} 
+          }}
         />
         <div style={{ maxWidth: '1400px', margin: '0 auto', position: 'relative', zIndex: 2 }}>
           {/* Section Header */}
@@ -436,19 +436,19 @@ export default function LandingPageNew() {
           >
             <h2 style={{
               fontFamily: 'var(--font-display)',
-              fontWeight: 350,
-              fontSize: '64px',
-              lineHeight: '72px',
-              letterSpacing: '-2px',
+              fontWeight: 'var(--font-weight-bold)',
+              fontSize: isMobile ? 'var(--text-mobile-4xl)' : 'var(--text-6xl)',
+              lineHeight: 'var(--line-height-tight)',
+              letterSpacing: 'var(--tracking-tight)',
               color: 'var(--text-primary)',
-              marginBottom: '24px'
+              marginBottom: 'var(--spacing-lg)'
             }}>
               Why teams choose Vspec
             </h2>
             <p style={{
               fontFamily: 'var(--font-sans)',
-              fontSize: '22px',
-              lineHeight: '34px',
+              fontSize: isMobile ? 'var(--text-mobile-lg)' : 'var(--text-xl)',
+              lineHeight: 'var(--line-height-relaxed)',
               color: 'var(--text-secondary)',
               maxWidth: 'var(--content-width-text)',
               margin: '0 auto'
@@ -495,7 +495,7 @@ export default function LandingPageNew() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: i * 0.1 }}
-                whileHover={{ 
+                whileHover={{
                   y: -4,
                   transition: { duration: 0.3 }
                 }}
@@ -548,7 +548,7 @@ export default function LandingPageNew() {
       </section>
 
       {/* Transition Section - Hero to Features */}
-      <section className="relative" style={{ 
+      <section className="relative" style={{
         height: '180px',
         overflow: 'hidden',
         background: 'var(--color-bg-base)'
@@ -557,10 +557,10 @@ export default function LandingPageNew() {
       </section>
 
       {/* Features Section - Interactive Drawer Style */}
-      <motion.section 
-        id="features" 
-        className="relative overflow-hidden" 
-        style={{ 
+      <motion.section
+        id="features"
+        className="relative overflow-hidden"
+        style={{
           paddingTop: isMobile ? '40px' : isTablet ? '50px' : '60px',
           paddingBottom: isMobile ? '40px' : isTablet ? '50px' : '60px',
           paddingLeft: isMobile ? '16px' : '24px',
@@ -569,7 +569,7 @@ export default function LandingPageNew() {
       >
         <div className="relative z-10 max-w-5xl mx-auto">
           {/* Interactive Drawer Container */}
-          <motion.div 
+          <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
@@ -592,7 +592,7 @@ export default function LandingPageNew() {
               overflow: 'hidden'
             }}>
               {/* Animated Dot Pattern */}
-              <div 
+              <div
                 className="absolute inset-0 opacity-30"
                 style={{
                   backgroundImage: `radial-gradient(circle, #7C85ED 2px, transparent 2px)`,
@@ -600,7 +600,7 @@ export default function LandingPageNew() {
                   animation: 'dotFloat 20s linear infinite'
                 }}
               />
-              
+
               {/* Floating Illustration Elements */}
               <div style={{
                 position: 'absolute',
@@ -640,8 +640,8 @@ export default function LandingPageNew() {
             </div>
 
             {/* Drawer Content - Expandable */}
-            <motion.div 
-              animate={{ 
+            <motion.div
+              animate={{
                 height: isDrawerOpen ? 'auto' : '320px'
               }}
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
@@ -661,15 +661,15 @@ export default function LandingPageNew() {
                   marginBottom: '40px',
                   maxWidth: 'var(--content-width-text)'
                 }}>
-                  {isDrawerOpen 
+                  {isDrawerOpen
                     ? 'Discover our comprehensive AI-driven documentation platform featuring automated error detection, narrative consistency validation, and intelligent structure analysis. Built for teams who demand excellence.'
                     : 'Automated error checking, narrative consistency, and structure validation for professional documentation.'
                   }
                 </p>
 
                 {/* Features Grid - Only visible when expanded */}
-                <motion.div 
-                  animate={{ 
+                <motion.div
+                  animate={{
                     opacity: isDrawerOpen ? 1 : 0,
                     display: isDrawerOpen ? 'grid' : 'none'
                   }}
@@ -722,9 +722,9 @@ export default function LandingPageNew() {
                         border: '1px solid rgba(255, 255, 255, 0.15)'
                       }}
                     >
-                      <feature.icon style={{ 
-                        width: '24px', 
-                        height: '24px', 
+                      <feature.icon style={{
+                        width: '24px',
+                        height: '24px',
                         color: 'var(--text-primary-dark)',
                         marginBottom: '16px'
                       }} />
@@ -751,7 +751,7 @@ export default function LandingPageNew() {
                 </motion.div>
 
                 {/* Hover Indicator */}
-                <div style={{ 
+                <div style={{
                   fontFamily: 'Inter, sans-serif',
                   fontSize: '13px',
                   fontWeight: 500,
@@ -789,14 +789,14 @@ export default function LandingPageNew() {
       </motion.section>
 
       {/* How It Works */}
-      <section id="how-it-works" className="px-6" style={{ 
+      <section id="how-it-works" className="px-6" style={{
         background: 'var(--color-bg-base)',
         paddingTop: '60px',
         paddingBottom: '60px'
       }}>
         <div className="max-w-7xl mx-auto">
           {/* Section Header */}
-          <motion.div 
+          <motion.div
             className="text-center mb-24"
             initial="hidden"
             whileInView="visible"
@@ -828,7 +828,7 @@ export default function LandingPageNew() {
           {/* Workflow Steps - Vertical Layout */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '120px' }}>
             {/* Step 1: Upload & Parse */}
-            <motion.div 
+            <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
@@ -905,7 +905,7 @@ export default function LandingPageNew() {
             </motion.div>
 
             {/* Step 2: AI Review */}
-            <motion.div 
+            <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
@@ -983,7 +983,7 @@ export default function LandingPageNew() {
             </motion.div>
 
             {/* Step 3: Team Collaboration */}
-            <motion.div 
+            <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
@@ -998,22 +998,22 @@ export default function LandingPageNew() {
               {/* Left Content */}
               <div style={{ flex: '1', maxWidth: '520px' }}>
                 <h3 style={{
-                  fontFamily: 'Inter, sans-serif',
-                  fontWeight: 350,
-                  fontSize: '56px',
-                  lineHeight: '60px',
-                  letterSpacing: '-1.68px',
+                  fontFamily: 'var(--font-display)',
+                  fontWeight: 'var(--font-weight-bold)',
+                  fontSize: isMobile ? 'var(--text-mobile-3xl)' : 'var(--text-5xl)',
+                  lineHeight: 'var(--line-height-tight)',
+                  letterSpacing: 'var(--tracking-tight)',
                   color: 'var(--text-primary)',
-                  marginBottom: '24px'
+                  marginBottom: 'var(--spacing-lg)'
                 }}>
                   Team Collaboration
                 </h3>
                 <p style={{
-                  fontFamily: 'Inter, sans-serif',
-                  fontSize: '20px',
-                  lineHeight: '32px',
-                  color: 'var(--text-primary)',
-                  marginBottom: '32px'
+                  fontFamily: 'var(--font-sans)',
+                  fontSize: isMobile ? 'var(--text-mobile-lg)' : 'var(--text-lg)',
+                  lineHeight: 'var(--line-height-relaxed)',
+                  color: 'var(--text-secondary)',
+                  marginBottom: 'var(--spacing-xl)'
                 }}>
                   Multiple team members can edit, comment, and review simultaneously with version control. Track changes and maintain documentation quality across your team.
                 </p>
@@ -1060,7 +1060,7 @@ export default function LandingPageNew() {
             </motion.div>
 
             {/* Step 4: Publish */}
-            <motion.div 
+            <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
@@ -1076,22 +1076,22 @@ export default function LandingPageNew() {
               {/* Left Content */}
               <div style={{ flex: '1', maxWidth: '520px' }}>
                 <h3 style={{
-                  fontFamily: 'Inter, sans-serif',
-                  fontWeight: 350,
-                  fontSize: '56px',
-                  lineHeight: '60px',
-                  letterSpacing: '-1.68px',
+                  fontFamily: 'var(--font-display)',
+                  fontWeight: 'var(--font-weight-bold)',
+                  fontSize: isMobile ? 'var(--text-mobile-3xl)' : 'var(--text-5xl)',
+                  lineHeight: 'var(--line-height-tight)',
+                  letterSpacing: 'var(--tracking-tight)',
                   color: 'var(--text-primary)',
-                  marginBottom: '24px'
+                  marginBottom: 'var(--spacing-lg)'
                 }}>
                   Publish
                 </h3>
                 <p style={{
-                  fontFamily: 'Inter, sans-serif',
-                  fontSize: '20px',
-                  lineHeight: '32px',
-                  color: 'var(--text-primary)',
-                  marginBottom: '32px'
+                  fontFamily: 'var(--font-sans)',
+                  fontSize: isMobile ? 'var(--text-mobile-lg)' : 'var(--text-lg)',
+                  lineHeight: 'var(--line-height-relaxed)',
+                  color: 'var(--text-secondary)',
+                  marginBottom: 'var(--spacing-xl)'
                 }}>
                   Deploy to production with one click. Updates propagate instantly across all endpoints with CDN distribution and intelligent caching.
                 </p>
@@ -1138,7 +1138,7 @@ export default function LandingPageNew() {
             </motion.div>
 
             {/* Step 5: Document Structure Graph */}
-            <motion.div 
+            <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
@@ -1229,13 +1229,13 @@ export default function LandingPageNew() {
       </section>
 
       {/* Pricing */}
-      <section id="pricing" className="px-6" style={{ 
+      <section id="pricing" className="px-6" style={{
         background: 'var(--color-surface)',
         paddingTop: '60px',
         paddingBottom: '60px'
       }}>
         <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
-          <motion.div 
+          <motion.div
             className="text-center mb-20"
             initial="hidden"
             whileInView="visible"
@@ -1244,22 +1244,22 @@ export default function LandingPageNew() {
           >
             <h2 style={{
               fontFamily: 'var(--font-display)',
-              fontWeight: 350,
-              fontSize: '64px',
-              lineHeight: '72px',
-              letterSpacing: '-2px',
+              fontWeight: 'var(--font-weight-bold)',
+              fontSize: isMobile ? 'var(--text-mobile-4xl)' : 'var(--text-6xl)',
+              lineHeight: 'var(--line-height-tight)',
+              letterSpacing: 'var(--tracking-tight)',
               color: 'var(--text-primary)',
-              marginBottom: '24px'
+              marginBottom: 'var(--spacing-lg)'
             }}>
               Built for every team size
             </h2>
             <p style={{
               fontFamily: 'var(--font-sans)',
-              fontSize: '22px',
-              lineHeight: '34px',
+              fontSize: isMobile ? 'var(--text-mobile-lg)' : 'var(--text-xl)',
+              lineHeight: 'var(--line-height-relaxed)',
               color: 'var(--text-secondary)',
               maxWidth: 'var(--content-width-text)',
-              margin: '0 auto 16px'
+              margin: '0 auto var(--spacing-md)'
             }}>
               Start free to experience AI-powered documentation. Upgrade when you need advanced features and team collaboration.
             </p>
@@ -1328,176 +1328,176 @@ export default function LandingPageNew() {
               }
             ].map((plan, index) => {
               // Determine CTA link based on plan type
-              const ctaLink = plan.name === 'Free' ? '/dashboard' 
-                : plan.name === 'Enterprise' ? '/contact' 
-                : '/signup';
+              const ctaLink = plan.name === 'Free' ? '/dashboard'
+                : plan.name === 'Enterprise' ? '/contact'
+                  : '/signup';
               const ctaText = plan.name === 'Enterprise' ? 'Contact Sales' : 'Get started';
-              
+
               return (
-              <div
-                key={index}
-                style={{
-                  position: 'relative',
-                  transform: plan.highlighted ? 'scale(1.05)' : 'scale(1)'
-                }}
-              >
                 <div
+                  key={index}
                   style={{
-                    background: plan.highlighted ? '#1A1A1A' : '#FFFFFF',
-                    border: plan.highlighted ? 'none' : '1px solid rgba(0, 0, 0, 0.06)',
-                    borderRadius: '16px',
-                    padding: '40px 32px',
-                    height: '100%',
-                    boxShadow: plan.highlighted 
-                      ? '0 8px 24px rgba(0, 0, 0, 0.12)' 
-                      : '0 2px 8px rgba(0, 0, 0, 0.04)'
+                    position: 'relative',
+                    transform: plan.highlighted ? 'scale(1.05)' : 'scale(1)'
                   }}
                 >
-                {plan.badge && (
-                  <div style={{
-                    position: 'absolute',
-                    top: '-12px',
-                    left: '50%',
-                    transform: 'translateX(-50%)',
-                    background: '#7C85ED',
-                    color: '#ffffff',
-                    padding: '6px 16px',
-                    borderRadius: '100px',
-                    fontSize: '12px',
-                    fontWeight: 700,
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.5px'
-                  }}>
-                    {plan.badge}
-                  </div>
-                )}
-                <h3 style={{
-                  fontFamily: 'var(--font-display)',
-                  fontWeight: 600,
-                  fontSize: '24px',
-                  color: plan.highlighted ? 'var(--text-primary-dark)' : 'var(--text-primary-light)',
-                  marginBottom: '8px'
-                }}>
-                  {plan.name}
-                </h3>
-                <p style={{
-                  fontFamily: 'var(--font-sans)',
-                  fontSize: '14px',
-                  color: plan.highlighted ? 'var(--text-secondary-dark)' : 'var(--text-muted-light)',
-                  marginBottom: '24px',
-                  minHeight: '40px'
-                }}>
-                  {plan.description}
-                </p>
-                <div style={{ marginBottom: '8px' }}>
-                  <span style={{
-                    fontFamily: 'var(--font-display)',
-                    fontWeight: 700,
-                    fontSize: '48px',
-                    color: plan.highlighted ? 'var(--text-primary-dark)' : 'var(--text-primary-light)'
-                  }}>
-                    {plan.price}
-                  </span>
-                  <span style={{
-                    fontFamily: 'var(--font-sans)',
-                    fontSize: '16px',
-                    color: plan.highlighted ? 'var(--text-secondary-dark)' : 'var(--text-muted-light)',
-                    marginLeft: '8px'
-                  }}>
-                    {plan.period}
-                  </span>
-                </div>
-                {plan.savings && (
-                  <div style={{
-                    background: 'rgba(124, 133, 237, 0.15)',
-                    color: plan.highlighted ? 'var(--text-inverse)' : 'var(--text-accent)',
-                    padding: '6px 12px',
-                    borderRadius: '6px',
-                    fontSize: '12px',
-                    fontWeight: 600,
-                    fontFamily: 'var(--font-sans)',
-                    marginBottom: '24px',
-                    display: 'inline-block'
-                  }}>
-                    {plan.savings}
-                  </div>
-                )}
-                <Link to={ctaLink}>
-                  <button style={{
-                    width: '100%',
-                    background: plan.highlighted ? 'var(--text-primary-dark)' : 'var(--text-primary-light)',
-                    color: plan.highlighted ? 'var(--text-primary-light)' : 'var(--text-primary-dark)',
-                    border: 'none',
-                    borderRadius: '100px',
-                    padding: '12px 24px',
-                    fontFamily: 'var(--font-sans)',
-                    fontWeight: 600,
-                    fontSize: '14px',
-                    cursor: 'pointer',
-                    marginBottom: '32px',
-                    transition: 'all 0.3s cubic-bezier(0.22, 1, 0.36, 1)'
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.transform = 'scale(1.03)';
-                    e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.transform = 'scale(1)';
-                    e.currentTarget.style.boxShadow = 'none';
-                  }}
+                  <div
+                    style={{
+                      background: plan.highlighted ? 'var(--color-text-primary)' : 'var(--color-surface)',
+                      border: plan.highlighted ? 'none' : '1px solid rgba(0, 0, 0, 0.06)',
+                      borderRadius: 'var(--radius-xl)',
+                      padding: 'var(--spacing-2xl) var(--spacing-xl)',
+                      height: '100%',
+                      boxShadow: plan.highlighted
+                        ? 'var(--shadow-neu)'
+                        : 'var(--shadow-neu-sm)'
+                    }}
                   >
-                                        {ctaText}
-                  </button>
-                </Link>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                  {plan.features.map((feature, i) => {
-                    const isIncluded = feature.startsWith('✓');
-                    const isExcluded = feature.startsWith('✗');
-                    const cleanFeature = feature.replace(/^[✓✗]\s*/, '');
-                    
-                    return (
-                      <div key={i} style={{ 
-                        display: 'flex', 
-                        gap: '12px', 
-                        alignItems: 'flex-start'
+                    {plan.badge && (
+                      <div style={{
+                        position: 'absolute',
+                        top: '-12px',
+                        left: '50%',
+                        transform: 'translateX(-50%)',
+                        background: '#7C85ED',
+                        color: '#ffffff',
+                        padding: '6px 16px',
+                        borderRadius: '100px',
+                        fontSize: '12px',
+                        fontWeight: 700,
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.5px'
                       }}>
-                        {isIncluded && (
-                          <Check style={{ 
-                            width: '18px', 
-                            height: '18px', 
-                            color: 'var(--text-accent)',
-                            flexShrink: 0,
-                            marginTop: '2px'
-                          }} />
-                        )}
-                        {isExcluded && (
-                          <XCircle style={{ 
-                            width: '18px', 
-                            height: '18px', 
-                            color: plan.highlighted ? '#B0B0B0' : '#B0B0B0',
-                            flexShrink: 0,
-                            marginTop: '2px'
-                          }} />
-                        )}
-                        <span style={{
-                          fontFamily: 'var(--font-sans)',
-                          fontSize: '15px',
-                          lineHeight: '22px',
-                          color: isExcluded 
-                            ? (plan.highlighted ? 'var(--text-muted-dark)' : 'var(--text-muted-light)')
-                            : (plan.highlighted ? 'var(--text-primary-dark)' : 'var(--text-primary-light)'),
-                          textDecoration: isExcluded ? 'line-through' : 'none'
-                        }}>
-                          {cleanFeature}
-                        </span>
+                        {plan.badge}
                       </div>
-                    );
-                  })}
+                    )}
+                    <h3 style={{
+                      fontFamily: 'var(--font-display)',
+                      fontWeight: 600,
+                      fontSize: '24px',
+                      color: plan.highlighted ? 'var(--text-primary-dark)' : 'var(--text-primary-light)',
+                      marginBottom: '8px'
+                    }}>
+                      {plan.name}
+                    </h3>
+                    <p style={{
+                      fontFamily: 'var(--font-sans)',
+                      fontSize: '14px',
+                      color: plan.highlighted ? 'var(--text-secondary-dark)' : 'var(--text-muted-light)',
+                      marginBottom: '24px',
+                      minHeight: '40px'
+                    }}>
+                      {plan.description}
+                    </p>
+                    <div style={{ marginBottom: '8px' }}>
+                      <span style={{
+                        fontFamily: 'var(--font-display)',
+                        fontWeight: 700,
+                        fontSize: '48px',
+                        color: plan.highlighted ? 'var(--text-primary-dark)' : 'var(--text-primary-light)'
+                      }}>
+                        {plan.price}
+                      </span>
+                      <span style={{
+                        fontFamily: 'var(--font-sans)',
+                        fontSize: '16px',
+                        color: plan.highlighted ? 'var(--text-secondary-dark)' : 'var(--text-muted-light)',
+                        marginLeft: '8px'
+                      }}>
+                        {plan.period}
+                      </span>
+                    </div>
+                    {plan.savings && (
+                      <div style={{
+                        background: 'rgba(124, 133, 237, 0.15)',
+                        color: plan.highlighted ? 'var(--text-inverse)' : 'var(--text-accent)',
+                        padding: '6px 12px',
+                        borderRadius: '6px',
+                        fontSize: '12px',
+                        fontWeight: 600,
+                        fontFamily: 'var(--font-sans)',
+                        marginBottom: '24px',
+                        display: 'inline-block'
+                      }}>
+                        {plan.savings}
+                      </div>
+                    )}
+                    <Link to={ctaLink}>
+                      <button style={{
+                        width: '100%',
+                        background: plan.highlighted ? 'var(--text-primary-dark)' : 'var(--text-primary-light)',
+                        color: plan.highlighted ? 'var(--text-primary-light)' : 'var(--text-primary-dark)',
+                        border: 'none',
+                        borderRadius: '100px',
+                        padding: '12px 24px',
+                        fontFamily: 'var(--font-sans)',
+                        fontWeight: 600,
+                        fontSize: '14px',
+                        cursor: 'pointer',
+                        marginBottom: '32px',
+                        transition: 'all 0.3s cubic-bezier(0.22, 1, 0.36, 1)'
+                      }}
+                        onMouseEnter={(e) => {
+                          e.currentTarget.style.transform = 'scale(1.03)';
+                          e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+                        }}
+                        onMouseLeave={(e) => {
+                          e.currentTarget.style.transform = 'scale(1)';
+                          e.currentTarget.style.boxShadow = 'none';
+                        }}
+                      >
+                        {ctaText}
+                      </button>
+                    </Link>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+                      {plan.features.map((feature, i) => {
+                        const isIncluded = feature.startsWith('✓');
+                        const isExcluded = feature.startsWith('✗');
+                        const cleanFeature = feature.replace(/^[✓✗]\s*/, '');
+
+                        return (
+                          <div key={i} style={{
+                            display: 'flex',
+                            gap: '12px',
+                            alignItems: 'flex-start'
+                          }}>
+                            {isIncluded && (
+                              <Check style={{
+                                width: '18px',
+                                height: '18px',
+                                color: 'var(--text-accent)',
+                                flexShrink: 0,
+                                marginTop: '2px'
+                              }} />
+                            )}
+                            {isExcluded && (
+                              <XCircle style={{
+                                width: '18px',
+                                height: '18px',
+                                color: plan.highlighted ? '#B0B0B0' : '#B0B0B0',
+                                flexShrink: 0,
+                                marginTop: '2px'
+                              }} />
+                            )}
+                            <span style={{
+                              fontFamily: 'var(--font-sans)',
+                              fontSize: '15px',
+                              lineHeight: '22px',
+                              color: isExcluded
+                                ? (plan.highlighted ? 'var(--text-muted-dark)' : 'var(--text-muted-light)')
+                                : (plan.highlighted ? 'var(--text-primary-dark)' : 'var(--text-primary-light)'),
+                              textDecoration: isExcluded ? 'line-through' : 'none'
+                            }}>
+                              {cleanFeature}
+                            </span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
                 </div>
-                </div>
-              </div>
-            );
-          })}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -1517,13 +1517,13 @@ export default function LandingPageNew() {
             className="text-center mb-16"
           >
             <h2 style={{
-              fontFamily: 'Inter, sans-serif',
-              fontWeight: 350,
-              fontSize: '48px',
-              lineHeight: '56px',
-              letterSpacing: '-1.5px',
-              color: '#ffffff',
-              marginBottom: '16px'
+              fontFamily: 'var(--font-display)',
+              fontWeight: 'var(--font-weight-bold)',
+              fontSize: isMobile ? 'var(--text-mobile-3xl)' : 'var(--text-5xl)',
+              lineHeight: 'var(--line-height-tight)',
+              letterSpacing: 'var(--tracking-tight)',
+              color: 'var(--color-text-inverse)',
+              marginBottom: 'var(--spacing-md)'
             }}>
               Trusted by documentation teams worldwide
             </h2>
@@ -1573,7 +1573,7 @@ export default function LandingPageNew() {
       </section>
 
       {/* Use Cases - Who needs Vspec */}
-      <section className="px-6" style={{ 
+      <section className="px-6" style={{
         background: '#FAFAFA',
         paddingTop: '100px',
         paddingBottom: '100px'
@@ -1658,34 +1658,34 @@ export default function LandingPageNew() {
                     border: '1px solid #E8E8E8'
                   }}
                 >
-                {/* ✅ CORRECT - Icon without container, following VSPEC ICON CRITICAL RULE */}
-                <useCase.icon 
-                  style={{ 
-                    width: '48px', 
-                    height: '48px', 
-                    color: '#333333',  // text-gray-700 equivalent
-                    marginBottom: '20px',
-                    strokeWidth: 1.5
-                  }} 
-                />
-                <h3 style={{
-                  fontFamily: 'Inter, sans-serif',
-                  fontWeight: 600,
-                  fontSize: '22px',
-                  lineHeight: '30px',
-                  color: 'var(--text-primary)',
-                  marginBottom: '12px'
-                }}>
-                  {useCase.title}
-                </h3>
-                <p style={{
-                  fontFamily: 'Inter, sans-serif',
-                  fontSize: '16px',
-                  lineHeight: '24px',
-                  color: 'var(--text-secondary)'
-                }}>
-                  {useCase.description}
-                </p>
+                  {/* ✅ CORRECT - Icon without container, following VSPEC ICON CRITICAL RULE */}
+                  <useCase.icon
+                    style={{
+                      width: '48px',
+                      height: '48px',
+                      color: '#333333',  // text-gray-700 equivalent
+                      marginBottom: '20px',
+                      strokeWidth: 1.5
+                    }}
+                  />
+                  <h3 style={{
+                    fontFamily: 'Inter, sans-serif',
+                    fontWeight: 600,
+                    fontSize: '22px',
+                    lineHeight: '30px',
+                    color: 'var(--text-primary)',
+                    marginBottom: '12px'
+                  }}>
+                    {useCase.title}
+                  </h3>
+                  <p style={{
+                    fontFamily: 'Inter, sans-serif',
+                    fontSize: '16px',
+                    lineHeight: '24px',
+                    color: 'var(--text-secondary)'
+                  }}>
+                    {useCase.description}
+                  </p>
                 </Card3D>
               </motion.div>
             ))}
@@ -1694,7 +1694,7 @@ export default function LandingPageNew() {
       </section>
 
       {/* Final CTA */}
-      <section className="px-6" style={{ 
+      <section className="px-6" style={{
         background: 'var(--color-surface)',
         paddingTop: '60px',
         paddingBottom: '60px'
@@ -1707,22 +1707,22 @@ export default function LandingPageNew() {
             transition={{ duration: 0.8 }}
           >
             <h2 style={{
-              fontFamily: 'Inter, sans-serif',
-              fontWeight: 350,
-              fontSize: '72px',
-              lineHeight: '80px',
-              letterSpacing: '-2.5px',
+              fontFamily: 'var(--font-display)',
+              fontWeight: 'var(--font-weight-bold)',
+              fontSize: isMobile ? 'var(--text-mobile-4xl)' : 'var(--text-7xl)',
+              lineHeight: 'var(--line-height-tight)',
+              letterSpacing: 'var(--tracking-tight)',
               color: 'var(--text-primary)',
-              marginBottom: '24px'
+              marginBottom: 'var(--spacing-lg)'
             }}>
               Ready to elevate your documentation?
             </h2>
             <p style={{
-              fontFamily: 'Inter, sans-serif',
-              fontSize: '24px',
-              lineHeight: '36px',
+              fontFamily: 'var(--font-sans)',
+              fontSize: isMobile ? 'var(--text-mobile-lg)' : 'var(--text-2xl)',
+              lineHeight: 'var(--line-height-relaxed)',
               color: 'var(--text-secondary)',
-              marginBottom: '48px'
+              marginBottom: 'var(--spacing-3xl)'
             }}>
               Start free. No credit card required. Upgrade anytime.
             </p>
@@ -1746,14 +1746,14 @@ export default function LandingPageNew() {
                   transition: 'all var(--duration-slow) var(--ease-out)',
                   boxShadow: 'var(--shadow-neu)'
                 }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = 'scale(1.05) translateY(-2px)';
-                  e.currentTarget.style.boxShadow = 'var(--shadow-neu-hover)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = 'scale(1)';
-                  e.currentTarget.style.boxShadow = 'var(--shadow-neu)';
-                }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.transform = 'scale(1.05) translateY(-2px)';
+                    e.currentTarget.style.boxShadow = 'var(--shadow-neu-hover)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.transform = 'scale(1)';
+                    e.currentTarget.style.boxShadow = 'var(--shadow-neu)';
+                  }}
                 >
                   Start for free
                 </button>
@@ -1772,26 +1772,26 @@ export default function LandingPageNew() {
                   transition: 'all var(--duration-slow) var(--ease-out)',
                   boxShadow: 'var(--shadow-neu)'
                 }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = 'scale(1.05)';
-                  e.currentTarget.style.background = 'var(--color-bg-subtle)';
-                  e.currentTarget.style.color = 'var(--color-text-primary)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = 'scale(1)';
-                  e.currentTarget.style.background = 'var(--color-surface)';
-                  e.currentTarget.style.color = 'var(--color-text-secondary)';
-                }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.transform = 'scale(1.05)';
+                    e.currentTarget.style.background = 'var(--color-bg-subtle)';
+                    e.currentTarget.style.color = 'var(--color-text-primary)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.transform = 'scale(1)';
+                    e.currentTarget.style.background = 'var(--color-surface)';
+                    e.currentTarget.style.color = 'var(--color-text-secondary)';
+                  }}
                 >
                   View pricing
                 </button>
               </Link>
             </div>
             <p style={{
-              fontFamily: 'Inter, sans-serif',
-              fontSize: '14px',
-              color: '#9CA3AF',
-              marginTop: '24px'
+              fontFamily: 'var(--font-sans)',
+              fontSize: 'var(--text-sm)',
+              color: 'var(--text-muted)',
+              marginTop: 'var(--spacing-lg)'
             }}>
               Join 500+ teams using Vspec to build better documentation
             </p>
@@ -1806,7 +1806,7 @@ export default function LandingPageNew() {
         color: '#ffffff'
       }}>
         <div className="max-w-7xl mx-auto">
-          <motion.div 
+          <motion.div
             className="flex items-center justify-between mb-12"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1817,30 +1817,42 @@ export default function LandingPageNew() {
               <VspecWordmark size="xl" color="#FFFFFF" />
             </div>
             <div className="flex gap-6">
-              <Link to="/login" style={{
-                fontFamily: 'Inter, sans-serif',
-                fontSize: '14px',
-                color: 'rgba(255,255,255,0.7)',
-                textDecoration: 'none',
-                transition: 'color 0.2s'
-              }}
-              onMouseEnter={(e) => e.currentTarget.style.color = 'rgba(255,255,255,1)'}
-              onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(255,255,255,0.7)'}
+              <button
+                onClick={() => navigate('/login')}
+                style={{
+                  fontFamily: 'var(--font-sans)',
+                  fontSize: 'var(--text-sm)',
+                  color: 'rgba(255,255,255,0.7)',
+                  background: 'none',
+                  border: 'none',
+                  cursor: 'pointer',
+                  textDecoration: 'none',
+                  transition: 'color var(--duration-fast)',
+                  padding: 0
+                }}
+                onMouseEnter={(e) => e.currentTarget.style.color = 'rgba(255,255,255,1)'}
+                onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(255,255,255,0.7)'}
               >
                 Sign in
-              </Link>
-              <Link to="/pricing" style={{
-                fontFamily: 'Inter, sans-serif',
-                fontSize: '14px',
-                color: 'rgba(255,255,255,0.7)',
-                textDecoration: 'none',
-                transition: 'color 0.2s'
-              }}
-              onMouseEnter={(e) => e.currentTarget.style.color = 'rgba(255,255,255,1)'}
-              onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(255,255,255,0.7)'}
+              </button>
+              <button
+                onClick={() => navigate('/signup')}
+                style={{
+                  fontFamily: 'var(--font-sans)',
+                  fontSize: 'var(--text-sm)',
+                  color: 'rgba(255,255,255,0.7)',
+                  background: 'none',
+                  border: 'none',
+                  cursor: 'pointer',
+                  textDecoration: 'none',
+                  transition: 'color var(--duration-fast)',
+                  padding: 0
+                }}
+                onMouseEnter={(e) => e.currentTarget.style.color = 'rgba(255,255,255,1)'}
+                onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(255,255,255,0.7)'}
               >
                 Get started
-              </Link>
+              </button>
             </div>
           </motion.div>
           {/* Legal Links */}
@@ -1858,8 +1870,8 @@ export default function LandingPageNew() {
               textDecoration: 'none',
               transition: 'color 0.2s'
             }}
-            onMouseEnter={(e) => e.currentTarget.style.color = 'rgba(255,255,255,1)'}
-            onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(255,255,255,0.6)'}
+              onMouseEnter={(e) => e.currentTarget.style.color = 'rgba(255,255,255,1)'}
+              onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(255,255,255,0.6)'}
             >
               Privacy Policy
             </Link>
@@ -1870,8 +1882,8 @@ export default function LandingPageNew() {
               textDecoration: 'none',
               transition: 'color 0.2s'
             }}
-            onMouseEnter={(e) => e.currentTarget.style.color = 'rgba(255,255,255,1)'}
-            onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(255,255,255,0.6)'}
+              onMouseEnter={(e) => e.currentTarget.style.color = 'rgba(255,255,255,1)'}
+              onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(255,255,255,0.6)'}
             >
               Terms of Service
             </Link>
@@ -1882,8 +1894,8 @@ export default function LandingPageNew() {
               textDecoration: 'none',
               transition: 'color 0.2s'
             }}
-            onMouseEnter={(e) => e.currentTarget.style.color = 'rgba(255,255,255,1)'}
-            onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(255,255,255,0.6)'}
+              onMouseEnter={(e) => e.currentTarget.style.color = 'rgba(255,255,255,1)'}
+              onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(255,255,255,0.6)'}
             >
               Contact Us
             </Link>
@@ -1894,8 +1906,8 @@ export default function LandingPageNew() {
               textDecoration: 'none',
               transition: 'color 0.2s'
             }}
-            onMouseEnter={(e) => e.currentTarget.style.color = 'rgba(255,255,255,1)'}
-            onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(255,255,255,0.6)'}
+              onMouseEnter={(e) => e.currentTarget.style.color = 'rgba(255,255,255,1)'}
+              onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(255,255,255,0.6)'}
             >
               Documentation
             </Link>
