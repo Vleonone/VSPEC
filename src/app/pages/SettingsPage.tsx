@@ -314,7 +314,7 @@ export default function SettingsPage() {
       if (vdidUser) {
         // VDID user - show VID, no random user ID
         setProfile({
-          username: vdidUser.display_name || vdidUser.username || vdidUser.name || 'VDID User',
+          username: vdidUser.display_name || 'VDID User',
           email: vdidUser.email || '',
           avatar: vdidUser.avatar || null,
           createdAt: vdidUser.created_at || new Date().toISOString(),
@@ -633,36 +633,23 @@ export default function SettingsPage() {
 
       case 'security':
         return (
-          <div className="space-y-6">
+          <div className="space-y-8">
             {/* Password Change */}
-            <div
-              className="p-4"
-              style={{
-                background: '#F9FAFB',
-                borderRadius: '12px',
-                border: '1px solid #E5E7EB'
-              }}
-            >
+            <div className="p-6 card-neu">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <Key className="w-5 h-5" style={{ color: '#6B7280' }} />
+                <div className="flex items-center gap-4">
+                  <div className="icon-3d p-2">
+                    <Key className="w-5 h-5 text-primary" />
+                  </div>
                   <div>
-                    <h4 style={{ fontSize: '14px', fontWeight: '600', color: '#1F2937' }}>Password</h4>
-                    <p style={{ fontSize: '13px', color: '#6B7280' }}>Change your account password</p>
+                    <h4 className="text-base font-bold text-primary">Password</h4>
+                    <p className="text-sm text-secondary">Change your account password</p>
                   </div>
                 </div>
                 <button
                   onClick={() => setShowPasswordModal(true)}
                   aria-label="Change password"
-                  style={{
-                    padding: '8px 16px',
-                    borderRadius: '8px',
-                    border: '1px solid #E5E7EB',
-                    background: '#fff',
-                    fontSize: '14px',
-                    fontWeight: '500',
-                    cursor: 'pointer'
-                  }}
+                  className="btn-neu px-6 py-2.5 text-sm font-bold hover:text-primary transition-all"
                 >
                   Change
                 </button>
@@ -670,20 +657,15 @@ export default function SettingsPage() {
             </div>
 
             {/* Two-Factor Authentication */}
-            <div
-              className="p-4"
-              style={{
-                background: '#F9FAFB',
-                borderRadius: '12px',
-                border: '1px solid #E5E7EB'
-              }}
-            >
+            <div className="p-6 card-neu">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <Smartphone className="w-5 h-5" style={{ color: '#6B7280' }} />
+                <div className="flex items-center gap-4">
+                  <div className="icon-3d p-2">
+                    <Smartphone className="w-5 h-5 text-teal-500" />
+                  </div>
                   <div>
-                    <h4 style={{ fontSize: '14px', fontWeight: '600', color: '#1F2937' }}>Two-Factor Authentication</h4>
-                    <p style={{ fontSize: '13px', color: '#6B7280' }}>Add extra security to your account</p>
+                    <h4 className="text-base font-bold text-primary">Two-Factor Authentication</h4>
+                    <p className="text-sm text-secondary">Add extra security to your account</p>
                   </div>
                 </div>
                 <button
@@ -694,16 +676,13 @@ export default function SettingsPage() {
                     setShowToast(newState ? '2FA enabled (simulated)' : '2FA disabled');
                     setTimeout(() => setShowToast(null), 3000);
                   }}
-                  style={{
-                    padding: '8px 16px',
-                    borderRadius: '8px',
-                    border: 'none',
-                    background: is2FAEnabled ? '#10B981' : '#7C85ED',
-                    color: '#fff',
-                    fontSize: '14px',
-                    fontWeight: '500',
-                    cursor: 'pointer'
-                  }}
+                  className={`
+                    px-6 py-2.5 rounded-xl text-sm font-bold shadow-neu-sm transition-all duration-300
+                    ${is2FAEnabled
+                      ? 'bg-teal-500 text-white shadow-neu-inset-sm'
+                      : 'bg-primary text-white hover:scale-[1.02]'
+                    }
+                  `}
                 >
                   {is2FAEnabled ? 'Enabled ✓' : 'Enable'}
                 </button>
@@ -711,33 +690,20 @@ export default function SettingsPage() {
             </div>
 
             {/* Active Sessions */}
-            <div
-              className="p-4"
-              style={{
-                background: '#F9FAFB',
-                borderRadius: '12px',
-                border: '1px solid #E5E7EB'
-              }}
-            >
+            <div className="p-6 card-neu">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <Globe className="w-5 h-5" style={{ color: '#6B7280' }} />
+                <div className="flex items-center gap-4">
+                  <div className="icon-3d p-2">
+                    <Globe className="w-5 h-5 text-purple-500" />
+                  </div>
                   <div>
-                    <h4 style={{ fontSize: '14px', fontWeight: '600', color: '#1F2937' }}>Active Sessions</h4>
-                    <p style={{ fontSize: '13px', color: '#6B7280' }}>1 active session</p>
+                    <h4 className="text-base font-bold text-primary">Active Sessions</h4>
+                    <p className="text-sm text-secondary">1 active session</p>
                   </div>
                 </div>
                 <button
                   onClick={() => setShowSessionsModal(true)}
-                  style={{
-                    padding: '8px 16px',
-                    borderRadius: '8px',
-                    border: '1px solid #E5E7EB',
-                    background: '#fff',
-                    fontSize: '14px',
-                    fontWeight: '500',
-                    cursor: 'pointer'
-                  }}
+                  className="btn-neu px-6 py-2.5 text-sm font-bold hover:text-primary transition-all"
                 >
                   Manage
                 </button>
@@ -745,33 +711,19 @@ export default function SettingsPage() {
             </div>
 
             {/* Danger Zone */}
-            <div
-              className="p-4 mt-8"
-              style={{
-                background: '#FEF2F2',
-                borderRadius: '12px',
-                border: '1px solid #FECACA'
-              }}
-            >
-              <div className="flex items-center gap-3 mb-3">
-                <AlertTriangle className="w-5 h-5" style={{ color: '#DC2626' }} />
-                <h4 style={{ fontSize: '14px', fontWeight: '600', color: '#DC2626' }}>Danger Zone</h4>
+            <div className="p-8 mt-12 shadow-neu-inset bg-red-500/5 rounded-[2rem] border border-red-500/10">
+              <div className="flex items-center gap-4 mb-4">
+                <div className="icon-3d bg-red-500 text-white">
+                  <AlertTriangle className="w-5 h-5" />
+                </div>
+                <h4 className="text-lg font-bold text-red-600">Danger Zone</h4>
               </div>
-              <p style={{ fontSize: '13px', color: '#991B1B', marginBottom: '12px' }}>
-                Once you delete your account, there is no going back.
+              <p className="text-sm text-red-800/80 mb-6 leading-relaxed">
+                Once you delete your account, there is no going back. All your documents and data will be permanently removed.
               </p>
               <button
                 onClick={() => setShowDeleteDialog(true)}
-                style={{
-                  padding: '8px 16px',
-                  borderRadius: '8px',
-                  border: '1px solid #DC2626',
-                  background: 'transparent',
-                  color: '#DC2626',
-                  fontSize: '14px',
-                  fontWeight: '500',
-                  cursor: 'pointer'
-                }}
+                className="px-8 py-3 rounded-xl border-2 border-red-500/20 text-red-600 font-bold hover:bg-red-600 hover:text-white hover:border-red-600 transition-all shadow-neu-sm"
               >
                 Delete Account
               </button>
@@ -1667,11 +1619,11 @@ export default function SettingsPage() {
                     </div>
                     <div style={{ fontSize: '13px', color: '#6B7280' }}>
                       {navigator.userAgent.includes('Chrome') ? 'Chrome' :
-                       navigator.userAgent.includes('Firefox') ? 'Firefox' :
-                       navigator.userAgent.includes('Safari') ? 'Safari' : 'Browser'} on {
+                        navigator.userAgent.includes('Firefox') ? 'Firefox' :
+                          navigator.userAgent.includes('Safari') ? 'Safari' : 'Browser'} on {
                         navigator.userAgent.includes('Mac') ? 'macOS' :
-                        navigator.userAgent.includes('Windows') ? 'Windows' :
-                        navigator.userAgent.includes('Linux') ? 'Linux' : 'Desktop'
+                          navigator.userAgent.includes('Windows') ? 'Windows' :
+                            navigator.userAgent.includes('Linux') ? 'Linux' : 'Desktop'
                       }
                     </div>
                   </div>
