@@ -83,15 +83,13 @@ export function OAuthConfirmModal({
               top: '50%',
               left: '50%',
               transform: 'translate(-50%, -50%)',
-              width: 'calc(100% - 32px)',
-              maxWidth: '420px',
-              maxHeight: 'calc(100vh - 48px)',
+              width: 'min(calc(100vw - 32px), 420px)',
+              maxHeight: 'calc(100dvh - 48px)',
               overflowY: 'auto',
               background: '#FFFFFF',
               borderRadius: '16px',
               boxShadow: '0 20px 60px rgba(0, 0, 0, 0.2)',
               zIndex: 1001,
-              margin: '0 16px',
             }}
           >
             {/* Header */}
