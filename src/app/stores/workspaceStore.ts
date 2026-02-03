@@ -26,8 +26,8 @@ export interface SplitPane {
   height?: number; // percentage
 }
 
-// Theme types
-export type ThemeMode = 'light' | 'dark' | 'sepia' | 'auto';
+// Theme types - unified with ThemeSwitcher ('soft-dark' is the canonical dark mode name)
+export type ThemeMode = 'light' | 'dark' | 'soft-dark' | 'sepia' | 'auto';
 
 // Language types
 export type LanguageCode = 'en' | 'zh-CN' | 'zh-TW' | 'ja' | 'ko' | 'de' | 'fr' | 'es';
@@ -50,7 +50,7 @@ interface WorkspaceState {
 
   // Theme
   theme: ThemeMode;
-  effectiveTheme: 'light' | 'dark' | 'sepia';
+  effectiveTheme: 'light' | 'dark' | 'soft-dark' | 'sepia';
 
   // Language
   language: LanguageCode;
@@ -324,6 +324,9 @@ export const useWorkspaceStore = create<WorkspaceState>()(
           if (theme === 'auto') {
             const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
             state.effectiveTheme = isDark ? 'dark' : 'light';
+          } else if (theme === 'soft-dark' || theme === 'dark') {
+            // Normalize both 'dark' and 'soft-dark' to 'dark' for the effective theme
+            state.effectiveTheme = 'dark';
           } else {
             state.effectiveTheme = theme;
           }
