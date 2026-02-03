@@ -242,7 +242,7 @@ export function ThemeSwitcher({ currentTheme, onThemeChange }: ThemeSwitcherProp
 // Hook to manage theme state and system preference
 export function useTheme() {
   const [theme, setTheme] = useState<Theme>(() => {
-    const saved = localStorage.getItem('vspec_theme');
+    const saved = localStorage.getItem('vspec-theme');
     return (saved as Theme) || 'light';
   });
 
@@ -265,7 +265,7 @@ export function useTheme() {
 
   const handleThemeChange = (newTheme: Theme) => {
     setTheme(newTheme);
-    localStorage.setItem('vspec_theme', newTheme);
+    localStorage.setItem('vspec-theme', newTheme);
   };
 
   const colors = THEMES[effectiveTheme].colors;

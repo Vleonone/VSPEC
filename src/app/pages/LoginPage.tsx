@@ -178,10 +178,14 @@ export default function LoginPage() {
       paddingLeft: 'clamp(16px, 4vw, 48px)',
       paddingRight: 'clamp(16px, 4vw, 48px)',
       overflowX: 'hidden',
+      display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'center',
     }}>
       <div style={{
         maxWidth: '1400px',
-        margin: '0 auto'
+        margin: '0 auto',
+        width: '100%',
       }}>
         {/* Back Button */}
         <Link

@@ -1407,7 +1407,7 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
                 {editorMode === 'preview' ? (
                   // Preview Mode - Rendered HTML
                   <div
-                    className={`prose prose-lg max-w-none ${themeKey === 'dark' ? 'prose-dark' : ''}`}
+                    className={`prose prose-lg max-w-none ${(theme === 'dark' || theme === 'soft-dark') ? 'prose-dark' : ''}`}
                     style={{
                       color: colors.text,
                       lineHeight: 1.8,

@@ -94,6 +94,9 @@ export function RichTextEditor({ content, onChange, colors, isPro = false, onIma
         heading: {
           levels: [1, 2, 3],
         },
+        // Disable extensions included in StarterKit v3 that we configure separately
+        link: false,
+        underline: false,
       }),
       Underline,
       TextStyle,
