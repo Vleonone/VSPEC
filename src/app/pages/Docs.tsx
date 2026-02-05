@@ -1487,8 +1487,8 @@ export default function Docs() {
                   pointerEvents: 'auto',
                 }}
               >
-              {/* Search Input */}
-              <div style={{
+                {/* Search Input */}
+                <div style={{
                 display: 'flex',
                 alignItems: 'center',
                 gap: '12px',
@@ -1527,10 +1527,10 @@ export default function Docs() {
                 >
                   ESC
                 </button>
-              </div>
+                </div>
 
-              {/* Search Results */}
-              <div style={{
+                {/* Search Results */}
+                <div style={{
                 padding: '12px',
                 maxHeight: '400px',
                 overflowY: 'auto',
@@ -1616,10 +1616,10 @@ export default function Docs() {
                       </div>
                     )}
                   </>
-                )}
-              </div>
-            </motion.div>
-          </div>
+                  )}
+                </div>
+              </motion.div>
+            </div>
           </>
         )}
       </AnimatePresence>
