@@ -15,11 +15,11 @@
 
 /* Mobile Styles (< 768px) */
 @media (max-width: 767px) {
-  /* Hero Section */
+  /* Hero Section - Larger title for better impact */
   .hero-title {
-    font-size: 36px !important;
-    line-height: 40px !important;
-    letter-spacing: -1.08px !important;
+    font-size: 40px !important;
+    line-height: 44px !important;
+    letter-spacing: -1.2px !important;
   }
 
   .hero-content {
@@ -268,16 +268,33 @@
     font-size: 24px !important;
   }
 
+  /* Improved: Use 2x2 grid instead of single column */
   .dashboard-stats-grid {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
   }
 
   .dashboard-card-padding {
-    padding: 20px !important;
+    padding: 16px !important;
   }
 
   .dashboard-mobile-menu-toggle {
     display: block !important;
+  }
+
+  /* Ensure touch targets are minimum 44x44px */
+  .touchable-button,
+  button,
+  a[role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 12px 20px;
+  }
+
+  /* Reduce card padding on mobile */
+  .card-neu {
+    padding: 16px !important;
+    border-radius: 16px !important;
   }
 }
 

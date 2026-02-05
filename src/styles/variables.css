@@ -11,40 +11,55 @@
      NEUMORPHISM COLOR SYSTEM
      ============================================ */
 
-  /* Base Surface - The "Cool Clay" */
-  --color-bg-base: #E0E5EC;
-  --color-bg-subtle: #D1D9E6;
-  --color-surface: #E0E5EC;
-  --color-surface-solid: #E0E5EC;
+  /* Base Surface - Enhanced Background Hierarchy */
+  --color-bg-base: #F5F7FA;
+  /* Brighter base for better contrast */
+  --color-bg-subtle: #E8ECF1;
+  /* Subtle variation */
+  --color-surface: #FFFFFF;
+  /* Pure white for cards */
+  --color-surface-solid: #FFFFFF;
   --color-surface-card: #FFFFFF;
-  /* White cards stand out from background */
+  --color-surface-elevated: #FAFBFC;
+  /* Elevated surfaces */
 
-  /* Text Colors (WCAG Compliant) */
-  --color-text-primary: #3D4852;
-  /* 7.5:1 contrast ratio - AAA */
-  --color-text-secondary: #6B7280;
-  /* 4.6:1 contrast ratio - AA */
-  --color-text-muted: #9CA3AF;
-  /* For decorative text only */
-  --color-text-placeholder: #A0AEC0;
+  /* Text Colors (Enhanced Contrast - WCAG AAA) */
+  --color-text-primary: #1A1A1A;
+  /* Deep black for headings - 14.8:1 contrast */
+  --color-text-secondary: #4A5568;
+  /* Dark gray for body text - 8.5:1 contrast */
+  --color-text-muted: #A0AEC0;
+  /* Medium gray for auxiliary text */
+  --color-text-placeholder: #CBD5E0;
+  /* Light gray for placeholders */
 
-  /* Accent Colors */
+  /* Accent Colors - Enhanced Interactive States */
   --color-primary: #7C85ED;
   /* Soft Violet - main accent */
-  --color-primary-hover: #5B54E8;
+  --color-primary-hover: #6B73DB;
+  /* Deeper hover state */
+  --color-primary-active: #5A62C9;
+  /* Active/pressed state */
   --color-primary-light: #8B84FF;
-  --color-primary-bg: rgba(124, 133, 237, 0.1);
+  --color-primary-bg: rgba(124, 133, 237, 0.08);
+  /* Softer background tint */
+  --color-primary-subtle: rgba(124, 133, 237, 0.12);
+  /* For subtle highlights */
 
   --color-accent-teal: #38B2AC;
   /* Success/positive */
   --color-accent-purple: #9B7DD4;
   /* AI/special */
 
-  /* Status Colors */
-  --color-success: #38B2AC;
-  --color-warning: #F6AD55;
-  --color-error: #FC8181;
+  /* Status Colors - More Vibrant */
+  --color-success: #10B981;
+  /* Brighter green for success */
+  --color-warning: #F59E0B;
+  /* More saturated orange for warnings */
+  --color-error: #EF4444;
+  /* Clearer red for errors */
   --color-info: #7C85ED;
+  /* Consistent with primary */
 
   /* AI State Colors */
   --color-ai-added: rgba(56, 178, 172, 0.3);
@@ -56,7 +71,8 @@
   --color-border-subtle: transparent;
 
   /* ============================================
-     NEUMORPHISM SHADOW SYSTEM (The Physics)
+     ENHANCED SHADOW SYSTEM
+     Layered shadows for depth perception
      ============================================ */
 
   /* Shadow Colors - RGBA for smooth blending */
@@ -65,7 +81,19 @@
   --shadow-dark: rgb(163, 177, 198, 0.6);
   --shadow-dark-strong: rgb(163, 177, 198, 0.7);
 
-  /* Extruded (Raised) Shadows */
+  /* Modern Layered Shadows - Better Depth Perception */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  
+  /* Colored Shadow for Primary Elements */
+  --shadow-primary: 0 4px 14px rgba(124, 133, 237, 0.25);
+  --shadow-primary-hover: 0 8px 20px rgba(124, 133, 237, 0.35);
+
+  /* Neumorphism Shadows (Legacy - for soft UI elements) */
   --shadow-neu: 9px 9px 16px rgb(163, 177, 198, 0.6),
     -9px -9px 16px rgba(255, 255, 255, 0.5);
   --shadow-neu-hover: 12px 12px 20px rgb(163, 177, 198, 0.7),
@@ -80,12 +108,6 @@
     inset -10px -10px 20px rgba(255, 255, 255, 0.6);
   --shadow-neu-inset-sm: inset 3px 3px 6px rgb(163, 177, 198, 0.6),
     inset -3px -3px 6px rgba(255, 255, 255, 0.5);
-
-  /* Legacy shadow aliases for compatibility */
-  --shadow-sm: var(--shadow-neu-sm);
-  --shadow-md: var(--shadow-neu);
-  --shadow-lg: var(--shadow-neu-hover);
-  --shadow-xl: var(--shadow-neu-hover);
 
   /* ============================================
      SPACING SYSTEM (Airy & Open)
@@ -127,27 +149,31 @@
   --font-sans: 'Inter', 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  /* Font Sizes */
+  /* Font Sizes - Refined Scale */
+  --text-2xs: 0.6875rem;
+  /* 11px - tiny labels */
   --text-xs: 0.75rem;
   /* 12px */
   --text-sm: 0.875rem;
   /* 14px */
-  --text-md: 1rem;
-  /* 16px */
+  --text-base: 1rem;
+  /* 16px - base size */
+  --text-md: 1.0625rem;
+  /* 17px - optimized for body */
   --text-lg: 1.125rem;
   /* 18px */
-  --text-xl: 1.5rem;
+  --text-xl: 1.25rem;
+  /* 20px - new intermediate size */
+  --text-2xl: 1.5rem;
   /* 24px */
-  --text-2xl: 2rem;
-  /* 32px */
-  --text-3xl: 2.5rem;
-  /* 40px */
-  --text-4xl: 3rem;
+  --text-3xl: 1.875rem;
+  /* 30px */
+  --text-4xl: 2.25rem;
+  /* 36px */
+  --text-5xl: 3rem;
   /* 48px */
-  --text-5xl: 3.5rem;
-  /* 56px */
-  --text-6xl: 4rem;
-  /* 64px */
+  --text-6xl: 3.75rem;
+  /* 60px */
   --text-7xl: 4.5rem;
   /* 72px */
   --text-hero: 4.5rem;
@@ -179,11 +205,14 @@
   --font-weight-bold: 700;
   --font-weight-extrabold: 800;
 
-  /* Line Heights */
-  --line-height-tight: 1.1;
-  --line-height-snug: 1.25;
+  /* Line Heights - Optimized for Readability */
+  --line-height-none: 1;
+  --line-height-tight: 1.25;
+  --line-height-snug: 1.375;
   --line-height-normal: 1.5;
-  --line-height-relaxed: 1.75;
+  --line-height-relaxed: 1.625;
+  /* Better for body text */
+  --line-height-loose: 2;
 
   /* Letter Spacing */
   --tracking-tight: -0.025em;

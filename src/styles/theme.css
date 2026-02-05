@@ -130,6 +130,16 @@
     color: var(--color-text-secondary);
   }
 
+  /* Text Balance - Optimal line breaks for headings */
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  /* Text Pretty - Better paragraph wrapping */
+  p {
+    text-wrap: pretty;
+  }
+
   a {
     color: var(--color-primary);
     text-decoration: none;
@@ -140,14 +150,35 @@
     color: var(--color-primary-hover);
   }
 
-  /* Focus States - Accessibility */
+  /* Enhanced Focus States - Better Accessibility */
   :focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 2px;
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
     border-radius: var(--radius-sm);
+    box-shadow: 0 0 0 4px rgba(124, 133, 237, 0.1);
   }
 
   :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /* Skip to Content Link - Keyboard Navigation */
+  .skip-to-content {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--color-primary);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 0 0 8px 0;
+    z-index: var(--z-max);
+    transition: top 200ms ease;
+    text-decoration: none;
+    font-weight: var(--font-weight-medium);
+  }
+
+  .skip-to-content:focus {
+    top: 0;
     outline: none;
   }
 
@@ -182,19 +213,21 @@
    NEUMORPHISM COMPONENT STYLES
    ============================================ */
 
-/* Neumorphism Card Variants */
+/* Enhanced Card Styles with Performance Optimization */
 .card-neu {
   background: var(--color-surface-card);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: var(--shadow-sm);
   border-radius: var(--radius-2xl);
-  border: none;
+  border: 1px solid rgba(0, 0, 0, 0.04);
   transition: transform var(--duration-slow) var(--ease-out),
               box-shadow var(--duration-slow) var(--ease-out);
+  contain: layout style paint;
+  will-change: transform;
 }
 
 .card-neu:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12), 0 4px 16px rgba(0, 0, 0, 0.08);
+  transform: translate3d(0, -2px, 0);
+  box-shadow: var(--shadow-lg);
 }
 
 /* 3D Icon Container - For card icons */
@@ -229,43 +262,58 @@
   filter: drop-shadow(0 2px 4px rgba(124, 133, 237, 0.3));
 }
 
-/* Neumorphism Button Variants */
+/* Enhanced Button Styles with Better Depth */
 .btn-neu {
-  background: var(--color-surface);
-  box-shadow: var(--shadow-neu-sm);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAFBFC 100%);
+  box-shadow: 
+    0 1px 3px rgba(0, 0, 0, 0.12),
+    0 1px 2px rgba(0, 0, 0, 0.08),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.06);
   border-radius: var(--radius-lg);
-  border: none;
   padding: 0.75rem 1.5rem;
   font-family: var(--font-sans);
   font-weight: var(--font-weight-medium);
   color: var(--color-text-primary);
   cursor: pointer;
-  transition: transform var(--duration-slow) var(--ease-out),
-              box-shadow var(--duration-slow) var(--ease-out);
+  transition: 
+    transform 200ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1),
+    background 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
 }
 
 .btn-neu:hover {
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-neu);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8F9FA 100%);
+  box-shadow: 
+    0 4px 6px rgba(0, 0, 0, 0.1),
+    0 2px 4px rgba(0, 0, 0, 0.06),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.05);
+  transform: translate3d(0, -1px, 0);
 }
 
 .btn-neu:active {
-  transform: translateY(0.5px);
-  box-shadow: var(--shadow-neu-inset-sm);
+  box-shadow: 
+    inset 0 2px 4px rgba(0, 0, 0, 0.15),
+    inset 0 1px 2px rgba(0, 0, 0, 0.1);
+  transform: translate3d(0, 0, 0);
 }
 
 .btn-neu-primary {
   background: var(--color-primary);
   color: white;
+  border-color: transparent;
+  box-shadow: var(--shadow-primary);
 }
 
 .btn-neu-primary:hover {
   background: var(--color-primary-hover);
+  box-shadow: var(--shadow-primary-hover);
 }
 
 .btn-neu-primary:active {
-  box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.2),
-              inset -4px -4px 8px rgba(255, 255, 255, 0.1);
+  background: var(--color-primary-active);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 /* Neumorphism Input Styles */
@@ -366,6 +414,28 @@
 }
 
 /* ============================================
+   GLASSMORPHISM UTILITIES
+   Modern blur effects for overlays
+   ============================================ */
+
+.glass {
+  backdrop-filter: blur(20px) saturate(180%);
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.glass-dark {
+  backdrop-filter: blur(20px) saturate(180%);
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-nav {
+  backdrop-filter: blur(12px) saturate(150%);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* ============================================
    PROSE EDITOR STYLES
    ============================================ */
 
@@ -428,6 +498,26 @@
 .prose-dark code {
   color: #E6EDF3 !important;
   background: rgba(110, 118, 129, 0.4) !important;
+}
+
+/* ============================================
+   GRADIENT UTILITIES
+   Subtle gradients for visual interest
+   ============================================ */
+
+.gradient-radial-hero {
+  background: radial-gradient(
+    ellipse at top,
+    rgba(124, 133, 237, 0.08) 0%,
+    transparent 50%
+  );
+}
+
+.gradient-mesh {
+  background: 
+    radial-gradient(at 20% 30%, rgba(124, 133, 237, 0.1) 0, transparent 50%),
+    radial-gradient(at 80% 70%, rgba(155, 125, 212, 0.08) 0, transparent 50%),
+    radial-gradient(at 50% 50%, rgba(56, 178, 172, 0.06) 0, transparent 50%);
 }
 
 /* ============================================
@@ -627,6 +717,70 @@
 
 .section-neu-subtle {
   background: var(--color-bg-subtle);
+}
+
+/* ============================================
+   ANIMATION UTILITIES
+   ============================================ */
+
+/* Fade in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-in;
+}
+
+/* Slide up animation */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s ease-out;
+}
+
+/* Scale in animation */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.3s ease-out;
+}
+
+/* Pulse animation for attention */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
 /* ============================================
