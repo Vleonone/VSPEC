@@ -240,17 +240,20 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
   const [structureViewExpanded, setStructureViewExpanded] = useState(false);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
-  // Handle automatic scrolling to top after paste
-  const handlePaste = useCallback(() => {
-    // Wait for the editor to update the DOM
+  // Handle automatic scrolling to top/title after paste
+  const handlePaste = useCallback((e: React.ClipboardEvent) => {
+    console.log('[v0] Paste detected, will scroll to top');
+    
+    // Wait for the editor to update the DOM after paste
     setTimeout(() => {
       if (scrollContainerRef.current) {
+        console.log('[v0] Scrolling to top');
         scrollContainerRef.current.scrollTo({
           top: 0,
           behavior: 'smooth'
         });
       }
-    }, 100);
+    }, 150);
   }, []);
 
   // Debounced markdown content for structure view and other background tasks
@@ -1270,18 +1273,22 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
         overflow: 'hidden',
         minHeight: 0, // Critical: allows flex item to shrink below content size
       }}>
-        {/* Main Editor Area - Enhanced Spacing */}
+        {/* Main Editor Area - Fixed Height with Scrollbar */}
         <div
           ref={scrollContainerRef}
           onPaste={handlePaste}
           style={{
             flex: showStructureView ? '1 1 60%' : '1 1 100%',
             overflow: 'auto',
+            overflowY: 'scroll',
             padding: isCompact ? '20px 16px' : '32px 40px',
             transition: 'flex 0.3s ease',
-            minHeight: 0, // Critical: allows flex item to shrink
+            minHeight: 0,
+            maxHeight: '100%',
             scrollBehavior: 'smooth',
+            WebkitOverflowScrolling: 'touch',
           }}
+          className="custom-scrollbar"
         >
           {activeDoc ? (
             isLocked ? (
@@ -1578,17 +1585,21 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
           )}
         </div>
 
-        {/* Structure View Panel */}
+        {/* Structure View Panel with Scrollbar */}
         {showStructureView && activeDoc && !isLocked && (
-          <div style={{
-            flex: structureViewExpanded ? '1 1 50%' : '1 1 40%',
-            minWidth: '300px',
-            maxWidth: structureViewExpanded ? '60%' : '500px',
-            borderLeft: `1px solid ${colors.border}`,
-            transition: 'all 0.3s ease',
-            minHeight: 0,
-            overflow: 'auto',
-          }}>
+          <div 
+            className="custom-scrollbar"
+            style={{
+              flex: structureViewExpanded ? '1 1 50%' : '1 1 40%',
+              minWidth: '300px',
+              maxWidth: structureViewExpanded ? '60%' : '500px',
+              borderLeft: `1px solid ${colors.border}`,
+              transition: 'all 0.3s ease',
+              minHeight: 0,
+              overflow: 'auto',
+              overflowY: 'scroll',
+            }}
+          >
             <DocumentStructurePanel
               content={currentMarkdownContent}
               documentTitle={activeDoc.title}
