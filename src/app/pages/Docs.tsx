@@ -21,7 +21,8 @@ import {
   Code,
   Users,
   Layers,
-  ArrowLeft
+  ArrowLeft,
+  ArrowRight
 } from 'lucide-react';
 import { useResponsive } from '../hooks/useResponsive';
 import VspecLogo from '../components/VspecLogo';
