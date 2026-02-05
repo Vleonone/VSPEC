@@ -64,19 +64,19 @@ import {
   Layers
 } from 'lucide-react';
 
-// Theme colors matching WorkspaceLayout
+// Enhanced Theme Colors - Aligned with Global Design System
 const THEME_COLORS = {
   light: {
-    bg: '#FAFAFA',
-    sidebar: '#F5F5F5',
+    bg: '#F5F7FA',
+    sidebar: '#FAFBFC',
     surface: '#FFFFFF',
-    border: '#E5E5E5',
-    borderHover: '#D0D0D0',
+    border: 'rgba(0, 0, 0, 0.08)',
+    borderHover: 'rgba(0, 0, 0, 0.12)',
     text: '#1A1A1A',
-    textSecondary: '#6B7280',
-    textMuted: '#9CA3AF',
+    textSecondary: '#4A5568',
+    textMuted: '#A0AEC0',
     accent: '#7C85ED',
-    accentBg: 'rgba(124, 133, 237, 0.1)',
+    accentBg: 'rgba(124, 133, 237, 0.08)',
   },
   dark: {
     bg: '#0D1117',
@@ -611,18 +611,19 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
       flexDirection: 'column',
       background: colors.bg,
     }}>
-      {/* Tab bar */}
+      {/* Tab bar - Enhanced Visual Hierarchy */}
       <div
         data-tour="tab-bar"
         style={{
           display: 'flex',
           alignItems: 'center',
-          background: colors.sidebar,
+          background: colors.bg,
           borderBottom: `1px solid ${colors.border}`,
-          minHeight: '40px',
+          minHeight: '44px',
           padding: '0 8px',
-          gap: '2px',
+          gap: '4px',
           overflowX: 'auto',
+          boxShadow: '0 1px 2px rgba(0, 0, 0, 0.03)',
         }}
       >
         {openTabs && openTabs.map(tab => {
@@ -636,16 +637,20 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: '6px',
-                padding: '6px 12px',
+                gap: '8px',
+                padding: '8px 14px',
                 background: isActive ? colors.surface : 'transparent',
-                borderRadius: '6px 6px 0 0',
-                borderBottom: isActive ? `2px solid ${colors.accent}` : '2px solid transparent',
+                borderRadius: '8px 8px 0 0',
+                borderBottom: isActive ? `3px solid ${colors.accent}` : '3px solid transparent',
+                border: isActive ? `1px solid ${colors.border}` : '1px solid transparent',
+                borderBottom: isActive ? `3px solid ${colors.accent}` : '3px solid transparent',
                 cursor: 'pointer',
                 fontSize: '13px',
+                fontWeight: isActive ? 500 : 400,
                 color: isActive ? colors.text : colors.textSecondary,
                 whiteSpace: 'nowrap',
-                transition: 'all 0.15s ease',
+                transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
+                boxShadow: isActive ? '0 -2px 8px rgba(0, 0, 0, 0.04)' : 'none',
               }}
             >
               <FileText size={14} />
@@ -714,78 +719,89 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
         </button>
       </div>
 
-      {/* Action Bar - Templates, Canvas, AI Tools, Save/Publish */}
+      {/* Action Bar - Enhanced Spacing and Grouping */}
       {activeDoc && (
         <div
           data-tour="toolbar"
           style={{
             display: 'flex',
             alignItems: 'center',
-            padding: isCompact ? '6px 12px' : '8px 16px',
+            padding: isCompact ? '8px 12px' : '12px 20px',
             background: colors.surface,
             borderBottom: `1px solid ${colors.border}`,
-            gap: isCompact ? '4px' : '8px',
+            gap: isCompact ? '6px' : '12px',
             flexWrap: 'wrap',
             overflowX: isCompact ? 'auto' : 'visible',
+            boxShadow: '0 1px 2px rgba(0, 0, 0, 0.03)',
           }}
         >
 
-          {/* Quick access buttons - hide on mobile */}
+          {/* Quick access buttons - Enhanced with Better Hover States */}
           {!isCompact && (
-            <div data-tour="quick-access" style={{ display: 'flex', gap: '4px' }}>
+            <div data-tour="quick-access" style={{ display: 'flex', gap: '6px' }}>
               <Link
                 to="/templates"
+                title="Browse industry templates"
                 style={{
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '4px',
-                  padding: '6px 10px',
+                  gap: '6px',
+                  padding: '8px 12px',
                   background: 'transparent',
                   color: colors.textSecondary,
                   border: `1px solid ${colors.border}`,
-                  borderRadius: '6px',
+                  borderRadius: '8px',
                   textDecoration: 'none',
-                  fontSize: '12px',
-                  transition: 'all 0.15s ease',
+                  fontSize: '13px',
+                  fontWeight: 500,
+                  transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
+                  minHeight: '36px',
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.borderColor = colors.accent;
                   e.currentTarget.style.color = colors.accent;
+                  e.currentTarget.style.background = colors.accentBg;
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.borderColor = colors.border;
                   e.currentTarget.style.color = colors.textSecondary;
+                  e.currentTarget.style.background = 'transparent';
                 }}
               >
-                <FileStack size={14} />
+                <FileStack size={15} />
                 {t.nav.templates}
               </Link>
 
               <Link
                 to="/canvas"
+                title="Open visual canvas"
                 style={{
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '4px',
-                  padding: '6px 10px',
+                  gap: '6px',
+                  padding: '8px 12px',
                   background: 'transparent',
                   color: colors.textSecondary,
                   border: `1px solid ${colors.border}`,
-                  borderRadius: '6px',
+                  borderRadius: '8px',
                   textDecoration: 'none',
-                  fontSize: '12px',
-                  transition: 'all 0.15s ease',
+                  fontSize: '13px',
+                  fontWeight: 500,
+                  transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
+                  minHeight: '36px',
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.borderColor = colors.accent;
                   e.currentTarget.style.color = colors.accent;
+                  e.currentTarget.style.background = colors.accentBg;
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.borderColor = colors.border;
                   e.currentTarget.style.color = colors.textSecondary;
+                  e.currentTarget.style.background = 'transparent';
                 }}
               >
-                <Layout size={14} />
+                <Layout size={15} />
                 {t.nav.canvas}
               </Link>
             </div>
@@ -851,48 +867,60 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
             </div>
           )}
 
-          {/* Mode toggle */}
-          <div style={{ display: 'flex', gap: '4px', marginRight: isCompact ? '4px' : '8px' }}>
+          {/* Mode toggle - Enhanced Button Group */}
+          <div style={{ 
+            display: 'flex', 
+            gap: '4px', 
+            marginLeft: 'auto',
+            padding: '4px',
+            background: colors.bg,
+            borderRadius: '10px',
+            border: `1px solid ${colors.border}`,
+          }}>
             <button
               onClick={() => setEditorMode('edit')}
-              title="Edit mode"
+              title="Edit mode (switch to editing)"
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: '4px',
-                padding: isCompact ? '6px 8px' : '6px 10px',
+                gap: '6px',
+                padding: isCompact ? '6px 10px' : '8px 14px',
                 background: editorMode === 'edit' ? colors.accent : 'transparent',
-                color: editorMode === 'edit' ? '#fff' : colors.textSecondary,
-                border: `1px solid ${editorMode === 'edit' ? colors.accent : colors.border}`,
-                borderRadius: '6px',
+                color: editorMode === 'edit' ? '#FFFFFF' : colors.textSecondary,
+                border: 'none',
+                borderRadius: '8px',
                 cursor: 'pointer',
-                fontSize: '12px',
-                fontWeight: 500,
-                minHeight: '32px',
+                fontSize: '13px',
+                fontWeight: editorMode === 'edit' ? 600 : 500,
+                minHeight: '36px',
+                transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
+                boxShadow: editorMode === 'edit' ? '0 2px 8px rgba(124, 133, 237, 0.25)' : 'none',
               }}
             >
-              <Edit3 size={14} />
+              <Edit3 size={15} />
               {!isCompact && t.workspace.edit}
             </button>
             <button
               onClick={() => setEditorMode('preview')}
-              title="Preview mode"
+              title="Preview mode (see how it looks)"
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: '4px',
-                padding: isCompact ? '6px 8px' : '6px 10px',
+                gap: '6px',
+                padding: isCompact ? '6px 10px' : '8px 14px',
                 background: editorMode === 'preview' ? colors.accent : 'transparent',
-                color: editorMode === 'preview' ? '#fff' : colors.textSecondary,
-                border: `1px solid ${editorMode === 'preview' ? colors.accent : colors.border}`,
-                borderRadius: '6px',
+                color: editorMode === 'preview' ? '#FFFFFF' : colors.textSecondary,
+                border: 'none',
+                borderRadius: '8px',
                 cursor: 'pointer',
-                fontSize: '12px',
-                fontWeight: 500,
-                minHeight: '32px',
+                fontSize: '13px',
+                fontWeight: editorMode === 'preview' ? 600 : 500,
+                minHeight: '36px',
+                transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
+                boxShadow: editorMode === 'preview' ? '0 2px 8px rgba(124, 133, 237, 0.25)' : 'none',
               }}
             >
-              <Eye size={14} />
+              <Eye size={15} />
               {!isCompact && t.workspace.preview}
             </button>
           </div>
@@ -1242,14 +1270,14 @@ function EditorArea({ colors, activeDoc, openTabs, activeTabId, closeTab, setAct
         overflow: 'hidden',
         minHeight: 0, // Critical: allows flex item to shrink below content size
       }}>
-        {/* Main Editor Area */}
+        {/* Main Editor Area - Enhanced Spacing */}
         <div
           ref={scrollContainerRef}
           onPaste={handlePaste}
           style={{
             flex: showStructureView ? '1 1 60%' : '1 1 100%',
             overflow: 'auto',
-            padding: '24px',
+            padding: isCompact ? '20px 16px' : '32px 40px',
             transition: 'flex 0.3s ease',
             minHeight: 0, // Critical: allows flex item to shrink
             scrollBehavior: 'smooth',

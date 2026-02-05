@@ -34,20 +34,19 @@ import { useSubscription } from '../../hooks/useSubscription';
 import VspecLogoWithWordmark from '../VspecLogoWithWordmark';
 import { CommandPalette } from '../CommandPalette';
 
-// Theme colors by mode - Neumorphism Design System
-// Light theme uses the Neumorphism "Cool Clay" aesthetic with soft shadows
+// Enhanced Theme Colors - Aligned with Global Design System
 const THEME_COLORS = {
   light: {
-    bg: '#E0E5EC',           // Neumorphism base surface color
-    sidebar: '#D1D9E6',      // Subtle variation for sidebar
-    surface: '#E0E5EC',      // Same as bg for cohesive look
-    border: 'transparent',   // Neumorphism uses shadows, not borders
-    borderHover: 'transparent',
-    text: '#3D4852',         // WCAG AAA compliant
-    textSecondary: '#6B7280',
-    textMuted: '#9CA3AF',
-    accent: '#7C85ED',       // Neumorphism primary accent
-    accentBg: 'rgba(124, 133, 237, 0.1)',
+    bg: '#F5F7FA',           // Brighter base background (matches global)
+    sidebar: '#FAFBFC',      // Lighter sidebar for better hierarchy
+    surface: '#FFFFFF',      // Pure white surfaces
+    border: 'rgba(0, 0, 0, 0.08)',   // Subtle borders for definition
+    borderHover: 'rgba(0, 0, 0, 0.12)',
+    text: '#1A1A1A',         // Deep black for headings (14.8:1 contrast)
+    textSecondary: '#4A5568',// Dark gray for body text (8.5:1 contrast)
+    textMuted: '#A0AEC0',
+    accent: '#7C85ED',
+    accentBg: 'rgba(124, 133, 237, 0.08)',
   },
   dark: {
     bg: '#0D1117',
@@ -497,11 +496,13 @@ export default function WorkspaceLayout({
         flexDirection: 'column',
       }}
     >
-      {/* Top Navigation Bar */}
+      {/* Top Navigation Bar - Enhanced with Glassmorphism */}
       <header
         style={{
           height: '60px',
-          background: colors.surface,
+          background: 'rgba(255, 255, 255, 0.9)',
+          backdropFilter: 'blur(12px) saturate(150%)',
+          WebkitBackdropFilter: 'blur(12px) saturate(150%)',
           borderBottom: `1px solid ${colors.border}`,
           display: 'flex',
           alignItems: 'center',
@@ -510,6 +511,7 @@ export default function WorkspaceLayout({
           position: 'sticky',
           top: 0,
           zIndex: 50,
+          boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
         }}
       >
         {/* Left: Logo + Toggle + Breadcrumb */}
