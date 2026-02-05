@@ -1327,17 +1327,6 @@ export default function Docs() {
           })()}
         </aside>
 
-        {/* ========== MAIN CONTENT WITH IMPROVED MOBILE SPACING ========== */}
-        <main style={{
-          flex: 1,
-          padding: isMobile ? '24px 16px 40px' : (isTablet ? '32px 32px' : '48px 64px'),
-          maxWidth: '900px',
-          minWidth: 0,
-          width: '100%',
-        }}>
-          {/* Content will be here */}
-        </main>
-
         {/* ========== RIGHT SIDEBAR (TOC - Dynamic) ========== */}
         {!isMobile && !isTablet && (
           <aside style={{
