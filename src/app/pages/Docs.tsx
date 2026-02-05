@@ -700,8 +700,8 @@ function TreeItem({ node, level, activeDoc, setActiveDoc, expandedSections, togg
       )}
     </div>
   );
-}
-
+  }
+  
 export default function Docs() {
   const { isMobile, isTablet } = useResponsive();
   const [activeProduct, setActiveProduct] = useState('vspec');
@@ -1617,5 +1617,3 @@ export default function Docs() {
     </div>
   );
 }
-
-export default Docs;
