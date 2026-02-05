@@ -1489,134 +1489,134 @@ export default function Docs() {
               >
                 {/* Search Input */}
                 <div style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '12px',
-                padding: '16px 20px',
-                borderBottom: `1px solid ${colors.border}`,
-              }}>
-                <Search size={20} style={{ color: colors.textMuted, flexShrink: 0 }} />
-                <input
-                  type="text"
-                  placeholder="Search documentation..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  autoFocus
-                  style={{
-                    flex: 1,
-                    background: 'transparent',
-                    border: 'none',
-                    outline: 'none',
-                    fontSize: '16px',
-                    color: colors.text,
-                    fontFamily: 'var(--font-sans)',
-                  }}
-                />
-                <button
-                  onClick={() => setShowSearch(false)}
-                  style={{
-                    padding: '4px 8px',
-                    background: colors.border,
-                    border: 'none',
-                    borderRadius: '4px',
-                    color: colors.textSecondary,
-                    fontSize: '12px',
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                  }}
-                >
-                  ESC
-                </button>
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '12px',
+                  padding: '16px 20px',
+                  borderBottom: `1px solid ${colors.border}`,
+                }}>
+                  <Search size={20} style={{ color: colors.textMuted, flexShrink: 0 }} />
+                  <input
+                    type="text"
+                    placeholder="Search documentation..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    autoFocus
+                    style={{
+                      flex: 1,
+                      background: 'transparent',
+                      border: 'none',
+                      outline: 'none',
+                      fontSize: '16px',
+                      color: colors.text,
+                      fontFamily: 'var(--font-sans)',
+                    }}
+                  />
+                  <button
+                    onClick={() => setShowSearch(false)}
+                    style={{
+                      padding: '4px 8px',
+                      background: colors.border,
+                      border: 'none',
+                      borderRadius: '4px',
+                      color: colors.textSecondary,
+                      fontSize: '12px',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    ESC
+                  </button>
                 </div>
 
                 {/* Search Results */}
                 <div style={{
-                padding: '12px',
-                maxHeight: '400px',
-                overflowY: 'auto',
-              }}>
-                {searchQuery.trim() === '' ? (
-                  <div style={{
-                    padding: '24px',
-                    textAlign: 'center',
-                    color: colors.textMuted,
-                    fontSize: '14px',
-                  }}>
-                    Type to search documentation...
-                  </div>
-                ) : (
-                  <>
-                    {/* Filter matching docs */}
-                    {Object.entries(docContent)
-                      .filter(([_, doc]) =>
+                  padding: '12px',
+                  maxHeight: '400px',
+                  overflowY: 'auto',
+                }}>
+                  {searchQuery.trim() === '' ? (
+                    <div style={{
+                      padding: '24px',
+                      textAlign: 'center',
+                      color: colors.textMuted,
+                      fontSize: '14px',
+                    }}>
+                      Type to search documentation...
+                    </div>
+                  ) : (
+                    <>
+                      {/* Filter matching docs */}
+                      {Object.entries(docContent)
+                        .filter(([_, doc]) =>
+                          doc.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                          doc.sections.some(s =>
+                            s.content?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                            s.title?.toLowerCase().includes(searchQuery.toLowerCase())
+                          )
+                        )
+                        .map(([docId, doc]) => (
+                          <button
+                            key={docId}
+                            onClick={() => {
+                              setActiveDoc(docId);
+                              setShowSearch(false);
+                              setSearchQuery('');
+                            }}
+                            style={{
+                              width: '100%',
+                              padding: '12px 16px',
+                              background: 'transparent',
+                              border: 'none',
+                              borderRadius: '8px',
+                              textAlign: 'left',
+                              cursor: 'pointer',
+                              transition: 'all 0.15s ease',
+                            }}
+                            onMouseEnter={(e) => {
+                              e.currentTarget.style.background = colors.surfaceHover;
+                            }}
+                            onMouseLeave={(e) => {
+                              e.currentTarget.style.background = 'transparent';
+                            }}
+                          >
+                            <div style={{
+                              fontSize: '14px',
+                              fontWeight: 500,
+                              color: colors.text,
+                              marginBottom: '4px',
+                            }}>
+                              {doc.title}
+                            </div>
+                            <div style={{
+                              fontSize: '12px',
+                              color: colors.textMuted,
+                            }}>
+                              {doc.breadcrumb.join(' › ')}
+                            </div>
+                          </button>
+                        ))
+                      }
+
+                      {/* No results message */}
+                      {Object.entries(docContent).filter(([_, doc]) =>
                         doc.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
                         doc.sections.some(s =>
                           s.content?.toLowerCase().includes(searchQuery.toLowerCase()) ||
                           s.title?.toLowerCase().includes(searchQuery.toLowerCase())
                         )
-                      )
-                      .map(([docId, doc]) => (
-                        <button
-                          key={docId}
-                          onClick={() => {
-                            setActiveDoc(docId);
-                            setShowSearch(false);
-                            setSearchQuery('');
-                          }}
-                          style={{
-                            width: '100%',
-                            padding: '12px 16px',
-                            background: 'transparent',
-                            border: 'none',
-                            borderRadius: '8px',
-                            textAlign: 'left',
-                            cursor: 'pointer',
-                            transition: 'all 0.15s ease',
-                          }}
-                          onMouseEnter={(e) => {
-                            e.currentTarget.style.background = colors.surfaceHover;
-                          }}
-                          onMouseLeave={(e) => {
-                            e.currentTarget.style.background = 'transparent';
-                          }}
-                        >
-                          <div style={{
-                            fontSize: '14px',
-                            fontWeight: 500,
-                            color: colors.text,
-                            marginBottom: '4px',
-                          }}>
-                            {doc.title}
-                          </div>
-                          <div style={{
-                            fontSize: '12px',
-                            color: colors.textMuted,
-                          }}>
-                            {doc.breadcrumb.join(' › ')}
-                          </div>
-                        </button>
-                      ))
-                    }
-
-                    {/* No results message */}
-                    {Object.entries(docContent).filter(([_, doc]) =>
-                      doc.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                      doc.sections.some(s =>
-                        s.content?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                        s.title?.toLowerCase().includes(searchQuery.toLowerCase())
-                      )
-                    ).length === 0 && (
-                      <div style={{
-                        padding: '24px',
-                        textAlign: 'center',
-                        color: colors.textMuted,
-                        fontSize: '14px',
-                      }}>
-                        No results found for "{searchQuery}"
-                      </div>
-                    )}
-                  </>
-                )}
+                      ).length === 0 && (
+                        <div style={{
+                          padding: '24px',
+                          textAlign: 'center',
+                          color: colors.textMuted,
+                          fontSize: '14px',
+                        }}>
+                          No results found for "{searchQuery}"
+                        </div>
+                      )}
+                    </>
+                  )}
                 </div>
               </motion.div>
             </div>
