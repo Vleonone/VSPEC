@@ -302,15 +302,15 @@ export default function InteractiveDemoPanel() {
           style={{
             display: 'flex',
             flexDirection: isMobile ? 'column' : 'row',
-            gap: isMobile ? '16px' : '48px',
+            gap: isMobile ? '20px' : '48px',
             alignItems: 'stretch',
             background: '#FFFFFF',
             borderRadius: isMobile ? '16px' : '24px',
-            padding: isMobile ? '16px' : '40px',
+            padding: isMobile ? '20px' : '40px',
             boxShadow: '0 4px 24px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04)',
             border: '1px solid rgba(0, 0, 0, 0.06)',
             maxWidth: '100%',
-            overflow: 'hidden',
+            overflow: 'visible',
           }}
         >
           {/* Mobile Progress Dots */}
@@ -319,8 +319,9 @@ export default function InteractiveDemoPanel() {
               style={{
                 display: 'flex',
                 justifyContent: 'center',
-                gap: '8px',
-                marginBottom: '8px',
+                gap: '10px',
+                marginBottom: '12px',
+                padding: '8px 0',
               }}
             >
               {DEMO_STEPS.map((step, index) => (
@@ -328,16 +329,18 @@ export default function InteractiveDemoPanel() {
                   key={step.id}
                   onClick={() => goToStep(index)}
                   style={{
-                    width: index === currentStep ? '24px' : '8px',
-                    height: '8px',
-                    borderRadius: '4px',
+                    width: index === currentStep ? '28px' : '10px',
+                    height: '10px',
+                    borderRadius: '5px',
                     background: index === currentStep ? '#7C85ED' : '#E5E7EB',
                     border: 'none',
                     cursor: 'pointer',
-                    transition: 'all 0.3s ease',
+                    transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
                     padding: 0,
+                    minHeight: '10px',
+                    minWidth: index === currentStep ? '28px' : '10px',
                   }}
-                  aria-label={`Go to step ${index + 1}`}
+                  aria-label={`Go to step ${index + 1}: ${step.titleEn}`}
                 />
               ))}
             </div>
@@ -528,8 +531,8 @@ export default function InteractiveDemoPanel() {
           <div
             style={{
               flex: 1,
-              minHeight: isMobile ? '260px' : '400px',
-              maxHeight: isMobile ? '320px' : 'none',
+              minHeight: isMobile ? '400px' : '400px',
+              maxHeight: isMobile ? '500px' : 'none',
               background: 'linear-gradient(135deg, #FAFAFA 0%, #F5F5F7 100%)',
               borderRadius: isMobile ? '12px' : '16px',
               overflow: 'hidden',
@@ -603,6 +606,7 @@ export default function InteractiveDemoPanel() {
                 height: 'calc(100% - 40px)',
                 position: 'relative',
                 overflow: 'hidden',
+                minHeight: isMobile ? '360px' : '360px',
               }}
             >
               <AnimatePresence mode="wait" custom={direction}>
@@ -623,10 +627,21 @@ export default function InteractiveDemoPanel() {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    padding: isMobile ? '8px' : '24px',
+                    padding: isMobile ? '12px' : '24px',
+                    width: '100%',
+                    height: '100%',
                   }}
                 >
-                  {renderAnimation()}
+                  <div style={{
+                    width: '100%',
+                    height: '100%',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    transform: isMobile ? 'scale(0.95)' : 'scale(1)',
+                  }}>
+                    {renderAnimation()}
+                  </div>
                 </motion.div>
               </AnimatePresence>
             </div>
@@ -639,7 +654,8 @@ export default function InteractiveDemoPanel() {
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '16px',
-                marginTop: '16px',
+                marginTop: '20px',
+                width: '100%',
               }}
             >
               {/* Step Info */}
