@@ -1100,17 +1100,17 @@ export default function Docs() {
                   ))}
                 </div>
 
-            {/* Page Title */}
-            <h1 style={{
-              fontSize: isMobile ? '32px' : '42px',
-              fontWeight: 700,
-              color: colors.text,
-              letterSpacing: '-0.03em',
-              lineHeight: 1.2,
-              marginBottom: isMobile ? '16px' : '24px',
-            }}>
-              {currentDoc.title}
-            </h1>
+                {/* Page Title */}
+                <h1 style={{
+                  fontSize: isMobile ? '32px' : '42px',
+                  fontWeight: 700,
+                  color: colors.text,
+                  letterSpacing: '-0.03em',
+                  lineHeight: 1.2,
+                  marginBottom: isMobile ? '16px' : '24px',
+                }}>
+                  {currentDoc.title}
+                </h1>
 
                 {/* Sections */}
                 {currentDoc.sections.map((section, idx) => (
@@ -1460,33 +1460,25 @@ export default function Docs() {
               }}
             />
             
-            {/* Search Modal - Fixed Centering */}
-            <div
+            {/* Search Modal */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: -20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: -20 }}
               style={{
                 position: 'fixed',
-                inset: 0,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: '16px',
+                top: '50%',
+                left: '50%',
+                transform: 'translate(-50%, -50%)',
+                width: 'calc(100% - 32px)',
+                maxWidth: '600px',
+                background: colors.surface,
+                borderRadius: '16px',
+                boxShadow: '0 24px 64px rgba(0,0,0,0.3)',
                 zIndex: 101,
-                pointerEvents: 'none',
+                border: `1px solid ${colors.border}`,
               }}
             >
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95, y: -20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95, y: -20 }}
-                style={{
-                  width: '100%',
-                  maxWidth: '600px',
-                  background: colors.surface,
-                  borderRadius: '16px',
-                  boxShadow: '0 24px 64px rgba(0,0,0,0.3)',
-                  border: `1px solid ${colors.border}`,
-                  pointerEvents: 'auto',
-                }}
-              >
                 {/* Search Input */}
                 <div style={{
                   display: 'flex',
@@ -1617,9 +1609,8 @@ export default function Docs() {
                       )}
                     </>
                   )}
-                </div>
-              </motion.div>
-            </div>
+              </div>
+            </motion.div>
           </>
         )}
       </AnimatePresence>
