@@ -304,11 +304,13 @@ export default function InteractiveDemoPanel() {
             flexDirection: isMobile ? 'column' : 'row',
             gap: isMobile ? '20px' : '48px',
             alignItems: 'stretch',
-            background: '#FFFFFF',
+            background: 'rgba(255, 255, 255, 0.7)',
+            backdropFilter: 'blur(20px) saturate(180%)',
+            WebkitBackdropFilter: 'blur(20px) saturate(180%)',
             borderRadius: isMobile ? '16px' : '24px',
             padding: isMobile ? '20px' : '40px',
-            boxShadow: '0 4px 24px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04)',
-            border: '1px solid rgba(0, 0, 0, 0.06)',
+            boxShadow: '0 8px 32px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.08)',
+            border: '1px solid rgba(255, 255, 255, 0.18)',
             maxWidth: '100%',
             overflow: 'visible',
           }}
@@ -367,8 +369,11 @@ export default function InteractiveDemoPanel() {
             <div
               style={{
                 padding: '20px',
-                background: 'rgba(124, 133, 237, 0.06)',
+                background: 'rgba(124, 133, 237, 0.08)',
+                backdropFilter: 'blur(10px)',
+                WebkitBackdropFilter: 'blur(10px)',
                 borderRadius: '16px',
+                border: '1px solid rgba(124, 133, 237, 0.12)',
               }}
             >
               <div
@@ -533,11 +538,14 @@ export default function InteractiveDemoPanel() {
               flex: 1,
               minHeight: isMobile ? '400px' : '400px',
               maxHeight: isMobile ? '500px' : 'none',
-              background: 'linear-gradient(135deg, #FAFAFA 0%, #F5F5F7 100%)',
+              background: 'rgba(250, 250, 250, 0.6)',
+              backdropFilter: 'blur(10px) saturate(150%)',
+              WebkitBackdropFilter: 'blur(10px) saturate(150%)',
               borderRadius: isMobile ? '12px' : '16px',
               overflow: 'hidden',
               position: 'relative',
-              border: '1px solid rgba(0, 0, 0, 0.04)',
+              border: '1px solid rgba(255, 255, 255, 0.3)',
+              boxShadow: 'inset 0 1px 2px rgba(255, 255, 255, 0.5)',
             }}
           >
             {/* Mock Browser Chrome */}
@@ -554,38 +562,13 @@ export default function InteractiveDemoPanel() {
             >
               <div
                 style={{
-                  width: '12px',
-                  height: '12px',
-                  borderRadius: '50%',
-                  background: '#FF5F57',
-                }}
-              />
-              <div
-                style={{
-                  width: '12px',
-                  height: '12px',
-                  borderRadius: '50%',
-                  background: '#FFBD2E',
-                }}
-              />
-              <div
-                style={{
-                  width: '12px',
-                  height: '12px',
-                  borderRadius: '50%',
-                  background: '#28CA41',
-                }}
-              />
-              <div
-                style={{
-                  flex: 1,
-                  height: '24px',
-                  background: 'rgba(0, 0, 0, 0.04)',
-                  borderRadius: '6px',
-                  marginLeft: '12px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
+                  padding: '16px 20px',
+                  background: 'rgba(124, 133, 237, 0.08)',
+                  backdropFilter: 'blur(8px)',
+                  WebkitBackdropFilter: 'blur(8px)',
+                  borderRadius: '12px',
+                  marginBottom: '16px',
+                  border: '1px solid rgba(124, 133, 237, 0.12)',
                 }}
               >
                 <span
