@@ -1034,70 +1034,36 @@ export default function Docs() {
         display: 'flex',
         minHeight: 'calc(100vh - 140px)',
       }}>
-        {/* ========== LEFT SIDEBAR ========== */}
-        <AnimatePresence>
-          {(isSidebarOpen || !isMobile) && (
-            <motion.aside
-              initial={isMobile ? { x: -260 } : false}
-              animate={{ x: 0 }}
-              exit={{ x: -260 }}
-              transition={{ duration: 0.2 }}
-              style={{
-                width: '260px',
-                flexShrink: 0,
-                borderRight: `1px solid ${colors.border}`,
-                background: colors.bg,
-                height: 'calc(100vh - 140px)',
-                position: isMobile ? 'fixed' : 'sticky',
-                top: isMobile ? 0 : '140px',
-                left: 0,
-                overflowY: 'auto',
-                padding: '24px 0',
-                zIndex: 50,
-              }}
-            >
-              {isMobile && (
-                <button
-                  onClick={() => setIsSidebarOpen(false)}
-                  style={{
-                    position: 'absolute',
-                    top: '16px',
-                    right: '16px',
-                    padding: '8px',
-                    background: 'transparent',
-                    border: 'none',
-                    cursor: 'pointer',
-                  }}
-                >
-                  <X size={20} color={colors.textSecondary} />
-                </button>
-              )}
-
-              <nav style={{ padding: '0 16px' }}>
-                {sidebarTree.map((node) => (
-                  <TreeItem 
-                    key={node.id} 
-                    node={node} 
-                    level={0}
-                    activeDoc={activeDoc}
-                    setActiveDoc={setActiveDoc}
-                    expandedSections={expandedSections}
-                    toggleSection={toggleSection}
-                    colors={colors}
-                    isMobile={isMobile}
-                    setIsSidebarOpen={setIsSidebarOpen}
-                  />
-                ))}
-              </nav>
-            </motion.aside>
-          )}
-        </AnimatePresence>
-
-        {/* ========== MAIN CONTENT ========== */}
-        <main style={{
-          flex: 1,
-          padding: isMobile ? '32px 20px' : '48px 64px',
-          maxWidth: '800px',
+        {/* ========== LEFT SIDEBAR WITH IMPROVED MOBILE ========== */}
+        {isMobile && isSidebarOpen && (
+          <div
+            onClick={() => setIsSidebarOpen(false)}
+            style={{
+              position: 'fixed',
+              inset: 0,
+              background: 'rgba(0, 0, 0, 0.7)',
+              backdropFilter: 'blur(4px)',
+              WebkitBackdropFilter: 'blur(4px)',
+              zIndex: 100,
+            }}
+          />
+        )}
+        
+        <aside style={{
+          width: isMobile ? '280px' : (isTablet ? '240px' : '280px'),
+          flexShrink: 0,
+          background: colors.surface,
+          borderRight: `1px solid ${colors.border}`,
+          padding: '16px 0',
+          overflowY: 'auto',
+          position: isMobile ? 'fixed' : 'sticky',
+          left: isMobile ? (isSidebarOpen ? 0 : '-280px') : 'auto',
+          top: isMobile ? 0 : '140px',
+          bottom: isMobile ? 0 : 'auto',
+          height: isMobile ? '100vh' : 'calc(100vh - 140px)',
+          zIndex: 101,
+          transition: isMobile ? 'left 0.3s cubic-bezier(0.4, 0, 0.2, 1)' : 'none',
+          boxShadow: isMobile && isSidebarOpen ? '2px 0 12px rgba(0, 0, 0, 0.3)' : 'none',
         }}>
           {/* Dynamic content based on activeDoc */}
           {(() => {
@@ -1134,17 +1100,17 @@ export default function Docs() {
                   ))}
                 </div>
 
-                {/* Page Title */}
-                <h1 style={{
-                  fontSize: isMobile ? '28px' : '36px',
-                  fontWeight: 700,
-                  color: colors.text,
-                  marginBottom: '32px',
-                  letterSpacing: '-0.02em',
-                  lineHeight: 1.2,
-                }}>
-                  {currentDoc.title}
-                </h1>
+            {/* Page Title */}
+            <h1 style={{
+              fontSize: isMobile ? '32px' : '42px',
+              fontWeight: 700,
+              color: colors.text,
+              letterSpacing: '-0.03em',
+              lineHeight: 1.2,
+              marginBottom: isMobile ? '16px' : '24px',
+            }}>
+              {currentDoc.title}
+            </h1>
 
                 {/* Sections */}
                 {currentDoc.sections.map((section, idx) => (
@@ -1166,16 +1132,14 @@ export default function Docs() {
 
                     {section.code && (
                       <div style={{
-                        marginBottom: '16px',
-                        padding: '16px',
                         background: colors.codeBlock,
                         border: `1px solid ${colors.codeBorder}`,
                         borderRadius: '8px',
-                        fontFamily: "'JetBrains Mono', 'Fira Code', monospace",
-                        fontSize: '14px',
-                        color: colors.text,
-                        overflowX: 'auto',
+                        padding: isMobile ? '40px 12px 12px' : '16px',
+                        marginBottom: '16px',
                         position: 'relative',
+                        overflowX: 'auto',
+                        WebkitOverflowScrolling: 'touch',
                       }}>
                         <button
                           onClick={() => handleCopyCode(section.code!)}
@@ -1183,23 +1147,29 @@ export default function Docs() {
                             position: 'absolute',
                             top: '8px',
                             right: '8px',
-                            padding: '4px 8px',
-                            background: colors.accentDim,
-                            border: 'none',
-                            borderRadius: '4px',
-                            color: colors.accent,
-                            cursor: 'pointer',
+                            padding: '6px 10px',
+                            background: colors.surface,
+                            border: `1px solid ${colors.border}`,
+                            borderRadius: '6px',
+                            color: colors.textSecondary,
                             fontSize: '12px',
+                            cursor: 'pointer',
                             display: 'flex',
                             alignItems: 'center',
                             gap: '4px',
-                            transition: 'all 0.2s ease',
+                            zIndex: 1,
                           }}
                         >
                           {copiedCode ? <Check size={12} /> : <Copy size={12} />}
-                          Copy
+                          {!isMobile && 'Copy'}
                         </button>
-                        <code style={{ color: colors.accent }}>{section.code}</code>
+                        <code style={{ 
+                          color: colors.accent,
+                          display: 'block',
+                          whiteSpace: 'pre',
+                          fontSize: isMobile ? '13px' : '14px',
+                          lineHeight: 1.5,
+                        }}>{section.code}</code>
                       </div>
                     )}
 
@@ -1490,26 +1460,33 @@ export default function Docs() {
               }}
             />
 
-            {/* Search Modal */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: -20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: -20 }}
+            {/* Search Modal - Fixed Centering */}
+            <div
               style={{
                 position: 'fixed',
-                top: '15%',
-                left: '50%',
-                transform: 'translateX(-50%)',
-                width: isMobile ? '90%' : '600px',
-                maxWidth: '90vw',
-                background: colors.surface,
-                borderRadius: '16px',
-                border: `1px solid ${colors.border}`,
-                boxShadow: '0 25px 50px rgba(0, 0, 0, 0.3)',
+                inset: 0,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: '16px',
                 zIndex: 101,
-                overflow: 'hidden',
+                pointerEvents: 'none',
               }}
             >
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95, y: -20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.95, y: -20 }}
+                style={{
+                  width: '100%',
+                  maxWidth: '600px',
+                  background: colors.surface,
+                  borderRadius: '16px',
+                  boxShadow: '0 24px 64px rgba(0,0,0,0.3)',
+                  border: `1px solid ${colors.border}`,
+                  pointerEvents: 'auto',
+                }}
+              >
               {/* Search Input */}
               <div style={{
                 display: 'flex',
@@ -1641,7 +1618,8 @@ export default function Docs() {
                   </>
                 )}
               </div>
-            </motion.div>
+              </motion.div>
+            </div>
           </>
         )}
       </AnimatePresence>
