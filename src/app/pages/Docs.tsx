@@ -1618,8 +1618,8 @@ export default function Docs() {
                   </>
                 )}
               </div>
-              </motion.div>
-            </div>
+            </motion.div>
+          </div>
           </>
         )}
       </AnimatePresence>
