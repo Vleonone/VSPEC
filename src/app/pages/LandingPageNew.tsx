@@ -841,39 +841,51 @@ export default function LandingPageNew() {
               }}
             >
               {/* Left Content */}
-              <div style={{ flex: '1', maxWidth: '520px' }}>
+              <div style={{ flex: '1', maxWidth: isMobile ? '100%' : '520px', width: '100%' }}>
                 <h3 style={{
                   fontFamily: 'Inter, sans-serif',
                   fontWeight: 350,
-                  fontSize: '56px',
-                  lineHeight: '60px',
-                  letterSpacing: '-1.68px',
+                  fontSize: isMobile ? '40px' : '56px',
+                  lineHeight: isMobile ? '48px' : '60px',
+                  letterSpacing: isMobile ? '-1.2px' : '-1.68px',
                   color: 'var(--text-primary)',
-                  marginBottom: '24px'
+                  marginBottom: isMobile ? '16px' : '24px'
                 }}>
                   Upload & Parse
                 </h3>
                 <p style={{
                   fontFamily: 'Inter, sans-serif',
-                  fontSize: '20px',
-                  lineHeight: '32px',
-                  color: 'var(--text-primary)',
-                  marginBottom: '32px'
+                  fontSize: isMobile ? '16px' : '20px',
+                  lineHeight: isMobile ? '26px' : '32px',
+                  color: 'var(--text-secondary)',
+                  marginBottom: isMobile ? '24px' : '32px'
                 }}>
                   Import existing documentation or start from scratch. Vspec automatically analyzes structure and content, extracting key sections and metadata.
                 </p>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: isMobile ? '12px' : '16px' }}>
                   {[
                     { icon: FileText, text: 'Multi-format support' },
                     { icon: GitBranch, text: 'Automatic structure detection' },
                     { icon: Sparkles, text: 'Smart content parsing' }
                   ].map((item, i) => (
                     <div key={i} style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-                      <item.icon style={{ width: '20px', height: '20px', color: 'var(--color-primary)' }} />
+                      <div style={{
+                        width: isMobile ? '32px' : '24px',
+                        height: isMobile ? '32px' : '24px',
+                        borderRadius: '8px',
+                        background: 'rgba(124, 133, 237, 0.08)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0
+                      }}>
+                        <item.icon style={{ width: isMobile ? '18px' : '16px', height: isMobile ? '18px' : '16px', color: 'var(--color-primary)' }} />
+                      </div>
                       <span style={{
                         fontFamily: 'Inter, sans-serif',
-                        fontSize: '18px',
-                        color: 'var(--text-primary)'
+                        fontSize: isMobile ? '15px' : '18px',
+                        color: 'var(--text-primary)',
+                        lineHeight: '1.5'
                       }}>
                         {item.text}
                       </span>
@@ -890,9 +902,11 @@ export default function LandingPageNew() {
                 glow={true}
                 glowColor="#7C85ED"
                 style={{
-                  flex: '1',
+                  flex: isMobile ? 'none' : '1',
                   aspectRatio: '570/596',
-                  maxWidth: '520px',
+                  maxWidth: isMobile ? '100%' : '520px',
+                  width: isMobile ? '100%' : 'auto',
+                  minHeight: isMobile ? '360px' : 'auto',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -914,44 +928,58 @@ export default function LandingPageNew() {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                gap: '80px',
-                flexDirection: 'row-reverse'
+                gap: isMobile ? '32px' : '80px',
+                flexDirection: isMobile ? 'column' : 'row-reverse'
               }}
             >
               {/* Left Content */}
-              <div style={{ flex: '1', maxWidth: '520px' }}>
+              <div style={{ flex: '1', maxWidth: isMobile ? '100%' : '520px', width: '100%' }}>
                 <h3 style={{
                   fontFamily: 'Inter, sans-serif',
                   fontWeight: 350,
-                  fontSize: '56px',
-                  lineHeight: '60px',
-                  letterSpacing: '-1.68px',
+                  fontSize: isMobile ? '40px' : '56px',
+                  lineHeight: isMobile ? '48px' : '60px',
+                  letterSpacing: isMobile ? '-1.2px' : '-1.68px',
                   color: 'var(--text-primary)',
-                  marginBottom: '24px'
+                  marginBottom: isMobile ? '16px' : '24px',
+                  textAlign: isMobile ? 'left' : 'left'
                 }}>
                   AI Review
                 </h3>
                 <p style={{
                   fontFamily: 'Inter, sans-serif',
-                  fontSize: '20px',
-                  lineHeight: '32px',
-                  color: 'var(--text-primary)',
-                  marginBottom: '32px'
+                  fontSize: isMobile ? '16px' : '20px',
+                  lineHeight: isMobile ? '26px' : '32px',
+                  color: 'var(--text-secondary)',
+                  marginBottom: isMobile ? '24px' : '32px',
+                  textAlign: isMobile ? 'left' : 'left'
                 }}>
                   Intelligent error detection scans for inconsistencies, missing sections, and quality issues. Get actionable suggestions to improve clarity and completeness.
                 </p>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: isMobile ? '12px' : '16px' }}>
                   {[
                     { icon: Sparkles, text: 'AI-powered error detection' },
                     { icon: Check, text: 'Quality scoring system' },
                     { icon: Zap, text: 'Instant recommendations' }
                   ].map((item, i) => (
                     <div key={i} style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-                      <item.icon style={{ width: '20px', height: '20px', color: 'var(--color-primary)' }} />
+                      <div style={{
+                        width: isMobile ? '32px' : '24px',
+                        height: isMobile ? '32px' : '24px',
+                        borderRadius: '8px',
+                        background: 'rgba(124, 133, 237, 0.08)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0
+                      }}>
+                        <item.icon style={{ width: isMobile ? '18px' : '16px', height: isMobile ? '18px' : '16px', color: 'var(--color-primary)' }} />
+                      </div>
                       <span style={{
                         fontFamily: 'Inter, sans-serif',
-                        fontSize: '18px',
-                        color: 'var(--text-primary)'
+                        fontSize: isMobile ? '15px' : '18px',
+                        color: 'var(--text-primary)',
+                        lineHeight: '1.5'
                       }}>
                         {item.text}
                       </span>
@@ -968,9 +996,11 @@ export default function LandingPageNew() {
                 glow={true}
                 glowColor="#7C85ED"
                 style={{
-                  flex: '1',
+                  flex: isMobile ? 'none' : '1',
                   aspectRatio: '570/596',
-                  maxWidth: '520px',
+                  maxWidth: isMobile ? '100%' : '520px',
+                  width: isMobile ? '100%' : 'auto',
+                  minHeight: isMobile ? '360px' : 'auto',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -992,7 +1022,8 @@ export default function LandingPageNew() {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                gap: '80px'
+                gap: isMobile ? '32px' : '80px',
+                flexDirection: isMobile ? 'column' : 'row'
               }}
             >
               {/* Left Content */}
@@ -1069,8 +1100,8 @@ export default function LandingPageNew() {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                gap: '80px',
-                flexDirection: 'row-reverse'
+                gap: isMobile ? '32px' : '80px',
+                flexDirection: isMobile ? 'column' : 'row-reverse'
               }}
             >
               {/* Left Content */}
