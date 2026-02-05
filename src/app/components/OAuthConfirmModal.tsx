@@ -72,28 +72,35 @@ export function OAuthConfirmModal({
             }}
           />
 
-          {/* Modal - Mobile Responsive */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            transition={{ type: 'spring', duration: 0.3 }}
+          {/* Modal - Fixed Mobile & PWA Centering */}
+          <div
             style={{
               position: 'fixed',
-              top: '50%',
-              left: '50%',
-              transform: 'translate(-50%, -50%)',
-              width: 'calc(100% - 32px)',
-              maxWidth: '420px',
-              maxHeight: 'calc(100vh - 48px)',
-              overflowY: 'auto',
-              background: '#FFFFFF',
-              borderRadius: '16px',
-              boxShadow: '0 20px 60px rgba(0, 0, 0, 0.2)',
+              inset: 0,
               zIndex: 1001,
-              margin: '0 16px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '16px',
+              pointerEvents: 'none',
             }}
           >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              transition={{ type: 'spring', duration: 0.3 }}
+              style={{
+                width: '100%',
+                maxWidth: '420px',
+                maxHeight: '100%',
+                overflowY: 'auto',
+                background: '#FFFFFF',
+                borderRadius: '16px',
+                boxShadow: '0 20px 60px rgba(0, 0, 0, 0.2)',
+                pointerEvents: 'auto',
+              }}
+            >
             {/* Header */}
             <div
               style={{
@@ -282,7 +289,8 @@ export function OAuthConfirmModal({
                 </Button>
               </div>
             </div>
-          </motion.div>
+            </motion.div>
+          </div>
         </>
       )}
     </AnimatePresence>

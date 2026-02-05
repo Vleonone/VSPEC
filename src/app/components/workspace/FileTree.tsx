@@ -1631,17 +1631,26 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
           <div
             style={{
               position: 'fixed',
-              top: '50%',
-              left: '50%',
-              transform: 'translate(-50%, -50%)',
-              background: colors.surface,
-              borderRadius: '12px',
-              padding: '24px',
-              width: '320px',
-              boxShadow: '0 20px 60px rgba(0, 0, 0, 0.3)',
-              zIndex: 201
+              inset: 0,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '16px',
+              zIndex: 201,
+              pointerEvents: 'none',
             }}
           >
+            <div
+              style={{
+                background: colors.surface,
+                borderRadius: '12px',
+                padding: '24px',
+                width: '100%',
+                maxWidth: '320px',
+                boxShadow: '0 20px 60px rgba(0, 0, 0, 0.3)',
+                pointerEvents: 'auto',
+              }}
+            >
             <h3 style={{
               margin: '0 0 8px 0',
               fontSize: '18px',
@@ -1774,6 +1783,7 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
                  lockModal.mode === 'unlock' ? t.workspace.contextMenu.unlockDocument : t.workspace.contextMenu.removeDocLock}
               </button>
             </div>
+            </div>
           </div>
         </>
       )}
@@ -1793,18 +1803,28 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
           <div
             style={{
               position: 'fixed',
-              top: '50%',
-              left: '50%',
-              transform: 'translate(-50%, -50%)',
-              background: colors.surface,
-              borderRadius: '12px',
-              padding: '24px',
-              width: '320px',
-              maxHeight: '400px',
-              boxShadow: '0 20px 60px rgba(0, 0, 0, 0.3)',
-              zIndex: 201
+              inset: 0,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '16px',
+              zIndex: 201,
+              pointerEvents: 'none',
             }}
           >
+            <div
+              style={{
+                background: colors.surface,
+                borderRadius: '12px',
+                padding: '24px',
+                width: '100%',
+                maxWidth: '320px',
+                maxHeight: '400px',
+                overflowY: 'auto',
+                boxShadow: '0 20px 60px rgba(0, 0, 0, 0.3)',
+                pointerEvents: 'auto',
+              }}
+            >
             <h3 style={{
               margin: '0 0 8px 0',
               fontSize: '18px',
@@ -1907,6 +1927,7 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
                 {t.workspace.contextMenu.move}
               </button>
             </div>
+            </div>
           </div>
         </>
       )}
@@ -1926,17 +1947,26 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
           <div
             style={{
               position: 'fixed',
-              top: '50%',
-              left: '50%',
-              transform: 'translate(-50%, -50%)',
-              background: colors.surface,
-              borderRadius: '12px',
-              padding: '24px',
-              width: '360px',
-              boxShadow: '0 20px 60px rgba(0, 0, 0, 0.3)',
-              zIndex: 201
+              inset: 0,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '16px',
+              zIndex: 201,
+              pointerEvents: 'none',
             }}
           >
+            <div
+              style={{
+                background: colors.surface,
+                borderRadius: '12px',
+                padding: '24px',
+                width: '100%',
+                maxWidth: '360px',
+                boxShadow: '0 20px 60px rgba(0, 0, 0, 0.3)',
+                pointerEvents: 'auto',
+              }}
+            >
             <h3 style={{
               margin: '0 0 8px 0',
               fontSize: '18px',
@@ -2128,6 +2158,7 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
                 {t.workspace.contextMenu.saveTags}
               </button>
             </div>
+            </div>
           </div>
         </>
       )}
@@ -2147,18 +2178,28 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
           <div
             style={{
               position: 'fixed',
-              top: '50%',
-              left: '50%',
-              transform: 'translate(-50%, -50%)',
-              background: colors.surface,
-              borderRadius: '12px',
-              padding: '24px',
-              width: '400px',
-              maxHeight: '500px',
-              boxShadow: '0 20px 60px rgba(0, 0, 0, 0.3)',
-              zIndex: 201
+              inset: 0,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '16px',
+              zIndex: 201,
+              pointerEvents: 'none',
             }}
           >
+            <div
+              style={{
+                background: colors.surface,
+                borderRadius: '12px',
+                padding: '24px',
+                width: '100%',
+                maxWidth: '400px',
+                maxHeight: '500px',
+                overflowY: 'auto',
+                boxShadow: '0 20px 60px rgba(0, 0, 0, 0.3)',
+                pointerEvents: 'auto',
+              }}
+            >
             <h3 style={{
               margin: '0 0 8px 0',
               fontSize: '18px',
@@ -2247,6 +2288,7 @@ export function FileTree({ colors, onFileSelect }: FileTreeProps) {
                 <Trash2 size={14} />
                 {t.workspace.contextMenu.deleteDocuments}
               </button>
+            </div>
             </div>
           </div>
         </>
