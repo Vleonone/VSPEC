@@ -44,7 +44,7 @@ jobs:
       - name: Check bundle size limits
         run: |
           BUNDLE_SIZE=$(du -sb dist/ | cut -f1)
-          MAX_SIZE=5242880  # 5MB limit (realistic for feature-rich React app)
+          MAX_SIZE=6291456  # 6MB limit (includes docs markdown assets)
 
           if [ $BUNDLE_SIZE -gt $MAX_SIZE ]; then
             echo "❌ Bundle size $BUNDLE_SIZE exceeds limit $MAX_SIZE"

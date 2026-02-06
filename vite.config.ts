@@ -54,7 +54,8 @@ export default defineConfig({
           'vendor-xyflow': ['@xyflow/react'],
           // Icons
           'vendor-icons': ['lucide-react'],
-          // Syntax highlighting (heavy)
+          // Markdown rendering + syntax highlighting
+          'vendor-markdown': ['react-markdown', 'remark-gfm'],
           'vendor-syntax': ['react-syntax-highlighter'],
           // Lottie animations
           'vendor-lottie': ['lottie-react'],

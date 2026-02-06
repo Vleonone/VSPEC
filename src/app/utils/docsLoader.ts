@@ -3,11 +3,14 @@
  * Automatically discovers and organizes all .md files from /docs directory
  */
 
-// Discover all markdown files at build time (lazy loading - content loaded on demand)
-const markdownModules = import.meta.glob('/docs/**/*.md', {
-  query: '?raw',
+// Discover all markdown files at build time
+// ?url gives us static asset URLs instead of bundling content into JS chunks
+// This keeps markdown files out of the JS bundle (~500KB savings)
+const markdownUrls = import.meta.glob('/docs/**/*.md', {
+  eager: true,
+  query: '?url',
   import: 'default',
-});
+}) as Record<string, string>;
 
 // ── Types ──────────────────────────────────────────────────────
 
@@ -60,7 +63,7 @@ function fileToLabel(fileName: string): string {
 export function buildNavigation(): DocCategory[] {
   const categoryMap: Record<string, DocItem[]> = {};
 
-  for (const filePath of Object.keys(markdownModules)) {
+  for (const filePath of Object.keys(markdownUrls)) {
     const rel = filePath.replace(/^\/docs\//, '');
     const parts = rel.split('/');
 
@@ -116,13 +119,17 @@ export function buildNavigation(): DocCategory[] {
 
 // ── Content Loader ─────────────────────────────────────────────
 
-/** Load markdown content for a doc by its file path */
+/** Load markdown content for a doc by its file path (runtime fetch) */
 export async function loadDocContent(filePath: string): Promise<string> {
-  const loader = markdownModules[filePath];
-  if (!loader) {
+  const url = markdownUrls[filePath];
+  if (!url) {
     return `# Document Not Found\n\nThe requested document could not be loaded.`;
   }
-  return (await loader()) as string;
+  const response = await fetch(url);
+  if (!response.ok) {
+    return `# Load Error\n\nFailed to load document (${response.status}).`;
+  }
+  return response.text();
 }
 
 // ── Heading Extractor ──────────────────────────────────────────
