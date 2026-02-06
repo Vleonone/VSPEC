@@ -521,3 +521,45 @@
     min-width: 100px !important;
   }
 }
+
+/* ===============================================
+   MODAL MOBILE RESPONSIVE FIXES
+   =============================================== */
+
+/* Ensure all fixed position modals are properly centered on mobile */
+@media (max-width: 767px) {
+  /* Generic modal centering fix */
+  [style*="position: fixed"][style*="transform: translate(-50%, -50%)"] {
+    width: calc(100vw - 32px) !important;
+    max-width: 420px !important;
+    max-height: calc(100dvh - 48px) !important;
+    margin: 0 !important;
+  }
+
+  /* Login page on mobile - stack columns */
+  .login-page-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 32px !important;
+  }
+
+  /* Ensure modal backdrop covers entire viewport including PWA status bar */
+  .modal-backdrop {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+  }
+}
+
+/* PWA specific modal fixes */
+@media (display-mode: standalone) {
+  /* Ensure modals account for PWA safe areas */
+  [style*="position: fixed"][style*="top: '50%'"] {
+    top: max(50%, env(safe-area-inset-top, 0px)) !important;
+  }
+}
